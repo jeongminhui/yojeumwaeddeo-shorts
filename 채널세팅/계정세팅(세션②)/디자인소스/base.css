@@ -1,0 +1,5 @@
+@font-face{font-family:P;font-weight:900;src:url("./fonts/Pretendard-Black.otf")}
+@font-face{font-family:P;font-weight:800;src:url("./fonts/Pretendard-Bold.otf")}
+@font-face{font-family:P;font-weight:600;src:url("./fonts/Pretendard-SemiBold.otf")}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:P;-webkit-font-smoothing:antialiased}
