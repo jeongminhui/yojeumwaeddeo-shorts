@@ -9,7 +9,21 @@
 - 그래픽 패널: `g0` 후킹(20만 원 → 20만 4천 원 카운트업 + 12/31 마감 도장), `g1` 고향사랑기부(구간별 공제 → 14만 4천 원 + 답례품 6만 원), `g2` 연금저축·IRP(100만 → 16.5만 + IRP 마감 시계), `g3` 주말부부 월세(두 집 ≠ + 체크리스트), `g4` 까만 엔딩(저장 + 뭐부터 할 거예요? 1·2·3)
 - 패널 내용은 자막과 안 겹치게 패널 안 y 680px 위에만 둔다
 
-## 다시 렌더하기
+## v2 (AI 음성 시험본) — 2026-12-08
+
+- 음성: Microsoft 신경망 음성 `ko-KR-SunHiNeural`(20대 여성 톤), 속도 +25%, 피치 +8Hz. `voice/gen_tts.py`로 문장 5개를 따로 생성하고 단어별 시작 시각(`voice/words.json`)을 같이 받음
+  - `pip install edge-tts` 후 `cd voice && python3 gen_tts.py +25% +8Hz`
+- `make_v2_timeline.py`: `timeline_v1.json`(무음 가이드) + `voice/words.json` → `timeline.json`(v2). 자막은 해당 단어가 시작될 때 바뀌고, 패널 애니메이션·효과음은 v1 시간축을 구간별로 늘이고 줄여(`warp`) 맞춤. 효과음은 목소리 아래로 -4dB
+- ⚠️ **들어 보기용.** edge-tts는 Edge 브라우저 '소리 내어 읽기' 서버를 쓰는 비공식 도구라 상업 이용 허락이 없음. 같은 목소리로 올리려면 Azure Speech(정식 유료·무료 구간 있음)에서 다시 생성하거나, 타입캐스트 등으로 교체. 파일 이름(`voice/003_1~5.mp3`)만 같으면 `make_v2_timeline.py` 다음 단계부터 그대로 다시 렌더됨 (단어 타이밍은 새 음성에 맞춰 다시 필요 → 없으면 구간 시작만 맞춰도 됨)
+
+```bash
+python3 make_v2_timeline.py && python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/연말정산막차_쇼츠_v2_AI음성.mp4
+```
+
+## 다시 렌더하기 (v1)
+
+v1은 `timeline_v1.json`. 아래 명령 전에 `cp timeline_v1.json timeline.json`.
+
 
 ```bash
 npm install

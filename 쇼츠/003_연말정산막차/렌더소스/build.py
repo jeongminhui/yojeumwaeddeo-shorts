@@ -74,14 +74,16 @@ def build_audio():
         chains.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={m['gainDb']}dB,"
                       f"afade=t=in:st=0:d=0.04,afade=t=out:st={DUR - 0.9:.2f}:d=0.9,atrim=0:{DUR}[mus]")
         labs.append('[mus]')
-    v = TL.get('voice')
-    if v:
-        inputs += ['-i', os.path.join(WORK, v['file'])]
+    v = TL.get('voice') or []
+    if isinstance(v, dict):
+        v = [v]
+    for k, seg in enumerate(v):   # one file per sentence, placed at seg['t'] seconds
+        inputs += ['-i', os.path.join(WORK, seg['file'])]
         i = inputs.count('-i') - 1
-        ms = int(round(v.get('offset', 0) * 1000))
+        ms = int(round(seg.get('t', seg.get('offset', 0)) * 1000))
         chains.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=80,"
-                      f"volume={v.get('gainDb', 0)}dB,adelay={ms}|{ms}[voi]")
-        labs.append('[voi]')
+                      f"volume={seg.get('gainDb', 0)}dB,adelay={ms}|{ms}[voi{k}]")
+        labs.append(f'[voi{k}]')
     for k, s in enumerate(TL['sfx']):
         inputs += ['-i', os.path.join(aud, s['file'])]
         i = inputs.count('-i') - 1

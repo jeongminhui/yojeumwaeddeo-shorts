@@ -305,6 +305,13 @@ function renderG4(u){
   pop(document.querySelector('#g4 .cm'), u, 2.3, 0.25, 0, 10);
 }
 
+// v2: panel animations follow the v1 time axis, stretched to the voice (timeline "warp": [[new, old], ...])
+function warp(t){
+  const w = TL.warp; if (!w) return t;
+  for (let i=0;i<w.length-1;i++){ const [n0,o0]=w[i],[n1,o1]=w[i+1];
+    if (t>=n0 && t<=n1) return o0 + (t-n0)*(o1-o0)/(n1-n0); }
+  return t;
+}
 function render(t){
   const seg = segAt(t);
   ['g0','g1','g2','g3','g4'].forEach(id => { $(id).style.display = (seg.id===id) ? 'block' : 'none'; });
@@ -312,7 +319,7 @@ function render(t){
   if (seg.step){ pr.style.display='block'; pr.innerHTML='<b>'+seg.step+'</b> / 3';
     const k=(t-seg.start)/0.2; pr.style.transform='scale('+(0.7+0.3*easeOutBack(k)).toFixed(3)+')'; }
   else pr.style.display='none';
-  const u = t - seg.start;
+  const u = warp(t) - warp(seg.start);
   ({g0:renderG0,g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4})[seg.id](u);
   setCaption(t);
 }
