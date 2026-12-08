@@ -9,6 +9,16 @@
 - 그래픽 패널: `g0` 후킹(20만 원 → 20만 4천 원 카운트업 + 12/31 마감 도장), `g1` 고향사랑기부(구간별 공제 → 14만 4천 원 + 답례품 6만 원), `g2` 연금저축·IRP(100만 → 16.5만 + IRP 마감 시계), `g3` 주말부부 월세(두 집 ≠ + 체크리스트), `g4` 까만 엔딩(저장 + 뭐부터 할 거예요? 1·2·3)
 - 패널 내용은 자막과 안 겹치게 패널 안 y 680px 위에만 둔다
 
+## v3 (본인 녹음) — 2026-12-09 ⭐ 업로드 후보
+
+- 원본: `voice_rec/rec_2026-12-09.m4a` (폰 음성메모, 39.8초, 잡음 바닥 -62dB로 깨끗함)
+- `make_v3_timeline.py`: 녹음에서 말소리 구간만 잘라 문장 사이 쉼을 0.2~0.3초로 줄이고, 전체 1.15배속(음높이 유지), 저음 잡음 컷·가벼운 잡음 제거·컴프레서 → `voice_rec/voice_clean.wav`(29.5초). 자막은 녹음에서 찾은 말 시작 시각(`CUES`)에, 패널·효과음은 v1 시간축을 warp해서 맞춤
+- 다시 녹음하면 `CHUNKS`(말소리 구간)와 `CUES`(자막 바뀌는 말의 시작)만 새 녹음에 맞게 고치면 됨 (`ffmpeg -i 녹음 -af silencedetect=noise=-38dB:d=0.12 -f null -`로 쉼 위치 확인)
+
+```bash
+python3 make_v3_timeline.py && python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/연말정산막차_쇼츠_v3_본인녹음.mp4
+```
+
 ## v2 (AI 음성 시험본) — 2026-12-08
 
 - 음성: Microsoft 신경망 음성 `ko-KR-SunHiNeural`(20대 여성 톤), 속도 +25%, 피치 +8Hz. `voice/gen_tts.py`로 문장 5개를 따로 생성하고 단어별 시작 시각(`voice/words.json`)을 같이 받음
