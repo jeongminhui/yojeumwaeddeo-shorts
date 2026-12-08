@@ -62,25 +62,29 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .chipY{position:absolute;background:var(--yellow);color:#111;font-weight:900;border-radius:14px;letter-spacing:-1.5px;white-space:nowrap}
 .chipR{position:absolute;background:var(--red);color:#fff;font-weight:900;border-radius:14px;letter-spacing:-1.5px;white-space:nowrap}
 
+.gt,.gs,.chipY,.chipR,.credit{z-index:5}
 /* g1: walkerhill gold card cake */
 #g1 #cake1{position:absolute;left:60px;top:200px;width:480px;height:440px}
-#g1 #caseSvg{position:absolute;left:556px;top:178px;width:490px;height:320px;overflow:visible}
-#g1 #pL{position:absolute;left:590px;top:470px;width:418px;text-align:center}
-#g1 #pV{position:absolute;left:560px;top:514px;width:478px;text-align:center;white-space:nowrap;font-weight:900;font-size:120px;color:var(--yellow);letter-spacing:-6px;line-height:1}
+#g1 #caseSvg{position:absolute;left:540px;top:196px;width:500px;height:330px;overflow:visible}
+#g1 #pL{display:none}
+.price{right:72px;top:72px;font-size:42px;padding:6px 20px 11px}
+.left1{left:0;right:0;margin:0 auto;width:fit-content;top:600px;font-size:42px;padding:8px 24px 13px;background:#1E1E1E;border:3px solid var(--yellow);color:#fff}
+.left1 b{color:var(--yellow)}
+#g1 #pV{display:none;position:absolute;left:560px;top:514px;width:478px;text-align:center;white-space:nowrap;font-weight:900;font-size:120px;color:var(--yellow);letter-spacing:-6px;line-height:1}
 
 /* g2: turntable */
-#g2 #tt{position:absolute;left:52px;top:196px;width:500px;height:460px}
-#g2 #price2{position:absolute;left:590px;top:214px;width:420px;text-align:center;font-weight:900;font-size:124px;color:#fff;letter-spacing:-6px;line-height:1}
-#g2 #lim{position:absolute;left:590px;top:362px;width:420px;text-align:center}
-#g2 #dots{position:absolute;left:596px;top:414px;width:408px;height:198px}
+#g2 #tt{position:absolute;left:250px;top:186px;width:580px;height:534px}
+#g2 #price2{display:none;position:absolute;left:590px;top:214px;width:420px;text-align:center;font-weight:900;font-size:124px;color:#fff;letter-spacing:-6px;line-height:1}
+#g2 #lim{display:none;position:absolute;left:590px;top:362px;width:420px;text-align:center}
+#g2 #dots{display:none;position:absolute;left:596px;top:414px;width:408px;height:198px}
 #g2 .dot{position:absolute;width:30px;height:30px;border-radius:50%;background:#333}
 #g2 .dot.on{background:var(--yellow)}
-#g2 #n50{left:722px;top:628px;font-size:46px;padding:4px 20px 10px}
+#g2 #lim50{right:72px;top:150px;font-size:36px;padding:6px 18px 10px}
 
 /* g3: gat mood lamp */
 #g3 #gat{position:absolute;left:190px;top:180px;width:700px;height:500px}
 #g3 #pr3{right:72px;top:72px;font-size:44px;padding:6px 20px 11px}
-#g3 #on3{right:72px;top:150px;font-size:36px;padding:6px 18px 10px}
+#g3 #on3{display:none}
 #g3 #room{position:absolute;inset:0;opacity:0;background:
   radial-gradient(60% 55% at 50% 52%, rgba(255,190,90,.28) 0%, rgba(255,160,60,.08) 45%, rgba(0,0,0,0) 70%),
   linear-gradient(180deg,#2A211A 0%,#221A14 62%,#3A2A1E 62%,#2E2117 100%)}
@@ -96,13 +100,28 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #g4 #cL{left:72px}
 #g4 #cR{right:72px}
 #g4 .cmp .who{position:absolute;top:26px;left:0;right:0;text-align:center;font-weight:800;font-size:38px;color:#DADADA;letter-spacing:-1.2px}
-#g4 .cmp svg{position:absolute;left:95px;top:88px;width:250px;height:190px}
-#g4 .cmp .pv{position:absolute;top:290px;left:0;right:0;text-align:center;font-weight:900;font-size:86px;color:#fff;letter-spacing:-4px;line-height:1}
-#g4 .cmp .lf{position:absolute;top:396px;left:30px;right:30px;height:60px;border-radius:14px;background:#2A2A2A;text-align:center;
-  font-weight:800;font-size:34px;line-height:56px;color:#fff;letter-spacing:-1px}
+#g4 .cmp svg{position:absolute;left:70px;top:84px;width:300px;height:210px}
+#g4 .cmp .pv{position:absolute;top:306px;left:0;right:0;text-align:center;font-weight:900;font-size:74px;color:var(--yellow);letter-spacing:-3px;line-height:1}
+#g4 .cmp .lf{position:absolute;top:404px;left:30px;right:30px;height:52px;text-align:center;
+  font-weight:700;font-size:32px;line-height:48px;color:#9A9A9A;letter-spacing:-1px}
 #g4 .cmp .lf b{color:var(--yellow)}
 #g4 #vs{position:absolute;left:50%;top:364px;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:var(--yellow);color:#111;
   font-weight:900;font-size:44px;line-height:90px;text-align:center;letter-spacing:-2px}
+
+/* hook price stamp */
+#stamp{position:absolute;left:0;right:0;top:calc(var(--mediaTop) + 170px);text-align:center;display:none;pointer-events:none}
+#stamp .w{position:relative;display:inline-block}
+#stamp .t{font-weight:900;font-size:200px;letter-spacing:-9px;line-height:1}
+#stamp .s{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:22px #000;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#stamp .f{position:relative;color:var(--yellow)}
+/* photo slots (실제 제품 사진이 생기면 timeline.json의 photos로 교체) */
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.phShade{position:absolute;inset:0;display:none;background:linear-gradient(180deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.panel.hasPhoto .ph,.panel.hasPhoto .phShade{display:block}
+.panel.hasPhoto .illu{display:none !important}
+.credit{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:rgba(255,255,255,.85);display:none}
+.panel.hasPhoto .credit{display:block}
+.panel.hasPhoto .src{display:none}
 
 /* g5: ending poll on black */
 #g5{background:#000}
@@ -125,6 +144,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 
 <div id="label">자료화면</div>
 <canvas id="spk" width="1080" height="960"></canvas>
+<div id="stamp"><div class="w"><div class="t s"></div><div class="t f"></div></div></div>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
@@ -156,7 +176,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <div id="g1" class="panel">
   <div class="gt">워커힐 · 뤼미에르 골든 노엘</div>
   <div class="gs">딸기 케이크 + 순금 0.5g 명함 · 전용 케이스·보증서</div>
-  <svg id="cake1" viewBox="0 0 480 440">
+  <svg id="cake1" class="illu" viewBox="0 0 480 440">
     <ellipse cx="240" cy="380" rx="220" ry="44" fill="#2B2B2B"/>
     <ellipse cx="240" cy="372" rx="200" ry="36" fill="#3A3A3A"/>
     <rect x="70" y="200" width="340" height="164" fill="url(#creamSide)"/>
@@ -178,7 +198,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
       <path d="M150 110 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" fill="#FFF3C4"/>
     </g>
   </svg>
-  <svg id="caseSvg" viewBox="0 0 460 300">
+  <svg id="caseSvg" class="illu" viewBox="0 0 460 300">
     <g id="case">
       <rect x="20" y="20" width="230" height="120" rx="14" fill="#1C2540"/>
       <rect x="32" y="32" width="206" height="96" rx="10" fill="#26335A"/>
@@ -200,6 +220,8 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
   </svg>
 <div id="pL"></div>
   <div id="pV">0원</div>
+  <div id="pr1" class="chipY price">55만 원</div>
+  <div id="left1" class="chipY left1">먹고 나면 남는 것 → <b>순금 명함 + 보증서</b></div>
   <div class="src">자료: 세계일보·아이뉴스24 (2026.11) · 출시 당시 가격</div>
 </div>
 
@@ -207,7 +229,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <div id="g2" class="panel">
   <div class="gt">JW 메리어트 동대문 스퀘어</div>
   <div class="gs">'더 사운드 오브 노엘' · 턴테이블·LP 모양 초콜릿 조형</div>
-  <svg id="tt" viewBox="0 0 500 460">
+  <svg id="tt" class="illu" viewBox="0 0 500 460">
     <rect x="10" y="40" width="480" height="400" rx="28" fill="#3B2A1F"/>
     <rect x="10" y="40" width="480" height="400" rx="28" fill="none" stroke="#5A4231" stroke-width="4"/>
     <circle cx="220" cy="240" r="176" fill="#151515"/>
@@ -229,7 +251,8 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
   <div id="price2">40만 원</div>
   <div id="lim" class="k">한정 수량</div>
   <div id="dots"></div>
-  <div id="n50" class="chipY">딱 50개</div>
+  <div id="pr2" class="chipY price">40만 원</div>
+  <div id="lim50" class="chipR">50개 한정</div>
   <div class="src">자료: GQ 코리아·코리아데일리 (2026.11) · 출시 당시 가격</div>
 </div>
 
@@ -237,10 +260,11 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <div id="g3" class="panel">
   <div class="gt">할리스 · 갓고 싶은 케이크</div>
   <div class="gs">한지 명인 한경화 협업 · 앱 사전 예약</div>
-  <div id="room"><div class="win"></div><div class="lf"></div><div class="pl"></div></div>
+  <div id="room" class="illu"><div class="win"></div><div class="lf"></div><div class="pl"></div></div>
   <div id="pr3" class="chipY">7만 9천 원</div>
   <div id="on3" class="chipR">무드등 ON</div>
-  <svg id="gat" viewBox="0 0 700 500">
+  <div id="left3" class="chipY left1" style="top:250px">먹고 나면 남는 것 → <b>갓 무드등</b></div>
+  <svg id="gat" class="illu" viewBox="0 0 700 500">
     <ellipse id="glow3" cx="350" cy="250" rx="340" ry="250" fill="url(#glow)" opacity="0"/>
     <ellipse cx="350" cy="452" rx="250" ry="34" fill="#2A2A2A"/>
     <g id="cake3">
@@ -267,24 +291,20 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 
 <!-- g4: compare -->
 <div id="g4" class="panel">
-  <div class="gt"><span style="color:var(--yellow)">순금 케이크</span> vs <span style="color:var(--yellow)">갓 무드등</span></div>
+  <div class="gt">먹고 나면 <span style="color:var(--yellow)">남는 것</span></div>
   <div class="cmp" id="cL">
-    <div class="who">워커힐 · 순금 케이크</div>
-    <svg viewBox="0 0 250 190">
-      <ellipse cx="125" cy="168" rx="110" ry="18" fill="#2A2A2A"/>
-      <rect x="35" y="88" width="180" height="76" fill="url(#creamSide)"/>
-      <ellipse cx="125" cy="164" rx="90" ry="16" fill="#CFC6B6"/>
-      <rect x="35" y="88" width="180" height="76" fill="url(#creamSide)"/>
-      <ellipse cx="125" cy="88" rx="90" ry="22" fill="#FFFBF3"/>
-      <circle cx="62" cy="86" r="9" fill="#D7263D"/><circle cx="188" cy="86" r="9" fill="#D7263D"/>
-      <circle cx="95" cy="100" r="9" fill="#D7263D"/><circle cx="155" cy="100" r="9" fill="#D7263D"/>
-      <g transform="translate(125,58) rotate(-8)"><rect x="-42" y="-26" width="84" height="52" rx="6" fill="url(#goldG)" stroke="#A8761A" stroke-width="2"/></g>
+    <div class="who">워커힐 순금 케이크</div>
+    <svg viewBox="0 0 300 210">
+      <rect x="40" y="20" width="220" height="80" rx="12" fill="#1C2540"/><rect x="50" y="30" width="200" height="62" rx="8" fill="#26335A"/>
+      <rect x="40" y="96" width="220" height="96" rx="12" fill="#141B30"/><rect x="52" y="106" width="196" height="76" rx="8" fill="#2B3A66"/>
+      <rect x="96" y="118" width="108" height="56" rx="7" fill="url(#goldG)" stroke="#A8761A" stroke-width="2"/>
+      <text x="150" y="153" text-anchor="middle" font-family="P" font-weight="900" font-size="20" fill="#8A5A0E">999.9</text>
     </svg>
-    <div class="pv">55만 원</div>
-    <div class="lf">먹고 나면 <b>순금 명함</b></div>
+    <div class="pv">순금 명함</div>
+    <div class="lf">55만 원</div>
   </div>
   <div class="cmp" id="cR">
-    <div class="who">할리스 · 갓 무드등</div>
+    <div class="who">할리스 갓 케이크</div>
     <svg viewBox="0 0 250 190">
       <ellipse cx="125" cy="110" rx="125" ry="90" fill="url(#glow)"/>
       <ellipse cx="125" cy="170" rx="110" ry="16" fill="#2A2A2A"/>
@@ -292,8 +312,8 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
       <path d="M90 150 L96 66 Q125 58 154 66 L160 150 Q125 158 90 150 Z" fill="url(#hanjiOn)"/>
       <ellipse cx="125" cy="66" rx="29" ry="8" fill="#E0A048"/>
     </svg>
-    <div class="pv">7.9만 원</div>
-    <div class="lf">먹고 나면 <b>무드등</b></div>
+    <div class="pv">갓 무드등</div>
+    <div class="lf">7만 9천 원</div>
   </div>
   <div id="vs">VS</div>
   <div class="src">출시 당시 가격 기준</div>
@@ -346,7 +366,16 @@ function init(tl){
     d.style.left=((i%10)*42)+'px'; d.style.top=(Math.floor(i/10)*42)+'px'; dots.appendChild(d); }
   // g3 ribs on brim
   const rb=$('ribs'); for(let i=0;i<18;i++){ const a=i/18*Math.PI*2; rb.appendChild(svgEl('line',{x1:350,y1:296,x2:(350+255*Math.cos(a)).toFixed(1),y2:(296+42*Math.sin(a)).toFixed(1)})); }
-  window.READY = Promise.resolve();
+  // photo slots
+  const waits=[];
+  Object.entries(tl.photos||{}).forEach(([id,ph])=>{
+    const pn=$(id); if(!pn) return; pn.classList.add('hasPhoto');
+    [ph.src, ph.src2].forEach((src,i)=>{ if(!src) return; const im=document.createElement('img'); im.className='ph'; im.id=id+'_ph'+i; im.src=src;
+      im.style.objectPosition=(ph.fx??50)+'% '+(ph.fy??50)+'%'; pn.insertBefore(im, pn.firstChild); waits.push(im.decode().catch(()=>{})); });
+    const sh=document.createElement('div'); sh.className='phShade'; pn.insertBefore(sh, pn.children[ph.src2?2:1]);
+    const cr=document.createElement('div'); cr.className='credit'; cr.textContent=ph.credit||''; pn.appendChild(cr);
+  });
+  window.READY = Promise.all(waits);
 }
 
 function segAt(t){ return TL.media.find(m => t >= m.start && t < m.end) || TL.media[TL.media.length-1]; }
@@ -387,7 +416,9 @@ function pop(el, u, t0, dur, dx, dy){ const k=(u-t0)/dur; el.style.opacity=clamp
   el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'; }
 function won(v){ const m=Math.floor(v/10000), r=Math.floor((v%10000)/1000); return m>0 ? m+'만'+(r? ' '+r+'천':'')+' 원' : (r? r+'천 원':'0원'); }
 
-const G1={drop:2.4,cs:3.0,pr:4.25};
+const G1={drop:2.4,cs:2.9,pr:4.25};
+function photoSwap(id,u){ const ph=(TL.photos||{})[id]; if(!ph) return; const a=$(id+'_ph0'), b=$(id+'_ph1');
+  const k=easeInOut((u-(ph.switchAt??99))/0.4); if(a) a.style.transform='scale('+(1.04+0.04*Math.min(u/6,1)).toFixed(4)+')'; if(b){ b.style.opacity=k.toFixed(3); b.style.transform=a.style.transform; } }
 function renderG1(u){
   pop($('cake1'), u, 0.0, 0.25, 0, 30);
   // gold card drops onto cake
@@ -399,6 +430,9 @@ function renderG1(u){
   const sp = $('spark1'); const ks=(u-G1.drop-0.45); sp.setAttribute('opacity', ks>0 ? (0.5+0.5*Math.sin(ks*9)).toFixed(3) : 0);
   pop($('case'), u, G1.cs, 0.25, 40, 0);
   pop($('cert'), u, G1.cs+0.3, 0.25, 40, 0);
+  pop($('left1'), u, G1.cs+0.75, 0.25, 0, 16);
+  pop($('pr1'), u, G1.pr, 0.2, 30, 0);
+  photoSwap('g1', u);
   pop($('pL'), u, G1.pr-0.1, 0.2, 0, 10);
   const pv=$('pV'); const kp=easeOutCubic((u-G1.pr)/0.9); pv.style.opacity=clamp((u-G1.pr+0.05)/0.1).toFixed(3);
   pv.textContent = Math.floor(55*kp)+'만 원';
@@ -414,7 +448,9 @@ function renderG2(u){
   pop($('lim'), u, G2.d-0.1, 0.2, 0, 10);
   for(let i=0;i<50;i++){ const d=$('d'+i); const t0=G2.d+i*0.012; const kd=(u-t0)/0.12;
     d.style.opacity=clamp(kd*2).toFixed(3); d.style.transform='scale('+(0.3+0.7*easeOutBack(kd)).toFixed(3)+')'; d.className='dot'+(u>t0?' on':''); }
-  pop($('n50'), u, G2.d+0.7, 0.2, 0, 16);
+  pop($('pr2'), u, 0.3, 0.2, 30, 0);
+  pop($('lim50'), u, G2.d, 0.2, 30, 0);
+  photoSwap('g2', u);
 }
 
 const G3={eat:1.5,sold:3.3};
@@ -440,6 +476,9 @@ function renderG3(u){
   $('ribs').setAttribute('stroke', on?'#C98634':'#6C6156');
   pop($('on3'), u, half+0.55, 0.2, 40, 0);
   $('room').style.opacity = (easeInOut((u-half-0.5)/0.6)).toFixed(3);
+  pop($('left3'), u, half+0.75, 0.25, 0, 16);
+  if (u > G3.sold) $('left3').style.opacity = clamp(1-(u-G3.sold)/0.15).toFixed(3);
+  photoSwap('g3', u);
   pop($('sold'), u, G3.sold, 0.22, 0, 16);
 }
 
@@ -472,6 +511,10 @@ function render(t){
   }
   setCaption(t);
   sparkles(t, seg);
+  const st=$('stamp'); st.style.display = seg.stamp ? 'block':'none';
+  if (seg.stamp){ const u=t-seg.start; st.querySelectorAll('.t').forEach(e=>e.textContent=seg.stamp);
+    const k=(u-0.08)/0.22; st.style.opacity=clamp(k*2).toFixed(3);
+    st.style.transform='scale('+(1.6-0.6*easeOutBack(k) + 0.03*Math.sin(u*5)).toFixed(4)+') rotate(-4deg)'; }
   const kk=$('kicker'); kk.style.transform = t<3 ? 'scale('+(1+0.07*Math.abs(Math.sin(t*Math.PI*1.08))).toFixed(4)+')' : 'none';
 }
 </script>

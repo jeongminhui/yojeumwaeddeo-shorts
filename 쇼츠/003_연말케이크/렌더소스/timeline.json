@@ -19,7 +19,8 @@
    "cx": 0.62,
    "cy": 0.5,
    "label": "자료화면",
-   "sparkle": true
+   "sparkle": true,
+   "stamp": "55만 원"
   },
   {
    "start": 3.0,
@@ -170,6 +171,11 @@
    "gainDb": -8
   },
   {
+   "t": 0.12,
+   "file": "s2364.mp3",
+   "gainDb": -5
+  },
+  {
    "t": 2.97,
    "file": "s166.mp3",
    "gainDb": -10
@@ -190,13 +196,13 @@
    "gainDb": -8
   },
   {
-   "t": 7.25,
-   "file": "s2354.mp3",
-   "gainDb": -7
+   "t": 6.65,
+   "file": "s2356.mp3",
+   "gainDb": -8
   },
   {
-   "t": 8.15,
-   "file": "s1133.mp3",
+   "t": 7.25,
+   "file": "s2568.mp3",
    "gainDb": -8
   },
   {
@@ -220,6 +226,11 @@
    "gainDb": -8
   },
   {
+   "t": 12.35,
+   "file": "s2568.mp3",
+   "gainDb": -8
+  },
+  {
    "t": 14.97,
    "file": "s166.mp3",
    "gainDb": -10
@@ -233,6 +244,11 @@
    "t": 16.65,
    "file": "s2364.mp3",
    "gainDb": -6
+  },
+  {
+   "t": 18.55,
+   "file": "s2568.mp3",
+   "gainDb": -8
   },
   {
    "t": 18.65,
@@ -289,5 +305,24 @@
    "file": "s2568.mp3",
    "gainDb": -8
   }
- ]
+ ],
+ "photos": {},
+ "photos_예시": {
+  "g1": {
+   "src": "assets/walkerhill.jpg",
+   "credit": "사진: 워커힐 제공",
+   "fx": 50,
+   "fy": 50
+  },
+  "g2": {
+   "src": "assets/jw_dongdaemun.jpg",
+   "credit": "사진: JW 메리어트 동대문 스퀘어 서울 제공"
+  },
+  "g3": {
+   "src": "assets/hollys_cake.jpg",
+   "src2": "assets/hollys_lamp.jpg",
+   "switchAt": 1.6,
+   "credit": "직접 촬영"
+  }
+ }
 }
