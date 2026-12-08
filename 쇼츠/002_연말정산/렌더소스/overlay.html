@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Medium.otf);font-weight:500}
+
+:root{
+  --yellow:#FFD60A;
+  --red:#FF453A;
+  --panel:#151515;
+  --row:#222222;
+  --muted:#9A9A9A;
+  --mediaTop:560px;
+  --mediaH:960px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;
+  font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;}
+
+/* ---------- fixed header ---------- */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);
+  background:var(--yellow);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;
+  padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:266px;width:100%;text-align:center;color:#D9D9D9;
+  font-weight:700;font-size:58px;letter-spacing:-2px;line-height:1.1}
+#title{position:absolute;top:340px;width:100%;text-align:center;color:#fff;
+  font-weight:900;font-size:116px;letter-spacing:-5px;line-height:1.05}
+#title b{color:var(--yellow);font-weight:900}
+
+/* ---------- footage label ---------- */
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;
+  font-weight:600;font-size:24px;color:rgba(255,255,255,.9);
+  background:rgba(0,0,0,.45);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+
+/* ---------- captions ---------- */
+#cap{position:absolute;left:50px;right:50px;bottom:calc(1920px - 1448px);text-align:center;
+  transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:76px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.capsub{font-weight:700;font-size:40px;line-height:1.3;letter-spacing:-1.2px;margin-top:10px}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;
+  text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.stroke .capsub{-webkit-text-stroke:11px #000}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--yellow);font-weight:900}
+.stroke b{font-weight:900}
+
+/* ---------- graphic panels ---------- */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);
+  background:radial-gradient(120% 90% at 50% 35%, #1E1E1E 0%, #141414 60%, #101010 100%);
+  overflow:hidden;display:none}
+.src{position:absolute;left:24px;top:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
+
+/* g1: card deduction */
+.gt{position:absolute;left:72px;top:78px;font-weight:800;font-size:50px;color:#fff;letter-spacing:-2px}
+.gs{position:absolute;left:72px;top:142px;font-weight:600;font-size:28px;color:var(--muted);letter-spacing:-.8px}
+#g1 #track{position:absolute;left:72px;right:72px;top:236px;height:64px;background:#262626;border-radius:16px;overflow:hidden}
+#g1 #fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#5A5A5A}
+#g1 #fill.over{background:linear-gradient(90deg,#5A5A5A 0,#5A5A5A var(--cut),var(--yellow) var(--cut))}
+#g1 #mark{position:absolute;top:214px;left:calc(72px + (1080px - 144px)*.25 - 2px);width:5px;height:108px;background:#fff;border-radius:3px}
+#g1 #markl{position:absolute;top:334px;left:calc(72px + (1080px - 144px)*.25);transform:translateX(-50%);font-weight:800;font-size:34px;color:#fff;white-space:nowrap}
+#g1 #ovl{position:absolute;top:334px;right:72px;font-weight:800;font-size:34px;color:var(--yellow);white-space:nowrap}
+#g1 .tile{position:absolute;top:420px;width:420px;height:250px;border-radius:28px;background:#1E1E1E;border:3px solid #333}
+#g1 .tile .k{position:absolute;top:34px;left:0;right:0;text-align:center;font-weight:800;font-size:40px;color:#DADADA;letter-spacing:-1.5px}
+#g1 .tile .v{position:absolute;top:90px;left:0;right:0;text-align:center;font-weight:900;font-size:128px;color:#fff;letter-spacing:-6px;line-height:1}
+#g1 #tB{border-color:var(--yellow)}
+#g1 #tB .v{color:var(--yellow)}
+#g1 #tA{left:85px}
+#g1 #tB{left:575px}
+#g1 #x2{position:absolute;top:384px;left:900px;background:var(--red);color:#fff;font-weight:900;font-size:54px;border-radius:999px;padding:4px 22px 10px;letter-spacing:-2px}
+#g1 .src,#g2 .src,#g3 .src{top:auto;bottom:22px}
+
+/* g2: pension */
+#g2 .row{position:absolute;left:72px;right:72px;height:96px;background:var(--row);border-radius:20px}
+#g2 .row .nm{position:absolute;left:36px;top:50%;transform:translateY(-52%);font-weight:800;font-size:44px;color:#fff;letter-spacing:-1.5px}
+#g2 .row .am{position:absolute;right:36px;top:50%;transform:translateY(-52%);font-weight:900;font-size:50px;color:#fff;letter-spacing:-1.5px}
+#g2 #sum{position:absolute;left:72px;right:72px;top:418px;height:4px;background:#3A3A3A}
+#g2 #pay{position:absolute;left:72px;top:440px;font-weight:700;font-size:38px;color:var(--muted);letter-spacing:-1px}
+#g2 #payv{position:absolute;right:72px;top:432px;font-weight:900;font-size:56px;color:#fff;letter-spacing:-2px}
+#g2 #refl{position:absolute;left:0;right:0;top:520px;text-align:center;font-weight:800;font-size:40px;color:#DADADA;letter-spacing:-1px}
+#g2 #refv{position:absolute;left:0;right:0;top:572px;text-align:center;font-weight:900;font-size:120px;color:var(--yellow);letter-spacing:-6px;line-height:1}
+#g2 #due{position:absolute;right:72px;top:80px;background:var(--red);color:#fff;font-weight:900;font-size:40px;border-radius:14px;padding:8px 20px 12px;letter-spacing:-1.5px}
+
+/* g3: rent */
+#g3 .doc{position:absolute;top:196px;width:400px;height:200px;border-radius:24px;background:#1E1E1E;border:3px solid #333}
+#g3 .doc .k{position:absolute;top:36px;left:0;right:0;text-align:center;font-weight:700;font-size:36px;color:var(--muted);letter-spacing:-1px}
+#g3 .doc .v{position:absolute;top:88px;left:0;right:0;text-align:center;font-weight:900;font-size:58px;color:#fff;letter-spacing:-2px;line-height:1.15}
+#g3 #dA{left:72px}
+#g3 #dB{right:72px}
+#g3 #eq{position:absolute;top:246px;left:50%;width:100px;height:100px;margin-left:-50px;border-radius:50%;background:var(--yellow);color:#111;font-weight:900;font-size:72px;line-height:92px;text-align:center}
+#g3 .ck{position:absolute;left:120px;right:120px;height:74px;background:var(--row);border-radius:18px}
+#g3 .ck .t{position:absolute;left:96px;top:50%;transform:translateY(-52%);font-weight:800;font-size:40px;color:#fff;letter-spacing:-1.2px}
+#g3 .ck .b{position:absolute;left:26px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:12px;background:#3A3A3A;color:#111;font-weight:900;font-size:38px;line-height:46px;text-align:center}
+#g3 .ck.on .b{background:var(--yellow)}
+
+/* photo layer */
+#photo{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);overflow:hidden;background:#000}
+.pset{position:absolute;inset:0;display:none}
+.cell{position:absolute;top:0;height:100%;overflow:hidden;background:#000}
+.cell img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.tag{position:absolute;top:84px;left:26px;font-weight:800;font-size:36px;color:#111;background:#fff;
+  padding:6px 16px 9px;border-radius:10px;letter-spacing:-1px}
+.tag.key{background:var(--yellow)}
+.arrow{position:absolute;top:400px;left:50%;width:76px;height:76px;margin-left:-38px;border-radius:50%;
+  background:var(--yellow);color:#111;font-weight:900;font-size:46px;line-height:72px;text-align:center}
+
+/* g4: ending poll on black */
+#g4{background:#000}
+#g4 .q1{position:absolute;top:120px;width:100%;text-align:center;font-weight:600;font-size:40px;color:var(--muted);letter-spacing:-1px}
+#g4 .q2{position:absolute;top:188px;width:100%;text-align:center;font-weight:900;font-size:104px;color:#fff;letter-spacing:-4px;line-height:1.05}
+#g4 .q3{position:absolute;top:306px;width:100%;text-align:center;font-weight:900;font-size:118px;color:var(--yellow);letter-spacing:-5px;line-height:1.05}
+#g4 .card{position:absolute;top:500px;width:430px;height:196px;background:#1A1A1A;border:3px solid #333;border-radius:28px}
+#g4 .card .ab{position:absolute;top:26px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--yellow)}
+#g4 .card .tx{position:absolute;top:82px;left:0;right:0;text-align:center;font-weight:900;font-size:66px;color:#fff;letter-spacing:-2px}
+#g4 #cA{left:85px}
+#g4 #cB{left:565px}
+#g4 .cm{position:absolute;top:748px;width:100%;text-align:center;font-weight:700;font-size:38px;color:#C8C8C8;letter-spacing:-1px}
+#g4 .cm b{color:var(--yellow)}
+</style>
+</head>
+<body>
+<div id="chip"></div>
+<div id="kicker"></div>
+<div id="title"></div>
+
+<div id="photo"></div>
+
+<div id="label">자료화면</div>
+
+<div id="g1" class="panel">
+  <div class="gt">카드 소득공제</div>
+  <div class="gs">올해 카드 사용액 · 총급여 대비</div>
+  <div id="track"><div id="fill"></div></div>
+  <div id="mark"></div>
+  <div id="markl">총급여 25%</div>
+  <div id="ovl">여기부터 공제 →</div>
+  <div class="tile" id="tA"><div class="k">신용카드</div><div class="v">15%</div></div>
+  <div class="tile" id="tB"><div class="k">체크카드·현금영수증</div><div class="v">30%</div></div>
+  <div id="x2">×2</div>
+  <div class="src">자료: 국세청 연말정산 안내 · 25% 초과 사용분 기준</div>
+</div>
+
+<div id="g2" class="panel">
+  <div class="gt">연금저축 + IRP</div>
+  <div class="gs">세액공제 납입 한도</div>
+  <div id="due">12/31 입금분까지</div>
+  <div class="row" id="p1" style="top:200px"><div class="nm">연금저축</div><div class="am">600만 원</div></div>
+  <div class="row" id="p2" style="top:306px"><div class="nm">IRP</div><div class="am">+ 300만 원</div></div>
+  <div id="sum"></div>
+  <div id="pay">합계 한도</div>
+  <div id="payv">900만 원</div>
+  <div id="refl">최대 환급 (16.5%)</div>
+  <div id="refv">0원</div>
+  <div class="src">총급여 5,500만 원 이하 16.5% · 초과 13.2% (최대 118만 8천 원)</div>
+</div>
+
+<div id="g3" class="panel">
+  <div class="gt">월세 세액공제</div>
+  <div class="gs">연말 전에 확인할 것</div>
+  <div class="doc" id="dA"><div class="k">임대차계약서</div><div class="v">주소</div></div>
+  <div class="doc" id="dB"><div class="k">전입신고(등본)</div><div class="v">주소</div></div>
+  <div id="eq">=</div>
+  <div class="ck" id="c1" style="top:430px"><div class="b">✓</div><div class="t">두 주소 일치</div></div>
+  <div class="ck" id="c2" style="top:514px"><div class="b">✓</div><div class="t">월세 이체 내역 보관</div></div>
+  <div class="ck" id="c3" style="top:598px"><div class="b">✓</div><div class="t">총급여 8천만 원 이하 · 무주택</div></div>
+  <div class="src">자료: 국세청 월세액 세액공제 안내 · 연 1,000만 원 한도</div>
+</div>
+
+<div id="g4" class="panel">
+  <div class="q1">여러분은?</div>
+  <div class="q2">작년 연말정산</div>
+  <div class="q3">결과는?</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">돌려받았다</div></div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx">토해냈다</div></div>
+  <div class="cm">댓글로 <b>A / B</b> 남겨주세요</div>
+</div>
+
+<div id="cap"></div>
+
+<script>
+let TL = null;
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic = x => 1-Math.pow(1-clamp(x),3);
+const easeOutBack = x => { x=clamp(x); const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
+const easeInOut = x => { x=clamp(x); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; };
+
+function md(s){ // **bold** -> <b>
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+}
+
+let curCap = -1;
+function init(tl){
+  TL = tl;
+  $('chip').textContent = tl.header.chip;
+  $('kicker').textContent = tl.header.kicker;
+  $('title').innerHTML = tl.header.titleHTML || ('<b>'+md(tl.header.titleKey)+'</b>'+md(tl.header.titleRest));
+  const box = $('photo'); const waits = [];
+  tl.media.forEach((seg, k) => {
+    if (seg.type !== 'photo') return;
+    const set = document.createElement('div'); set.className='pset'; set.id='pset'+k;
+    const n = seg.images.length, gap = 6, w = (1080 - gap*(n-1))/n;
+    seg.images.forEach((im, i) => {
+      const c = document.createElement('div'); c.className='cell';
+      c.style.left = (i*(w+gap))+'px'; c.style.width = w+'px';
+      const img = document.createElement('img'); img.src = im.src;
+      img.style.objectPosition = im.fx+'% '+im.fy+'%';
+      img.style.transformOrigin = im.fx+'% '+im.fy+'%';
+      c.appendChild(img);
+      if (im.tag){ const tg=document.createElement('div'); tg.className='tag'+(i===n-1?' key':''); tg.textContent=im.tag; c.appendChild(tg); }
+      set.appendChild(c);
+      waits.push(img.decode().catch(()=>{}));
+    });
+    if (n === 2){ const a=document.createElement('div'); a.className='arrow'; a.textContent='→'; set.appendChild(a); }
+    box.appendChild(set);
+  });
+  window.READY = Promise.all(waits);
+}
+
+function renderPhoto(k, seg, u){
+  document.querySelectorAll('.pset').forEach(e => e.style.display = (e.id==='pset'+k)?'block':'none');
+  const set = $('pset'+k); const d = seg.end - seg.start; const p = clamp(u/d);
+  set.querySelectorAll('img').forEach((img, i) => {
+    const im = seg.images[i]; const z = im.z0 + (im.z1-im.z0)*p;
+    img.style.transform = 'scale('+z.toFixed(5)+')';
+  });
+  set.querySelectorAll('.tag').forEach((tg, i) => {
+    const k2 = (u - 0.06 - i*0.18)/0.16;
+    tg.style.opacity = clamp(k2*1.5).toFixed(3);
+    tg.style.transform = 'translateX('+(-24*(1-easeOutCubic(k2))).toFixed(2)+'px)';
+  });
+  const a = set.querySelector('.arrow');
+  if (a){ const k3=(u-0.12)/0.16; a.style.opacity=clamp(k3).toFixed(3); a.style.transform='scale('+(0.6+0.4*easeOutBack(k3)).toFixed(3)+')'; }
+}
+
+function renderG4(u){
+  const pop = (el, t0, dur, dy) => { const k=(u-t0)/dur; el.style.opacity=clamp(k*1.6).toFixed(3);
+    el.style.transform='translateY('+(dy*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.9+0.1*easeOutBack(k)).toFixed(4)+')'; };
+  const g = $('g4');
+  pop(g.querySelector('.q1'), 0.00, 0.18, 12);
+  pop(g.querySelector('.q2'), 0.04, 0.20, 18);
+  pop(g.querySelector('.q3'), 0.10, 0.22, 18);
+  pop($('cA'), 0.36, 0.22, 40);
+  pop($('cB'), 0.51, 0.22, 40);
+  pop(g.querySelector('.cm'), 0.80, 0.25, 10);
+}
+
+function segAt(t){
+  return TL.media.find(m => t >= m.start && t < m.end) || TL.media[TL.media.length-1];
+}
+
+function setCaption(t){
+  const i = TL.captions.findIndex(c => t >= c.start && t < c.end);
+  const el = $('cap');
+  if (i !== curCap){
+    curCap = i;
+    if (i < 0){ el.innerHTML=''; }
+    else {
+      const c = TL.captions[i];
+      const inner = '<div class="capline">'+md(c.text)+'</div>' + (c.sub? '<div class="capsub">'+md(c.sub)+'</div>' : '');
+      el.innerHTML = '<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>';
+    }
+  }
+  if (i >= 0){
+    const u = t - TL.captions[i].start;
+    const s = 0.82 + 0.18*easeOutBack(u/0.16);
+    el.style.transform = 'scale('+s.toFixed(4)+')';
+    el.style.opacity = clamp(u/0.05).toFixed(3);
+  }
+}
+
+function pop(el, u, t0, dur, dx, dy){ const k=(u-t0)/dur; el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'; }
+function won(v){ const m=Math.floor(v/10000), r=Math.round((v%10000)/1000); return m+'만'+(r? ' '+r+'천':'')+' 원'; }
+
+function renderG1(u){
+  const k = easeOutCubic((u-0.1)/1.0);
+  const w = 0.38*k; // fills to 38% of salary
+  const f = $('fill');
+  f.style.width = (w*100).toFixed(2)+'%';
+  if (w > 0.25){ f.className='over'; f.style.setProperty('--cut', (0.25/w*100).toFixed(2)+'%'); } else f.className='';
+  pop($('ovl'), u, 0.8, 0.25, -20, 0);
+  pop($('tA'), u, 1.35, 0.25, 0, 40);
+  pop($('tB'), u, 1.55, 0.25, 0, 40);
+  const x = $('x2'), kk=(u-1.9)/0.18; x.style.opacity=clamp(kk*2).toFixed(3);
+  x.style.transform='rotate(8deg) scale('+(1.8-0.8*easeOutCubic(kk)).toFixed(3)+')';
+}
+function renderG2(u){
+  pop($('p1'), u, 0.10, 0.22, 80, 0);
+  pop($('p2'), u, 0.30, 0.22, 80, 0);
+  pop($('pay'), u, 0.55, 0.2, 0, 10); pop($('payv'), u, 0.55, 0.2, 0, 10);
+  pop($('due'), u, 0.75, 0.2, 0, -10);
+  const k = easeOutCubic((u-1.9)/1.0);
+  pop($('refl'), u, 1.85, 0.2, 0, 10);
+  const r=$('refv'); r.style.opacity = clamp((u-1.85)/0.1).toFixed(3);
+  r.textContent = k>=0.999 ? '148만 5천 원' : won(1485000*k);
+}
+function renderG3(u){
+  pop($('dA'), u, 0.08, 0.22, -60, 0);
+  pop($('dB'), u, 0.22, 0.22, 60, 0);
+  const e=$('eq'), ke=(u-0.5)/0.18; e.style.opacity=clamp(ke*2).toFixed(3); e.style.transform='scale('+(0.4+0.6*easeOutBack(ke)).toFixed(3)+')';
+  [['c1',0.62],['c2',1.62],['c3',2.2]].forEach(([id,t0])=>{ const el=$(id); pop(el,u,t0,0.22,60,0); el.className='ck'+(u>t0+0.25?' on':''); });
+}
+
+function render(t){
+  const seg = segAt(t);
+  const k = TL.media.indexOf(seg);
+  const isClip = seg.type === 'clip', isPhoto = seg.type === 'photo';
+  $('label').style.display = seg.label ? 'block' : 'none';
+  if (seg.label) $('label').textContent = seg.label;
+  $('photo').style.display = isPhoto ? 'block' : 'none';
+  if (isPhoto) renderPhoto(k, seg, t - seg.start);
+  ['g1','g2','g3','g4'].forEach(id => { $(id).style.display = (seg.type==='graphic' && seg.id===id) ? 'block' : 'none'; });
+  if (seg.type === 'graphic'){
+    const u = t - seg.start;
+    if (seg.id==='g1') renderG1(u);
+    if (seg.id==='g2') renderG2(u);
+    if (seg.id==='g3') renderG3(u);
+    if (seg.id==='g4') renderG4(u);
+  }
+  setCaption(t);
+}
+</script>
+</body>
+</html>
