@@ -37,8 +37,9 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
   font-weight:600;font-size:24px;color:rgba(255,255,255,.9);
   background:rgba(0,0,0,.45);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
 
+#spk{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);pointer-events:none;display:none}
 /* ---------- captions ---------- */
-#cap{position:absolute;left:50px;right:50px;bottom:calc(1920px - 1448px);text-align:center;
+#cap{position:absolute;left:50px;right:50px;bottom:calc(1920px - 1448px + var(--lift,0px));text-align:center;
   transform-origin:50% 80%}
 .capwrap{position:relative;display:block}
 .capline{font-weight:900;font-size:76px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
@@ -63,12 +64,9 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 
 /* g1: walkerhill gold card cake */
 #g1 #cake1{position:absolute;left:60px;top:200px;width:480px;height:440px}
-#g1 #gTile{position:absolute;left:590px;top:228px;width:418px;height:190px;border-radius:26px;background:#1E1E1E;border:3px solid #5C4718}
-#g1 #gTile .k{position:absolute;top:26px;left:0;right:0;text-align:center}
-#g1 #gTile .v{position:absolute;top:72px;left:0;right:0;text-align:center;font-weight:900;font-size:100px;line-height:1;letter-spacing:-4px;
-  background:linear-gradient(180deg,#FFF1B8 0%,#F2C44E 45%,#B9821F 100%);-webkit-background-clip:text;color:transparent}
-#g1 #pL{position:absolute;left:590px;top:458px;width:418px;text-align:center}
-#g1 #pV{position:absolute;left:560px;top:506px;width:478px;text-align:center;white-space:nowrap;font-weight:900;font-size:120px;color:var(--yellow);letter-spacing:-6px;line-height:1}
+#g1 #caseSvg{position:absolute;left:556px;top:178px;width:490px;height:320px;overflow:visible}
+#g1 #pL{position:absolute;left:590px;top:470px;width:418px;text-align:center}
+#g1 #pV{position:absolute;left:560px;top:514px;width:478px;text-align:center;white-space:nowrap;font-weight:900;font-size:120px;color:var(--yellow);letter-spacing:-6px;line-height:1}
 
 /* g2: turntable */
 #g2 #tt{position:absolute;left:52px;top:196px;width:500px;height:460px}
@@ -83,6 +81,14 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #g3 #gat{position:absolute;left:190px;top:180px;width:700px;height:500px}
 #g3 #pr3{right:72px;top:72px;font-size:44px;padding:6px 20px 11px}
 #g3 #on3{right:72px;top:150px;font-size:36px;padding:6px 18px 10px}
+#g3 #room{position:absolute;inset:0;opacity:0;background:
+  radial-gradient(60% 55% at 50% 52%, rgba(255,190,90,.28) 0%, rgba(255,160,60,.08) 45%, rgba(0,0,0,0) 70%),
+  linear-gradient(180deg,#2A211A 0%,#221A14 62%,#3A2A1E 62%,#2E2117 100%)}
+#g3 #room .win{position:absolute;left:80px;top:220px;width:150px;height:230px;border:6px solid #4A3A2C;border-radius:6px;
+  background:linear-gradient(180deg,#1B2333,#141A26)}
+#g3 #room .pl{position:absolute;right:120px;top:330px;width:70px;height:110px;border-radius:10px 10px 18px 18px;background:#5A4433}
+#g3 #room .lf{position:absolute;right:96px;top:250px;width:120px;height:100px;border-radius:50%;background:#2F4A2C}
+#g3 #sold{left:0;right:0;margin:0 auto;width:fit-content;top:640px;font-size:40px;padding:6px 22px 11px}
 
 /* g4: compare */
 #g4 .gt{left:0;right:0;text-align:center}
@@ -103,12 +109,12 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #g5 .q1{position:absolute;top:120px;width:100%;text-align:center;font-weight:600;font-size:42px;color:var(--muted);letter-spacing:-1px}
 #g5 .q2{position:absolute;top:188px;width:100%;text-align:center;font-weight:900;font-size:104px;color:#fff;letter-spacing:-4px;line-height:1.05}
 #g5 .q3{position:absolute;top:306px;width:100%;text-align:center;font-weight:900;font-size:118px;color:var(--yellow);letter-spacing:-5px;line-height:1.05}
-#g5 .card{position:absolute;top:500px;width:440px;height:196px;background:#1A1A1A;border:3px solid #333;border-radius:28px}
+#g5 .card{position:absolute;top:480px;width:440px;height:236px;background:#1A1A1A;border:3px solid #333;border-radius:28px}
 #g5 .card .ab{position:absolute;top:26px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--yellow)}
-#g5 .card .tx{position:absolute;top:86px;left:0;right:0;text-align:center;font-weight:900;font-size:60px;color:#fff;letter-spacing:-2.5px}
+#g5 .card .tx{position:absolute;top:80px;left:0;right:0;text-align:center;font-weight:900;font-size:56px;line-height:1.12;color:#fff;letter-spacing:-2.5px}
 #g5 #cA{left:72px}
 #g5 #cB{left:568px}
-#g5 .cm{position:absolute;top:748px;width:100%;text-align:center;font-weight:700;font-size:38px;color:#C8C8C8;letter-spacing:-1px}
+#g5 .cm{position:absolute;top:758px;width:100%;text-align:center;font-weight:700;font-size:38px;color:#C8C8C8;letter-spacing:-1px}
 #g5 .cm b{color:var(--yellow)}
 </style>
 </head>
@@ -118,6 +124,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <div id="title"></div>
 
 <div id="label">자료화면</div>
+<canvas id="spk" width="1080" height="960"></canvas>
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
@@ -148,7 +155,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <!-- g1: 워커힐 -->
 <div id="g1" class="panel">
   <div class="gt">워커힐 · 뤼미에르 골든 노엘</div>
-  <div class="gs">딸기 케이크 + 순금 명함</div>
+  <div class="gs">딸기 케이크 + 순금 0.5g 명함 · 전용 케이스·보증서</div>
   <svg id="cake1" viewBox="0 0 480 440">
     <ellipse cx="240" cy="380" rx="220" ry="44" fill="#2B2B2B"/>
     <ellipse cx="240" cy="372" rx="200" ry="36" fill="#3A3A3A"/>
@@ -171,8 +178,27 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
       <path d="M150 110 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" fill="#FFF3C4"/>
     </g>
   </svg>
-  <div id="gTile"><div class="k">순금 명함</div><div class="v">0.5g</div></div>
-  <div id="pL" class="k">가격</div>
+  <svg id="caseSvg" viewBox="0 0 460 300">
+    <g id="case">
+      <rect x="20" y="20" width="230" height="120" rx="14" fill="#1C2540"/>
+      <rect x="32" y="32" width="206" height="96" rx="10" fill="#26335A"/>
+      <rect x="20" y="136" width="230" height="110" rx="14" fill="#141B30"/>
+      <rect x="34" y="146" width="202" height="86" rx="10" fill="#2B3A66"/>
+      <rect x="80" y="160" width="110" height="58" rx="8" fill="#1A2342"/>
+      <g id="caseCard"><rect x="84" y="164" width="102" height="50" rx="6" fill="url(#goldG)" stroke="#A8761A" stroke-width="2"/></g>
+      <text x="135" y="272" text-anchor="middle" font-family="P" font-weight="800" font-size="24" fill="#9AA3BF">전용 케이스</text>
+    </g>
+    <g id="cert"><g transform="translate(330,150) rotate(6)">
+      <rect x="-98" y="-128" width="196" height="250" rx="8" fill="#F5EEDC"/>
+      <rect x="-86" y="-116" width="172" height="226" rx="4" fill="none" stroke="#C9A04A" stroke-width="3"/>
+      <text x="0" y="-74" text-anchor="middle" font-family="P" font-weight="900" font-size="30" fill="#3A2E1A">보증서</text>
+      <line x1="-60" y1="-54" x2="60" y2="-54" stroke="#C9A04A" stroke-width="2"/>
+      <text x="0" y="-6" text-anchor="middle" font-family="P" font-weight="700" font-size="24" fill="#6B5A3A">순금 명함</text>
+      <text x="0" y="40" text-anchor="middle" font-family="P" font-weight="900" font-size="44" fill="#A8761A">0.5g</text>
+      <circle cx="54" cy="84" r="20" fill="#D9A93A"/><circle cx="54" cy="84" r="13" fill="none" stroke="#FFF1B8" stroke-width="2"/>
+    </g></g>
+  </svg>
+<div id="pL"></div>
   <div id="pV">0원</div>
   <div class="src">자료: 세계일보·아이뉴스24 (2026.11) · 출시 당시 가격</div>
 </div>
@@ -180,7 +206,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <!-- g2: JW 메리어트 동대문 -->
 <div id="g2" class="panel">
   <div class="gt">JW 메리어트 동대문 스퀘어</div>
-  <div class="gs">'더 사운드 오브 노엘' · 턴테이블 모양 케이크</div>
+  <div class="gs">'더 사운드 오브 노엘' · 턴테이블·LP 모양 초콜릿 조형</div>
   <svg id="tt" viewBox="0 0 500 460">
     <rect x="10" y="40" width="480" height="400" rx="28" fill="#3B2A1F"/>
     <rect x="10" y="40" width="480" height="400" rx="28" fill="none" stroke="#5A4231" stroke-width="4"/>
@@ -211,6 +237,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <div id="g3" class="panel">
   <div class="gt">할리스 · 갓고 싶은 케이크</div>
   <div class="gs">한지 명인 한경화 협업 · 앱 사전 예약</div>
+  <div id="room"><div class="win"></div><div class="lf"></div><div class="pl"></div></div>
   <div id="pr3" class="chipY">7만 9천 원</div>
   <div id="on3" class="chipR">무드등 ON</div>
   <svg id="gat" viewBox="0 0 700 500">
@@ -234,14 +261,15 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
       <path d="M270 296 L282 150 M430 296 L418 150" stroke="#000" stroke-opacity=".25" stroke-width="3"/>
     </g>
   </svg>
-  <div class="src">자료: 인더뉴스·아시아타임즈 (2026.11~12) · 일부 매장 추가 판매</div>
+  <div id="sold" class="chipY">사전예약 마감 → 일부 매장 추가 판매</div>
+  <div class="src">자료: 인더뉴스·아시아타임즈 (2026.11~12)</div>
 </div>
 
 <!-- g4: compare -->
 <div id="g4" class="panel">
-  <div class="gt">먹고 나면 <span style="color:var(--yellow)">뭐가 남아?</span></div>
+  <div class="gt"><span style="color:var(--yellow)">순금 케이크</span> vs <span style="color:var(--yellow)">갓 무드등</span></div>
   <div class="cmp" id="cL">
-    <div class="who">호텔 케이크</div>
+    <div class="who">워커힐 · 순금 케이크</div>
     <svg viewBox="0 0 250 190">
       <ellipse cx="125" cy="168" rx="110" ry="18" fill="#2A2A2A"/>
       <rect x="35" y="88" width="180" height="76" fill="url(#creamSide)"/>
@@ -253,10 +281,10 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
       <g transform="translate(125,58) rotate(-8)"><rect x="-42" y="-26" width="84" height="52" rx="6" fill="url(#goldG)" stroke="#A8761A" stroke-width="2"/></g>
     </svg>
     <div class="pv">55만 원</div>
-    <div class="lf">남는 것 · <b>순금 명함</b></div>
+    <div class="lf">먹고 나면 <b>순금 명함</b></div>
   </div>
   <div class="cmp" id="cR">
-    <div class="who">할리스</div>
+    <div class="who">할리스 · 갓 무드등</div>
     <svg viewBox="0 0 250 190">
       <ellipse cx="125" cy="110" rx="125" ry="90" fill="url(#glow)"/>
       <ellipse cx="125" cy="170" rx="110" ry="16" fill="#2A2A2A"/>
@@ -265,7 +293,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
       <ellipse cx="125" cy="66" rx="29" ry="8" fill="#E0A048"/>
     </svg>
     <div class="pv">7.9만 원</div>
-    <div class="lf">남는 것 · <b>갓 무드등</b></div>
+    <div class="lf">먹고 나면 <b>무드등</b></div>
   </div>
   <div id="vs">VS</div>
   <div class="src">출시 당시 가격 기준</div>
@@ -274,10 +302,10 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <!-- g5: ending -->
 <div id="g5" class="panel">
   <div class="q1">올해 크리스마스 케이크</div>
-  <div class="q2">여러분은</div>
-  <div class="q3">뭐 고를래요?</div>
-  <div class="card" id="cA"><div class="ab">A</div><div class="tx">호텔 초고가파</div></div>
-  <div class="card" id="cB"><div class="ab">B</div><div class="tx">갓 무드등파</div></div>
+  <div class="q2">하나만 고른다면</div>
+  <div class="q3">뭐 고르실래요?</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">호텔 순금·조형<br>케이크</div></div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx">갓 무드등<br>케이크</div></div>
   <div class="cm">댓글로 <b>A / B</b> 남겨주세요</div>
 </div>
 
@@ -339,6 +367,19 @@ function setCaption(t){
     const u = t - TL.captions[i].start;
     el.style.transform = 'scale('+(0.82 + 0.18*easeOutBack(u/0.16)).toFixed(4)+')';
     el.style.opacity = clamp(u/0.05).toFixed(3);
+    el.style.setProperty('--lift', (TL.captions[i].lift||0)+'px');
+  }
+}
+function sparkles(t, seg){
+  const c=$('spk'); const on = !!seg.sparkle; c.style.display = on?'block':'none'; if(!on) return;
+  const x=c.getContext('2d'); x.clearRect(0,0,1080,960);
+  for(let i=0;i<26;i++){
+    const r1=Math.sin(i*12.9898)*43758.5453, r2=Math.sin(i*78.233)*12345.678;
+    const px=(r1-Math.floor(r1))*1080, py=(r2-Math.floor(r2))*900+30;
+    const ph=(t*1.6 + i*0.37)%1; const a=Math.sin(ph*Math.PI); const s=6+10*((i*7)%5)/4;
+    x.save(); x.translate(px,py); x.globalAlpha=a*0.9; x.fillStyle='#FFE9A8';
+    x.beginPath(); for(let k=0;k<8;k++){ const rr=k%2?s*0.22:s*a; const an=k*Math.PI/4; x.lineTo(rr*Math.cos(an), rr*Math.sin(an)); }
+    x.closePath(); x.fill(); x.restore();
   }
 }
 
@@ -346,35 +387,39 @@ function pop(el, u, t0, dur, dx, dy){ const k=(u-t0)/dur; el.style.opacity=clamp
   el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'; }
 function won(v){ const m=Math.floor(v/10000), r=Math.floor((v%10000)/1000); return m>0 ? m+'만'+(r? ' '+r+'천':'')+' 원' : (r? r+'천 원':'0원'); }
 
+const G1={drop:2.4,cs:3.0,pr:4.25};
 function renderG1(u){
   pop($('cake1'), u, 0.0, 0.25, 0, 30);
   // gold card drops onto cake
-  const k = easeOutBounce((u-0.05)/0.45);
+  const k = easeOutBounce((u-G1.drop)/0.45);
   const y = -120 + (150+120)*k;
   $('gcard').setAttribute('transform', `translate(240,${y.toFixed(1)})`);
-  $('gcard').style.opacity = clamp((u-0.05)/0.08).toFixed(3);
-  const sh = ((u-0.6)%1.4)/0.6; $('shine').setAttribute('x', (-120 + 260*clamp(sh)).toFixed(1));
-  const sp = $('spark1'); const ks=(u-0.5); sp.setAttribute('opacity', ks>0 ? (0.5+0.5*Math.sin(ks*9)).toFixed(3) : 0);
-  pop($('gTile'), u, 0.35, 0.25, 60, 0);
-  pop($('pL'), u, 0.8, 0.2, 0, 10);
-  const pv=$('pV'); const kp=easeOutCubic((u-0.9)/1.0); pv.style.opacity=clamp((u-0.85)/0.1).toFixed(3);
+  $('gcard').style.opacity = clamp((u-G1.drop)/0.08).toFixed(3);
+  const sh = ((u-G1.drop-0.55)%1.4)/0.6; $('shine').setAttribute('x', (u>G1.drop+0.55? -120 + 260*clamp(sh) : -120).toFixed(1));
+  const sp = $('spark1'); const ks=(u-G1.drop-0.45); sp.setAttribute('opacity', ks>0 ? (0.5+0.5*Math.sin(ks*9)).toFixed(3) : 0);
+  pop($('case'), u, G1.cs, 0.25, 40, 0);
+  pop($('cert'), u, G1.cs+0.3, 0.25, 40, 0);
+  pop($('pL'), u, G1.pr-0.1, 0.2, 0, 10);
+  const pv=$('pV'); const kp=easeOutCubic((u-G1.pr)/0.9); pv.style.opacity=clamp((u-G1.pr+0.05)/0.1).toFixed(3);
   pv.textContent = Math.floor(55*kp)+'만 원';
-  pv.style.transform = 'scale('+(u>1.9? (1+0.08*Math.max(0,1-(u-1.9)/0.25)) : 1).toFixed(3)+')';
+  const kb=u-G1.pr-0.9; pv.style.transform = 'scale('+(kb>0? (1+0.08*Math.max(0,1-kb/0.25)) : 1).toFixed(3)+')';
 }
 
+const G2={d:1.85};
 function renderG2(u){
   pop($('tt'), u, 0.0, 0.25, -40, 0);
   $('lp').setAttribute('transform', `rotate(${(u*200).toFixed(1)} 220 240)`);
   const ka=easeInOut((u-0.2)/0.6); $('arm').setAttribute('transform', `translate(430,90) rotate(${(-28+28*ka).toFixed(2)})`);
   pop($('price2'), u, 0.3, 0.25, 0, 20);
-  pop($('lim'), u, 1.3, 0.2, 0, 10);
-  for(let i=0;i<50;i++){ const d=$('d'+i); const t0=1.39+i*0.012; const kd=(u-t0)/0.12;
+  pop($('lim'), u, G2.d-0.1, 0.2, 0, 10);
+  for(let i=0;i<50;i++){ const d=$('d'+i); const t0=G2.d+i*0.012; const kd=(u-t0)/0.12;
     d.style.opacity=clamp(kd*2).toFixed(3); d.style.transform='scale('+(0.3+0.7*easeOutBack(kd)).toFixed(3)+')'; d.className='dot'+(u>t0?' on':''); }
-  pop($('n50'), u, 2.1, 0.2, 0, 16);
+  pop($('n50'), u, G2.d+0.7, 0.2, 0, 16);
 }
 
+const G3={eat:1.5,sold:3.3};
 function renderG3(u){
-  const half = 1.625;
+  const half = G3.eat;
   pop($('pr3'), u, 0.15, 0.22, 40, 0);
   // hat drops onto cake, then (eaten) cake vanishes and hat settles + glows
   const kd = easeOutBounce((u-0.0)/0.5);
@@ -394,6 +439,8 @@ function renderG3(u){
   $('flower').setAttribute('stroke', on?'#B4651C':'#8A7C6C');
   $('ribs').setAttribute('stroke', on?'#C98634':'#6C6156');
   pop($('on3'), u, half+0.55, 0.2, 40, 0);
+  $('room').style.opacity = (easeInOut((u-half-0.5)/0.6)).toFixed(3);
+  pop($('sold'), u, G3.sold, 0.22, 0, 16);
 }
 
 function renderG4(u){
@@ -401,7 +448,7 @@ function renderG4(u){
   pop($('cL'), u, 0.1, 0.25, -60, 0);
   pop($('cR'), u, 0.4, 0.25, 60, 0);
   const v=$('vs'), kv=(u-0.65)/0.18; v.style.opacity=clamp(kv*2).toFixed(3); v.style.transform='scale('+(0.4+0.6*easeOutBack(kv)).toFixed(3)+')';
-  document.querySelectorAll('#g4 .lf').forEach((e,i)=>pop(e,u,1.65+i*0.12,0.2,0,14));
+  document.querySelectorAll('#g4 .lf').forEach((e,i)=>pop(e,u,1.6+i*0.12,0.2,0,14));
 }
 
 function renderG5(u){
@@ -409,9 +456,9 @@ function renderG5(u){
   pop(g.querySelector('.q1'), u, 0.00, 0.18, 0, 12);
   pop(g.querySelector('.q2'), u, 0.08, 0.20, 0, 18);
   pop(g.querySelector('.q3'), u, 0.20, 0.22, 0, 18);
-  pop($('cA'), u, 1.75, 0.22, 0, 40);
-  pop($('cB'), u, 2.45, 0.22, 0, 40);
-  pop(g.querySelector('.cm'), u, 3.1, 0.25, 0, 10);
+  pop($('cA'), u, 0.9, 0.22, 0, 40);
+  pop($('cB'), u, 1.3, 0.22, 0, 40);
+  pop(g.querySelector('.cm'), u, 1.9, 0.25, 0, 10);
 }
 
 function render(t){
@@ -424,6 +471,8 @@ function render(t){
     ({g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4,g5:renderG5})[seg.id](u);
   }
   setCaption(t);
+  sparkles(t, seg);
+  const kk=$('kicker'); kk.style.transform = t<3 ? 'scale('+(1+0.07*Math.abs(Math.sin(t*Math.PI*1.08))).toFixed(4)+')' : 'none';
 }
 </script>
 </body>
