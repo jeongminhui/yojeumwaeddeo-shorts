@@ -62,25 +62,43 @@ def build_media():
 
 
 def build_audio():
+    """music is optional (timeline "music": null), voice is optional ("voice": {"file", "gainDb", "offset"})."""
     aud = os.path.join(MIX, 'audio')
-    m = TL['music']
-    inputs = ['-ss', str(m['offset']), '-t', str(DUR + 0.5), '-i', os.path.join(aud, m['file'])]
-    chains = [f"[0:a]aresample=48000,aformat=channel_layouts=stereo,volume={m['gainDb']}dB,"
-              f"afade=t=in:st=0:d=0.04,afade=t=out:st={DUR - 0.9:.2f}:d=0.9,atrim=0:{DUR}[mus]"]
-    labs = ['[mus]']
+    inputs = ['-f', 'lavfi', '-t', str(DUR + 0.5), '-i', 'anullsrc=r=48000:cl=stereo']
+    chains = [f"[0:a]atrim=0:{DUR}[base]"]
+    labs = ['[base]']
+    m = TL.get('music')
+    if m:
+        inputs += ['-ss', str(m['offset']), '-t', str(DUR + 0.5), '-i', os.path.join(aud, m['file'])]
+        i = inputs.count('-i') - 1
+        chains.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={m['gainDb']}dB,"
+                      f"afade=t=in:st=0:d=0.04,afade=t=out:st={DUR - 0.9:.2f}:d=0.9,atrim=0:{DUR}[mus]")
+        labs.append('[mus]')
+    v = TL.get('voice')
+    if v:
+        inputs += ['-i', os.path.join(WORK, v['file'])]
+        i = inputs.count('-i') - 1
+        ms = int(round(v.get('offset', 0) * 1000))
+        chains.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=80,"
+                      f"volume={v.get('gainDb', 0)}dB,adelay={ms}|{ms}[voi]")
+        labs.append('[voi]')
     for k, s in enumerate(TL['sfx']):
         inputs += ['-i', os.path.join(aud, s['file'])]
+        i = inputs.count('-i') - 1
         ms = int(round(s['t'] * 1000))
-        chains.append(f"[{k + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={s['gainDb']}dB,"
+        chains.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,volume={s['gainDb']}dB,"
                       f"adelay={ms}|{ms}[s{k}]")
         labs.append(f'[s{k}]')
     fc = ';'.join(chains) + ';' + ''.join(labs) + \
         f"amix=inputs={len(labs)}:normalize=0:duration=first,atrim=0:{DUR},alimiter=limit=0.89[a]"
     raw = os.path.join(BUILD, 'mix_raw.wav')
     run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', fc, '-map', '[a]', raw])
-    # two-pass-ish loudness: measure then normalize to -14 LUFS (Shorts playback target)
-    run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
-         'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.63:level=false', '-ar', '48000', os.path.join(BUILD, 'mix.wav')])
+    if TL.get('loudnorm', True):
+        # normalize to -14 LUFS (Shorts playback target), limiter keeps AAC peaks under 0 dBFS
+        af = 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.63:level=false'
+    else:
+        af = 'alimiter=limit=0.63:level=false'
+    run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', '48000', os.path.join(BUILD, 'mix.wav')])
 
 
 def build_final(out):
