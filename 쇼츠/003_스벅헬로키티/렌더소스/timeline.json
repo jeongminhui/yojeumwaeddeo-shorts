@@ -1,0 +1,62 @@
+{
+ "fps": 30,
+ "duration": 28.0,
+ "header": {
+  "chip": "요즘왜떠",
+  "kicker": "컵 하나 받으려 오픈런?",
+  "titleHTML": "스벅 <b>헬로키티</b>, 왜 떠?"
+ },
+ "media": [
+  {"start": 0.0,  "end": 3.0,  "type": "graphic", "id": "g1"},
+  {"start": 3.0,  "end": 5.0,  "type": "clip", "src": "41229", "in": 0.8, "speed": 1.0, "cx": 0.5, "cy": 0.5, "label": "자료화면"},
+  {"start": 5.0,  "end": 7.0,  "type": "graphic", "id": "g2"},
+  {"start": 7.0,  "end": 10.0, "type": "graphic", "id": "g3"},
+  {"start": 10.0, "end": 11.6, "type": "clip", "src": "15914", "in": 0.4, "speed": 1.0, "cx": 0.5, "cy": 0.5, "label": "자료화면"},
+  {"start": 11.6, "end": 15.0, "type": "graphic", "id": "g4"},
+  {"start": 15.0, "end": 17.5, "type": "clip", "src": "46549", "in": 6.0, "speed": 1.0, "cx": 0.42, "cy": 0.5, "label": "자료화면"},
+  {"start": 17.5, "end": 20.0, "type": "clip", "src": "46551", "in": 3.0, "speed": 1.0, "cx": 0.32, "cy": 0.5, "label": "자료화면"},
+  {"start": 20.0, "end": 23.0, "type": "clip", "src": "223", "in": 2.0, "speed": 1.0, "cx": 0.5, "cy": 0.5, "label": "자료화면"},
+  {"start": 23.0, "end": 28.0, "type": "graphic", "id": "g5"}
+ ],
+ "captions": [
+  {"start": 0.0,  "end": 1.5,  "text": "스타벅스 매장 앞에"},
+  {"start": 1.5,  "end": 3.0,  "text": "다시 **오픈런** 줄이 섰대요"},
+  {"start": 3.0,  "end": 5.0,  "text": "오후 2시, **음료 사면**"},
+  {"start": 5.0,  "end": 7.0,  "text": "선착순으로 주는\n**헬로키티 컵**"},
+  {"start": 7.0,  "end": 8.5,  "text": "점심때부터 **줄 서고**"},
+  {"start": 8.5,  "end": 10.0, "text": "중고로는 **4만 원**까지"},
+  {"start": 10.0, "end": 11.6, "text": "헬로키티에\n**겨울 프리퀀시**까지"},
+  {"start": 11.6, "end": 13.3, "text": "11월 결제액 **1,385억**"},
+  {"start": 13.3, "end": 15.0, "text": "**올해 최대** 찍었어요"},
+  {"start": 15.0, "end": 17.5, "text": "편의점 빼빼로 세트까지\n**캐릭터 협업**"},
+  {"start": 17.5, "end": 20.0, "text": "유통가는 지금\n**귀여워야 팔린다**"},
+  {"start": 20.0, "end": 23.0, "text": "결국 **귀여운 건**\n못 참지"}
+ ],
+ "music": {"file": "m983.mp3", "offset": 0.49, "gainDb": -3},
+ "sfx": [
+  {"t": 0.02,  "file": "s3005.mp3", "gainDb": -8},
+  {"t": 0.35,  "file": "s2568.mp3", "gainDb": -12},
+  {"t": 0.65,  "file": "s2568.mp3", "gainDb": -12},
+  {"t": 0.95,  "file": "s2568.mp3", "gainDb": -12},
+  {"t": 1.55,  "file": "s2364.mp3", "gainDb": -6},
+  {"t": 2.97,  "file": "s166.mp3",  "gainDb": -10},
+  {"t": 4.97,  "file": "s166.mp3",  "gainDb": -10},
+  {"t": 5.25,  "file": "s2364.mp3", "gainDb": -8},
+  {"t": 6.97,  "file": "s166.mp3",  "gainDb": -10},
+  {"t": 7.35,  "file": "s2568.mp3", "gainDb": -10},
+  {"t": 7.6,   "file": "s2568.mp3", "gainDb": -10},
+  {"t": 7.85,  "file": "s2568.mp3", "gainDb": -10},
+  {"t": 8.55,  "file": "s2356.mp3", "gainDb": -7},
+  {"t": 9.97,  "file": "s166.mp3",  "gainDb": -10},
+  {"t": 11.57, "file": "s166.mp3",  "gainDb": -10},
+  {"t": 11.8,  "file": "s2354.mp3", "gainDb": -7},
+  {"t": 13.3,  "file": "s1133.mp3", "gainDb": -8},
+  {"t": 14.97, "file": "s166.mp3",  "gainDb": -10},
+  {"t": 17.47, "file": "s166.mp3",  "gainDb": -11},
+  {"t": 19.97, "file": "s166.mp3",  "gainDb": -11},
+  {"t": 22.97, "file": "s1464.mp3", "gainDb": -10},
+  {"t": 23.1,  "file": "s2364.mp3", "gainDb": -8},
+  {"t": 24.85, "file": "s2568.mp3", "gainDb": -8},
+  {"t": 25.6,  "file": "s2568.mp3", "gainDb": -8}
+ ]
+}
