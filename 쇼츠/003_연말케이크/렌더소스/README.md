@@ -45,4 +45,4 @@ python3 build.py . media && node render.js . build/ov all 4 && python3 build.py 
 
 ## 내레이션(TTS)을 넣을 때
 
-TTS 음성 파일을 주면 문장 길이에 맞춰 `captions`·`media` 구간을 다시 맞추고, `build.py` 오디오 믹스에 음성 트랙을 넣어 v2로 뽑는다 (음악은 음성 아래로 -12dB 정도 덕킹).
+`timeline.json`에 `"voice": {"file": "assets/narration.mp3", "offset": 0.0, "gainDb": 0}`을 넣으면 `build.py . audio`가 음성 트랙을 섞고, 음악은 음성이 나올 때 자동으로 낮아진다(sidechain 덕킹). 음성 길이에 맞춰 `captions`·`media` 구간을 다시 맞춘 뒤 `final`로 v2를 뽑는다.

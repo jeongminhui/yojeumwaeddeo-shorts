@@ -74,6 +74,17 @@ def build_audio():
         chains.append(f"[{k + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={s['gainDb']}dB,"
                       f"adelay={ms}|{ms}[s{k}]")
         labs.append(f'[s{k}]')
+    v = TL.get('voice')
+    if v:
+        # narration: 1 file, placed at voice.offset; music ducks under it (sidechain)
+        k = len(labs)
+        inputs += ['-i', os.path.join(WORK, v['file'])]
+        ms = int(round(v.get('offset', 0) * 1000))
+        chains.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v.get('gainDb', 0)}dB,"
+                      f"adelay={ms}|{ms},apad,atrim=0:{DUR},asplit=2[vo][vsc]")
+        chains[0] = chains[0].replace('[mus]', '[mus0]')
+        chains.append(f"[mus0][vsc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350:makeup=1[mus]")
+        labs.append('[vo]')
     fc = ';'.join(chains) + ';' + ''.join(labs) + \
         f"amix=inputs={len(labs)}:normalize=0:duration=first,atrim=0:{DUR},alimiter=limit=0.89[a]"
     raw = os.path.join(BUILD, 'mix_raw.wav')
