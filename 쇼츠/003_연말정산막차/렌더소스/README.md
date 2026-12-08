@@ -9,6 +9,17 @@
 - 그래픽 패널: `g0` 후킹(20만 원 → 20만 4천 원 카운트업 + 12/31 마감 도장), `g1` 고향사랑기부(구간별 공제 → 14만 4천 원 + 답례품 6만 원), `g2` 연금저축·IRP(100만 → 16.5만 + IRP 마감 시계), `g3` 주말부부 월세(두 집 ≠ + 체크리스트), `g4` 까만 엔딩(저장 + 뭐부터 할 거예요? 1·2·3)
 - 패널 내용은 자막과 안 겹치게 패널 안 y 680px 위에만 둔다
 
+## v4 (생활꿀팁 세트) — 2026-12-09
+
+- `overlay_v4.html`(연두 #4ADE80, 생활꿀팁 배지, 달력 후킹, 900만 원 + 마감 시계) + `make_v4_timeline.py` + `voice_v4/`(TTS, 들어 보기용)
+- render.js·build.py는 `TIMELINE`, `OVERLAY` 환경변수로 다른 타임라인·화면을 고를 수 있음 (기본은 timeline.json, overlay.html)
+
+```bash
+(cd voice_v4 && python3 gen_tts.py +25% +8Hz) && python3 make_v4_timeline.py
+export TIMELINE=timeline_v4.json OVERLAY=overlay_v4.html
+python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/연말정산막차_쇼츠_v4_생활꿀팁_AI음성.mp4
+```
+
 ## v3 (본인 녹음) — 2026-12-09 ⭐ 업로드 후보
 
 - 원본: `voice_rec/rec_2026-12-09.m4a` (폰 음성메모, 39.8초, 잡음 바닥 -62dB로 깨끗함)

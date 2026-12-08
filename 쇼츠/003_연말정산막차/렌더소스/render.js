@@ -9,7 +9,7 @@ const path = require('path');
   const mode = process.argv[4] || 'all';
   const workers = parseInt(process.argv[5] || '3', 10);
   fs.mkdirSync(out, { recursive: true });
-  const tl = JSON.parse(fs.readFileSync(path.join(work, 'timeline.json'), 'utf8'));
+  const tl = JSON.parse(fs.readFileSync(path.join(work, process.env.TIMELINE || 'timeline.json'), 'utf8'));
   const total = Math.round(tl.duration * tl.fps);
 
   let jobs; // [{t, name}]
@@ -26,7 +26,7 @@ const path = require('path');
     const mine = jobs.slice(w * chunk, (w + 1) * chunk);
     if (!mine.length) return;
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-    await page.goto('file://' + path.join(work, 'overlay.html'));
+    await page.goto('file://' + path.join(work, process.env.OVERLAY || 'overlay.html'));
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(tl => init(tl), tl);
     await page.evaluate(() => window.READY);

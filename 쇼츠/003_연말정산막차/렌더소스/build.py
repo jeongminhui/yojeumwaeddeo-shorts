@@ -7,7 +7,7 @@ import json, os, subprocess, sys
 
 WORK = os.path.abspath(sys.argv[1])
 STEP = sys.argv[2]
-TL = json.load(open(os.path.join(WORK, 'timeline.json'), encoding='utf-8'))
+TL = json.load(open(os.path.join(WORK, os.environ.get('TIMELINE', 'timeline.json')), encoding='utf-8'))
 FPS = TL['fps']
 DUR = TL['duration']
 MIX = os.path.join(WORK, 'src', 'mixkit')
