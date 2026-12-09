@@ -172,7 +172,7 @@ function renderG3(u){const H=230;const ka=easeOutCubic((u-0.05)/0.35),kb=easeOut
   $('vA').style.top=(960-530-ha-70)+'px';$('vA').style.opacity=clamp(ka*2).toFixed(3);
   $('vB').style.top=(960-530-hb-70)+'px';$('vB').style.opacity=clamp((u-0.3)/0.1).toFixed(3);
   $('vB').textContent=Math.round(123+(992-123)*kb)+'만';
-  stampIn($('x8'),u,1.35,8);pop($('bigco'),u,2.0,0.25,0,40)}
+  stampIn($('x8'),u,1.35,8);pop($('bigco'),u,(CUR&&CUR.bigcoAt)||2.0,0.25,0,40)}
 function renderG4(u){const g=$('g4');pop(g.querySelector('.q1'),u,0,0.18,0,12);pop(g.querySelector('.q2'),u,0.05,0.2,0,18);
   pop(g.querySelector('.q3'),u,0.15,0.22,0,18);pop(g.querySelector('.bub'),u,0.7,0.25,0,40);pop(g.querySelector('.cm'),u,1.1,0.25,0,10)}
 let CUR=null;
