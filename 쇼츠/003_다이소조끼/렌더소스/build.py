@@ -74,6 +74,19 @@ def build_audio():
         chains.append(f"[{k + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={s['gainDb']}dB,"
                       f"adelay={ms}|{ms}[s{k}]")
         labs.append(f'[s{k}]')
+    v = TL.get('voice')
+    if v:
+        k = len(TL['sfx']) + 1
+        inputs += ['-i', os.path.join(WORK, 'src', 'voice', v['file'])]
+        chains.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=80,"
+                      f"acompressor=threshold=-22dB:ratio=3:attack=5:release=120:makeup=4,volume={v.get('gainDb', 0)}dB,"
+                      f"apad,atrim=0:{DUR},asplit=2[vo][vsc]")
+        if m.get('duck'):
+            chains[0] = chains[0].replace('[mus]', '[mus0]')
+            chains.append("[mus0][vsc]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=400:makeup=1[mus]")
+        else:
+            chains.append('[vsc]anullsink')
+        labs.append('[vo]')
     fc = ';'.join(chains) + ';' + ''.join(labs) + \
         f"amix=inputs={len(labs)}:normalize=0:duration=first,atrim=0:{DUR},alimiter=limit=0.89[a]"
     raw = os.path.join(BUILD, 'mix_raw.wav')

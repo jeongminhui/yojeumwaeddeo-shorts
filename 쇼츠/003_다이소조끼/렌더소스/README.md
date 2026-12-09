@@ -11,9 +11,13 @@
 ```bash
 npm install
 mkdir -p src/mixkit/hd && curl -L -o src/mixkit/hd/51186.mp4 https://assets.mixkit.co/videos/51186/51186-1080.mp4 && for i in 33167 23327 49137 47017; do curl -L -o src/mixkit/hd/$i.mp4 https://assets.mixkit.co/videos/$i/$i-720.mp4; done
-python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/다이소조끼_쇼츠_v1.mp4
+python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/다이소조끼_쇼츠_v2.mp4
 ```
 
-## 내레이션을 넣을 때
+v1(자막만)을 다시 만들려면 `timeline_v1.json`을 `timeline.json`으로 복사해서 같은 명령을 돌린다.
 
-녹음 파일을 주면 문장 길이에 맞춰 `captions`·`media` 구간을 다시 맞추고, 오디오 믹스에 음성 트랙을 추가해 v2로 뽑는다 (음악은 음성 아래로 약 -12dB 덕킹).
+## 내레이션 (v2)
+
+- `src/voice/narration_v2.wav`: `../녹음/내레이션_원본_261209.m4a`에서 문장 5개를 잘라 `atempo=1.1`, 문장 사이 0.25초로 붙인 것 (원본 기준 문장 구간 1.97–6.94 / 8.84–15.17 / 16.55–23.02 / 25.05–33.48 / 34.53–41.42초)
+- `timeline.json`의 `voice` 항목이 있으면 `build.py audio`가 목소리 트랙(하이패스 80Hz + 가벼운 컴프레서)을 넣고, `music.duck`이 true면 목소리에 맞춰 음악을 자동으로 낮춘다(sidechaincompress)
+- 첫 컷 SOLD OUT 도장 시점은 `media[0].stampAt`(2.5초, "6일 만에" 나오는 순간)

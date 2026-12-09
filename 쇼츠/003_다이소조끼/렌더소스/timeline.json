@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "duration": 28.0,
+ "duration": 33.2,
  "header": {
   "chip": "트렌드",
   "kicker": "5천원 조끼, 6일 만에 품절?",
@@ -9,7 +9,7 @@
  "media": [
   {
    "start": 0,
-   "end": 3.0,
+   "end": 4.88,
    "type": "clip",
    "src": "33167",
    "in": 1.0,
@@ -17,11 +17,12 @@
    "cx": 0.5,
    "cy": 0.5,
    "label": "자료화면",
-   "deco": "sold"
+   "deco": "sold",
+   "stampAt": 2.5
   },
   {
-   "start": 3.0,
-   "end": 5.2,
+   "start": 4.88,
+   "end": 7.58,
    "type": "clip",
    "src": "23327",
    "in": 2.0,
@@ -31,14 +32,14 @@
    "label": "자료화면"
   },
   {
-   "start": 5.2,
-   "end": 9.0,
+   "start": 7.58,
+   "end": 11.0,
    "type": "graphic",
    "id": "g1"
   },
   {
-   "start": 9.0,
-   "end": 11.6,
+   "start": 11.0,
+   "end": 14.31,
    "type": "clip",
    "src": "51186",
    "in": 3.0,
@@ -48,14 +49,14 @@
    "label": "자료화면"
   },
   {
-   "start": 11.6,
-   "end": 15.0,
+   "start": 14.31,
+   "end": 17.25,
    "type": "graphic",
    "id": "g2"
   },
   {
-   "start": 15.0,
-   "end": 17.0,
+   "start": 17.25,
+   "end": 19.88,
    "type": "clip",
    "src": "49137",
    "in": 2.0,
@@ -65,14 +66,14 @@
    "label": "자료화면"
   },
   {
-   "start": 17.0,
-   "end": 21.0,
+   "start": 19.88,
+   "end": 25.27,
    "type": "graphic",
    "id": "g3"
   },
   {
-   "start": 21.0,
-   "end": 24.0,
+   "start": 25.27,
+   "end": 28.67,
    "type": "clip",
    "src": "47017",
    "in": 0.3,
@@ -82,174 +83,169 @@
    "label": "자료화면"
   },
   {
-   "start": 24.0,
-   "end": 28.0,
+   "start": 28.67,
+   "end": 33.2,
    "type": "graphic",
    "id": "g4"
   }
  ],
  "captions": [
   {
-   "start": 0,
-   "end": 1.5,
+   "start": 0.1,
+   "end": 2.55,
    "text": "다이소 **5천원** 조끼,"
   },
   {
-   "start": 1.5,
-   "end": 3.0,
+   "start": 2.55,
+   "end": 4.88,
    "text": "**6일 만에** 전 사이즈 품절?"
   },
   {
-   "start": 3.0,
-   "end": 5.2,
+   "start": 4.88,
+   "end": 7.58,
    "text": "11월 말 출시 →\n**6일 만에 완판**"
   },
   {
-   "start": 5.2,
-   "end": 9.0,
+   "start": 7.58,
+   "end": 11.0,
    "text": "추가 입고도\n**수천 명 예약**"
   },
   {
-   "start": 9.0,
-   "end": 11.6,
+   "start": 11.0,
+   "end": 14.31,
    "text": "2026 다이소몰\n**연말결산**"
   },
   {
-   "start": 11.6,
-   "end": 15.0,
+   "start": 14.31,
+   "end": 17.25,
    "text": "뷰티 1위는\n**'바다포도 스킨팩'**"
   },
   {
-   "start": 15.0,
-   "end": 17.0,
+   "start": 17.25,
+   "end": 21.88,
    "text": "리뷰 **123만→992만** 건!"
   },
   {
-   "start": 17.0,
-   "end": 21.0,
+   "start": 21.88,
+   "end": 25.27,
    "text": "대기업 브랜드도\n**전용템 입점**"
   },
   {
-   "start": 21.0,
-   "end": 24.0,
+   "start": 25.27,
+   "end": 28.67,
    "text": "5천원인데 퀄리티까지\n잡은 게 **반칙**…"
   }
  ],
  "music": {
   "file": "m983.mp3",
   "offset": 0.49,
-  "gainDb": -3
+  "gainDb": -3,
+  "duck": true
  },
  "sfx": [
   {
    "t": 0.02,
    "file": "s3005.mp3",
-   "gainDb": -8
+   "gainDb": -12
   },
   {
    "t": 0.55,
    "file": "s2364.mp3",
-   "gainDb": -6
+   "gainDb": -10
   },
   {
-   "t": 1.5,
+   "t": 2.5,
    "file": "s1133.mp3",
-   "gainDb": -8
+   "gainDb": -11
   },
   {
-   "t": 2.97,
+   "t": 4.85,
    "file": "s166.mp3",
-   "gainDb": -10
+   "gainDb": -14
   },
   {
-   "t": 5.17,
+   "t": 7.55,
    "file": "s166.mp3",
-   "gainDb": -10
+   "gainDb": -14
   },
   {
-   "t": 8.97,
+   "t": 10.97,
    "file": "s166.mp3",
-   "gainDb": -10
+   "gainDb": -14
   },
   {
-   "t": 11.57,
+   "t": 14.280000000000001,
    "file": "s166.mp3",
-   "gainDb": -10
+   "gainDb": -14
   },
   {
-   "t": 14.97,
+   "t": 17.22,
    "file": "s166.mp3",
-   "gainDb": -10
+   "gainDb": -14
   },
   {
-   "t": 16.97,
+   "t": 19.849999999999998,
    "file": "s166.mp3",
-   "gainDb": -10
+   "gainDb": -14
   },
   {
-   "t": 20.97,
+   "t": 25.24,
    "file": "s166.mp3",
-   "gainDb": -10
+   "gainDb": -14
   },
   {
-   "t": 5.45,
+   "t": 7.83,
    "file": "s2568.mp3",
-   "gainDb": -8
+   "gainDb": -12
   },
   {
-   "t": 6.35,
+   "t": 8.73,
    "file": "s2364.mp3",
-   "gainDb": -7
+   "gainDb": -11
   },
   {
-   "t": 7.4,
+   "t": 9.78,
    "file": "s2568.mp3",
-   "gainDb": -8
+   "gainDb": -12
   },
   {
-   "t": 11.9,
+   "t": 14.61,
    "file": "s2354.mp3",
-   "gainDb": -7
+   "gainDb": -11
   },
   {
-   "t": 12.6,
+   "t": 15.31,
    "file": "s1133.mp3",
-   "gainDb": -8
+   "gainDb": -12
   },
   {
-   "t": 17.3,
+   "t": 20.18,
    "file": "s2356.mp3",
-   "gainDb": -8
+   "gainDb": -12
   },
   {
-   "t": 18.35,
+   "t": 21.23,
    "file": "s2364.mp3",
-   "gainDb": -7
+   "gainDb": -11
   },
   {
-   "t": 19.0,
+   "t": 22.08,
    "file": "s2568.mp3",
-   "gainDb": -8
+   "gainDb": -12
   },
   {
-   "t": 19.3,
-   "file": "s2568.mp3",
-   "gainDb": -8
-  },
-  {
-   "t": 23.97,
+   "t": 28.64,
    "file": "s1464.mp3",
-   "gainDb": -10
+   "gainDb": -13
   },
   {
-   "t": 24.1,
+   "t": 28.77,
    "file": "s2364.mp3",
-   "gainDb": -8
-  },
-  {
-   "t": 24.7,
-   "file": "s2568.mp3",
-   "gainDb": -8
+   "gainDb": -11
   }
- ]
+ ],
+ "voice": {
+  "file": "narration_v2.wav",
+  "gainDb": 0
+ }
 }

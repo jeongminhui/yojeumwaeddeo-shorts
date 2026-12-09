@@ -161,7 +161,7 @@ function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);con
 
 function renderSold(u){const tg=$('tag'),k=(u-0.05)/0.25;tg.style.opacity=clamp(k*2).toFixed(3);
   tg.style.transform='rotate('+(-6+10*(1-easeOutBack(k))).toFixed(2)+'deg) translateX('+(-40*(1-easeOutCubic(k))).toFixed(1)+'px)';
-  stampIn($('stamp'),u,1.45,-9)}
+  stampIn($('stamp'),u,(CUR&&CUR.stampAt)||1.45,-9)}
 function renderG1(u){const l=$('line');l.style.height=(300*easeOutCubic((u-0.1)/1.6)).toFixed(1)+'px';
   pop($('s1'),u,0.05,0.22,60,0);pop($('s2'),u,0.25,0.22,60,0);stampIn($('sx'),u,1.15,6);pop($('s3'),u,2.15,0.22,60,0)}
 function renderG2(u){pop($('cat'),u,0.05,0.2,0,-10);const m=$('medal'),k=(u-0.25)/0.3;m.style.opacity=clamp(k*2).toFixed(3);
@@ -175,7 +175,8 @@ function renderG3(u){const H=230;const ka=easeOutCubic((u-0.05)/0.35),kb=easeOut
   stampIn($('x8'),u,1.35,8);pop($('bigco'),u,2.0,0.25,0,40)}
 function renderG4(u){const g=$('g4');pop(g.querySelector('.q1'),u,0,0.18,0,12);pop(g.querySelector('.q2'),u,0.05,0.2,0,18);
   pop(g.querySelector('.q3'),u,0.15,0.22,0,18);pop(g.querySelector('.bub'),u,0.7,0.25,0,40);pop(g.querySelector('.cm'),u,1.1,0.25,0,10)}
-function render(t){const seg=segAt(t);
+let CUR=null;
+function render(t){const seg=segAt(t);CUR=seg;
   $('label').style.display=seg.label?'block':'none';
   $('sold').style.display=seg.deco==='sold'?'block':'none';if(seg.deco==='sold')renderSold(t-seg.start);
   ['g1','g2','g3','g4'].forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
