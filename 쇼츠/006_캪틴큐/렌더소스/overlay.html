@@ -59,22 +59,36 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 /* panels */
 .panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#2A2416 0%,#16140F 60%,#0E0D0B 100%);overflow:hidden;display:none}
 .src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
-/* g1: 편의점 주류 매대 · 발주 중단 */
-#g1 .yr{position:absolute;left:0;right:0;top:46px;display:flex;justify-content:center;align-items:center;gap:20px}
-#g1 .yr .y{background:#2A2A2A;border-radius:14px;padding:8px 20px 12px;font-weight:800;font-size:36px;color:#BBB;letter-spacing:-1px}
+/* g1: 편의점 주류 매대 · 발주 중단 (밝은 형광등 매대) */
+#g1{background:linear-gradient(#F4F7F8 0%,#E3E9EC 35%,#C9D1D6 100%)}
+#g1 .scene{position:absolute;left:0;top:0;width:1080px;height:960px;transform-origin:50% 45%}
+#g1 .lamp{position:absolute;left:-40px;right:-40px;top:0;height:26px;background:#FFFFFF;box-shadow:0 0 60px 30px rgba(255,255,255,.9)}
+#g1 .unit{position:absolute;left:70px;right:70px;top:60px;bottom:-20px;background:#5E666D;border-radius:6px 6px 0 0;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#g1 .bay{position:absolute;left:14px;right:14px;top:14px;bottom:0;background:
+   radial-gradient(circle,#AEB6BC 2.2px,transparent 2.6px) 0 0/28px 28px,
+   linear-gradient(#E9EDEF,#D5DBDF);}
+#g1 .post{position:absolute;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#7C858C,#A7AFB5,#7C858C)}
+#g1 .shf{position:absolute;left:0;right:0;height:18px;background:linear-gradient(#FDFDFD,#C9CFD3);box-shadow:0 10px 14px rgba(0,0,0,.18)}
+#g1 .rail{position:absolute;left:0;right:0;height:40px;background:linear-gradient(#D9DEE1,#BFC6CB);border-top:2px solid #EEF1F3}
+#g1 .tg{position:absolute;top:4px;width:118px;height:31px;background:#FFF;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.25);text-align:center;font-weight:800;font-size:15px;color:#9AA1A6;line-height:31px;letter-spacing:-.3px}
+#g1 .tg.so{color:#E5322D}
+#g1 .hl{position:absolute;top:-6px;width:230px;height:52px;background:var(--acc);border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,.3);text-align:center;color:#111}
+#g1 .hl .a{font-weight:800;font-size:18px;letter-spacing:-.5px;margin-top:3px}
+#g1 .hl .b{font-weight:900;font-size:26px;letter-spacing:-1px;margin-top:-4px}
+#g1 .stk{position:absolute;top:-30px;right:-26px;background:#E5322D;color:#fff;font-weight:900;font-size:24px;padding:4px 12px 6px;border-radius:8px;transform:rotate(12deg);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+#g1 .bt{position:absolute;border-radius:16px 16px 8px 8px;box-shadow:inset 6px 0 0 rgba(255,255,255,.28),inset -8px 0 10px rgba(0,0,0,.25),3px 6px 8px rgba(0,0,0,.18)}
+#g1 .bt::before{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:100%;width:34%;height:38%;background:inherit;border-radius:6px 6px 0 0;box-shadow:inherit}
+#g1 .bt::after{content:'';position:absolute;left:12%;right:12%;top:28%;height:34%;background:rgba(245,240,228,.85);border-radius:3px}
+#g1 .gap2{position:absolute;border:4px dashed rgba(120,128,134,.55);border-radius:10px}
+#g1 .yr{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center;align-items:center;gap:16px}
+#g1 .yr .y{background:rgba(20,20,20,.86);border-radius:14px;padding:8px 20px 12px;font-weight:800;font-size:36px;color:#DDD;letter-spacing:-1px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 #g1 .yr .y.on{background:var(--acc);color:#111}
-#g1 .yr .ar{font-weight:900;font-size:40px;color:#888}
-#g1 .yr .gap{font-weight:900;font-size:40px;color:var(--acc);letter-spacing:-1px}
-#g1 .shelf{position:absolute;left:90px;right:90px;top:170px;height:560px;background:linear-gradient(#24272B,#1B1D20);border:6px solid #3A3E44;border-radius:12px}
-#g1 .board{position:absolute;left:0;right:0;height:16px;background:#4A4F57;box-shadow:0 6px 10px rgba(0,0,0,.4)}
-#g1 .slot{position:absolute;width:150px;height:150px;border:4px dashed #3E434A;border-radius:10px}
-#g1 .pt{position:absolute;width:150px;height:56px;background:#F2F2F2;border-radius:6px;text-align:center;color:#111}
-#g1 .pt .a{font-weight:700;font-size:17px;letter-spacing:-.5px;margin-top:4px;color:#444}
-#g1 .pt .b{font-weight:900;font-size:24px;letter-spacing:-.8px;margin-top:-2px}
-#g1 .pt.hl{background:var(--acc)}
-#g1 .stp{position:absolute;left:50%;top:330px;width:620px;margin-left:-310px;text-align:center;border:14px solid #E5322D;color:#E5322D;background:rgba(10,10,10,.82);border-radius:26px;padding:14px 0 22px}
-#g1 .stp .s1{font-weight:800;font-size:40px;color:#fff;letter-spacing:-1px}
+#g1 .yr .ar{font-weight:900;font-size:40px;color:#333}
+#g1 .yr .gap{background:#111;border-radius:14px;padding:8px 18px 12px;font-weight:900;font-size:40px;color:var(--acc);letter-spacing:-1px}
+#g1 .stp{position:absolute;left:50%;top:300px;width:620px;margin-left:-310px;text-align:center;border:14px solid #E5322D;color:#E5322D;background:rgba(255,255,255,.93);border-radius:26px;padding:14px 0 22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#g1 .stp .s1{font-weight:800;font-size:40px;color:#222;letter-spacing:-1px}
 #g1 .stp .s2{font-weight:900;font-size:130px;letter-spacing:-6px;line-height:1}
+#g1 .src{color:#4A5258;background:rgba(255,255,255,.75);padding:2px 10px 4px;border-radius:6px}
 /* g4 ending */
 #g4{background:#000}
 #g4 .q1{position:absolute;top:96px;width:100%;text-align:center;font-weight:600;font-size:40px;color:var(--muted);letter-spacing:-1px}
@@ -113,8 +127,8 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 </div></div>
 
 <div id="g1" class="panel">
-  <div class="yr"><div class="y">2015 단종</div><div class="ar">→</div><div class="gap" id="gap">11년</div><div class="ar">→</div><div class="y on">2026.10 부활</div></div>
-  <div class="shelf" id="shelf"></div>
+  <div class="scene" id="scene"><div class="lamp"></div><div class="unit"><div class="bay" id="bay"></div></div></div>
+  <div class="yr" id="yr"><div class="y">2015 단종</div><div class="ar">→</div><div class="gap" id="gap">11년</div><div class="ar">→</div><div class="y on">2026.10 부활</div></div>
   <div class="stp" id="stp"><div class="s1">GS25 점포 발주</div><div class="s2">발주 중단</div></div>
   <div class="src">자료: EBN · 뉴스핌(2026.12.10) · GS25 발주 시스템 360㎖ 기준</div>
 </div>
@@ -136,11 +150,22 @@ let curCap=-1;
 function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
   while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}
   el.style.top=(344+(115-fs*1.05)/2)+'px'}
-function buildShelf(){const sh=$('shelf');let h='';const W=888,rows=[150,330,510];
-  rows.forEach((y,r)=>{h+='<div class="board" style="top:'+y+'px"></div>';
-    for(let c=0;c<5;c++){const x=18+c*172;h+='<div class="slot" style="left:'+x+'px;top:'+(y-152)+'px"></div>';
-      const hl=(r===1&&c===2);h+='<div class="pt'+(hl?' hl':'')+'" style="left:'+x+'px;top:'+(y+18)+'px"><div class="a">'+(hl?'캪틴큐 360㎖':'품절')+'</div><div class="b">'+(hl?'9,900원':'—')+'</div></div>'}});
-  sh.innerHTML=h}
+function buildShelf(){const bay=$('bay');let h='';const W=912;
+  const boards=[250,470,690,890];
+  const C={br:'#7A3E12',am:'#B5651D',gr:'#2E6B3F',cl:'rgba(214,230,236,.9)',dk:'#3B2416'};
+  // 남은 병: [shelf, x, w, h, color]
+  const left=[[0,30,62,150,'br'],[0,104,62,150,'br'],[0,600,56,128,'gr'],[0,668,56,128,'gr'],[0,736,56,128,'cl'],[0,820,62,150,'dk'],
+    [1,40,58,140,'cl'],[1,836,58,140,'am'],[2,30,62,150,'gr'],[2,780,58,128,'cl'],[2,846,58,128,'cl']];
+  boards.forEach((y,i)=>{h+='<div class="shf" style="top:'+y+'px"></div>';
+    h+='<div class="rail" style="top:'+(y+18)+'px">';
+    for(let c=0;c<6;c++){const x=24+c*148;
+      if(i===1&&(c===2||c===3)){if(c===2)h+='<div class="hl" style="left:'+(x+40)+'px"><div class="a">캪틴큐 360㎖</div><div class="b">9,900원</div><div class="stk">품절</div></div>'}
+      else h+='<div class="tg'+(i<3&&c%2?' so':'')+'" style="left:'+x+'px">'+(i<3&&c%2?'품절':'─ ─')+'</div>'}
+    h+='</div>'});
+  left.forEach(([sh,x,w,hh,col])=>{h+='<div class="bt" style="left:'+x+'px;top:'+(boards[sh]-hh)+'px;width:'+w+'px;height:'+hh+'px;background:'+C[col]+'"></div>'});
+  h+='<div class="gap2" style="left:260px;top:'+(boards[1]-170)+'px;width:400px;height:160px"></div>';
+  h+='<div class="post" style="left:0"></div><div class="post" style="right:0"></div>';
+  bay.innerHTML=h}
 function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
   buildShelf();window.READY=document.fonts.ready.then(fitTitle)}
 function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
@@ -159,9 +184,9 @@ function renderSD(u){u+=CUR.off||0;pop($('sd').querySelector('.card'),u,CUR.card
   stamp($('sdo'),u,CUR.okAt,-10);pop($('sdr'),u,CUR.rumAt,0.25,-60,0)}
 function renderWH(u){u+=CUR.off||0;pop($('w0'),u,CUR.w0At,0.25,-60,0);pop($('w1'),u,CUR.w1At,0.25,-60,0);pop($('wsrc'),u,CUR.w1At+0.3,0.25,0,0)}
 function renderRM(u){pop($('rm').querySelector('.card'),u,CUR.cardAt,0.3,0,50);stamp($('rms'),u,CUR.stopAt,-6)}
-function renderG1(u){u+=CUR.off||0;const g=$('g1');pop(g.querySelector('.yr'),u,0.05,0.25,0,-20);
+function renderG1(u){const lu=u;u+=CUR.off||0;pop($('yr'),u,0.05,0.25,0,-20);
   $('gap').style.transform='scale('+(0.8+0.2*easeOutBack((u-0.3)/0.3)).toFixed(3)+')';
-  pop($('shelf'),u,0.25,0.3,0,30);stamp($('stp'),u,CUR.stopAt,-6)}
+  $('scene').style.transform='scale('+(1.0+0.012*lu).toFixed(4)+')';stamp($('stp'),u,CUR.stopAt,-6)}
 function renderG4(u){const g=$('g4');pop(g.querySelector('.q1'),u,0,0.18,0,12);pop(g.querySelector('.q2'),u,0.08,0.22,0,18);
   pop($('cA'),u,CUR.aAt,0.22,0,40);pop($('vs'),u,(CUR.aAt+CUR.bAt)/2,0.2,0,0);pop($('cB'),u,CUR.bAt,0.22,0,40);
   pop(g.querySelector('.cm'),u,CUR.cmAt,0.25,0,10);
