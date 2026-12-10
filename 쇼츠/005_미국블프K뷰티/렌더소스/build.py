@@ -92,7 +92,7 @@ def build_audio():
                       f"apad,atrim=0:{DUR},asplit=2[vo][vsc]")
         if m.get('duck'):
             chains[0] = chains[0].replace('[mus]', '[mus0]')
-            chains.append("[mus0][vsc]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=400:makeup=1[mus]")
+            chains.append(f"[mus0][vsc]sidechaincompress=threshold={m.get('duckThreshold', 0.03)}:ratio={m.get('duckRatio', 5)}:attack=30:release=400:makeup=1[mus]")
         else:
             chains.append('[vsc]anullsink')
         labs.append('[vo]')
