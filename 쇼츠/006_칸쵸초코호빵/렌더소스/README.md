@@ -10,9 +10,12 @@
 - `src/voice/narration_v1.wav`: `../녹음/내레이션_원본_261210.m4a`(29.9초)에서 말하는 구간 5개를 원래 속도로 잘라(원본 기준 2.10–6.25 / 7.25–11.65 / 12.70–17.55 / 18.90–24.17 / 25.25–29.38초) 문장 사이를 0.3초 무음으로 붙인 것. 24.15초
 - 자막 시점은 무음 구간으로 문장·어절 경계를 잡아 맞췄다 (소리를 글자로 바꿔 확인하지는 못함)
 
+- `src/voice/narration_v2.wav`: v1 파일에 `atempo=1.1`(음 높이 유지). 21.95초. `timeline.json`의 모든 시점은 v1 시점 ÷ 1.1
+- 음악 덕킹: `music.duckThreshold` 0.1, `duckRatio` 2 (005 v3과 같음, 음악이 목소리 아래에서 들리게)
+
 ## 다시 렌더하기
 ```bash
 npm install
 mkdir -p src/mixkit/hd && for i in 49137 32101 21795 35993; do curl -L -o src/mixkit/hd/$i.mp4 https://assets.mixkit.co/videos/$i/$i-720.mp4; done
-python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/칸쵸초코호빵_쇼츠_v1.mp4
+python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/칸쵸초코호빵_쇼츠_v2.mp4
 ```
