@@ -1,0 +1,52 @@
+{
+ "fps": 30,
+ "duration": 25.8,
+ "header": {
+  "chip": "트렌드",
+  "kicker": "주문 10배 터진 호빵 정체",
+  "titleHTML": "이름 찾기 난리 난 칸쵸 호빵"
+ },
+ "media": [
+  {"start": 0, "end": 4.45, "type": "clip", "src": "49137", "in": 2.0, "speed": 1.0, "cx": 0.5, "cy": 0.5,
+   "label": "자료화면", "deco": "stamp", "stampAt": 2.2},
+  {"start": 4.45, "end": 9.15, "type": "clip", "src": "32101", "in": 1.0, "speed": 1.0, "cx": 0.5, "cy": 0.5,
+   "label": "이해를 돕기 위한 그림", "deco": "bun", "tagAt": 2.5, "findAt": 2.6},
+  {"start": 9.15, "end": 11.3, "type": "clip", "src": "21795", "in": 3.0, "speed": 1.0, "cx": 0.6, "cy": 0.5,
+   "label": "자료화면", "deco": "fac", "tagAt": 0.6},
+  {"start": 11.3, "end": 14.3, "type": "graphic", "id": "g3", "growAt": 0.7, "badgeAt": 1.6},
+  {"start": 14.3, "end": 19.87, "type": "clip", "src": "35993", "in": 4.0, "speed": 1.0, "cx": 0.5, "cy": 0.62,
+   "label": "자료화면", "deco": "names", "growAt": 3.65, "badgeAt": 4.3},
+  {"start": 19.87, "end": 25.8, "type": "graphic", "id": "g4", "aAt": 0.25, "bAt": 1.75, "cmAt": 3.0}
+ ],
+ "captions": [
+  {"start": 0.12, "end": 4.45, "text": "마트 **5곳** 돌아도\n못 구한다는 호빵?!"},
+  {"start": 4.45, "end": 6.95, "text": "겉면에 **사람 이름**이\n새겨진"},
+  {"start": 6.95, "end": 9.15, "text": "**칸쵸 초코호빵**!"},
+  {"start": 9.15, "end": 11.3, "text": "하루 **300박스** 생산에"},
+  {"start": 11.3, "end": 14.3, "text": "주문은 **10배**인\n**3,000박스**!"},
+  {"start": 14.3, "end": 16.35, "text": "이름 종류도"},
+  {"start": 16.35, "end": 19.87, "text": "**300개 → 500개**로\n확대 예정"}
+ ],
+ "voice": {"file": "narration_v1.wav", "gainDb": 3},
+ "music": {"file": "m983.mp3", "offset": 0.49, "gainDb": -3, "duck": true},
+ "sfx": [
+  {"t": 0.02, "file": "s3005.mp3", "gainDb": -12},
+  {"t": 2.2, "file": "s1133.mp3", "gainDb": -11},
+  {"t": 4.42, "file": "s166.mp3", "gainDb": -14},
+  {"t": 6.95, "file": "s2568.mp3", "gainDb": -13},
+  {"t": 7.05, "file": "s2356.mp3", "gainDb": -13},
+  {"t": 8.33, "file": "s2364.mp3", "gainDb": -11},
+  {"t": 9.12, "file": "s166.mp3", "gainDb": -14},
+  {"t": 9.75, "file": "s2568.mp3", "gainDb": -13},
+  {"t": 11.27, "file": "s166.mp3", "gainDb": -14},
+  {"t": 12.0, "file": "s2354.mp3", "gainDb": -11},
+  {"t": 12.9, "file": "s1133.mp3", "gainDb": -12},
+  {"t": 14.27, "file": "s166.mp3", "gainDb": -14},
+  {"t": 17.95, "file": "s2354.mp3", "gainDb": -11},
+  {"t": 18.6, "file": "s2568.mp3", "gainDb": -12},
+  {"t": 19.84, "file": "s1464.mp3", "gainDb": -13},
+  {"t": 20.12, "file": "s2568.mp3", "gainDb": -12},
+  {"t": 21.62, "file": "s2568.mp3", "gainDb": -12},
+  {"t": 22.87, "file": "s2364.mp3", "gainDb": -12}
+ ]
+}
