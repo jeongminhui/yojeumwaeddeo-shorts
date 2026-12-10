@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--row:#222;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 트렌드 배지(노랑) · 1줄차 노랑 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.45);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+/* cal: 12.23 마시면 → 12.25 기상 */
+#cl .row{position:absolute;left:0;right:0;top:90px;display:flex;justify-content:center;align-items:center;gap:26px}
+#cl .d{background:#fff;border-radius:22px;width:300px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5);overflow:hidden;color:#111}
+#cl .d .m{background:var(--acc);font-weight:900;font-size:34px;padding:8px 0 10px;letter-spacing:-.5px}
+#cl .d .n{font-weight:900;font-size:120px;letter-spacing:-6px;line-height:1.05;padding-top:6px}
+#cl .d .w{font-weight:800;font-size:34px;color:#555;padding:0 0 16px;letter-spacing:-1px}
+#cl .ar{font-weight:900;font-size:80px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+#cl .zz{position:absolute;left:0;right:0;top:470px;text-align:center;font-weight:900;font-size:46px;color:#fff;letter-spacing:-1px;text-shadow:0 3px 14px rgba(0,0,0,.85)}
+/* sold: 한정판 4만 2천 세트 */
+#sd .card{left:60px;right:60px;top:70px;padding:24px 34px 26px}
+#sd .p{font-weight:800;font-size:30px;color:#666;letter-spacing:-.8px}
+#sd .num{margin-top:2px;font-weight:900;font-size:110px;letter-spacing:-5px;line-height:1.02}
+#sd .num small{font-size:56px;letter-spacing:-2px;margin-left:6px}
+#sd .sub{margin-top:8px;font-weight:700;font-size:27px;color:#777;letter-spacing:-.6px}
+#sd .ok{position:absolute;right:28px;top:34px;border:7px solid #E5322D;color:#E5322D;border-radius:16px;padding:4px 16px 8px;font-weight:900;font-size:56px;letter-spacing:-2px;transform:rotate(-10deg)}
+#sd .rum{position:absolute;left:60px;top:420px;background:var(--acc);color:#111;border-radius:18px;padding:14px 26px 18px;font-weight:900;font-size:50px;letter-spacing:-2px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#sd .rum small{display:block;font-weight:800;font-size:26px;color:#3A3000;letter-spacing:-.5px;margin-bottom:2px}
+/* when: 크리스마스 → 내년 1분기 */
+#wh .row{position:absolute;left:60px;right:60px;top:80px;display:flex;flex-direction:column;gap:22px}
+#wh .it{display:flex;align-items:center;gap:22px;background:rgba(15,15,15,.82);border:4px solid rgba(255,255,255,.25);border-radius:24px;padding:18px 28px 22px}
+#wh .it .k{font-weight:900;font-size:60px;color:#fff;letter-spacing:-2.5px;min-width:330px}
+#wh .it .v{font-weight:900;font-size:56px;letter-spacing:-2px}
+#wh #w0 .v{color:#FF5A52}
+#wh #w1{border-color:var(--acc)}#wh #w1 .v{color:var(--acc)}
+#wh .src2{margin-top:2px;font-weight:600;font-size:24px;color:rgba(255,255,255,.75);text-shadow:0 2px 8px #000;text-align:right}
+/* rum: 롯데칠성 1차 럼 원액 전량 소진 */
+#rm .card{left:90px;right:90px;top:90px;padding:26px 36px 30px;text-align:center}
+#rm .p{font-weight:800;font-size:34px;color:#666;letter-spacing:-.8px}
+#rm .nm{margin-top:4px;font-weight:900;font-size:96px;letter-spacing:-4px;line-height:1.05}
+#rm .src2{margin-top:10px;font-weight:600;font-size:24px;color:#8A8A8A;letter-spacing:-.3px}
+#rm .stp2{position:absolute;left:50%;top:400px;width:520px;margin-left:-260px;text-align:center;border:12px solid #E5322D;color:#E5322D;background:rgba(10,10,10,.8);border-radius:24px;padding:6px 0 14px;font-weight:900;font-size:110px;letter-spacing:-5px;line-height:1.05}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#2A2416 0%,#16140F 60%,#0E0D0B 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
+/* g1: 편의점 주류 매대 · 발주 중단 */
+#g1 .yr{position:absolute;left:0;right:0;top:46px;display:flex;justify-content:center;align-items:center;gap:20px}
+#g1 .yr .y{background:#2A2A2A;border-radius:14px;padding:8px 20px 12px;font-weight:800;font-size:36px;color:#BBB;letter-spacing:-1px}
+#g1 .yr .y.on{background:var(--acc);color:#111}
+#g1 .yr .ar{font-weight:900;font-size:40px;color:#888}
+#g1 .yr .gap{font-weight:900;font-size:40px;color:var(--acc);letter-spacing:-1px}
+#g1 .shelf{position:absolute;left:90px;right:90px;top:170px;height:560px;background:linear-gradient(#24272B,#1B1D20);border:6px solid #3A3E44;border-radius:12px}
+#g1 .board{position:absolute;left:0;right:0;height:16px;background:#4A4F57;box-shadow:0 6px 10px rgba(0,0,0,.4)}
+#g1 .slot{position:absolute;width:150px;height:150px;border:4px dashed #3E434A;border-radius:10px}
+#g1 .pt{position:absolute;width:150px;height:56px;background:#F2F2F2;border-radius:6px;text-align:center;color:#111}
+#g1 .pt .a{font-weight:700;font-size:17px;letter-spacing:-.5px;margin-top:4px;color:#444}
+#g1 .pt .b{font-weight:900;font-size:24px;letter-spacing:-.8px;margin-top:-2px}
+#g1 .pt.hl{background:var(--acc)}
+#g1 .stp{position:absolute;left:50%;top:330px;width:620px;margin-left:-310px;text-align:center;border:14px solid #E5322D;color:#E5322D;background:rgba(10,10,10,.82);border-radius:26px;padding:14px 0 22px}
+#g1 .stp .s1{font-weight:800;font-size:40px;color:#fff;letter-spacing:-1px}
+#g1 .stp .s2{font-weight:900;font-size:130px;letter-spacing:-6px;line-height:1}
+/* g4 ending */
+#g4{background:#000}
+#g4 .q1{position:absolute;top:96px;width:100%;text-align:center;font-weight:600;font-size:40px;color:var(--muted);letter-spacing:-1px}
+#g4 .q2{position:absolute;top:160px;width:100%;text-align:center;font-weight:900;font-size:96px;color:#fff;letter-spacing:-4px;line-height:1.05}
+#g4 .q2 b{color:var(--acc)}
+#g4 .card{position:absolute;top:330px;width:430px;height:250px;background:#1A1A1A;border:3px solid #333;border-radius:28px;box-shadow:none;color:#fff}
+#g4 .card .ab{position:absolute;top:24px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--acc)}
+#g4 .card .tx{position:absolute;top:80px;left:0;right:0;text-align:center;font-weight:900;font-size:66px;color:#fff;letter-spacing:-2.5px}
+#g4 .card .sb{position:absolute;top:172px;left:0;right:0;text-align:center;font-weight:700;font-size:30px;color:#A8A8A8;letter-spacing:-1px}
+#g4 #cA{left:65px}#g4 #cB{left:585px}
+#g4 .vs{position:absolute;top:410px;left:50%;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:var(--acc);color:#111;font-weight:900;font-size:40px;line-height:88px;text-align:center;letter-spacing:-1px}
+#g4 .cm{position:absolute;top:640px;width:100%;text-align:center;font-weight:800;font-size:46px;color:#E0E0E0;letter-spacing:-1.5px}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="label">자료화면</div>
+
+<div id="cl" class="deco"><div class="row">
+  <div class="d" id="d0"><div class="m">12월</div><div class="n">23</div><div class="w">마시면</div></div>
+  <div class="ar" id="dar">→</div>
+  <div class="d" id="d1"><div class="m">12월</div><div class="n">25</div><div class="w">깬다?!</div></div>
+</div><div class="zz" id="dzz">이브는 통째로 Zzz…</div></div>
+<div id="sd" class="deco"><div class="card">
+  <div class="p">캪틴큐 한정판 패키지</div>
+  <div class="num"><span id="sdn">0</span><small>세트</small></div>
+  <div class="sub">보물상자 1만 2천 + 타임머신 3만</div>
+  <div class="ok" id="sdo">완판</div>
+</div>
+<div class="rum" id="sdr"><small>롯데칠성</small>1차 럼 원액 소진</div></div>
+<div id="rm" class="deco"><div class="card"><div class="p">롯데칠성 · 초도 생산분</div><div class="nm">1차 럼 원액</div><div class="src2">2차 원액 수급 준비 중 (EBN)</div></div><div class="stp2" id="rms">전량 소진</div></div>
+<div id="wh" class="deco"><div class="row">
+  <div class="it" id="w0"><div class="k">올 크리스마스</div><div class="v">✕ 재입고 어려움</div></div>
+  <div class="it" id="w1"><div class="k">내년 1분기</div><div class="v">재공급 전망</div></div>
+  <div class="src2" id="wsrc">롯데칠성 "1분기 내 원활한 공급 예상"</div>
+</div></div>
+
+<div id="g1" class="panel">
+  <div class="yr"><div class="y">2015 단종</div><div class="ar">→</div><div class="gap" id="gap">11년</div><div class="ar">→</div><div class="y on">2026.10 부활</div></div>
+  <div class="shelf" id="shelf"></div>
+  <div class="stp" id="stp"><div class="s1">GS25 점포 발주</div><div class="s2">발주 중단</div></div>
+  <div class="src">자료: EBN · 뉴스핌(2026.12.10) · GS25 발주 시스템 360㎖ 기준</div>
+</div>
+<div id="g4" class="panel">
+  <div class="q1">여러분은?</div><div class="q2"><b>캪틴큐</b> 드셔보셨나요?</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">마셔봤다</div><div class="sb">이미 마셔봤다</div></div>
+  <div class="vs" id="vs">VS</div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx">궁금하다</div><div class="sb">먹어보고 싶다</div></div>
+  <div class="cm">댓글로 남겨주세요!</div>
+</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function buildShelf(){const sh=$('shelf');let h='';const W=888,rows=[150,330,510];
+  rows.forEach((y,r)=>{h+='<div class="board" style="top:'+y+'px"></div>';
+    for(let c=0;c<5;c++){const x=18+c*172;h+='<div class="slot" style="left:'+x+'px;top:'+(y-152)+'px"></div>';
+      const hl=(r===1&&c===2);h+='<div class="pt'+(hl?' hl':'')+'" style="left:'+x+'px;top:'+(y+18)+'px"><div class="a">'+(hl?'캪틴큐 360㎖':'품절')+'</div><div class="b">'+(hl?'9,900원':'—')+'</div></div>'}});
+  sh.innerHTML=h}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  buildShelf();window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function stamp(el,u,t0,rot){const k=(u-t0)/0.18;el.style.opacity=clamp(k*2).toFixed(3);
+  el.style.transform='rotate('+rot+'deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+/* 컷 안의 시간(u)은 각 미디어 구간 시작 기준. 같은 deco가 이어지는 구간은 off로 앞 구간 길이를 더함 */
+function renderCL(u){pop($('d0'),u,CUR.aAt,0.25,0,40);pop($('dar'),u,CUR.bAt-0.15,0.2,-30,0);pop($('d1'),u,CUR.bAt,0.25,0,40);pop($('dzz'),u,CUR.zAt,0.25,0,16)}
+function renderSD(u){u+=CUR.off||0;pop($('sd').querySelector('.card'),u,CUR.cardAt,0.3,0,50);
+  const k=easeOutCubic((u-CUR.cardAt-0.1)/0.9);$('sdn').textContent=Math.round(42000*k).toLocaleString('en-US');
+  stamp($('sdo'),u,CUR.okAt,-10);pop($('sdr'),u,CUR.rumAt,0.25,-60,0)}
+function renderWH(u){u+=CUR.off||0;pop($('w0'),u,CUR.w0At,0.25,-60,0);pop($('w1'),u,CUR.w1At,0.25,-60,0);pop($('wsrc'),u,CUR.w1At+0.3,0.25,0,0)}
+function renderRM(u){pop($('rm').querySelector('.card'),u,CUR.cardAt,0.3,0,50);stamp($('rms'),u,CUR.stopAt,-6)}
+function renderG1(u){u+=CUR.off||0;const g=$('g1');pop(g.querySelector('.yr'),u,0.05,0.25,0,-20);
+  $('gap').style.transform='scale('+(0.8+0.2*easeOutBack((u-0.3)/0.3)).toFixed(3)+')';
+  pop($('shelf'),u,0.25,0.3,0,30);stamp($('stp'),u,CUR.stopAt,-6)}
+function renderG4(u){const g=$('g4');pop(g.querySelector('.q1'),u,0,0.18,0,12);pop(g.querySelector('.q2'),u,0.08,0.22,0,18);
+  pop($('cA'),u,CUR.aAt,0.22,0,40);pop($('vs'),u,(CUR.aAt+CUR.bAt)/2,0.2,0,0);pop($('cB'),u,CUR.bAt,0.22,0,40);
+  pop(g.querySelector('.cm'),u,CUR.cmAt,0.25,0,10);
+  $('cA').style.borderColor=u>CUR.aAt&&u<CUR.bAt?'#FFD400':'#333';$('cB').style.borderColor=u>CUR.bAt&&u<CUR.cmAt?'#FFD400':'#333'}
+const DECO={cal:['cl',renderCL],rum:['rm',renderRM],sold:['sd',renderSD],when:['wh',renderWH]};
+function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
+  $('label').style.display=seg.label?'block':'none';
+  Object.entries(DECO).forEach(([k,[id,fn]])=>{const on=seg.deco===k;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  ['g1','g4'].forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
+  if(seg.type==='graphic')({g1:renderG1,g4:renderG4})[seg.id](u);
+  setCaption(t)}
+</script>
+</body></html>

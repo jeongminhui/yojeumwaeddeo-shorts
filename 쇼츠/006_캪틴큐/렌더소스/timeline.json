@@ -1,0 +1,268 @@
+{
+ "fps": 30,
+ "duration": 26.6,
+ "header": {
+  "chip": "트렌드",
+  "kicker": "럼 원액까지 동난 술?!",
+  "titleHTML": "캪틴큐 크리스마스 전 품절"
+ },
+ "media": [
+  {
+   "start": 0,
+   "end": 4.05,
+   "type": "clip",
+   "src": "5145",
+   "in": 0.3,
+   "speed": 1.0,
+   "cx": 0.5,
+   "cy": 0.62,
+   "label": "자료화면",
+   "deco": "cal",
+   "aAt": 0.15,
+   "bAt": 2.1,
+   "zAt": 2.9
+  },
+  {
+   "start": 4.05,
+   "end": 6.1,
+   "type": "clip",
+   "src": "5143",
+   "in": 2.4,
+   "speed": 1.0,
+   "cx": 0.12,
+   "cy": 0.5,
+   "label": "자료화면"
+  },
+  {
+   "start": 6.1,
+   "end": 9.65,
+   "type": "graphic",
+   "id": "g1",
+   "stopAt": 99
+  },
+  {
+   "start": 9.65,
+   "end": 12.3,
+   "type": "clip",
+   "src": "5143",
+   "in": 6.5,
+   "speed": 1.0,
+   "cx": 0.12,
+   "cy": 0.5,
+   "label": "자료화면",
+   "deco": "sold",
+   "cardAt": 0.1,
+   "okAt": 1.95,
+   "rumAt": 99
+  },
+  {
+   "start": 12.3,
+   "end": 14.95,
+   "type": "graphic",
+   "id": "g1",
+   "off": 10,
+   "stopAt": 11.7
+  },
+  {
+   "start": 14.95,
+   "end": 17.95,
+   "type": "clip",
+   "src": "5145",
+   "in": 5.0,
+   "speed": 1.0,
+   "cx": 0.5,
+   "cy": 0.62,
+   "label": "자료화면",
+   "deco": "rum",
+   "cardAt": 0.1,
+   "stopAt": 2.0
+  },
+  {
+   "start": 17.95,
+   "end": 19.4,
+   "type": "clip",
+   "src": "42151",
+   "in": 0.0,
+   "speed": 1.0,
+   "cx": 0.25,
+   "cy": 0.5,
+   "label": "자료화면",
+   "deco": "when",
+   "w0At": 0.05,
+   "w1At": 0.6
+  },
+  {
+   "start": 19.4,
+   "end": 20.9,
+   "type": "clip",
+   "src": "44579",
+   "in": 2.0,
+   "speed": 1.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "label": "자료화면",
+   "deco": "when",
+   "off": 1.45,
+   "w0At": 0.05,
+   "w1At": 0.6
+  },
+  {
+   "start": 20.9,
+   "end": 26.6,
+   "type": "graphic",
+   "id": "g4",
+   "aAt": 0.18,
+   "bAt": 1.39,
+   "cmAt": 2.6
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 2.1,
+   "text": "12월 23일에 마시면"
+  },
+  {
+   "start": 2.1,
+   "end": 4.12,
+   "text": "크리스마스 지나\n깬다는 **그 술**,"
+  },
+  {
+   "start": 4.12,
+   "end": 6.15,
+   "text": "결국 **원액까지**\n동났습니다"
+  },
+  {
+   "start": 6.15,
+   "end": 7.45,
+   "text": "**11년** 만에 부활한"
+  },
+  {
+   "start": 7.45,
+   "end": 9.7,
+   "text": "**9,900원**짜리\n캪틴큐인데요"
+  },
+  {
+   "start": 9.7,
+   "end": 12.36,
+   "text": "한정판 **4만 2천 세트**가\n다 팔리고"
+  },
+  {
+   "start": 12.36,
+   "end": 15.04,
+   "text": "**GS25** 점포\n발주도 **중단**됐습니다"
+  },
+  {
+   "start": 15.04,
+   "end": 16.96,
+   "text": "롯데칠성\n**1차 럼 원액**이"
+  },
+  {
+   "start": 16.96,
+   "end": 18.04,
+   "text": "**전량 소진**돼"
+  },
+  {
+   "start": 18.04,
+   "end": 19.18,
+   "text": "내년 **1분기**에나"
+  },
+  {
+   "start": 19.18,
+   "end": 20.9,
+   "text": "공급이 풀릴\n**전망**이에요"
+  }
+ ],
+ "music": {
+  "file": "m983.mp3",
+  "offset": 0.49,
+  "gainDb": -3,
+  "duck": true
+ },
+ "sfx": [
+  {
+   "t": 0.02,
+   "file": "s3005.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 0.15,
+   "file": "s2568.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 2.1,
+   "file": "s2568.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 4.02,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 6.07,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 9.62,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 11.6,
+   "file": "s1133.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 14.0,
+   "file": "s1133.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 14.92,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 16.95,
+   "file": "s1133.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 17.92,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 18.55,
+   "file": "s2364.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 20.87,
+   "file": "s1464.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 21.08,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 22.29,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 23.5,
+   "file": "s2364.mp3",
+   "gainDb": -13
+  }
+ ],
+ "voice": {
+  "file": "narration_v1.wav",
+  "gainDb": 3
+ }
+}
