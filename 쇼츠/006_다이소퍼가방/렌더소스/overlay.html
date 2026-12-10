@@ -14,9 +14,6 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
 #kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
 #title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
-/* media window: still images with slow pan/zoom */
-#win{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);overflow:hidden;background:#151515}
-#win img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
 /* captions */
 #cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
@@ -64,18 +61,39 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #ab .ch .ab{font-weight:900;font-size:58px;color:var(--acc);line-height:1}
 #ab .ch .tx{margin-top:8px;font-weight:900;font-size:46px;letter-spacing:-1.8px;line-height:1.05}
 #ab #cA{left:56px}#ab #cB{right:56px}
+/* new: 다이소 12월 신상 배지 */
+#nw .b{position:absolute;left:56px;top:96px;background:var(--acc);color:var(--ink);border-radius:18px;padding:14px 26px 18px;box-shadow:0 14px 40px rgba(0,0,0,.45);transform-origin:0 50%}
+#nw .b .a{font-weight:800;font-size:32px;letter-spacing:-1px}
+#nw .b .c{font-weight:900;font-size:62px;letter-spacing:-2.5px;line-height:1.05}
+/* note: 품번 설명란 */
+#nt .card{left:56px;right:56px;top:88px;padding:22px 30px 24px}
+#nt .h{font-weight:900;font-size:44px;letter-spacing:-1.5px}
+#nt .h b{background:var(--acc);border-radius:10px;padding:0 10px 4px}
+#nt .g{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+#nt .g div{display:flex;justify-content:space-between;font-weight:800;font-size:30px;color:#555;letter-spacing:-.6px}
+#nt .g div span:last-child{color:#111;font-variant-numeric:tabular-nums}
+/* ab extra */
+#ab .cm{position:absolute;left:50%;top:44px;transform:translateX(-50%);white-space:nowrap;background:var(--acc);color:var(--ink);border-radius:999px;padding:12px 32px 16px;font-weight:900;font-size:44px;letter-spacing:-1.5px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+/* panel g1: 퍼 크로스백 3,000원 */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#2A2618 0%,#16150F 60%,#0F0E0B 100%);overflow:hidden;display:none}
+#g1 .bag{position:absolute;left:330px;top:110px;transform-origin:50% 50%;width:420px;height:300px}
+#g1 .bag .strap{position:absolute;left:40px;top:-96px;width:340px;height:210px;border:26px solid #EADBC2;border-bottom:none;border-radius:170px 170px 0 0;filter:url(#fz)}
+#g1 .bag .body{position:absolute;left:0;top:40px;width:420px;height:270px;border-radius:70px;background:radial-gradient(90% 80% at 40% 30%,#FBF3E4 0%,#EFE2CB 60%,#DCCBB0 100%);filter:url(#fz);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+#g1 .bag .clasp{position:absolute;left:192px;top:150px;width:36px;height:36px;border-radius:8px;background:#D9B65A;box-shadow:inset 0 0 0 5px #F2D888}
+#g1 .nm{position:absolute;left:0;right:0;top:445px;text-align:center;font-weight:800;font-size:46px;color:#E8E1D0;letter-spacing:-1.5px}
+#g1 .pr{position:absolute;left:0;right:0;top:505px;text-align:center;font-weight:900;font-size:210px;color:var(--acc);letter-spacing:-10px;line-height:1}
+#g1 .pr small{font-size:90px;letter-spacing:-3px;margin-left:10px;color:#fff}
+#g1 .id{position:absolute;left:50%;top:315px;transform:translateX(-50%);white-space:nowrap;background:var(--acc);color:var(--ink);border-radius:999px;padding:10px 30px 14px;font-weight:800;font-size:38px;letter-spacing:-1px}
+#g1 .src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#8A8470;letter-spacing:-.3px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><filter id="fz" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>
 <div id="chip"></div><div id="kicker"></div><div id="title"></div>
-<div id="win"></div>
-<div id="label">AI 생성 이미지 · 실제 상품과 다름</div>
+<div id="label">자료화면</div>
 
 <div id="t0" class="deco"><div class="card"><div class="p">겨울 퍼 가방</div><div class="n"><b>몇만 원</b>?</div></div></div>
-<div id="pr" class="deco">
-  <div class="card"><div class="n1">퍼 크로스백</div><div class="n2">품번 1080467</div></div>
-  <div class="s"><div class="a">다이소</div><div class="b">3,000</div><div class="c">원</div></div>
-</div>
+<div id="nw" class="deco"><div class="b"><div class="a">다이소</div><div class="c">12월 둘째 주 신상</div></div></div>
 <div id="cp" class="deco"><div class="row">
   <div class="c" id="c0"><div class="k">숄더백</div><div class="v">5,000원</div></div>
   <div class="c" id="c1"><div class="k">토트백</div><div class="v">5,000원</div></div>
@@ -90,65 +108,67 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
   <div class="ln"></div>
   <div class="t" id="tt"><span class="k">합계</span><span class="v"><span id="ttn">0</span>원</span></div>
 </div></div>
+<div id="nt" class="deco"><div class="card">
+  <div class="h">품번은 <b>설명란</b>에 ↓</div>
+  <div class="g"><div><span>크로스백</span><span>1080467</span></div><div><span>숄더백</span><span>1080469</span></div>
+  <div><span>토트백</span><span>1080468</span></div><div><span>핸드백</span><span>1082484</span></div></div>
+</div></div>
 <div id="ab" class="deco">
-  <div class="note">품번 4개는 <b>설명란</b>에 ↓</div>
   <div class="ch" id="cA"><div class="ab">A</div><div class="tx">사러 간다</div></div>
   <div class="ch" id="cB"><div class="ab">B</div><div class="tx">구경만 할래</div></div>
+  <div class="cm" id="cm">댓글로 남겨주세요!</div>
+</div>
+
+<div id="g1" class="panel">
+  <div class="bag"><div class="strap"></div><div class="body"></div><div class="clasp"></div></div>
+  <div class="nm">다이소 퍼 크로스백</div>
+  <div class="pr"><span id="prn">0</span><small>원</small></div>
+  <div class="id">품번 1080467</div>
+  <div class="src">그래픽: 실제 상품 모양과 다름 · 자료: 위키트리</div>
 </div>
 <div id="cap"></div>
 <script>
 let TL=null,CUR=null;const $=id=>document.getElementById(id);
-const IW=941,IH=1672,MW=1080,MH=960;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
-const easeInOut=x=>{x=clamp(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
 const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
-let curCap=-1,curImg='';
+let curCap=-1;
 function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
   while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}
   el.style.top=(344+(115-fs*1.05)/2)+'px'}
 function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
-  const imgs=tl.media.filter(m=>m.img).map(m=>new Promise(r=>{const i=document.createElement('img');i.id='im_'+m.img.replace('.','_');i.style.display='none';
-    i.onload=()=>i.decode().then(r);i.src='src/img/'+m.img;$('win').appendChild(i)}));
-  window.READY=Promise.all([document.fonts.ready.then(fitTitle),...imgs])}
-function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
-  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy,pre){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform=(pre||'')+'translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
 function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
-function renderImg(seg,u){const im=$('im_'+seg.img.replace('.','_'));
-  if(curImg!==seg.img){document.querySelectorAll('#win img').forEach(e=>e.style.display='none');im.style.display='block';curImg=seg.img}
-  const p=easeInOut(u/(seg.end-seg.start));
-  const z=seg.zoom[0]+(seg.zoom[1]-seg.zoom[0])*p;
-  const punch=1+0.035*(1-easeOutCubic(u/0.35));          // small push on each cut
-  const s=(MW/IW)*z*punch;                                  // cover width, then zoom
-  const bandTop=seg.y[0]+(seg.y[1]-seg.y[0])*p;              // source px at window top (at zoom 1)
-  const bandH=MH/(MW/IW);                                   // 836 source px visible at zoom 1
-  const cy=bandTop+bandH/2;                                 // keep band centre steady while zooming
-  const x=-(IW*s-MW)*seg.cx, y=MH/2-cy*s;
-  im.style.transform='translate('+x.toFixed(2)+'px,'+Math.min(0,Math.max(MH-IH*s,y)).toFixed(2)+'px) scale('+s.toFixed(5)+')'}
 function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
   if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
     el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
   if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
 function renderT0(u){const c=$('t0').querySelector('.card');pop(c,u,CUR.tagAt,0.24,0,-40);
   if(u>CUR.tagAt+0.3)c.style.transform+=' rotate('+(Math.sin((u-CUR.tagAt)*5)*1.2).toFixed(2)+'deg)'}
-function renderPR(u){pop($('pr').querySelector('.card'),u,CUR.tagAt,0.28,-60,0);
-  const s=$('pr').querySelector('.s'),k=(u-CUR.stampAt)/0.2;s.style.opacity=clamp(k*2).toFixed(3);
-  s.style.transform='rotate(-10deg) scale('+(1.8-0.8*easeOutCubic(k)).toFixed(3)+')'}
+function renderNW(u){pop($('nw').querySelector('.b'),u,CUR.newAt,0.25,-60,0)}
 function renderCP(u){CUR.chipAt.forEach((a,i)=>{const c=$('c'+i);pop(c,u,a,0.22,0,-30);c.classList.toggle('on',u>=CUR.eachAt)})}
-function renderSM(u){pop($('sm').querySelector('.card'),u,0.0,0.25,-50,0);
-  CUR.rowAt.forEach((a,i)=>pop($('r'+i),u,a,0.18,-20,0));
-  const k=easeOutCubic((u-CUR.totalAt)/0.6);$('ttn').textContent=(Math.round(180*k)*100).toLocaleString('en-US');
-  if(u<CUR.totalAt)$('ttn').textContent='?';
+function renderSM(u){pop($('sm').querySelector('.card'),u,-0.05,0.22,-50,0);
+  CUR.rowAt.forEach((a,i)=>pop($('r'+i),u,a,0.16,-20,0));
+  const k=easeOutCubic((u-CUR.totalAt)/0.5);$('ttn').textContent=u<CUR.totalAt?'?':(Math.round(180*k)*100).toLocaleString('en-US');
   const tt=$('tt').querySelector('.v');tt.style.display='inline-block';
   tt.style.transform='scale('+(u<CUR.totalAt?1:(0.8+0.2*easeOutBack((u-CUR.totalAt)/0.3))).toFixed(3)+')'}
-function renderAB(u){pop($('ab').querySelector('.note'),u,CUR.noteAt,0.25,0,-20);
-  $('ab').querySelector('.note').style.transform='translateX(-50%) '+$('ab').querySelector('.note').style.transform;
-  pop($('cA'),u,CUR.aAt,0.22,-40,0);pop($('cB'),u,CUR.bAt,0.22,40,0)}
-const DECO={tag0:['t0',renderT0],price:['pr',renderPR],chips:['cp',renderCP],sum:['sm',renderSM],ab:['ab',renderAB]};
+function renderNT(u){pop($('nt').querySelector('.card'),u,CUR.noteAt,0.25,0,-40);$('nt').style.display=u<CUR.noteAt-0.05?'none':'block'}
+function renderAB(u){pop($('cA'),u,CUR.aAt,0.22,-40,0);pop($('cB'),u,CUR.bAt,0.22,40,0);pop($('cm'),u,CUR.cmAt,0.25,0,20,'translateX(-50%) ');
+  $('cA').style.borderColor=u>CUR.aAt&&u<CUR.bAt?'#FFD400':'rgba(255,255,255,.3)';$('cB').style.borderColor=u>CUR.bAt&&u<CUR.cmAt?'#FFD400':'rgba(255,255,255,.3)'}
+function renderG1(u){const g=$('g1');pop(g.querySelector('.bag'),u,0,0.3,0,40);pop(g.querySelector('.nm'),u,0.05,0.22,0,16);
+  const k=easeOutCubic((u-CUR.numAt)/0.55);$('prn').textContent=(Math.round(30*k)*100).toLocaleString('en-US');
+  g.querySelector('.pr').style.transform='scale('+(0.85+0.15*easeOutBack((u-CUR.numAt)/0.35)).toFixed(3)+')';
+  const pulse=u>CUR.idAt?1+0.06*Math.sin(clamp((u-CUR.idAt)/0.3)*Math.PI):1;g.querySelector('.pr').style.transform+=' scale('+pulse.toFixed(3)+')';
+  pop(g.querySelector('.id'),u,CUR.idAt,0.22,0,20,'translateX(-50%) ')}
+const DECO={tag0:['t0',renderT0],new:['nw',renderNW],chips:['cp',renderCP],sum:['sm',renderSM],note:['nt',renderNT],ab:['ab',renderAB]};
 function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
-  renderImg(seg,u);
+  $('label').style.display=seg.label?'block':'none';
   Object.entries(DECO).forEach(([k,[id,fn]])=>{const on=seg.deco===k;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  $('g1').style.display=(seg.type==='graphic'&&seg.id==='g1')?'block':'none';
+  if(seg.type==='graphic')renderG1(u);
   setCaption(t)}
 </script>
 </body></html>

@@ -58,7 +58,7 @@ def build_media():
                               f"trim=end_frame={n},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[{lab}]")
             else:
                 chains.append(base +
-                              f"eq=contrast=1.04:saturation=1.08:gamma=0.98,"
+                              f"eq=contrast=1.04:saturation={seg.get('sat', 1.08)}:gamma=0.98,"
                               f"trim=end_frame={n},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[{lab}]")
         else:
             chains.append(f"color=c=0x151515:s={MW}x{MH}:r={FPS}:d={n / FPS:.4f},format=yuv420p,"
