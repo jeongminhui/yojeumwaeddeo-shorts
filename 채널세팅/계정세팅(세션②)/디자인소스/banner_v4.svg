@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440" lang="ko" xml:lang="ko">
+  <title>요즘왜떠 · 사람들은 왜 사고, 왜 줄을 설까?</title>
+  <desc>검정 바탕 위 노란 채널명과 흰 질문. 주변에 장바구니와 가격표가 점선으로 연결된다.</desc>
+  <defs>
+    <radialGradient id="stage" cx=".5" cy=".5" r=".76">
+      <stop stop-color="#181a1d"/><stop offset="1" stop-color="#08090b"/>
+    </radialGradient>
+    <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle r="1.65" cx="12" cy="12" fill="#35383e"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white"/><stop offset=".36" stop-color="black"/>
+      <stop offset=".64" stop-color="black"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="edges"><rect width="2560" height="1440" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="2560" height="1440" fill="url(#stage)"/>
+  <rect width="2560" height="1440" fill="url(#dots)" mask="url(#edges)"/>
+  <g fill="none" stroke="#41454e" stroke-width="5" stroke-dasharray="12 20" stroke-linecap="round">
+    <path d="M-30 812 Q180 540 358 691 T799 741"/>
+    <path d="M1770 717 C1990 464 2190 915 2350 663 Q2450 520 2610 627"/>
+  </g>
+  <g transform="translate(739,723) rotate(-13)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-91-53 H91 L106 95 Q108 111 92 111 H-92 Q-108 111-106 95Z" fill="#FFD400"/>
+    <path d="M-43-51 V-73 A43 43 0 0 1 43-73 V-51" fill="none" stroke="#FFD400" stroke-width="16"/>
+    <path d="M-49 23 Q-13 87 49 25" stroke="#121416" stroke-width="13" fill="none"/>
+    <g stroke="#FFD400" stroke-width="11"><path d="M-167-42 l33 13 M-158-105 l29 30 M-95-145 l12 31"/></g>
+  </g>
+  <g transform="translate(1805,728) rotate(14)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-101-34 L-37-100 H89 Q101-100 101-88 V40 L35 105Z" fill="#38bdf8"/>
+    <circle cx="58" cy="-56" r="16" fill="#101316"/>
+    <path d="M-49-27 L28 50 M-19-57 L58 20" stroke="#101316" stroke-width="12"/>
+    <path d="M60-59 Q107-183 147-145 T89-76" stroke="#38bdf8" stroke-width="9" fill="none"/>
+  </g>
+  <g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" text-anchor="middle" font-weight="900">
+    <text x="1280" y="728" font-size="182" letter-spacing="-1" fill="#FFD400" stroke="#FFD400" stroke-width="5" paint-order="stroke">요즘왜떠</text>
+    <text x="1280" y="846" font-size="58" letter-spacing="-2.4" fill="#fff">사람들은 왜 사고, 왜 줄을 설까?</text>
+  </g>
+</svg>

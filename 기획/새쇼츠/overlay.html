@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>요즘왜떠 · 쇼츠 오버레이</title>
+<style>
+@font-face{font-family:P;src:local("Pretendard Black"),local("Noto Sans CJK KR Bold"),local("Malgun Gothic Bold");font-weight:900}
+*{box-sizing:border-box}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;color:white;font-family:P,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:900;text-align:center;line-height:1.18;letter-spacing:-.035em}
+header{position:absolute;top:198px;width:100%}
+#chip{display:inline-block;font-size:32px;background:var(--ink);color:#101010;padding:6px 18px;border-radius:8px}
+#kicker,#title,#fact,#source,#caption{white-space:pre;margin-inline:auto;width:900px}
+#kicker{color:var(--ink);margin-top:20px}
+#title{margin-top:10px}
+header.compact{top:380px;display:flex;align-items:center;justify-content:center;gap:24px}
+header.compact #kicker{display:none}
+header.compact #title{margin:0;max-width:760px;width:max-content}
+#panel{position:absolute;top:560px;width:1080px;height:960px;background:#141619;text-align:left;padding-top:156px}
+#fact{color:var(--ink);line-height:1.28}
+#source{color:#d3d4d6;margin-top:50px;letter-spacing:0}
+#label{position:absolute;top:590px;left:36px;font-size:30px;padding:6px 12px;background:#111d;border-radius:5px}
+#caption{position:absolute;bottom:490px;left:60px;paint-order:stroke fill;-webkit-text-stroke:13px #070707;text-shadow:0 5px 20px #000}
+</style>
+<header id="head"><div id="chip"></div><div id="kicker"></div><div id="title"></div></header>
+<div id="panel"><div id="fact"></div><div id="source"></div></div>
+<div id="label"></div><div id="caption"></div>
+<script>
+let tl;
+const get=id=>document.getElementById(id);
+function fit(id,text,size,min){
+  const el=get(id);
+  el.textContent=text;
+  el.style.fontSize=size+'px';
+  while(el.scrollWidth>el.clientWidth && size>min){
+    size-=2;
+    el.style.fontSize=size+'px';
+  }
+  if(el.scrollWidth>el.clientWidth)throw Error(id+' 문구를 줄여 주세요.');
+}
+function init(data){
+  tl=data;
+  get('head').classList.remove('compact');
+  get('chip').textContent=tl.header.chip;
+  document.documentElement.style.setProperty('--ink',tl.header.chip==='국내'?'#FFD400':'#38BDF8');
+  window.READY=document.fonts.ready.then(()=>{
+    fit('kicker',tl.header.kicker,68,44);
+    fit('title',tl.header.titleHTML,104,54);
+  });
+}
+function render(t){
+  const active=x=>x.start<=t && t<x.end;
+  const m=tl.media.find(active);
+  const caption=tl.captions.find(active);
+  const compact=t>=tl.media[0].end;
+  const head=get('head');
+  if(head.classList.contains('compact')!==compact){
+    head.classList.toggle('compact',compact);
+    fit('title',tl.header.titleHTML,compact?60:104,compact?42:54);
+  }
+  get('panel').hidden=!m || m.type!=='graphic';
+  if(!get('panel').hidden){
+    fit('fact',m.fact,84,46);
+    fit('source',m.source,34,28);
+  }
+  get('label').hidden=!m || !m.label;
+  if(!get('label').hidden) get('label').textContent=m.label;
+  fit('caption',caption?caption.text:'',74,48);
+}
+</script>
+</html>
