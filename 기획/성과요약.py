@@ -10,7 +10,7 @@ from statistics import median
 FIELDS = ("번호,시리즈,소재군,엔딩,게시일,참여조회48h,구독증가48h,계속시청률48h,평균조회율48h,"
           "엔딩직전유지율48h,마지막유지율48h,공유48h,평균시청초48h,확인지인구독48h,외부문의48h,관련롱폼,제작분,메모").split(",")
 VIEWS, SUBS, STAY, AVG, BEFORE, LAST, SHARES, SECONDS, KNOWN, LEADS = METRICS = FIELDS[5:15]
-SERIES, ENDINGS = ("국내", "해외"), ("결론", "질문")
+SERIES, ENDINGS = ("국내", "해외", "꿀팁"), ("결론", "질문")
 DEFAULT_FILE = Path(__file__).with_name("성과실험.csv")
 
 
@@ -53,8 +53,10 @@ def read_rows(path):
                 seen.add(uid)
                 if all(row[k] is None for k in METRICS):
                     continue
+                if row["시리즈"] == "생활꿀팁":
+                    row["시리즈"] = "꿀팁"
                 if not uid or row["시리즈"] not in SERIES or row["엔딩"] not in ENDINGS:
-                    raise ValueError("번호, 시리즈(국내/해외), 엔딩(결론/질문)을 확인하세요.")
+                    raise ValueError("번호, 시리즈(국내/해외/꿀팁), 엔딩(결론/질문)을 확인하세요.")
                 rows.append(row)
             except ValueError as error:
                 raise ValueError(f"{reader.line_num}행 오류 — {error}") from error
@@ -80,6 +82,22 @@ def stats(rows):
             (adjusted, len(checked)), (sum(leads) if leads else None, len(leads))]
 
 
+def efficiency(rows):
+    """제작 시간과 공유가 각각 기록된 행만 묶어 합계끼리 나눈다."""
+    timed = [r for r in rows if r[VIEWS] is not None and r["제작분"]]
+    shared = [r for r in rows if r[VIEWS] and r[SHARES] is not None]
+    per_hour = (60 * sum(r[VIEWS] for r in timed) / sum(r["제작분"] for r in timed)
+                if timed else None)
+    per_thousand = (1000 * sum(r[SHARES] for r in shared) / sum(r[VIEWS] for r in shared)
+                    if shared else None)
+    return [(per_hour, len(timed)), (per_thousand, len(shared))]
+
+
+def table_line(label, group, values):
+    cells = ["—" if val is None else f"{val:,.2f} ({n})" for val, n in values]
+    return f"| {label} | {len(group)} | " + " | ".join(cells) + " |"
+
+
 def report(rows):
     lines = [
         "## 쇼츠 게시 후 48시간 성과", "",
@@ -91,13 +109,25 @@ def report(rows):
             group = [r for r in rows if (not series or r["시리즈"] == series)
                      and (not ending or r["엔딩"] == ending)]
             label = " · ".join(filter(None, (series, ending))) or "전체"
-            cells = ["—" if val is None else f"{val:,.2f} ({n})" for val, n in stats(group)]
-            lines.append(f"| {label} | {len(group)} | " + " | ".join(cells) + " |")
+            lines.append(table_line(label, group, stats(group)))
     lines += [
         "", "괄호는 계산에 포함한 편수입니다. 빈칸은 제외하며 —는 계산할 자료가 없다는 뜻입니다.",
         "구독 지표는 참여조회가 양수이고 구독 증가가 기록된 영상의 합계로 계산합니다.",
         "지인 제외 값은 확인 건수를 입력한 영상만 집계합니다. 구독자 관계가 모두 확인된 것은 아닙니다.",
         "문의는 합계이며 구독·문의 외 지표는 영상별 중앙값입니다. 엔딩 하락은 직전 유지율에서 마지막 유지율을 뺀 값입니다.",
+        "", "## 소재와 제작 시간", "",
+        "| 구분 | 기록 편수 | 제작 1시간당 참여조회 | 참여조회 1천 회당 공유 |",
+        "|---|---:|---:|---:|",
+    ]
+    for series in SERIES:
+        group = [r for r in rows if r["시리즈"] == series]
+        lines.append(table_line(series, group, efficiency(group)))
+    for topic in sorted({r["소재군"] for r in rows if r["소재군"]}):
+        group = [r for r in rows if r["소재군"] == topic]
+        lines.append(table_line("소재 · " + topic.replace("|", "｜"), group, efficiency(group)))
+    lines += [
+        "", "시리즈와 소재군은 같은 영상을 따로 집계합니다. 두 분류를 더하지 마세요.",
+        "각 열은 해당 수치가 모두 있고 분모가 양수인 영상들의 합계로 계산합니다.",
     ]
     return "\n".join(lines)
 

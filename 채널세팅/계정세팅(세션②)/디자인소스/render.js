@@ -4,7 +4,7 @@ const { pathToFileURL } = require('node:url');
 const jobs = [
   ['profileA', 800, 800, 'profile_A_노랑.png'],
   ['profileB', 800, 800, 'profile_B_검정.png'],
-  ['banner', 2560, 1440, 'banner_v2_2560x1440.png']
+  ['banner', 2560, 1440, 'banner_v3_2560x1440.png']
 ];
 async function main() {
   const onlyBanner = process.argv.includes('--banner');

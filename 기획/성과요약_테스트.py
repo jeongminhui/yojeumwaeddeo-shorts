@@ -47,9 +47,32 @@ class SummaryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "확인지인"):
             self.read({"구독증가48h": 0, "확인지인구독48h": 1})
 
+    def test_three_series_and_endings(self):
+        entries = []
+        for series, counts in (("국내", (5, 4)), ("해외", (3, 3)), ("꿀팁", (2, 3))):
+            for ending, count in zip(("결론", "질문"), counts):
+                entries.extend({"시리즈": series, "엔딩": ending, "참여조회48h": 100}
+                               for _ in range(count))
+        entries[-1]["시리즈"] = "생활꿀팁"
+        result = summary.report(self.read(*entries))
+        for label, expected in (("전체", 20), ("국내", 9), ("해외", 6), ("꿀팁", 5),
+                                ("결론", 10), ("질문", 10), ("꿀팁 · 결론", 2), ("꿀팁 · 질문", 3)):
+            self.assertIn(f"| {label} | {expected} | 100.00 ({expected}) |", result)
+
+    def test_workload_and_shares(self):
+        rows = self.read(
+            {"시리즈": "꿀팁", "소재군": "생활|식품", "참여조회48h": 100, "공유48h": 1, "제작분": 20},
+            {"시리즈": "해외", "소재군": "생활|식품", "참여조회48h": 900, "공유48h": 3, "제작분": 40},
+            {"참여조회48h": 0, "공유48h": 0, "제작분": 60},
+            {"참여조회48h": 2000, "제작분": 0},
+            {"공유48h": 30, "제작분": 15})
+        self.assertEqual(summary.efficiency(rows), [(500, 3), (4, 2)])
+        self.assertEqual(summary.efficiency(rows[-2:]), [(None, 0), (None, 0)])
+        self.assertIn("| 소재 · 생활｜식품 | 2 | 1,000.00 (2) | 4.00 (2) |", summary.report(rows))
+
     def test_invalid_data(self):
         for bad in ({"계속시청률48h": 101}, {"평균조회율48h": "NaN"}, {"공유48h": -1},
-                    {"구독증가48h": "0.5"}, {"번호": ""}, {"시리즈": "꿀팁"}, {"엔딩": "기타"},
+                    {"구독증가48h": "0.5"}, {"번호": ""}, {"시리즈": "기타"}, {"엔딩": "기타"},
                     {"게시일": "2026-02-29"}, {"참여조회48h": "2,0,0"}):
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "2행"):
                 self.read({"참여조회48h": 50, **bad})
