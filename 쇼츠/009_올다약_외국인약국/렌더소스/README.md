@@ -1,0 +1,18 @@
+# 렌더 소스 — 009 올다약
+
+007 엘니뇨 v2(006 v4) 엔진(build.py·render.js) 그대로, 001·002 방식 그래픽. overlay.html은 008 그래픽(막대·도장)을 한국어로 바꾸고 007 v2의 까만 A/B 엔딩을 붙임.
+
+- `make_timeline.py`: 화면·자막·효과음 시점을 적어 `timeline.json`을 만듦 (`python3 make_timeline.py`)
+- `overlay.html`: 헤더(배지 `해외` + 1줄차 하늘색 + 2줄차 흰색), `g1` 10월 역전(`tagAt` 칩 4개, `bAt` 하늘색 막대, `aAt` 회색 막대, `winAt` 역전! 도장), `g2` 약국 2년 새 10배(`aAt`·`bAt` 막대, `xAt` 10배 도장), `g3` 약국 인기 품목 TOP 5(`rowAt`·`rowStep`, `hotAt` 1·2위 강조), `g4` 까만 A/B 엔딩(`aAt`·`bAt` 카드, `cmAt` 댓글 문구)
+- 패널 내용은 자막과 안 겹치게 패널 안 y 690px 위에만 둔다
+- 내레이션 없음. 음악 m983 -3dB, 끝 페이드 0.9초
+
+## 다시 렌더하기
+```bash
+npm install
+mkdir -p src/mixkit/hd && for i in 3428 40746 39907 2856 50426; do curl -L -o src/mixkit/hd/$i.mp4 https://assets.mixkit.co/videos/$i/$i-1080.mp4; done
+python3 make_timeline.py && python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/올다약_쇼츠_v1.mp4
+```
+
+## 내레이션을 넣을 때
+녹음(m4a)을 주면 숨소리·쉼을 빼고 1.1배속(음 높이 유지)으로 `src/voice/narration_v2.wav`를 만들고, `timeline.json`에 `"voice": {"file": "narration_v2.wav"}`와 음악 `"duck": true`(기본값이 005 v3 기준 약한 덕킹 — `duckThreshold 0.1`, `duckRatio 2`)을 넣은 뒤 녹음 길이에 맞춰 `make_timeline.py`의 자막·화면 시점을 다시 잡아 v2로 뽑는다.

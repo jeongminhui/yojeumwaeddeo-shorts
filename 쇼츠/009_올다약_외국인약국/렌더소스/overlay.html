@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Medium.otf);font-weight:500}
+:root{--acc:#38BDF8;--ink:#06202E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+
+/* header: 배지(시리즈 색) · 1줄차 하늘색 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:64px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+
+/* captions */
+#cap{position:absolute;left:50px;right:50px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:76px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+.stroke b{font-weight:900}
+
+/* ---------- black graphic panels (001·002 방식) ---------- */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);
+  background:radial-gradient(120% 90% at 50% 35%, #1E1E1E 0%, #141414 60%, #101010 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px;white-space:nowrap}
+.gt{position:absolute;left:72px;top:72px;font-weight:800;font-size:52px;color:#fff;letter-spacing:-2px;white-space:nowrap}
+.gt b{color:var(--acc)}
+.gs{position:absolute;left:72px;top:140px;font-weight:600;font-size:29px;color:var(--muted);letter-spacing:-.8px;white-space:nowrap}
+.lab{position:absolute;left:72px;font-weight:800;font-size:38px;color:#DADADA;letter-spacing:-1.2px;white-space:nowrap}
+.lab small{font-weight:600;font-size:26px;color:var(--muted);margin-left:10px;letter-spacing:-.6px}
+.val{position:absolute;right:72px;font-weight:900;font-size:54px;color:#fff;letter-spacing:-2px;text-align:right;white-space:nowrap}
+.tr{position:absolute;left:72px;right:72px;height:78px;background:#1E242B;border-radius:18px;overflow:hidden}
+.tr .f{position:absolute;left:0;top:0;bottom:0;border-radius:18px}
+.fg{background:#59606A}.fb{background:var(--acc)}
+.tag{position:absolute;top:0;height:60px;line-height:56px;padding:0 24px;border-radius:14px;background:#262626;font-weight:900;font-size:36px;color:#fff;letter-spacing:-1px;white-space:nowrap}
+.tag.on{background:var(--acc);color:var(--ink)}
+.stamp{position:absolute;font-weight:900;color:var(--acc);border:7px solid var(--acc);border-radius:16px;padding:0 22px 8px;letter-spacing:-1px;background:rgba(16,16,16,.85);white-space:nowrap}
+
+/* g1: 10월 역전 */
+#g1 #tags{position:absolute;left:72px;top:212px;width:936px;height:60px}
+#g1 #win{top:188px;right:72px;font-size:64px;transform-origin:100% 50%}
+
+/* g2: 약국 2년 새 10배 */
+#g2 #x10{top:430px;right:64px;font-size:110px;padding:0 26px 12px;transform-origin:100% 50%}
+#g2 #pct{position:absolute;left:72px;top:610px;font-weight:800;font-size:38px;color:#BDBDBD;letter-spacing:-1px}
+#g2 #pct b{color:#fff}
+
+/* g3: 약국에서 많이 산 것 */
+#g3 .row{position:absolute;left:72px;right:72px;height:86px;border-radius:18px;background:#1E242B}
+#g3 .row .n{position:absolute;left:24px;top:50%;transform:translateY(-52%);width:54px;height:54px;border-radius:50%;background:#3A3F46;color:#DADADA;
+  font-weight:900;font-size:32px;text-align:center;line-height:52px}
+#g3 .row .t{position:absolute;left:100px;top:50%;transform:translateY(-54%);font-weight:800;font-size:40px;color:#DADADA;letter-spacing:-1.4px;white-space:nowrap}
+#g3 .row.hot{background:rgba(56,189,248,.16);box-shadow:inset 0 0 0 3px var(--acc)}
+#g3 .row.hot .n{background:var(--acc);color:var(--ink)}
+#g3 .row.hot .t{color:#fff}
+
+/* g4: 까만 A/B 엔딩 */
+#g4{background:#000}
+#g4 .q1{position:absolute;top:120px;width:100%;text-align:center;font-weight:700;font-size:46px;color:var(--muted);letter-spacing:-1.5px}
+#g4 .q2{position:absolute;top:190px;width:100%;text-align:center;font-weight:900;font-size:104px;color:#fff;letter-spacing:-4px;line-height:1.05}
+#g4 .q3{position:absolute;top:306px;width:100%;text-align:center;font-weight:900;font-size:110px;color:var(--acc);letter-spacing:-5px;line-height:1.05}
+#g4 .card{position:absolute;top:490px;width:430px;height:206px;background:#1A1A1A;border:3px solid #333;border-radius:28px}
+#g4 .card .ab{position:absolute;top:24px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--acc)}
+#g4 .card .tx{position:absolute;top:80px;left:0;right:0;text-align:center;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2px}
+#g4 .card .sb{position:absolute;top:152px;left:0;right:0;text-align:center;font-weight:700;font-size:28px;color:var(--muted);letter-spacing:-.5px}
+#g4 #cA{left:85px}
+#g4 #cB{left:565px}
+#g4 #vs{position:absolute;top:566px;left:50%;transform:translateX(-50%);font-weight:900;font-size:40px;color:#777}
+#g4 .cm{position:absolute;top:752px;width:100%;text-align:center;font-weight:700;font-size:40px;color:#C8C8C8;letter-spacing:-1px}
+#g4 .cm b{color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="label">자료화면</div>
+
+<!-- g1: 10월 서울 외국인 카드 결제 역전 -->
+<div id="g1" class="panel">
+  <div class="gt">10월, 외국인 쇼핑 <b>역전</b></div>
+  <div class="gs">서울 외국인 카드 결제 · 업종별 · 2026년 10월 한 달</div>
+  <div id="tags"><div class="tag" id="h0" style="left:0">올리브영</div><div class="tag" id="h1" style="left:200px">다이소</div><div class="tag" id="h2" style="left:360px">편의점</div><div class="tag" id="h3" style="left:520px">무신사 등</div></div>
+  <div class="tr" style="top:296px"><div class="f fb" id="fB"></div></div>
+  <div class="val" id="vB" style="top:384px;color:var(--acc)">0억 원</div>
+  <div class="lab" id="lA" style="top:466px">백화점·대형마트·아울렛</div>
+  <div class="tr" style="top:520px"><div class="f fg" id="fA"></div></div>
+  <div class="val" id="vA" style="top:604px">0억 원</div>
+  <div class="stamp" id="win">역전!</div>
+  <div class="src">자료: 서울시 외국인 관광·소비 동향 (2026.12.2 보도) · 생활밀착형 매장 = 기타관광쇼핑업</div>
+</div>
+
+<!-- g2: 외국인 약국 결제액 2년 새 10배 -->
+<div id="g2" class="panel">
+  <div class="gt">외국인 <b>약국</b> 결제액</div>
+  <div class="gs">외국인 전용 결제 카드 '와우패스' · 상반기(1~6월) 비교</div>
+  <div class="lab" id="lA2" style="top:230px">2024년 상반기</div>
+  <div class="tr" style="top:286px"><div class="f fg" id="pA"></div></div>
+  <div class="lab" id="lB2" style="top:404px;color:var(--acc)">2026년 상반기</div>
+  <div class="tr" style="top:460px"><div class="f fb" id="pB"></div></div>
+  <div class="stamp" id="x10">10배</div>
+  <div id="pct">결제 건수도 <b>약 5배</b></div>
+  <div class="src">자료: 오렌지스퀘어(와우패스) 결제 데이터 분석 (2026.9.12 보도)</div>
+</div>
+
+<!-- g3: 외국인이 약국에서 많이 산 것 -->
+<div id="g3" class="panel">
+  <div class="gt">외국인이 <b>약국</b>에서 많이 산 것</div>
+  <div class="gs">와우패스 올해 상반기 분석 · 많이 꼽힌 순</div>
+  <div class="row hot" id="r0" style="top:200px"><div class="n">1</div><div class="t">재생크림 등 피부 크림</div></div>
+  <div class="row hot" id="r1" style="top:292px"><div class="n">2</div><div class="t">여드름·트러블 케어</div></div>
+  <div class="row" id="r2" style="top:384px"><div class="n">3</div><div class="t">영양제·건강기능식품</div></div>
+  <div class="row" id="r3" style="top:476px"><div class="n">4</div><div class="t">스킨케어 화장품</div></div>
+  <div class="row" id="r4" style="top:568px"><div class="n">5</div><div class="t">인공눈물·눈 영양제</div></div>
+  <div class="src">자료: 오렌지스퀘어(와우패스) 분석 (2026.9.12 보도) · 감기약 같은 상비약은 5위 밖</div>
+</div>
+
+<!-- g4: A/B ending -->
+<div id="g4" class="panel">
+  <div class="q1">외국인한테 딱 하나</div>
+  <div class="q2">추천한다면</div>
+  <div class="q3">뭐 고를래요?</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">약국템</div><div class="sb">재생크림·여드름 연고</div></div>
+  <div id="vs">vs</div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx">올리브영템</div><div class="sb">K-뷰티 매장 화장품</div></div>
+  <div class="cm">댓글로 <b>A / B</b> 알려주세요!</div>
+</div>
+
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const won=v=>Math.round(v).toLocaleString('ko-KR')+'억 원';
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>60){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy,pre){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform=(pre||'')+'translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function stamp(el,u,t0){const k=(u-t0)/0.16;el.style.opacity=clamp(k*2).toFixed(3);
+  el.style.transform='rotate(-8deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+function head(g,u){pop(g.querySelector('.gt'),u,0,0.2,0,12);pop(g.querySelector('.gs'),u,0.05,0.2,0,12)}
+
+function renderG1(u){const g=$('g1');head(g,u);const W=936;
+  CUR.tagAt.forEach((a,i)=>{const c=$('h'+i);pop(c,u,a,0.2,0,16);c.classList.toggle('on',u>=a)});
+  const kB=easeOutCubic((u-CUR.bAt)/0.9);$('fB').style.width=(W*kB)+'px';
+  $('vB').style.opacity=clamp((u-CUR.bAt)/0.2);$('vB').textContent=won(2197*kB);
+  pop($('lA'),u,CUR.aAt-0.1,0.2,0,12);
+  const kA=easeOutCubic((u-CUR.aAt)/0.7);$('fA').style.width=(W*2077/2197*kA)+'px';
+  $('vA').style.opacity=clamp((u-CUR.aAt)/0.2);$('vA').textContent=won(2077*kA);
+  stamp($('win'),u,CUR.winAt)}
+function renderG2(u){const g=$('g2');head(g,u);const W=936;
+  pop($('lA2'),u,CUR.aAt,0.2,0,10);$('pA').style.width=(W/10*easeOutCubic((u-CUR.aAt)/0.4))+'px';
+  pop($('lB2'),u,CUR.bAt-0.1,0.2,0,10);$('pB').style.width=(W*easeOutCubic((u-CUR.bAt)/0.9))+'px';
+  stamp($('x10'),u,CUR.xAt);pop($('pct'),u,CUR.xAt+0.25,0.25,0,12)}
+function renderG3(u){const g=$('g3');head(g,u);
+  for(let i=0;i<5;i++){pop($('r'+i),u,CUR.rowAt+i*CUR.rowStep,0.2,-30,0)}
+  const hp=CUR.hotAt;[0,1].forEach(i=>{const r=$('r'+i);const b=Math.max(0,1-Math.abs(u-hp-i*0.35)/0.2);
+    r.style.transform+=' scale('+(1+0.04*b).toFixed(3)+')'})}
+function renderG4(u){const g=$('g4');const pp=(el,t0,dur,dy,pre)=>{const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+    el.style.transform=(pre||'')+' translateY('+(dy*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.9+0.1*easeOutBack(k)).toFixed(4)+')'};
+  pp(g.querySelector('.q1'),0.00,0.18,12);pp(g.querySelector('.q2'),0.05,0.20,18);pp(g.querySelector('.q3'),0.15,0.22,18);
+  pp($('cA'),CUR.aAt,0.22,40);pp($('vs'),CUR.aAt+0.2,0.2,0,'translateX(-50%)');pp($('cB'),CUR.bAt,0.22,40);
+  pp(g.querySelector('.cm'),CUR.cmAt,0.25,10)}
+const G={g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4};
+function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
+  $('label').style.display=seg.type==='clip'?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.keys(G).forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
+  if(seg.type==='graphic')G[seg.id](u);
+  setCaption(t)}
+</script>
+</body></html>
