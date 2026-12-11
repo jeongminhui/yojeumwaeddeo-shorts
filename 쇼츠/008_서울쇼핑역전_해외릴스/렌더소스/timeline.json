@@ -1,0 +1,290 @@
+{
+ "fps": 30,
+ "duration": 26.1,
+ "header": {
+  "chip": "K-SHOPPING",
+  "kicker": "Why Tourists Skip",
+  "titleHTML": "Luxury Malls in Seoul"
+ },
+ "media": [
+  {
+   "start": 0,
+   "end": 2.65,
+   "type": "clip",
+   "src": "4650",
+   "in": 2.0,
+   "cx": 0.5,
+   "label": "Stock footage"
+  },
+  {
+   "start": 2.65,
+   "end": 4.75,
+   "type": "clip",
+   "src": "39909",
+   "in": 0.3,
+   "cx": 0.5,
+   "label": "Stock footage"
+  },
+  {
+   "start": 4.75,
+   "end": 9.6,
+   "type": "graphic",
+   "id": "g1",
+   "bAt": 0.12,
+   "tagAt": [
+    0.39,
+    1.32,
+    2.54
+   ],
+   "aAt": 3.58,
+   "winAt": 4.37
+  },
+  {
+   "start": 9.6,
+   "end": 11.4,
+   "type": "clip",
+   "src": "18264",
+   "in": 0.3,
+   "cx": 0.5,
+   "label": "Stock footage"
+  },
+  {
+   "start": 11.4,
+   "end": 15.75,
+   "type": "graphic",
+   "id": "g2",
+   "tickAt": 0.48,
+   "cntAt": 2.34,
+   "augAt": 3.54
+  },
+  {
+   "start": 15.75,
+   "end": 18.6,
+   "type": "graphic",
+   "id": "g3",
+   "aAt": 0.15,
+   "bAt": 1.22,
+   "xAt": 2.29
+  },
+  {
+   "start": 18.6,
+   "end": 20.45,
+   "type": "clip",
+   "src": "50427",
+   "in": 1.0,
+   "cx": 0.55,
+   "label": "Stock footage"
+  },
+  {
+   "start": 20.45,
+   "end": 22.15,
+   "type": "clip",
+   "src": "52153",
+   "in": 1.0,
+   "cx": 0.5,
+   "label": "Stock footage"
+  },
+  {
+   "start": 22.15,
+   "end": 26.1,
+   "type": "clip",
+   "src": "40176",
+   "in": 0.0,
+   "speed": 0.75,
+   "cx": 0.5,
+   "label": "Stock footage"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.12,
+   "end": 0.965,
+   "text": "Tourists in **Seoul**"
+  },
+  {
+   "start": 0.965,
+   "end": 2.73,
+   "text": "just ditched\n**luxury malls**"
+  },
+  {
+   "start": 2.73,
+   "end": 4.431,
+   "text": "In October,\nforeign visitors"
+  },
+  {
+   "start": 4.431,
+   "end": 5.079,
+   "text": "spent **MORE** at"
+  },
+  {
+   "start": 5.079,
+   "end": 6.757,
+   "text": "**Olive Young**,\n**Daiso**"
+  },
+  {
+   "start": 6.757,
+   "end": 8.158,
+   "text": "and convenience\nstores"
+  },
+  {
+   "start": 8.158,
+   "end": 9.714,
+   "text": "than at\n**department stores**"
+  },
+  {
+   "start": 9.714,
+   "end": 11.068,
+   "text": "At **Olive Young**\nalone,"
+  },
+  {
+   "start": 11.068,
+   "end": 11.821,
+   "text": "a tourist pays"
+  },
+  {
+   "start": 11.821,
+   "end": 13.684,
+   "text": "every\n**0.9 seconds**"
+  },
+  {
+   "start": 13.684,
+   "end": 14.691,
+   "text": "topping\n**₩1 trillion**"
+  },
+  {
+   "start": 14.691,
+   "end": 15.842,
+   "text": "by **August**"
+  },
+  {
+   "start": 15.842,
+   "end": 16.907,
+   "text": "Even\n**Seoul pharmacies**"
+  },
+  {
+   "start": 16.907,
+   "end": 18.632,
+   "text": "jumped **2.5x**"
+  },
+  {
+   "start": 18.632,
+   "end": 20.437,
+   "text": "travelers buying\n**recovery creams**"
+  },
+  {
+   "start": 20.437,
+   "end": 22.191,
+   "text": "right after\n**skin clinics**"
+  },
+  {
+   "start": 22.191,
+   "end": 23.495,
+   "text": "The new\n**Seoul flex**?"
+  },
+  {
+   "start": 23.495,
+   "end": 24.722,
+   "text": "An **Olive Young**\n**tote**,"
+  },
+  {
+   "start": 24.722,
+   "end": 26.1,
+   "text": "not a\n**designer bag**"
+  }
+ ],
+ "music": {
+  "file": "m983.mp3",
+  "offset": 0.49,
+  "gainDb": -3,
+  "fadeOut": 0.12,
+  "duck": true,
+  "duckThreshold": 0.1,
+  "duckRatio": 2
+ },
+ "sfx": [
+  {
+   "t": 0.02,
+   "file": "s3005.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 2.62,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 4.72,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 5.14,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 6.07,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 7.29,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 9.12,
+   "file": "s1133.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 9.57,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 11.37,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 11.88,
+   "file": "s2354.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 14.94,
+   "file": "s2364.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 15.72,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 18.04,
+   "file": "s1133.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 18.57,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 20.42,
+   "file": "s166.mp3",
+   "gainDb": -15
+  },
+  {
+   "t": 22.12,
+   "file": "s166.mp3",
+   "gainDb": -15
+  }
+ ],
+ "voice": {
+  "file": "narration_v1.wav",
+  "gainDb": 2
+ }
+}
