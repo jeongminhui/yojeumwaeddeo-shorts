@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--ink:#1A1400;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 트렌드 배지(노랑) · 1줄차 노랑 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* ---------- graphic panels (001·002 style) ---------- */
+:root{--row:#222222;--red:#FF453A}
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);
+  background:radial-gradient(120% 90% at 50% 35%, #1E1E1E 0%, #141414 60%, #101010 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
+.gt{position:absolute;left:72px;top:72px;font-weight:800;font-size:50px;color:#fff;letter-spacing:-2px}
+.gs{position:absolute;left:72px;top:136px;font-weight:600;font-size:28px;color:var(--muted);letter-spacing:-.8px}
+.pill{position:absolute;right:72px;top:76px;background:var(--acc);color:#111;font-weight:900;font-size:34px;border-radius:12px;padding:6px 18px 10px;letter-spacing:-1px}
+/* g1: 4종 가격표 */
+#g1 .row{position:absolute;left:72px;right:72px;height:100px;background:var(--row);border-radius:20px;overflow:hidden}
+#g1 .row .bar{position:absolute;left:0;top:0;bottom:0;background:#2E2E2E}
+#g1 .row.lo .bar{background:rgba(255,212,0,.16)}
+#g1 .row .nm{position:absolute;left:36px;top:50%;transform:translateY(-52%);font-weight:800;font-size:46px;color:#fff;letter-spacing:-1.5px}
+#g1 .row .am{position:absolute;right:36px;top:50%;transform:translateY(-52%);font-weight:900;font-size:58px;color:#fff;letter-spacing:-2px}
+#g1 .row.lo .am{color:var(--acc)}
+#g1 .row.lo{box-shadow:inset 0 0 0 3px var(--acc)}
+#g1 #br{position:absolute;right:30px;top:338px;width:14px;height:316px;border:4px solid var(--acc);border-left:none;border-radius:0 14px 14px 0}
+#g1 #each{position:absolute;left:0;right:0;top:690px;text-align:center;font-weight:900;font-size:56px;color:#fff;letter-spacing:-2px}
+#g1 #each b{color:var(--acc)}
+/* g2: 합계 */
+#g2 .eq{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;align-items:baseline;gap:14px;font-weight:900;font-size:66px;color:#fff;letter-spacing:-2.5px}
+#g2 .eq .op{color:#777;font-size:56px}
+#g2 .eq .n{display:inline-block}
+#g2 .eq .n.lo{color:var(--acc)}
+#g2 #tl{position:absolute;left:0;right:0;top:392px;text-align:center;font-weight:800;font-size:40px;color:#DADADA;letter-spacing:-1px}
+#g2 #tv{position:absolute;left:0;right:0;top:450px;text-align:center;font-weight:900;font-size:190px;color:var(--acc);letter-spacing:-9px;line-height:1}
+#g2 #tv small{font-size:90px;letter-spacing:-3px;margin-left:8px;color:#fff}
+/* g3: 품번 */
+#g3 .row{position:absolute;left:72px;right:72px;height:96px;background:var(--row);border-radius:20px}
+#g3 .row .nm{position:absolute;left:36px;top:50%;transform:translateY(-52%);font-weight:800;font-size:44px;color:#fff;letter-spacing:-1.5px}
+#g3 .row .pr{position:absolute;left:250px;top:50%;transform:translateY(-52%);font-weight:700;font-size:34px;color:var(--muted);letter-spacing:-1px}
+#g3 .row .id{position:absolute;right:36px;top:50%;transform:translateY(-52%);font-weight:900;font-size:56px;color:var(--acc);letter-spacing:-1px}
+/* g4: ending poll on black */
+#g4{background:#000}
+#g4 .q1{position:absolute;top:70px;width:100%;text-align:center;font-weight:600;font-size:40px;color:var(--muted);letter-spacing:-1px}
+#g4 .q2{position:absolute;top:130px;width:100%;text-align:center;font-weight:900;font-size:96px;color:#fff;letter-spacing:-4px;line-height:1.05}
+#g4 .q3{position:absolute;top:240px;width:100%;text-align:center;font-weight:900;font-size:112px;color:var(--acc);letter-spacing:-5px;line-height:1.05}
+#g4 .card{position:absolute;top:400px;width:430px;height:180px;background:#1A1A1A;border:3px solid #333;border-radius:28px}
+#g4 .card .ab{position:absolute;top:22px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--acc)}
+#g4 .card .tx{position:absolute;top:76px;left:0;right:0;text-align:center;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2px}
+#g4 #cA{left:85px}#g4 #cB{left:565px}
+#g4 .cm{position:absolute;top:610px;width:100%;text-align:center;font-weight:700;font-size:36px;color:#C8C8C8;letter-spacing:-1px}
+#g4 .cm b{color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="label">자료화면</div>
+
+<div id="g1" class="panel">
+  <div class="gt">다이소 퍼 가방 4종</div><div class="gs">12월 둘째 주 신상 · 1개 가격</div>
+  <div class="row lo" id="r0" style="top:214px"><div class="bar" style="width:60%"></div><div class="nm">크로스백</div><div class="am">3,000원</div></div>
+  <div class="row" id="r1" style="top:338px"><div class="bar" style="width:100%"></div><div class="nm">숄더백</div><div class="am">5,000원</div></div>
+  <div class="row" id="r2" style="top:446px"><div class="bar" style="width:100%"></div><div class="nm">토트백</div><div class="am">5,000원</div></div>
+  <div class="row" id="r3" style="top:554px"><div class="bar" style="width:100%"></div><div class="nm">핸드백</div><div class="am">5,000원</div></div>
+  <div id="br"></div>
+  <div class="src">자료: 위키트리 (다이소 12월 신상 퍼 가방)</div>
+</div>
+<div id="g2" class="panel">
+  <div class="gt">4종 다 사면?</div><div class="gs">크로스백 1 + 숄더백 1 + 토트백 1 + 핸드백 1</div>
+  <div class="eq"><span class="n lo" id="e0">3,000</span><span class="op" id="o1">+</span><span class="n" id="e1">5,000</span><span class="op" id="o2">+</span><span class="n" id="e2">5,000</span><span class="op" id="o3">+</span><span class="n" id="e3">5,000</span></div>
+  <div id="tl">합계</div>
+  <div id="tv"><span id="tvn">?</span><small>원</small></div>
+  <div class="src">자료: 위키트리 · 1개씩 산 합계</div>
+</div>
+<div id="g3" class="panel">
+  <div class="gt">품번 정리</div><div class="gs">매장 검색·다이소몰에서 이 번호로 찾기</div>
+  <div class="pill" id="dsc">설명란에도 ↓</div>
+  <div class="row" id="p0" style="top:214px"><div class="nm">크로스백</div><div class="pr">3,000원</div><div class="id">1080467</div></div>
+  <div class="row" id="p1" style="top:326px"><div class="nm">숄더백</div><div class="pr">5,000원</div><div class="id">1080469</div></div>
+  <div class="row" id="p2" style="top:438px"><div class="nm">토트백</div><div class="pr">5,000원</div><div class="id">1080468</div></div>
+  <div class="row" id="p3" style="top:550px"><div class="nm">핸드백</div><div class="pr">5,000원</div><div class="id">1082484</div></div>
+  <div class="src">자료: 위키트리 · 매장별 입고·재고는 다를 수 있음</div>
+</div>
+<div id="g4" class="panel">
+  <div class="q1">여러분은?</div><div class="q2">다이소 퍼 가방</div><div class="q3">사러 간다?</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">사러 간다</div></div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx">구경만 할래</div></div>
+  <div class="cm" id="cm">댓글로 <b>A / B</b> 남겨주세요</div>
+</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy,pre){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform=(pre||'')+'translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+function head(g,u){pop(g.querySelector('.gt'),u,0,0.2,0,12);pop(g.querySelector('.gs'),u,0.05,0.2,0,12)}
+function renderG1(u){const g=$('g1');head(g,u);
+  CUR.rowAt.forEach((a,i)=>{const r=$('r'+i);pop(r,u,a,0.22,-60,0);
+    const b=r.querySelector('.bar');b.style.transform='scaleX('+easeOutCubic((u-a-0.05)/0.45).toFixed(3)+')';b.style.transformOrigin='0 50%'});
+  const k=clamp((u-CUR.eachAt)/0.25);$('br').style.opacity=k;
+  [1,2,3].forEach(i=>{$('r'+i).querySelector('.am').style.color=u>=CUR.eachAt?'#FFD400':'#fff'})}
+function renderG2(u){const g=$('g2');head(g,u);
+  CUR.termAt.forEach((a,i)=>{pop($('e'+i),u,a,0.18,0,24);if(i)pop($('o'+i),u,a-0.04,0.15,0,0)});
+  pop($('tl'),u,CUR.totalAt-0.1,0.2,0,10);
+  const k=easeOutCubic((u-CUR.totalAt)/0.6);$('tvn').textContent=u<CUR.totalAt?'?':(Math.round(180*k)*100).toLocaleString('en-US');
+  $('tv').style.opacity=clamp((u-CUR.totalAt+0.15)/0.15);
+  $('tv').style.transform='scale('+(u<CUR.totalAt?0.9:(0.85+0.15*easeOutBack((u-CUR.totalAt)/0.35))).toFixed(3)+')'}
+function renderG3(u){const g=$('g3');head(g,u);pop($('dsc'),u,0.15,0.22,30,0);
+  [0,1,2,3].forEach(i=>pop($('p'+i),u,0.1+0.12*i,0.2,-50,0))}
+function renderG4(u){const g=$('g4');pop(g.querySelector('.q1'),u,0,0.18,0,12);pop(g.querySelector('.q2'),u,0.06,0.22,0,18);pop(g.querySelector('.q3'),u,0.14,0.22,0,18);
+  pop($('cA'),u,CUR.aAt,0.22,0,40);pop($('cB'),u,CUR.bAt,0.22,0,40);pop($('cm'),u,CUR.cmAt,0.25,0,10);
+  $('cA').style.borderColor=u>CUR.aAt&&u<CUR.bAt?'#FFD400':'#333';$('cB').style.borderColor=u>CUR.bAt&&u<CUR.cmAt?'#FFD400':'#333'}
+const G={g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4};
+function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
+  $('label').style.display=seg.type==='clip'?'block':'none';
+  Object.keys(G).forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
+  if(seg.type==='graphic')G[seg.id](u);
+  setCaption(t)}
+</script>
+</body></html>
