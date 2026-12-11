@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440" role="img" aria-labelledby="title">
+<title id="title">요즘왜떠 — 요즘 뜨는 그거, 다들 왜 살까?</title>
+<defs>
+  <pattern id="dots" patternUnits="userSpaceOnUse" width="54" height="54"><circle cx="4" cy="4" r="2.15" fill="#292b2c"/></pattern>
+  <linearGradient id="fade"><stop stop-color="#101112"/><stop offset=".49" stop-color="#191b1d"/><stop offset="1" stop-color="#101112"/></linearGradient>
+</defs>
+<rect width="2560" height="1440" fill="url(#fade)"/>
+<rect width="2560" height="1440" fill="url(#dots)"/>
+<g fill="none" stroke-width="3" stroke="#3b4144">
+  <ellipse cx="1340" cy="720" rx="1500" ry="520" transform="rotate(-14 1340 720)"/>
+  <ellipse cx="1340" cy="720" rx="1500" ry="550" transform="rotate(-14 1340 720)"/>
+</g>
+<g fill="#ffd400"><circle cx="403" cy="556" r="9"/><circle cx="2317" cy="870" r="8"/></g>
+<!-- Keep all content inside the mobile safe area. -->
+<g font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-weight="bold">
+  <rect x="580" y="545" width="231" height="70" rx="12" fill="#ffd400"/>
+  <text x="695" y="595" text-anchor="middle" font-size="47" letter-spacing="-2" fill="#111316">요즘왜떠</text>
+  <text x="574" y="722" font-size="102" letter-spacing="-5" fill="#f7f7f5">요즘 뜨는 그거,</text>
+  <text x="572" y="881" font-size="145" letter-spacing="-7" fill="#ffd400">다들 왜 살까?</text>
+</g>
+<g transform="translate(1742 712) rotate(-10)" stroke-linejoin="round" stroke-linecap="round">
+  <circle r="141" cy="-23" fill="#38bdf8" stroke="#101112" stroke-width="12"/>
+  <g fill="none" stroke="#102534" stroke-width="7">
+    <ellipse cy="-23" rx="68" ry="136"/>
+    <path d="M-134,-23 H134 M-112,-102 Q0,-70 112,-102 M-119,46 Q0,14 119,46 M0,-156V110"/>
+  </g>
+  <path fill="#ffd400" stroke="#101112" stroke-width="12" d="M-177,3H177L136,145Q133,159 110,159H-110Q-133,159 -136,145Z"/>
+  <path d="M-100,0L-43,-83 M100,0L43,-83" stroke="#121315" stroke-width="29"/>
+  <rect x="-190" y="-9" width="380" height="36" rx="16" stroke="#101112" stroke-width="11" fill="#ffdf39"/>
+  <path d="M-78,65L-68,114 M0,65V114 M78,65L68,114" stroke="#171819" stroke-width="18"/>
+</g>
+<path d="M1937 535Q1944 583 1987 589Q1944 596 1937 644Q1931 596 1888 589Q1931 583 1937 535Z" fill="#ffd400"/>
+<path d="M1506 653Q1512 683 1535 685Q1512 688 1506 717Q1500 688 1477 685Q1500 683 1506 653Z" fill="#fff"/>
+</svg>
