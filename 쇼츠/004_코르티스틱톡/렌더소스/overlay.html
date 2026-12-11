@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#38BDF8;--red:#FF453A;--row:#222;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 해외반응 배지(하늘색) · 1줄차 하늘색 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;width:100%;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-5px;line-height:1.05}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.45);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+#r1 .st{position:absolute;left:50%;top:250px;width:420px;height:420px;margin-left:-210px;border-radius:50%;border:16px solid var(--acc);color:var(--acc);
+  text-align:center;background:rgba(0,0,0,.45);box-shadow:0 0 50px rgba(56,189,248,.35)}
+#r1 .st .a{position:absolute;left:0;right:0;top:70px;font-weight:800;font-size:44px;letter-spacing:-1px;color:#fff}
+#r1 .st .b{position:absolute;left:0;right:0;top:118px;font-weight:900;font-size:190px;letter-spacing:-10px;line-height:1}
+#hl .card{position:absolute;left:70px;right:70px;top:150px;background:#fff;border-radius:22px;padding:30px 36px 34px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#hl .pub{font-weight:800;font-size:28px;color:#555;letter-spacing:-.5px}
+#hl .pub span{color:#999;font-weight:600;margin-left:10px}
+#hl .en{margin-top:14px;font-weight:900;font-size:52px;line-height:1.12;color:#111;letter-spacing:-1.5px}
+#hl .ko{margin-top:18px;font-weight:800;font-size:34px;color:#0B6FA4;letter-spacing:-1px}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#1C2430 0%,#121519 60%,#0E1012 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
+.gt{position:absolute;left:72px;top:70px;font-weight:800;font-size:50px;color:#fff;letter-spacing:-2px}
+.gs{position:absolute;left:72px;top:134px;font-weight:600;font-size:28px;color:var(--muted);letter-spacing:-.8px}
+/* g1: Year on TikTok card → reveal */
+#g1 .yc{position:absolute;left:50%;top:150px;width:700px;height:520px;margin-left:-350px;border-radius:36px;background:linear-gradient(160deg,#1E3A4C,#0F1A22);border:4px solid var(--acc);text-align:center}
+#g1 .yc .y1{position:absolute;left:0;right:0;top:60px;font-weight:800;font-size:40px;color:var(--acc);letter-spacing:-.5px}
+#g1 .yc .y2{position:absolute;left:0;right:0;top:112px;font-weight:900;font-size:66px;color:#fff;letter-spacing:-2px}
+#g1 .yc .q{position:absolute;left:0;right:0;top:250px;font-weight:900;font-size:150px;color:rgba(255,255,255,.25);letter-spacing:-4px}
+#g1 .yc .rv{position:absolute;left:0;right:0;top:220px;opacity:0}
+#g1 .yc .rv .n{font-weight:900;font-size:54px;color:var(--acc)}
+#g1 .yc .rv .nm{font-weight:900;font-size:150px;color:#fff;letter-spacing:-5px;line-height:1.05}
+/* g2: ranking */
+#g2 .r{position:absolute;left:72px;right:72px;height:84px;background:var(--row);border-radius:20px}
+#g2 .r .k{position:absolute;left:30px;top:50%;transform:translateY(-52%);font-weight:900;font-size:54px;color:#777;width:60px}
+#g2 .r .t{position:absolute;left:110px;top:50%;transform:translateY(-52%);font-weight:900;font-size:52px;color:#fff;letter-spacing:-1.5px}
+#g2 .r.top{background:var(--acc)}
+#g2 .r.top .k,#g2 .r.top .t{color:#0B1A22}
+#g2 .r.ping{box-shadow:0 0 0 5px #fff inset}
+#g2 #song{position:absolute;left:72px;right:72px;top:566px;height:76px;border-radius:18px;border:3px dashed var(--acc)}
+#g2 #song .t{position:absolute;left:30px;top:50%;transform:translateY(-52%);font-weight:800;font-size:40px;color:#fff;letter-spacing:-1px}
+#g2 #song .t b{color:var(--acc)}
+/* g4 ending */
+#g4{background:#000}
+#g4 .q1{position:absolute;top:120px;width:100%;text-align:center;font-weight:600;font-size:40px;color:var(--muted);letter-spacing:-1px}
+#g4 .q2{position:absolute;top:188px;width:100%;text-align:center;font-weight:900;font-size:110px;color:#fff;letter-spacing:-4px;line-height:1.05}
+#g4 .q3{position:absolute;top:310px;width:100%;text-align:center;font-weight:900;font-size:118px;color:var(--acc);letter-spacing:-5px;line-height:1.05}
+#g4 .card{position:absolute;top:500px;width:430px;height:196px;background:#1A1A1A;border:3px solid #333;border-radius:28px}
+#g4 .card .ab{position:absolute;top:26px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--acc)}
+#g4 .card .tx{position:absolute;top:82px;left:0;right:0;text-align:center;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2px}
+#g4 #cA{left:85px}#g4 #cB{left:565px}
+#g4 .cm{position:absolute;top:748px;width:100%;text-align:center;font-weight:700;font-size:38px;color:#C8C8C8;letter-spacing:-1px}
+#g4 .cm b{color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="label">자료화면</div>
+<div id="r1" class="deco"><div class="st"><div class="a">TikTok 2026</div><div class="b">1위</div></div></div>
+<div id="hl" class="deco"><div class="card"><div class="pub">Manila Bulletin <span>2026.12.05 · 필리핀</span></div>
+  <div class="en">"Cortis crowned 2026 TikTok Global Artist of the Year"</div>
+  <div class="ko">→ 2026 틱톡 올해의 글로벌 아티스트</div></div></div>
+
+<div id="g1" class="panel">
+  <div class="yc"><div class="y1">Year on TikTok 2026</div><div class="y2">Top Artists · Global</div>
+    <div class="q">1위는?</div><div class="rv"><div class="n">1위</div><div class="nm">CORTIS</div></div></div>
+  <div class="src">자료: 틱톡 Year on TikTok 2026 (2026.12.04 발표)</div>
+</div>
+<div id="g2" class="panel">
+  <div class="gt">2026 틱톡 톱 아티스트</div><div class="gs">글로벌 순위</div>
+  <div class="r top" id="k1" style="top:184px"><div class="k">1</div><div class="t">CORTIS</div></div>
+  <div class="r" id="k2" style="top:278px"><div class="k">2</div><div class="t">KATSEYE</div></div>
+  <div class="r" id="k3" style="top:372px"><div class="k">3</div><div class="t">Bad Bunny</div></div>
+  <div class="r" id="k4" style="top:466px"><div class="k">4</div><div class="t">Taylor Swift</div></div>
+  <div id="song"><div class="t">노래 순위 · REDRED <b>세계 9위</b></div></div>
+  <div class="src">자료: 틱톡 Year on TikTok 2026 · GMA · Soompi</div>
+</div>
+<div id="g4" class="panel">
+  <div class="q1">여러분은?</div><div class="q2">REDRED</div><div class="q3">챌린지</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">해 봤다</div></div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx">보기만 했다</div></div>
+  <div class="cm">댓글로 <b>A / B</b> 남겨주세요</div>
+</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML=tl.header.titleHTML;window.READY=Promise.resolve()}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+function renderR1(u){const s=$('r1').querySelector('.st'),k=(u-CUR.stampAt)/0.18;s.style.opacity=clamp(k*2).toFixed(3);
+  s.style.transform='rotate(-8deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'}
+function renderHL(u){pop($('hl').querySelector('.card'),u,0.25,0.3,0,60)}
+function renderG1(u){const c=$('g1').querySelector('.yc');pop(c,u,0.05,0.35,0,40);
+  const R=CUR.revealAt,k=(u-R)/0.35;const q=c.querySelector('.q'),rv=c.querySelector('.rv');
+  q.style.opacity=(u<R?(0.6+0.4*Math.sin(u*9)):clamp(1-k*3)).toFixed(3);
+  rv.style.opacity=clamp(k*2).toFixed(3);rv.style.transform='scale('+(0.5+0.5*easeOutBack(k)).toFixed(3)+')';
+  c.style.boxShadow=u>R?'0 0 '+(80*clamp(1-(u-R)/1.2)).toFixed(0)+'px rgba(56,189,248,.8)':'none'}
+function renderG2(u){[['k1',0],['k2',0.05],['k3',0.1],['k4',0.15]].forEach(([id,t])=>pop($(id),u,t,0.22,80,0));
+  $('k3').classList.toggle('ping',u>0.1&&u<0.95);$('k4').classList.toggle('ping',u>0.95&&u<2.8);
+  pop($('song'),u,2.85,0.25,0,30)}
+function renderG4(u){const g=$('g4');pop(g.querySelector('.q1'),u,0,0.18,0,12);pop(g.querySelector('.q2'),u,0.05,0.2,0,18);
+  pop(g.querySelector('.q3'),u,0.12,0.22,0,18);pop($('cA'),u,1.9,0.22,0,40);pop($('cB'),u,2.6,0.22,0,40);pop(g.querySelector('.cm'),u,3.2,0.25,0,10)}
+function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
+  $('label').style.display=seg.label?'block':'none';
+  $('r1').style.display=seg.deco==='rank1'?'block':'none';if(seg.deco==='rank1')renderR1(u);
+  $('hl').style.display=seg.deco==='headline'?'block':'none';if(seg.deco==='headline')renderHL(u);
+  ['g1','g2','g4'].forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
+  if(seg.type==='graphic')({g1:renderG1,g2:renderG2,g4:renderG4})[seg.id](u);
+  setCaption(t)}
+</script>
+</body></html>

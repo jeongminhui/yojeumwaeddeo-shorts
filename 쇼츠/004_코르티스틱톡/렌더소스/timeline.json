@@ -1,0 +1,205 @@
+{
+ "fps": 30,
+ "duration": 27.4,
+ "header": {
+  "chip": "해외반응",
+  "kicker": "테일러 스위프트도 제쳤다",
+  "titleHTML": "틱톡 1위, 한국 그룹?"
+ },
+ "media": [
+  {
+   "start": 0,
+   "end": 5.3,
+   "type": "clip",
+   "src": "50479",
+   "in": 1.0,
+   "speed": 1.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "label": "자료화면",
+   "deco": "rank1",
+   "stampAt": 1.7
+  },
+  {
+   "start": 5.3,
+   "end": 10.85,
+   "type": "graphic",
+   "id": "g1",
+   "revealAt": 3.3
+  },
+  {
+   "start": 10.85,
+   "end": 15.67,
+   "type": "graphic",
+   "id": "g2"
+  },
+  {
+   "start": 15.67,
+   "end": 18.95,
+   "type": "clip",
+   "src": "48081",
+   "in": 4.0,
+   "speed": 1.0,
+   "cx": 0.45,
+   "cy": 0.5,
+   "label": "자료화면",
+   "deco": "headline"
+  },
+  {
+   "start": 18.95,
+   "end": 21.9,
+   "type": "clip",
+   "src": "42315",
+   "in": 2.0,
+   "speed": 1.0,
+   "cx": 0.5,
+   "cy": 0.42,
+   "label": "자료화면"
+  },
+  {
+   "start": 21.9,
+   "end": 27.4,
+   "type": "graphic",
+   "id": "g4"
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.1,
+   "end": 2.47,
+   "text": "테일러 스위프트도 제친\n**틱톡 1위**"
+  },
+  {
+   "start": 2.47,
+   "end": 5.3,
+   "text": "데뷔 **1년 4개월**\n한국 그룹"
+  },
+  {
+   "start": 5.3,
+   "end": 8.18,
+   "text": "틱톡 **2026 연말결산**"
+  },
+  {
+   "start": 8.18,
+   "end": 10.85,
+   "text": "톱 아티스트 1위\n= **코르티스**"
+  },
+  {
+   "start": 10.85,
+   "end": 13.64,
+   "text": "배드 버니·테일러 스위프트\n보다 **위**"
+  },
+  {
+   "start": 13.64,
+   "end": 15.67,
+   "text": "REDRED는 노래\n**세계 9위**"
+  },
+  {
+   "start": 15.67,
+   "end": 18.95,
+   "text": "필리핀 매체\n\"**올해의 글로벌 아티스트**\""
+  },
+  {
+   "start": 18.95,
+   "end": 21.9,
+   "text": "챌린지 하나로 **세계급**"
+  }
+ ],
+ "voice": {
+  "file": "narration_v1.wav",
+  "gainDb": 3
+ },
+ "music": {
+  "file": "m983.mp3",
+  "offset": 0.49,
+  "gainDb": -3,
+  "duck": true
+ },
+ "sfx": [
+  {
+   "t": 0.02,
+   "file": "s3005.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 1.7,
+   "file": "s1133.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 5.27,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 10.82,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 15.64,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 18.92,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 5.6,
+   "file": "s2354.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 8.6,
+   "file": "s2364.mp3",
+   "gainDb": -10
+  },
+  {
+   "t": 8.75,
+   "file": "s1133.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 10.95,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 11.8,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 13.75,
+   "file": "s2356.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 15.97,
+   "file": "s2364.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 21.87,
+   "file": "s1464.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 22.0,
+   "file": "s2364.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 23.9,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 24.6,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  }
+ ]
+}
