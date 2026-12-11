@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Medium.otf);font-weight:500}
+
+:root{
+  --yellow:#FFD60A;
+  --red:#FF453A;
+  --row:#222222;
+  --muted:#9A9A9A;
+  --mediaTop:560px;
+  --mediaH:960px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;
+  font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;}
+
+/* ---------- fixed header ---------- */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);
+  background:var(--yellow);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;
+  padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:266px;width:100%;text-align:center;color:#D9D9D9;
+  font-weight:700;font-size:58px;letter-spacing:-2px;line-height:1.1}
+#title{position:absolute;top:340px;width:100%;text-align:center;color:#fff;
+  font-weight:900;font-size:116px;letter-spacing:-5px;line-height:1.05}
+#title b{color:var(--yellow);font-weight:900}
+
+/* ---------- progress (정보형 모드) ---------- */
+#prog{position:absolute;top:calc(var(--mediaTop) + 22px);right:24px;display:none;
+  font-weight:900;font-size:36px;color:#BDBDBD;background:#262626;border:2px solid #3A3A3A;
+  padding:4px 18px 8px;border-radius:999px;letter-spacing:-.5px;z-index:5}
+#prog b{color:var(--yellow)}
+
+/* ---------- captions ---------- */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1368px);text-align:center;
+  transform-origin:50% 80%;z-index:6}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:76px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.capsub{font-weight:700;font-size:40px;line-height:1.3;letter-spacing:-1.2px;margin-top:10px}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;
+  text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.stroke .capsub{-webkit-text-stroke:11px #000}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--yellow);font-weight:900}
+.stroke b{font-weight:900}
+
+/* ---------- graphic panels ---------- */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);
+  background:radial-gradient(120% 90% at 50% 35%, #1E1E1E 0%, #141414 60%, #101010 100%);
+  overflow:hidden;display:none}
+.src{position:absolute;left:24px;right:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
+.gt{position:absolute;left:72px;top:78px;font-weight:800;font-size:50px;color:#fff;letter-spacing:-2px}
+.gs{position:absolute;left:72px;top:142px;font-weight:600;font-size:28px;color:var(--muted);letter-spacing:-.8px}
+.row{position:absolute;left:72px;right:72px;height:96px;background:var(--row);border-radius:20px}
+.row .nm{position:absolute;left:36px;top:50%;transform:translateY(-52%);font-weight:800;font-size:44px;color:#fff;letter-spacing:-1.5px}
+.row .am{position:absolute;right:36px;top:50%;transform:translateY(-52%);font-weight:900;font-size:50px;color:#fff;letter-spacing:-1.5px}
+.pill{position:absolute;background:var(--red);color:#fff;font-weight:900;border-radius:14px;letter-spacing:-1px;white-space:nowrap}
+
+/* g0: calendar hook */
+#g0 #cal{position:absolute;left:50%;top:60px;width:330px;height:330px;margin-left:-165px;border-radius:36px;background:#F4F4F4;overflow:visible}
+#g0 #cal .hd{position:absolute;left:0;right:0;top:0;height:86px;border-radius:36px 36px 0 0;background:var(--red);color:#fff;
+  text-align:center;font-weight:900;font-size:52px;line-height:82px;letter-spacing:-1px}
+#g0 #cal .num{position:absolute;left:0;right:0;top:104px;text-align:center;font-weight:900;font-size:190px;color:#111;letter-spacing:-8px;line-height:1}
+#g0 #ring{position:absolute;left:-35px;top:-35px;width:400px;height:400px;overflow:visible}
+#g0 #ring circle{fill:none;stroke:var(--yellow);stroke-width:16;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-100deg);transform-origin:150px 150px}
+#g0 #stamp{left:640px;top:300px;font-size:46px;padding:8px 22px 12px;border:4px solid #fff}
+#g0 #three{position:absolute;left:60px;right:60px;top:440px;height:96px}
+#g0 .tp{position:absolute;top:0;width:300px;height:96px;background:#1E1E1E;border:3px solid #333;border-radius:22px;
+  font-weight:800;font-size:33px;color:#fff;letter-spacing:-1.2px;line-height:90px;text-align:left;padding-left:78px;white-space:nowrap}
+#g0 .tp b{position:absolute;left:20px;top:22px;width:46px;height:46px;border-radius:50%;background:var(--yellow);color:#111;font-size:30px;line-height:46px;text-align:center}
+#g0 #p1{left:0}
+#g0 #p2{left:330px}
+#g0 #p3{left:660px}
+
+/* g1: 고향사랑기부 */
+#g1 #b1{left:400px;top:316px;font-size:30px;padding:5px 14px 8px}
+#g1 #sum1{position:absolute;left:72px;right:72px;top:400px;height:4px;background:#3A3A3A}
+#g1 .kv{position:absolute;left:72px;right:72px;height:64px}
+#g1 .kv .k{position:absolute;left:0;top:6px;font-weight:700;font-size:38px;color:var(--muted);letter-spacing:-1px}
+#g1 .kv .v{position:absolute;right:0;top:0;font-weight:900;font-size:56px;color:#fff;letter-spacing:-2px}
+#g1 #tot{position:absolute;left:0;right:0;top:540px;text-align:center;font-weight:900;font-size:80px;color:var(--yellow);letter-spacing:-4px;line-height:1}
+
+/* g2: 연금저축·IRP */
+#g2 #sum2{position:absolute;left:72px;right:72px;top:400px;height:4px;background:#3A3A3A}
+#g2 #pay{position:absolute;left:72px;top:416px;font-weight:700;font-size:38px;color:var(--muted);letter-spacing:-1px}
+#g2 #payv{position:absolute;right:72px;top:404px;font-weight:900;font-size:64px;color:var(--yellow);letter-spacing:-2.5px}
+#g2 #dl{position:absolute;left:72px;right:72px;top:490px;height:180px;height:200px;border-radius:28px;background:var(--row)}
+#g2 #clock{position:absolute;left:34px;top:18px;width:144px;height:144px;border-radius:50%;border:8px solid #fff;background:#151515}
+#g2 #clock .hd{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:4px;background:#fff}
+#g2 #hh{width:10px;height:38px;margin-left:-5px}
+#g2 #mh{width:7px;height:54px;margin-left:-3.5px;background:var(--yellow)!important}
+#g2 #clock .ct{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--yellow)}
+#g2 #dl .l1{position:absolute;left:214px;top:26px;font-weight:700;font-size:34px;color:var(--muted);letter-spacing:-1px}
+#g2 #dl .l2{position:absolute;left:214px;top:68px;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2.5px}
+#g2 #dl .l2 b{color:var(--yellow)}
+#g2 #dl .l3{position:absolute;left:214px;right:20px;top:138px;font-weight:700;font-size:27px;color:#FF8A80;letter-spacing:-1px;white-space:nowrap}
+
+/* g3: 주말부부 */
+#g3 .home{position:absolute;top:190px;width:400px;height:220px;border-radius:28px;background:#1E1E1E;border:3px solid #333}
+#g3 #hA{left:72px}
+#g3 #hB{right:72px}
+#g3 .ic{position:absolute;left:50%;top:22px;width:110px;height:90px;margin-left:-55px}
+#g3 .ic .roof{position:absolute;left:0;top:0;width:110px;height:50px;background:var(--yellow);clip-path:polygon(50% 0,100% 100%,0 100%)}
+#g3 .ic .body{position:absolute;left:16px;top:48px;width:78px;height:44px;background:#fff;border-radius:0 0 6px 6px}
+#g3 .ic .door{position:absolute;left:44px;top:62px;width:22px;height:30px;background:#1E1E1E;border-radius:4px 4px 0 0}
+#g3 .home .k{position:absolute;top:118px;left:0;right:0;text-align:center;font-weight:700;font-size:34px;color:var(--muted);letter-spacing:-1px}
+#g3 .home .v{position:absolute;top:158px;left:0;right:0;text-align:center;font-weight:900;font-size:48px;color:#fff;letter-spacing:-2px}
+#g3 #ne{position:absolute;top:252px;left:50%;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:var(--yellow);color:#111;
+  font-weight:900;font-size:70px;line-height:88px;text-align:center;z-index:2}
+#g3 .ok{position:absolute;top:426px;width:400px;text-align:center}
+#g3 .ok span{display:inline-block;background:var(--yellow);color:#111;font-weight:900;font-size:38px;border-radius:999px;padding:6px 26px 10px;letter-spacing:-1.5px}
+#g3 #oA{left:72px}
+#g3 #oB{right:72px}
+#g3 .ck{position:absolute;left:72px;right:72px;height:70px;background:var(--row);border-radius:18px}
+#g3 .ck .t{position:absolute;left:92px;top:50%;transform:translateY(-52%);font-weight:800;font-size:38px;color:#fff;letter-spacing:-1.2px}
+#g3 .ck .t b{color:var(--yellow)}
+#g3 .ck .b{position:absolute;left:24px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:12px;background:#3A3A3A;color:#111;font-weight:900;font-size:36px;line-height:44px;text-align:center}
+#g3 .ck.on .b{background:var(--yellow)}
+
+/* g4: ending (black, save + action question) */
+#g4{background:#000}
+#g4 #bm{position:absolute;top:70px;left:50%;width:84px;height:112px;margin-left:-42px;background:var(--yellow);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+#g4 .q2{position:absolute;top:220px;width:100%;text-align:center;font-weight:900;font-size:100px;color:#fff;letter-spacing:-4px;line-height:1.05}
+#g4 .q3{position:absolute;top:334px;width:100%;text-align:center;font-weight:900;font-size:100px;color:var(--yellow);letter-spacing:-4px;line-height:1.05}
+#g4 .q4{position:absolute;top:500px;width:100%;text-align:center;font-weight:800;font-size:50px;color:#fff;letter-spacing:-1.8px}
+#g4 .chip{position:absolute;top:594px;height:96px;width:300px;background:#1A1A1A;border:3px solid #333;border-radius:22px}
+#g4 .chip .n{position:absolute;left:22px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:var(--yellow);color:#111;font-weight:900;font-size:34px;line-height:48px;text-align:center}
+#g4 .chip .t{position:absolute;left:84px;right:10px;top:50%;transform:translateY(-54%);font-weight:800;font-size:32px;color:#fff;letter-spacing:-1.2px;white-space:nowrap}
+#g4 #k1{left:60px}
+#g4 #k2{left:390px}
+#g4 #k3{left:720px}
+#g4 .cm{position:absolute;top:740px;width:100%;text-align:center;font-weight:700;font-size:38px;color:#C8C8C8;letter-spacing:-1px}
+#g4 .cm b{color:var(--yellow)}
+</style>
+</head>
+<body>
+<div id="chip"></div>
+<div id="kicker"></div>
+<div id="title"></div>
+
+<div id="g0" class="panel">
+  <div id="cal"><div class="hd">12월</div><div class="num">31</div>
+    <svg id="ring" viewBox="0 0 300 300"><circle cx="150" cy="150" r="128" pathLength="1"/></svg></div>
+  <div class="pill" id="stamp">지나면 끝</div>
+  <div id="three">
+    <div class="tp" id="p1"><b>1</b>고향사랑기부금</div>
+    <div class="tp" id="p2"><b>2</b>연금저축·IRP</div>
+    <div class="tp" id="p3"><b>3</b>주말부부 월세</div>
+  </div>
+  <div class="src">2026년 귀속 연말정산 기준 · 12월 31일까지 낸 돈만 올해 공제</div>
+</div>
+
+<div id="g1" class="panel">
+  <div class="gt">고향사랑기부 20만 원</div>
+  <div class="gs">세액공제 (국세 40% + 지방소득세 = 44%)</div>
+  <div class="row" id="r1" style="top:190px"><div class="nm">10만 원까지</div><div class="am">10만 원</div></div>
+  <div class="row" id="r2" style="top:290px"><div class="nm">10만~20만 원</div><div class="am">4만 4천 원</div></div>
+  <div class="pill" id="b1">올해 15→40%</div>
+  <div id="sum1"></div>
+  <div class="kv" id="kv1" style="top:414px"><div class="k">세액공제</div><div class="v" id="v1">0원</div></div>
+  <div class="kv" id="kv2" style="top:480px"><div class="k">+ 답례품</div><div class="v">6만 원어치</div></div>
+  <div id="tot">= 20만 4천 원</div>
+  <div class="src">자료: 서울시 고향사랑기부제 안내 · 2026년 기부분부터 · 답례품은 기부액 30% 이내</div>
+</div>
+
+<div id="g2" class="panel">
+  <div class="gt">연금저축 · IRP</div>
+  <div class="gs">세액공제 납입 한도</div>
+  <div class="row" id="q1" style="top:190px"><div class="nm">연금저축</div><div class="am">600만 원</div></div>
+  <div class="row" id="q2" style="top:290px"><div class="nm">IRP</div><div class="am">+ 300만 원</div></div>
+  <div id="sum2"></div>
+  <div id="pay">합산 한도</div>
+  <div id="payv">900만 원</div>
+  <div id="dl">
+    <div id="clock"><div class="hd" id="hh"></div><div class="hd" id="mh"></div><div class="ct"></div></div>
+    <div class="l1">12월 31일 마감 시간</div>
+    <div class="l2"><b>금융사마다</b> 달라요</div>
+    <div class="l3" id="l3">31일은 증시 휴장 · 30일 영업시간 안에 넣는 게 안전</div>
+  </div>
+  <div class="src">총급여 5,500만 원 이하 16.5% · 초과 13.2% · 12/31 증시 휴장(한국거래소)</div>
+</div>
+
+<div id="g3" class="panel">
+  <div class="gt">주말부부 월세 세액공제</div>
+  <div class="gs">따로 사는 무주택 맞벌이 부부</div>
+  <div class="home" id="hA"><div class="ic"><div class="roof"></div><div class="body"></div><div class="door"></div></div><div class="k">나</div><div class="v">A 시·군·구</div></div>
+  <div class="home" id="hB"><div class="ic"><div class="roof"></div><div class="body"></div><div class="door"></div></div><div class="k">배우자</div><div class="v">B 시·군·구</div></div>
+  <div id="ne">≠</div>
+  <div class="ok" id="oA"><span>월세 공제 ✓</span></div>
+  <div class="ok" id="oB"><span>월세 공제 ✓</span></div>
+  <div class="ck" id="c1" style="top:504px"><div class="b">✓</div><div class="t">배우자 주소 <b>다른 시·군·구</b></div></div>
+  <div class="ck" id="c2" style="top:582px"><div class="b">✓</div><div class="t">무주택 · 총급여 8천만 원 이하</div></div>
+  <div class="src">자료: 조세특례제한법 시행령 개정(2026) · 세부 요건은 홈택스에서 확인</div>
+</div>
+
+<div id="g4" class="panel">
+  <div id="bm"></div>
+  <div class="q2">지금 바로 저장!</div>
+  <div class="q3">31일 전에 꼭!</div>
+  <div class="q4">놓치지 않게 저장해 두세요!</div>
+  <div class="chip" id="k1"><div class="n">1</div><div class="t">고향사랑기부</div></div>
+  <div class="chip" id="k2"><div class="n">2</div><div class="t">연금저축·IRP</div></div>
+  <div class="chip" id="k3"><div class="n">3</div><div class="t">주말부부 월세</div></div>
+  <div class="cm">제일 먼저 챙길 건 <b>몇 번</b>? 댓글로!</div>
+</div>
+
+<div id="prog"></div>
+<div id="cap"></div>
+
+<script>
+let TL = null;
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic = x => 1-Math.pow(1-clamp(x),3);
+const easeOutBack = x => { x=clamp(x); const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
+
+function md(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
+
+let curCap = -1;
+function init(tl){
+  TL = tl;
+  $('chip').textContent = tl.header.chip;
+  $('kicker').textContent = tl.header.kicker;
+  $('title').innerHTML = tl.header.titleHTML;
+  window.READY = Promise.resolve();
+}
+
+function segAt(t){ return TL.media.find(m => t >= m.start && t < m.end) || TL.media[TL.media.length-1]; }
+
+function setCaption(t){
+  const i = TL.captions.findIndex(c => t >= c.start && t < c.end);
+  const el = $('cap');
+  if (i !== curCap){
+    curCap = i;
+    if (i < 0){ el.innerHTML=''; }
+    else {
+      const c = TL.captions[i];
+      const inner = '<div class="capline">'+md(c.text)+'</div>' + (c.sub? '<div class="capsub">'+md(c.sub)+'</div>' : '');
+      el.innerHTML = '<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>';
+    }
+  }
+  if (i >= 0){
+    const u = t - TL.captions[i].start;
+    el.style.transform = 'scale('+(0.82 + 0.18*easeOutBack(u/0.16)).toFixed(4)+')';
+    el.style.opacity = clamp(u/0.05).toFixed(3);
+  }
+}
+
+function pop(el, u, t0, dur, dx, dy, rot){ const k=(u-t0)/dur; el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) rotate('+(rot||0)+'deg) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'; }
+function stamp(el, u, t0, rot){ const k=(u-t0)/0.18; el.style.opacity=clamp(k*2).toFixed(3);
+  el.style.transform='rotate('+rot+'deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'; }
+function won(v){ v=Math.round(v/1000)*1000; const m=Math.floor(v/10000), r=Math.round((v%10000)/1000);
+  return (m? m+'만':'')+(r? (m?' ':'')+r+'천':'')+(v? ' 원':'0원'); }
+function count(el, u, t0, dur, to, fin){ const k=easeOutCubic((u-t0)/dur); el.textContent = k>=0.999 ? fin : won(to*k); }
+
+function renderG0(u){
+  pop($('cal'), u, 0.0, 0.25, 0, 30);
+  document.querySelector('#ring circle').style.strokeDashoffset = (1-easeOutCubic((u-0.35)/0.7)).toFixed(4);
+  stamp($('stamp'), u, 1.15, -8);
+  pop($('p1'), u, 1.95, 0.2, 0, 30);
+  pop($('p2'), u, 2.15, 0.2, 0, 30);
+  pop($('p3'), u, 2.35, 0.2, 0, 30);
+}
+function renderG1(u){
+  pop($('r1'), u, 0.10, 0.22, 80, 0);
+  pop($('r2'), u, 0.30, 0.22, 80, 0);
+  stamp($('b1'), u, 1.55, -6);
+  pop($('kv1'), u, 2.75, 0.2, 0, 10);
+  count($('v1'), u, 2.85, 1.0, 144000, '14만 4천 원');
+  pop($('kv2'), u, 5.05, 0.22, 0, 14);
+  pop($('tot'), u, 6.25, 0.25, 0, 18);
+}
+function renderG2(u){
+  pop($('q1'), u, 1.45, 0.22, 80, 0);
+  pop($('q2'), u, 1.65, 0.22, 80, 0);
+  pop($('pay'), u, 1.95, 0.2, 0, 10); pop($('payv'), u, 1.95, 0.22, 0, 10);
+  pop($('dl'), u, 2.85, 0.24, 0, 30);
+  const kc = easeOutCubic((u-2.95)/0.9);
+  $('mh').style.transform = 'rotate('+(-720*(1-kc)).toFixed(1)+'deg)';
+  $('hh').style.transform = 'rotate('+(330-60*(1-kc)).toFixed(1)+'deg)';
+  const l3=$('l3'), k3=(u-4.6)/0.2; l3.style.color = k3>0 ? '#FFB4AE' : '#FF8A80'; l3.style.transform='scale('+(1+0.04*Math.max(0,1-Math.abs(u-4.75)/0.15)).toFixed(3)+')';
+}
+function renderG3(u){
+  pop($('hA'), u, 0.15, 0.22, -60, 0);
+  pop($('hB'), u, 0.45, 0.22, 60, 0);
+  const e=$('ne'), ke=(u-1.45)/0.18; e.style.opacity=clamp(ke*2).toFixed(3); e.style.transform='scale('+(0.4+0.6*easeOutBack(ke)).toFixed(3)+')';
+  pop($('oA'), u, 3.45, 0.2, 0, 16);
+  pop($('oB'), u, 3.7, 0.2, 0, 16);
+  [['c1',1.7],['c2',4.4]].forEach(([id,t0])=>{ const el=$(id); pop(el,u,t0,0.22,60,0); el.className='ck'+(u>t0+0.25?' on':''); });
+}
+function renderG4(u){
+  const bm=$('bm'), kb=(u-0.05)/0.25; bm.style.opacity=clamp(kb*2).toFixed(3); bm.style.transform='translateY('+(-40*(1-easeOutBack(kb))).toFixed(2)+'px)';
+  pop(document.querySelector('#g4 .q2'), u, 0.15, 0.22, 0, 18);
+  pop(document.querySelector('#g4 .q3'), u, 0.3, 0.22, 0, 18);
+  pop(document.querySelector('#g4 .q4'), u, 0.9, 0.22, 0, 12);
+  pop($('k1'), u, 1.4, 0.2, 0, 30);
+  pop($('k2'), u, 1.6, 0.2, 0, 30);
+  pop($('k3'), u, 1.8, 0.2, 0, 30);
+  pop(document.querySelector('#g4 .cm'), u, 2.3, 0.25, 0, 10);
+}
+
+// v2: panel animations follow the v1 time axis, stretched to the voice (timeline "warp": [[new, old], ...])
+function warp(t){
+  const w = TL.warp; if (!w) return t;
+  for (let i=0;i<w.length-1;i++){ const [n0,o0]=w[i],[n1,o1]=w[i+1];
+    if (t>=n0 && t<=n1) return o0 + (t-n0)*(o1-o0)/(n1-n0); }
+  return t;
+}
+function render(t){
+  const seg = segAt(t);
+  ['g0','g1','g2','g3','g4'].forEach(id => { $(id).style.display = (seg.id===id) ? 'block' : 'none'; });
+  const pr = $('prog');
+  if (seg.step){ pr.style.display='block'; pr.innerHTML='<b>'+seg.step+'</b> / 3';
+    const k=(t-seg.start)/0.2; pr.style.transform='scale('+(0.7+0.3*easeOutBack(k)).toFixed(3)+')'; }
+  else pr.style.display='none';
+  const u = warp(t) - warp(seg.start);
+  ({g0:renderG0,g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4})[seg.id](u);
+  setCaption(t);
+}
+</script>
+</body>
+</html>
