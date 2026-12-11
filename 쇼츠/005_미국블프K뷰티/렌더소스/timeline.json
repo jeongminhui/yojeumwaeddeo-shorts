@@ -1,0 +1,308 @@
+{
+ "fps": 30,
+ "duration": 31.43,
+ "header": {
+  "chip": "해외반응",
+  "kicker": "미국 블프 휩쓴 한국 헤어오일?",
+  "titleHTML": "미쟝센 6배 · 일리윤 30만 개"
+ },
+ "media": [
+  {
+   "start": 0.0,
+   "end": 3.75,
+   "type": "clip",
+   "src": "46910",
+   "in": 0.4,
+   "speed": 1.0,
+   "cx": 0.12,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "key": {
+    "color": "0x00D570",
+    "sim": 0.17,
+    "blend": 0.07,
+    "fill": "0x0E1620"
+   },
+   "label": "자료화면",
+   "deco": "stamp",
+   "stampAt": 2.59
+  },
+  {
+   "start": 3.75,
+   "end": 6.68,
+   "type": "clip",
+   "src": "45893",
+   "in": 1.2,
+   "speed": 1.0,
+   "cx": 0.32,
+   "cy": 0.5,
+   "label": "자료화면",
+   "deco": "tag",
+   "tagAt": 1.34,
+   "tag": [
+    "미쟝센",
+    "퍼펙트 세럼"
+   ]
+  },
+  {
+   "start": 6.68,
+   "end": 9.85,
+   "type": "graphic",
+   "id": "g1",
+   "growAt": 0.95,
+   "badgeAt": 1.86
+  },
+  {
+   "start": 9.85,
+   "end": 13.6,
+   "type": "clip",
+   "src": "45160",
+   "in": 0.0,
+   "speed": 1.0,
+   "cx": 0.32,
+   "cy": 0.55,
+   "zoom": 1.08,
+   "label": "자료화면",
+   "deco": "count",
+   "countAt": 1.33,
+   "rankAt": 3.1
+  },
+  {
+   "start": 13.6,
+   "end": 18.15,
+   "type": "graphic",
+   "id": "g2",
+   "growAt": 2.75
+  },
+  {
+   "start": 18.15,
+   "end": 20.96,
+   "type": "clip",
+   "src": "52154",
+   "in": 6.0,
+   "speed": 1.0,
+   "cx": 0.62,
+   "cy": 0.5,
+   "label": "자료화면",
+   "deco": "device",
+   "rankAt": 1.4
+  },
+  {
+   "start": 20.96,
+   "end": 24.65,
+   "type": "clip",
+   "src": "16189",
+   "in": 3.2,
+   "speed": 1.0,
+   "cx": 0.5,
+   "cy": 0.3,
+   "label": "자료화면",
+   "deco": "chips",
+   "chipAt": [
+    0.45,
+    1.0,
+    1.73
+   ]
+  },
+  {
+   "start": 24.65,
+   "end": 31.43,
+   "type": "graphic",
+   "id": "g4",
+   "aAt": 1.54,
+   "bAt": 3.03,
+   "cmAt": 4.25
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.11,
+   "end": 2.55,
+   "text": "미국 블랙프라이데이에서\n한국 헤어오일이"
+  },
+  {
+   "start": 2.55,
+   "end": 3.75,
+   "text": "**1위**를 찍었습니다!"
+  },
+  {
+   "start": 3.75,
+   "end": 6.68,
+   "text": "미쟝센 퍼펙트 세럼\n매출이"
+  },
+  {
+   "start": 6.68,
+   "end": 8.53,
+   "text": "작년보다\n**6배** 가까이 뛰며"
+  },
+  {
+   "start": 8.53,
+   "end": 9.85,
+   "text": "**헤어케어 1위**!"
+  },
+  {
+   "start": 9.85,
+   "end": 12.18,
+   "text": "일리윤 크림은\n**30만 개** 팔려"
+  },
+  {
+   "start": 12.18,
+   "end": 13.6,
+   "text": "뷰티 전체 **3위**,"
+  },
+  {
+   "start": 13.6,
+   "end": 16.32,
+   "text": "아로마티카 두피 세럼은"
+  },
+  {
+   "start": 16.32,
+   "end": 18.15,
+   "text": "**1,100% 급증**!"
+  },
+  {
+   "start": 18.15,
+   "end": 19.5,
+   "text": "메디큐브 뷰티 기기까지"
+  },
+  {
+   "start": 19.5,
+   "end": 20.96,
+   "text": "**100위권** 진입!"
+  },
+  {
+   "start": 20.96,
+   "end": 22.68,
+   "text": "얼굴에서 머리끝까지"
+  },
+  {
+   "start": 22.68,
+   "end": 24.65,
+   "text": "**K-뷰티**로 갈아타는 중"
+  }
+ ],
+ "voice": {
+  "file": "narration_v3.wav",
+  "gainDb": 3
+ },
+ "music": {
+  "file": "m983.mp3",
+  "offset": 0.49,
+  "gainDb": -3,
+  "duck": true,
+  "duckThreshold": 0.1,
+  "duckRatio": 2
+ },
+ "sfx": [
+  {
+   "t": 0.02,
+   "file": "s3005.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 2.59,
+   "file": "s1133.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 3.73,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 5.09,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 6.65,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 7.63,
+   "file": "s2354.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 8.55,
+   "file": "s1133.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 9.83,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 11.18,
+   "file": "s2364.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 12.95,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 13.57,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 16.35,
+   "file": "s2354.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 18.12,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 19.55,
+   "file": "s2356.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 20.94,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 21.42,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 21.96,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 22.69,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 24.62,
+   "file": "s1464.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 26.18,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 27.67,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 28.89,
+   "file": "s2364.mp3",
+   "gainDb": -12
+  }
+ ]
+}

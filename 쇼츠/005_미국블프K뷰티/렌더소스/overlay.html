@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#38BDF8;--row:#222;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 해외반응 배지(하늘색) · 1줄차 하늘색 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.45);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+/* stamp: 아마존 블프 헤어케어 1위 */
+#st .s{position:absolute;left:640px;top:120px;width:400px;height:400px;border-radius:50%;border:16px solid var(--acc);color:var(--acc);
+  text-align:center;background:rgba(0,0,0,.5);box-shadow:0 0 50px rgba(56,189,248,.35)}
+#st .s .a{position:absolute;left:0;right:0;top:56px;font-weight:800;font-size:40px;letter-spacing:-1px;color:#fff}
+#st .s .b{position:absolute;left:0;right:0;top:100px;font-weight:900;font-size:168px;letter-spacing:-9px;line-height:1}
+#st .s .c{position:absolute;left:0;right:0;top:274px;font-weight:800;font-size:44px;letter-spacing:-1.5px;color:#fff}
+/* tag: 제품명 */
+#tg .card{left:60px;top:96px;padding:22px 34px 26px}
+#tg .n1{font-weight:900;font-size:64px;letter-spacing:-2.5px;line-height:1.05}
+#tg .n2{margin-top:6px;font-weight:800;font-size:36px;color:#0B6FA4;letter-spacing:-1px}
+/* count: 일리윤 30만 개 */
+#ct .card{left:70px;right:70px;top:90px;padding:26px 36px 30px;text-align:left}
+#ct .p{font-weight:800;font-size:30px;color:#666;letter-spacing:-.8px}
+#ct .p b{color:#111}
+#ct .num{margin-top:4px;font-weight:900;font-size:120px;letter-spacing:-5px;line-height:1.02}
+#ct .num small{font-size:62px;letter-spacing:-2px;margin-left:8px}
+#ct .num i{font-style:normal;font-size:52px;color:#666;letter-spacing:-1px;margin-right:12px}
+#ct .rk{position:absolute;right:30px;top:96px;background:var(--acc);color:#0B1A22;border-radius:18px;padding:14px 22px 16px;text-align:center}
+#ct .rk .r1{font-weight:800;font-size:26px;letter-spacing:-.5px}
+#ct .rk .r2{font-weight:900;font-size:64px;letter-spacing:-2.5px;line-height:1}
+#ct .src2,#dv .src2{margin-top:12px;font-weight:600;font-size:22px;color:#8A8A8A;letter-spacing:-.3px}
+/* device: 메디큐브 */
+#dv .card{left:70px;right:70px;top:90px;padding:26px 36px 28px}
+#dv .p{font-weight:800;font-size:30px;color:#666;letter-spacing:-.8px}
+#dv .nm{margin-top:4px;font-weight:900;font-size:62px;letter-spacing:-2.5px;line-height:1.08}
+#dv .rk{margin-top:16px;display:flex;align-items:baseline;gap:16px}
+#dv .rk .r2{background:var(--acc);color:#0B1A22;border-radius:16px;padding:8px 20px 12px;font-weight:900;font-size:60px;letter-spacing:-2px;line-height:1}
+#dv .rk .r3{font-weight:800;font-size:36px;color:#0B6FA4;letter-spacing:-1px}
+/* chips: 얼굴에서 머리끝까지 */
+#cp .hd{position:absolute;left:0;right:0;top:458px;text-align:center;font-weight:800;font-size:40px;color:#fff;letter-spacing:-1px;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+#cp .row{position:absolute;left:0;right:0;top:520px;display:flex;justify-content:center;gap:18px}
+#cp .c{background:rgba(20,20,20,.72);border:4px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:14px 28px 18px;font-weight:900;font-size:46px;letter-spacing:-1.5px}
+#cp .c.on{background:var(--acc);border-color:var(--acc);color:#0B1A22}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#1C2430 0%,#121519 60%,#0E1012 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
+.gt{position:absolute;left:72px;top:64px;font-weight:900;font-size:58px;color:#fff;letter-spacing:-2px}
+.gs{position:absolute;left:72px;top:136px;font-weight:600;font-size:29px;color:var(--muted);letter-spacing:-.8px}
+/* g1: 미쟝센 작년 vs 올해 */
+#g1 .base{position:absolute;left:110px;right:110px;top:640px;height:4px;background:#3A3F46}
+#g1 .bar{position:absolute;bottom:320px;border-radius:16px 16px 0 0}
+#g1 #b0{left:190px;width:200px;background:#4A5059}
+#g1 #b1{left:560px;width:280px;background:var(--acc);box-shadow:0 0 40px rgba(56,189,248,.35)}
+#g1 .bl{position:absolute;top:656px;width:300px;text-align:center;font-weight:800;font-size:38px;color:#C8C8C8;letter-spacing:-1px}
+#g1 .v{position:absolute;width:320px;white-space:nowrap;text-align:center;font-weight:900;color:#fff;letter-spacing:-3px;line-height:1}
+#g1 #v0{left:140px;font-size:46px;color:#BDBDBD}
+#g1 #v1{left:470px;width:460px;font-size:96px}
+#g1 #v1 small{display:block;margin-top:6px;font-size:38px;color:var(--acc);letter-spacing:-1px}
+#g1 #bd{position:absolute;left:80px;top:250px;background:#fff;color:#0B1A22;border-radius:18px;padding:12px 20px 14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#g1 #bd .r1{font-weight:800;font-size:26px;color:#0B6FA4;letter-spacing:-.5px}
+#g1 #bd .r2{font-weight:900;font-size:50px;letter-spacing:-2px;line-height:1.05}
+/* g2: 아로마티카 평소 vs 행사 기간 */
+#g2 .lab{position:absolute;left:72px;font-weight:800;font-size:36px;color:#C8C8C8;letter-spacing:-1px}
+#g2 .tr{position:absolute;left:72px;right:72px;height:76px;background:#1E242B;border-radius:18px;overflow:hidden}
+#g2 .tr .f{position:absolute;left:0;top:0;bottom:0;border-radius:18px}
+#g2 #f0{background:#59606A}
+#g2 #f1{background:var(--acc)}
+#g2 #pc{position:absolute;left:0;right:0;top:522px;text-align:center;font-weight:900;font-size:150px;color:#fff;letter-spacing:-8px;line-height:1}
+#g2 #pc b{color:var(--acc)}
+/* g4 ending */
+#g4{background:#000}
+#g4 .q1{position:absolute;top:96px;width:100%;text-align:center;font-weight:600;font-size:40px;color:var(--muted);letter-spacing:-1px}
+#g4 .q2{position:absolute;top:160px;width:100%;text-align:center;font-weight:900;font-size:104px;color:#fff;letter-spacing:-4px;line-height:1.05}
+#g4 .q2 b{color:var(--acc)}
+#g4 .card{position:absolute;top:330px;width:420px;height:250px;background:#1A1A1A;border:3px solid #333;border-radius:28px;box-shadow:none;color:#fff}
+#g4 .card .ab{position:absolute;top:24px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--acc)}
+#g4 .card .tx{position:absolute;top:80px;left:0;right:0;text-align:center;font-weight:900;font-size:70px;color:#fff;letter-spacing:-2.5px}
+#g4 .card .sb{position:absolute;top:172px;left:0;right:0;text-align:center;font-weight:700;font-size:30px;color:#A8A8A8;letter-spacing:-1px}
+#g4 #cA{left:70px}#g4 #cB{left:590px}
+#g4 .vs{position:absolute;top:410px;left:50%;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:var(--acc);color:#0B1A22;font-weight:900;font-size:40px;line-height:88px;text-align:center;letter-spacing:-1px}
+#g4 .cm{position:absolute;top:640px;width:100%;text-align:center;font-weight:800;font-size:46px;color:#E0E0E0;letter-spacing:-1.5px}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="label">자료화면</div>
+
+<div id="st" class="deco"><div class="s"><div class="a">美 아마존 블프</div><div class="b">1위</div><div class="c">헤어케어</div></div></div>
+<div id="tg" class="deco"><div class="card"><div class="n1"></div><div class="n2"></div></div></div>
+<div id="ct" class="deco"><div class="card">
+  <div class="p"><b>일리윤</b> 세라마이드 아토 집중 크림</div>
+  <div class="num"><i>약</i><span id="ctn">0</span><small>만 개</small></div>
+  <div class="src2">美 아마존 블프 행사 판매량 · 아모레퍼시픽 발표</div>
+  <div class="rk" id="ctr"><div class="r1">뷰티 전체</div><div class="r2">3위</div></div>
+</div></div>
+<div id="dv" class="deco"><div class="card">
+  <div class="p">뷰티 기기</div>
+  <div class="nm">메디큐브 부스터 프로 X2</div>
+  <div class="rk" id="dvr"><div class="r2">63위</div><div class="r3">美 아마존 뷰티 전체 · 첫 100위권</div></div>
+  <div class="src2">에이피알 발표 (2026.12.09)</div>
+</div></div>
+<div id="cp" class="deco"><div class="hd">미국에서 뜨는 K-뷰티</div>
+  <div class="row"><div class="c" id="c0">스킨케어</div><div class="c" id="c1">헤어·두피</div><div class="c" id="c2">뷰티 기기</div></div></div>
+
+<div id="g1" class="panel">
+  <div class="gt">미쟝센 매출</div><div class="gs">美 아마존 블프 행사 · 작년 행사 대비</div>
+  <div class="bar" id="b0"></div><div class="bar" id="b1"></div><div class="base"></div>
+  <div class="bl" style="left:140px">작년</div><div class="bl" style="left:550px">올해</div>
+  <div class="v" id="v0">1</div><div class="v" id="v1"><span id="v1n">약 1배</span><small>+485%</small></div>
+  <div id="bd"><div class="r1">퍼펙트 세럼</div><div class="r2">헤어케어 1위</div></div>
+  <div class="src">자료: 아모레퍼시픽 발표 (2026.12.08) · 행사 11.19~30</div>
+</div>
+<div id="g2" class="panel">
+  <div class="gt">아로마티카 두피 세럼</div><div class="gs">로즈마리 PDRN 스칼프 세럼 · 하루 평균 판매량</div>
+  <div class="lab" style="top:226px">평소</div>
+  <div class="tr" style="top:276px"><div class="f" id="f0"></div></div>
+  <div class="lab" style="top:370px">블프 행사 기간</div>
+  <div class="tr" style="top:420px"><div class="f" id="f1"></div></div>
+  <div id="pc"></div>
+  <div class="src">자료: 아로마티카 발표 (2026.12.04)</div>
+</div>
+<div id="g4" class="panel">
+  <div class="q1">여러분은?</div><div class="q2"><b>K-뷰티</b> 최애템은</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">스킨케어</div><div class="sb">크림류</div></div>
+  <div class="vs" id="vs">VS</div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx">헤어케어</div><div class="sb">샴푸·헤어오일·두피</div></div>
+  <div class="cm">댓글로 골라주세요!</div>
+</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  const tg=tl.media.find(m=>m.deco==='tag');if(tg){$('tg').querySelector('.n1').textContent=tg.tag[0];$('tg').querySelector('.n2').textContent=tg.tag[1]}
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+function renderST(u){const s=$('st').querySelector('.s'),k=(u-CUR.stampAt)/0.18;s.style.opacity=clamp(k*2).toFixed(3);
+  s.style.transform='rotate(-8deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'}
+function renderTG(u){pop($('tg').querySelector('.card'),u,CUR.tagAt,0.28,-60,0)}
+function renderCT(u){pop($('ct').querySelector('.card'),u,CUR.countAt-0.4,0.3,0,50);
+  const k=easeOutCubic((u-CUR.countAt)/0.6);$('ctn').textContent=Math.round(30*k);
+  pop($('ctr'),u,CUR.rankAt,0.22,0,-20)}
+function renderDV(u){pop($('dv').querySelector('.card'),u,0.15,0.3,0,50);pop($('dvr'),u,CUR.rankAt,0.22,40,0)}
+function renderCP(u){pop($('cp').querySelector('.hd'),u,0.05,0.25,0,20);
+  CUR.chipAt.forEach((a,i)=>{const c=$('c'+i);pop(c,u,a-0.25,0.2,0,24);c.classList.toggle('on',u>=a)})}
+function renderG1(u){pop($('g1').querySelector('.gt'),u,0,0.2,0,12);pop($('g1').querySelector('.gs'),u,0.05,0.2,0,12);
+  const H0=64,H1=H0*5.85,k=easeOutCubic((u-CUR.growAt)/0.7);
+  $('b0').style.height=(H0*easeOutCubic(u/0.35))+'px';$('b1').style.height=(H0+(H1-H0)*k)*clamp(u/0.35)+'px';
+  $('v0').style.top=(640-H0-64)+'px';$('v0').style.opacity=clamp(u/0.3);
+  const h1=(H0+(H1-H0)*k);$('v1').style.top=(640-h1-150)+'px';$('v1').style.opacity=clamp(u/0.3);
+  $('v1n').textContent=u<CUR.growAt?'?':'약 '+(1+4.85*k).toFixed(1).replace(/\.0$/,'')+'배';
+  if(k>=0.999)$('v1n').textContent='약 6배';
+  $('v1').querySelector('small').style.opacity=clamp((u-CUR.growAt-0.5)/0.2);
+  pop($('bd'),u,CUR.badgeAt,0.25,0,-30)}
+function renderG2(u){pop($('g2').querySelector('.gt'),u,0,0.2,0,12);pop($('g2').querySelector('.gs'),u,0.05,0.2,0,12);
+  const W=936;$('f0').style.width=(W/12*easeOutCubic(u/0.4))+'px';
+  const k=easeOutCubic((u-CUR.growAt)/0.8);$('f1').style.width=(W/12*easeOutCubic(u/0.4)+(W-W/12)*k)+'px';
+  const n=Math.round(1100*k);$('pc').innerHTML=u<CUR.growAt-0.05?'':'<b>+</b>'+n.toLocaleString('en-US')+'<b>%</b>';
+  $('pc').style.transform='scale('+(0.85+0.15*easeOutBack((u-CUR.growAt)/0.3)).toFixed(3)+')'}
+function renderG4(u){const g=$('g4');pop(g.querySelector('.q1'),u,0,0.18,0,12);pop(g.querySelector('.q2'),u,0.08,0.22,0,18);
+  pop($('cA'),u,CUR.aAt,0.22,0,40);pop($('vs'),u,(CUR.aAt+CUR.bAt)/2,0.2,0,0);pop($('cB'),u,CUR.bAt,0.22,0,40);
+  pop(g.querySelector('.cm'),u,CUR.cmAt,0.25,0,10);
+  $('cA').style.borderColor=u>CUR.aAt&&u<CUR.bAt?'#38BDF8':'#333';$('cB').style.borderColor=u>CUR.bAt&&u<CUR.cmAt?'#38BDF8':'#333'}
+const DECO={stamp:['st',renderST],tag:['tg',renderTG],count:['ct',renderCT],device:['dv',renderDV],chips:['cp',renderCP]};
+function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
+  $('label').style.display=seg.label?'block':'none';
+  Object.entries(DECO).forEach(([k,[id,fn]])=>{const on=seg.deco===k;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  ['g1','g2','g4'].forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
+  if(seg.type==='graphic')({g1:renderG1,g2:renderG2,g4:renderG4})[seg.id](u);
+  setCaption(t)}
+</script>
+</body></html>
