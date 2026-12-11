@@ -1,0 +1,18 @@
+# 렌더 소스 — 007 슈퍼 엘니뇨
+
+006과 같은 엔진(build.py·render.js)에 두 가지를 더했다. overlay.html은 002 초창기 방식(실사는 '자료화면' 라벨만, 숫자는 까만 전용 그래픽 화면)으로 새로 짰다.
+
+- `build.py`: 미디어 `type: "split"` (왼쪽·오른쪽 클립을 6px 틈으로 나란히, `left`/`right`에 `src`·`in`·`cx`), 음악 `fadeOut`(초) — 루프형 엔딩이라 0.05초만 줌
+- 화면: 헤더(배지 `국내` + 1줄차 노랑 + 2줄차 흰색, 2줄차가 넘치면 글자 크기 자동 축소), 2분할 태그(`서울 · 겨울비` / `강원 산지 · 폭설`, `tagRAt`)
+- 그래픽: `g1` 서울 12월 연속 강수일수(칸 켜짐 `dayAt`·`dayStep`, 도장 `badgeAt`), `g2` 엘니뇨 감시구역 10월 수온 막대(`hotAt`·`badgeAt`), `g3` 남풍 모식도, `g4` 강원 산지 적설 막대 + 70cm 점선, `g5` 온도계(지금 → 1월 급락, `dropAt`·`warnAt`)
+- 패널 내용은 자막과 안 겹치게 패널 안 y 680px 위에만 둔다
+
+## 다시 렌더하기
+```bash
+npm install
+mkdir -p src/mixkit/hd && for i in 4331 1324 21585 38900 2846 1322 3352 3404 1612; do curl -L -o src/mixkit/hd/$i.mp4 https://assets.mixkit.co/videos/$i/$i-1080.mp4; done
+python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/슈퍼엘니뇨_쇼츠_v1.mp4
+```
+
+## 내레이션을 넣을 때
+녹음(m4a)을 주면 숨소리·쉼을 빼고 1.1배속(음 높이 유지)으로 `src/voice/narration_v2.wav`를 만들고, `timeline.json`에 `"voice": {"file": "narration_v2.wav"}`와 음악 `duck`을 넣은 뒤 녹음 길이에 맞춰 `captions`·`media` 시점을 다시 잡아 v2로 뽑는다.

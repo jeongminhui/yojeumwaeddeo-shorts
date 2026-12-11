@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Medium.otf);font-weight:500}
+
+:root{
+  --acc:#FFD400;      /* 시리즈 컬러 (국내 · 노랑) */
+  --red:#FF453A;
+  --cold:#5AC8FA;
+  --row:#222222;
+  --muted:#9A9A9A;
+  --mediaTop:560px;
+  --mediaH:960px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;
+  font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;}
+
+/* ---------- fixed header (badge + 2-line title) ---------- */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:104px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+
+/* ---------- footage label ---------- */
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;
+  font-weight:600;font-size:24px;color:rgba(255,255,255,.9);
+  background:rgba(0,0,0,.45);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+
+/* ---------- split tags (rain | snow) ---------- */
+#split{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none}
+#split .tag{position:absolute;top:84px;font-weight:800;font-size:38px;color:#111;background:#fff;
+  padding:6px 16px 9px;border-radius:10px;letter-spacing:-1px;white-space:nowrap}
+#split #tR{background:var(--acc)}
+#split #tL{left:26px}
+#split #tR{left:569px}
+
+/* ---------- captions ---------- */
+#cap{position:absolute;left:50px;right:50px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:76px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+.stroke b{font-weight:900}
+
+/* ---------- black graphic panels ---------- */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);
+  background:radial-gradient(120% 90% at 50% 35%, #1E1E1E 0%, #141414 60%, #101010 100%);
+  overflow:hidden;display:none}
+.gt{position:absolute;left:72px;top:78px;font-weight:800;font-size:50px;color:#fff;letter-spacing:-2px;white-space:nowrap}
+.gs{position:absolute;left:72px;top:142px;font-weight:600;font-size:28px;color:var(--muted);letter-spacing:-.8px;white-space:nowrap}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px;white-space:nowrap}
+.badge{position:absolute;background:var(--red);color:#fff;font-weight:900;font-size:40px;border-radius:14px;padding:8px 20px 12px;letter-spacing:-1.5px;white-space:nowrap}
+
+/* g1: rainy days in a row */
+#g1 .lab{position:absolute;left:72px;width:260px}
+#g1 .lab .n{font-weight:800;font-size:40px;color:#DADADA;letter-spacing:-1.5px;line-height:1.1}
+#g1 .lab .s{font-weight:600;font-size:22px;color:var(--muted);letter-spacing:-.8px;margin-top:6px;white-space:nowrap}
+#g1 .lab .v{font-weight:900;font-size:62px;color:#8A8A8A;letter-spacing:-3px;line-height:1;margin-top:8px}
+#g1 #l2 .n,#g1 #l2 .v{color:var(--acc)}
+#g1 .day{position:absolute;width:98px;height:120px;border-radius:18px;background:#2A2A2A;border:3px solid #3A3A3A}
+#g1 .day.on{background:#4A4A4A;border-color:#5A5A5A}
+#g1 .day.hot{background:var(--acc);border-color:var(--acc)}
+#g1 .day .d{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:800;font-size:28px;color:#111;letter-spacing:-1px}
+#g1 .day .drop{position:absolute;left:50%;top:22px;width:34px;height:34px;margin-left:-17px;background:#111;border-radius:0 50% 50% 50%;transform:rotate(45deg)}
+#g1 .day.on .drop{background:#9A9A9A}
+#g1 .day.on .d{color:#BDBDBD}
+#g1 #b1{left:50%;top:594px;transform:translateX(-50%)}
+
+/* g2: El Nino sea temperature bars */
+#g2 .col{position:absolute;bottom:calc(960px - 600px);width:190px;height:0;border-radius:16px 16px 0 0;background:#4A4A4A}
+#g2 .col.hot{background:linear-gradient(180deg,#FF6B3D 0%,#FF453A 100%)}
+#g2 .val{position:absolute;width:260px;text-align:center;font-weight:900;font-size:58px;color:#CFCFCF;letter-spacing:-2px}
+#g2 .val.hot{color:var(--acc);font-size:70px}
+#g2 .yr{position:absolute;top:614px;width:260px;text-align:center;font-weight:800;font-size:40px;color:#BDBDBD;letter-spacing:-1px}
+#g2 .yr.hot{color:var(--acc)}
+#g2 #base{position:absolute;left:72px;right:72px;top:600px;height:4px;background:#3A3A3A}
+#g2 #b2{right:72px;top:80px}
+
+/* g3: warm moist wind schematic */
+#g3 svg{position:absolute;left:0;top:0}
+#g3 .kr{position:absolute;left:50%;top:224px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#g3 .kr .n{display:inline-block;font-weight:900;font-size:52px;color:#111;background:#fff;border-radius:14px;padding:6px 22px 10px;letter-spacing:-2px}
+#g3 .kr .s{display:inline-block;vertical-align:middle;font-weight:800;font-size:32px;color:#DADADA;margin-left:14px;letter-spacing:-1px}
+#g3 .pac{position:absolute;left:50%;top:598px;transform:translateX(-50%);font-weight:900;font-size:46px;color:#fff;letter-spacing:-1.5px;white-space:nowrap}
+#g3 .wind{position:absolute;left:96px;top:392px;font-weight:900;font-size:44px;color:var(--acc);letter-spacing:-1.5px;line-height:1.15}
+
+/* g4: snow depth */
+#g4 .row{position:absolute;left:72px;right:72px;height:96px}
+#g4 .row .nm{position:absolute;left:0;top:6px;font-weight:800;font-size:44px;color:#fff;letter-spacing:-1.5px}
+#g4 .row .rg{position:absolute;left:0;top:58px;font-weight:600;font-size:24px;color:var(--muted);letter-spacing:-.5px}
+#g4 .row .bar{position:absolute;left:228px;top:14px;height:68px;width:0;border-radius:0 14px 14px 0;background:#E8EEF3}
+#g4 .row .v{position:absolute;top:14px;font-weight:900;font-size:52px;color:#fff;letter-spacing:-2px;line-height:68px;white-space:nowrap}
+#g4 .row.top .nm,#g4 .row.top .v{color:var(--acc)}
+#g4 .row.top .bar{background:var(--acc)}
+#g4 #line{position:absolute;top:206px;height:360px;width:0;border-left:4px dashed rgba(255,255,255,.55)}
+#g4 #linel{position:absolute;top:574px;font-weight:800;font-size:30px;color:#DADADA;transform:translateX(-50%);white-space:nowrap}
+
+/* g5: thermometers */
+#g5 svg{position:absolute;left:0;top:0}
+#g5 .tl{position:absolute;white-space:nowrap}
+#g5 .tl .n{font-weight:900;font-size:50px;color:#fff;letter-spacing:-2px}
+#g5 .tl .s{font-weight:700;font-size:30px;color:#BDBDBD;letter-spacing:-1px;margin-top:4px}
+#g5 #tA{left:300px;top:226px}
+#g5 #tB{left:728px;top:226px}
+#g5 #drop{position:absolute;left:728px;top:420px;font-weight:900;font-size:72px;color:var(--cold);letter-spacing:-3px;white-space:nowrap}
+#g5 #warn{position:absolute;left:728px;top:510px;font-weight:900;font-size:36px;color:#fff;background:var(--red);border-radius:12px;padding:6px 16px 10px;letter-spacing:-1px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="chip"></div>
+<div id="kicker"></div>
+<div id="title"></div>
+
+<div id="split"><div class="tag" id="tL">서울 · 겨울비</div><div class="tag" id="tR">강원 산지 · 폭설</div></div>
+<div id="label">자료화면</div>
+
+<!-- g1: 서울 12월 연속 강수일수 -->
+<div id="g1" class="panel">
+  <div class="gt">서울 12월 연속 강수일수</div>
+  <div class="gs">1973년 관측 이후 12월 기록</div>
+  <div class="lab" id="l1" style="top:200px"><div class="n">기존 최장</div><div class="s">1976·1991·2010·2017년</div><div class="v">4일</div></div>
+  <div class="lab" id="l2" style="top:420px"><div class="n">올해</div><div class="s">12월 5일 ~ 10일</div><div class="v" id="g1v">0일</div></div>
+  <div id="days1"></div>
+  <div id="days2"></div>
+  <div class="badge" id="b1">12월 역대 최장 1위</div>
+  <div class="src">자료: 기상청 관측 · 한국경제(12.9) · 뉴스핌(12.10)</div>
+</div>
+
+<!-- g2: 엘니뇨 감시구역 해수면 온도 -->
+<div id="g2" class="panel">
+  <div class="gt">엘니뇨 감시구역 바닷물 온도</div>
+  <div class="gs">10월 기준 · 평년보다 몇 도 높았나</div>
+  <div class="badge" id="b2">1950년 이후 최강</div>
+  <div id="base"></div>
+  <div class="col" id="c97" style="left:180px"></div>
+  <div class="col" id="c15" style="left:445px"></div>
+  <div class="col hot" id="c26" style="left:710px"></div>
+  <div class="val" id="v97" style="left:145px">+2.4℃</div>
+  <div class="val" id="v15" style="left:410px">+2.3℃</div>
+  <div class="val hot" id="v26" style="left:675px">+0.0℃</div>
+  <div class="yr" style="left:145px">1997년</div>
+  <div class="yr" style="left:410px">2015년</div>
+  <div class="yr hot" style="left:675px">2026년</div>
+  <div class="src">자료: 기상청 · 경향신문(2026.11.6) · 적도 태평양 감시구역 해수면 온도 편차</div>
+</div>
+
+<!-- g3: 따뜻하고 습한 남풍 (모식도) -->
+<div id="g3" class="panel">
+  <svg width="1080" height="960" viewBox="0 0 1080 960">
+    <defs>
+      <radialGradient id="sea" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FF6B3D" stop-opacity=".95"/>
+        <stop offset="55%" stop-color="#FF453A" stop-opacity=".55"/>
+        <stop offset="100%" stop-color="#FF453A" stop-opacity="0"/>
+      </radialGradient>
+      <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#FFD400"/>
+      </marker>
+    </defs>
+    <ellipse id="seaG" cx="540" cy="586" rx="430" ry="120" fill="url(#sea)"/>
+    <path class="arw" d="M380,540 C330,460 380,380 470,330" fill="none" stroke="#FFD400" stroke-width="14" stroke-linecap="round" marker-end="url(#ah)"/>
+    <path class="arw" d="M540,535 C540,460 540,400 540,345" fill="none" stroke="#FFD400" stroke-width="14" stroke-linecap="round" marker-end="url(#ah)"/>
+    <path class="arw" d="M700,540 C750,460 700,380 610,330" fill="none" stroke="#FFD400" stroke-width="14" stroke-linecap="round" marker-end="url(#ah)"/>
+  </svg>
+  <div class="kr"><div class="n">한반도</div><span class="s">비구름 계속</span></div>
+  <div class="wind">따뜻하고<br>습한 남풍</div>
+  <div class="pac">뜨거워진 열대 태평양</div>
+  <div class="gt">바람이 남쪽에서 밀려온다</div>
+  <div class="gs">이해를 돕는 그림 (모식도)</div>
+  <div class="src">자료: 기상청 · MBC·YTN 보도 종합</div>
+</div>
+
+<!-- g4: 강원 산지 누적 적설 -->
+<div id="g4" class="panel">
+  <div class="gt">강원 산지 누적 적설</div>
+  <div class="gs">12월 8일 0시 ~ 10일 오전 8시</div>
+  <div class="row top" id="r1" style="top:216px"><div class="nm">향로봉</div><div class="rg">고성</div><div class="bar"></div><div class="v">0cm</div></div>
+  <div class="row" id="r2" style="top:336px"><div class="nm">설악산</div><div class="rg">인제</div><div class="bar"></div><div class="v">0cm</div></div>
+  <div class="row" id="r3" style="top:456px"><div class="nm">미시령</div><div class="rg">인제·고성</div><div class="bar"></div><div class="v">0cm</div></div>
+  <div id="line"></div>
+  <div id="linel">70cm</div>
+  <div class="src">자료: 강원도 재난안전대책본부 · 파이낸셜뉴스(2026.12.10)</div>
+</div>
+
+<!-- g5: 지금 포근 → 1월 북극 한파 변수 -->
+<div id="g5" class="panel">
+  <svg width="1080" height="960" viewBox="0 0 1080 960">
+    <g id="thA">
+      <rect x="200" y="216" width="60" height="370" rx="30" fill="#2A2A2A" stroke="#4A4A4A" stroke-width="4"/>
+      <circle cx="230" cy="606" r="50" fill="#FF453A"/>
+      <rect id="fA" x="214" y="590" width="32" height="0" rx="16" fill="#FF453A"/>
+    </g>
+    <g id="thB">
+      <rect x="630" y="216" width="60" height="370" rx="30" fill="#2A2A2A" stroke="#4A4A4A" stroke-width="4"/>
+      <circle id="bB" cx="660" cy="606" r="50" fill="#FF453A"/>
+      <rect id="fB" x="644" y="590" width="32" height="0" rx="16" fill="#FF453A"/>
+    </g>
+    <path id="mid" d="M400,400 L556,400" stroke="#5A5A5A" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path id="midh" d="M536,380 L562,400 L536,420" stroke="#5A5A5A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>
+  <div class="tl" id="tA"><div class="n">지금</div><div class="s">낮 기온 20℃ 육박</div></div>
+  <div class="tl" id="tB"><div class="n">1월</div><div class="s">북극 한파 겹치면</div></div>
+  <div id="drop">급락 ↓</div>
+  <div id="warn">⚠ 북극발 한파 주의</div>
+  <div class="gt">1월, 북극 한파 변수</div>
+  <div class="gs">겨울 전체는 포근해도 한파는 올 수 있다</div>
+  <div class="src">자료: 기상청 3개월 전망(2026.11.23) · 뉴스핌(12.10)</div>
+</div>
+
+<div id="cap"></div>
+
+<script>
+let TL = null;
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic = x => 1-Math.pow(1-clamp(x),3);
+const easeOutBack = x => { x=clamp(x); const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
+const easeInOut = x => { x=clamp(x); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; };
+function md(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
+function pop(el, u, t0, dur, dx, dy){ const k=(u-t0)/dur; el.style.opacity=clamp(k*1.6).toFixed(3);
+  const tr = el.dataset.base || '';
+  el.style.transform=tr+' translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'; }
+function stamp(el, u, t0){ const k=(u-t0)/0.2; el.style.opacity=clamp(k*2.5).toFixed(3);
+  el.style.transform=(el.dataset.base||'')+' rotate(-4deg) scale('+(1.7-0.7*easeOutCubic(k)).toFixed(3)+')'; }
+
+let curCap = -1;
+function init(tl){
+  TL = tl;
+  $('chip').textContent = tl.header.chip;
+  $('kicker').textContent = tl.header.kicker;
+  $('title').innerHTML = tl.header.titleHTML;
+  // keep the title on one line inside the frame
+  const t = $('title'); let fs = 104;
+  while (t.scrollWidth > 1010 && fs > 70){ fs -= 2; t.style.fontSize = fs+'px'; }
+  // g1 day tiles
+  const mk = (box, n, top, days) => { for (let i=0;i<n;i++){ const d=document.createElement('div'); d.className='day';
+    d.style.left=(352+i*110)+'px'; d.style.top=top+'px'; d.innerHTML='<div class="drop"></div>'+(days?'<div class="d">'+days[i]+'</div>':'');
+    $(box).appendChild(d);} };
+  mk('days1', 4, 212, null);
+  mk('days2', 6, 432, ['5일','6일','7일','8일','9일','10일']);
+  $('b1').dataset.base='translateX(-50%)';
+  window.READY = Promise.resolve();
+}
+
+function segAt(t){ return TL.media.find(m => t >= m.start && t < m.end) || TL.media[TL.media.length-1]; }
+
+function setCaption(t){
+  const i = TL.captions.findIndex(c => t >= c.start && t < c.end);
+  const el = $('cap');
+  if (i !== curCap){
+    curCap = i;
+    if (i < 0){ el.innerHTML=''; }
+    else { const inner = '<div class="capline">'+md(TL.captions[i].text)+'</div>';
+      el.innerHTML = '<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'; }
+  }
+  if (i >= 0){ const u = t - TL.captions[i].start;
+    el.style.transform = 'scale('+(0.82 + 0.18*easeOutBack(u/0.16)).toFixed(4)+')';
+    el.style.opacity = clamp(u/0.05).toFixed(3); }
+}
+
+function renderG1(u, seg){
+  pop($('l1'), u, 0.05, 0.2, -30, 0);
+  document.querySelectorAll('#days1 .day').forEach((d,i)=>{ pop(d,u,0.12+i*0.06,0.18,0,24); d.className='day on'; });
+  pop($('l2'), u, 0.45, 0.2, -30, 0);
+  let n = 0;
+  document.querySelectorAll('#days2 .day').forEach((d,i)=>{ const t0=(seg.dayAt||0.55)+i*(seg.dayStep||0.17); pop(d,u,t0,0.18,0,24); d.className='day hot'; if (u>=t0) n=i+1; });
+  $('g1v').textContent = n+'일';
+  stamp($('b1'), u, seg.badgeAt||1.65);
+}
+function renderG2(u, seg){
+  const H = 330/2.6; // px per ℃
+  const grow = (id, vid, val, t0, dur, count) => { const k=easeOutCubic((u-t0)/dur);
+    $(id).style.height=(val*H*k).toFixed(1)+'px';
+    const v=$(vid); v.style.top=(600-val*H*k-84)+'px'; v.style.opacity=clamp((u-t0)/0.12).toFixed(3);
+    if (count) v.textContent='+'+(val*k).toFixed(1)+'℃'; };
+  grow('c97','v97',2.4,0.10,0.45,false);
+  grow('c15','v15',2.3,0.25,0.45,false);
+  grow('c26','v26',2.6,seg.hotAt||0.65,0.75,true);
+  stamp($('b2'), u, seg.badgeAt||1.55);
+}
+function renderG3(u){
+  const ks = $('g3').querySelectorAll('.arw');
+  ks.forEach((p,i)=>{ const L=p.getTotalLength(); const k=easeOutCubic((u-0.25-i*0.12)/0.55);
+    p.style.strokeDasharray = L+' '+L; p.style.strokeDashoffset = (L*(1-k)).toFixed(1);
+    p.style.opacity = clamp(k*4).toFixed(3); });
+  const sea=$('seaG'); const pulse=0.92+0.08*Math.sin(u*4.2); sea.style.opacity=(clamp(u/0.25)*pulse).toFixed(3);
+  const pac=$('g3').querySelector('.pac'); pac.dataset.base='translateX(-50%)'; pop(pac, u, 0.05, 0.22, 0, 20);
+  const kr=$('g3').querySelector('.kr'); kr.dataset.base='translateX(-50%)'; pop(kr, u, 0.75, 0.22, 0, -16);
+  pop($('g3').querySelector('.wind'), u, 0.95, 0.22, -30, 0);
+}
+function renderG4(u, seg){
+  const PX = 480/80, X0 = 228; // 80cm → 480px
+  const rows=[['r1',77.6,0.15],['r2',68.1,0.32],['r3',67.7,0.49]];
+  rows.forEach(([id,val,t0])=>{ const r=$(id); pop(r,u,t0-0.1,0.2,-30,0);
+    const k=easeOutCubic((u-t0)/0.8); const w=val*PX*k;
+    r.querySelector('.bar').style.width=w.toFixed(1)+'px';
+    const v=r.querySelector('.v'); v.style.left=(X0+w+18).toFixed(1)+'px';
+    v.textContent=(k>=0.999? val.toFixed(1) : (val*k).toFixed(1))+'cm'; });
+  const lx = 72 + X0 + 70*PX; $('line').style.left=lx+'px'; $('linel').style.left=lx+'px';
+  const kl=clamp((u-1.0)/0.25); $('line').style.opacity=kl; $('linel').style.opacity=kl;
+}
+function renderG5(u, seg){
+  const top=236, bot=590, span=bot-top;
+  const kA=easeOutCubic((u-0.1)/0.5); const hA=span*0.86*kA; $('fA').setAttribute('y',(bot-hA).toFixed(1)); $('fA').setAttribute('height',hA.toFixed(1));
+  pop($('tA'), u, 0.1, 0.22, 20, 0);
+  const t0 = seg.dropAt||0.9;
+  const up = easeOutCubic((u-0.25)/0.45), dn = easeInOut((u-t0)/0.7);
+  const lvl = 0.86*up*(1-dn) + 0.12*dn;
+  const hB=span*lvl; $('fB').setAttribute('y',(bot-hB).toFixed(1)); $('fB').setAttribute('height',hB.toFixed(1));
+  const col = dn>0.5 ? '#5AC8FA' : '#FF453A'; $('fB').setAttribute('fill',col); $('bB').setAttribute('fill',col);
+  pop($('tB'), u, 0.35, 0.22, 20, 0);
+  const km=clamp((u-0.3)/0.2); $('mid').style.opacity=km; $('midh').style.opacity=km;
+  pop($('drop'), u, t0+0.35, 0.22, 0, -24);
+  stamp($('warn'), u, seg.warnAt||(t0+0.75));
+}
+
+function render(t){
+  const seg = segAt(t);
+  const u = t - seg.start;
+  $('label').style.display = seg.label ? 'block' : 'none';
+  if (seg.label) $('label').textContent = seg.label;
+  $('split').style.display = seg.type==='split' ? 'block' : 'none';
+  if (seg.type==='split'){ pop($('tL'), u, 0.05, 0.2, -24, 0); pop($('tR'), u, seg.tagRAt||0.5, 0.2, -24, 0); }
+  ['g1','g2','g3','g4','g5'].forEach(id => { $(id).style.display = (seg.type==='graphic' && seg.id===id) ? 'block' : 'none'; });
+  if (seg.type === 'graphic'){
+    ({g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4,g5:renderG5})[seg.id](u, seg);
+  }
+  setCaption(t);
+}
+</script>
+</body>
+</html>
