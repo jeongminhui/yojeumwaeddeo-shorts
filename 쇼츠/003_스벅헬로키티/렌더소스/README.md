@@ -1,26 +1,18 @@
-# 렌더 소스 — 003 스벅 헬로키티
+# 렌더 소스 — 003 스벅 헬로키티 (v2)
 
-002 연말정산의 화면 템플릿(헤더·자막·자료화면 표기·까만 A/B 엔딩)을 그대로 쓰고, `timeline.json`과 `overlay.html`의 그래픽 패널만 바꿨다. 화면 구조는 [`../../001_머랭롤/렌더소스/README.md`](../../001_머랭롤/렌더소스/README.md)와 같다.
+015 엔진의 `build.py`(내레이션·약한 덕킹 지원) + 003 v1의 `overlay.html`(001·002 방식 까만 그래픽). `make_timeline.py`로 시점을 잡는다.
 
-- 그래픽 패널: `g1` 후킹 — 매장 문 앞 대기 줄 + '오후 2:00' + '오픈런' 도장, `g2` 빨간 뚜껑 컵 + 오후 2시 선착순·증정 조건, `g3` 중고 매물 가격(1만 6천 → 4만 원 최고 호가), `g4` 월별 카드 결제액 막대(4월 1,343 · 6월 1,004 · 11월 1,385억 카운트업 + 올해 최대), `g5` 까만 A/B 엔딩
-- 컵 그림은 캐릭터·로고 없이 CSS로 그린 단순 도형 (헬로키티·스타벅스 상표 이미지 사용 안 함)
-- 패널 내용은 자막과 안 겹치게 패널 안 y 680px 위에만 둔다
+- `overlay.html`: 헤더(배지 `국내` + 1줄차 노랑 `컵 하나 받으려 오픈런?` + 2줄차 흰색 `스벅 헬로키티, 왜 떠?`, 2026-12-11 기준 형식), `g1` 매장 앞 줄 + 오픈런 도장(`stampAt`), `g2` 빨간 뚜껑 컵·오후 2시 선착순, `g3` 중고 매물 가격(`topAt` = '4만 원' 말하는 순간), `g4` 결제액 막대(`nAt` 카운트 시작, `badgeAt` '올해 최대'), `g5` 까만 A/B 엔딩(`aAt`·`bAt`·`cmAt`)
+- 컵 그림은 캐릭터·로고 없는 단순 도형
+- 패널 내용은 자막과 안 겹치게 패널 안 y 680px 위에만
+
+## 내레이션
+`src/voice/narration_v2.wav`: `../녹음/내레이션_원본_261211.m4a`에서 10구간을 잘라(구간은 `make_timeline.py`의 `PIECES`) 1.1배속(atempo), 앞 0.12초·문장 사이 0.22초(문장 안 쉼 0.25초) 무음으로 붙인 것. 32.0초. 말끝은 소리가 -50dB까지 줄어든 뒤 0.15초, 앞은 0.1초('스·편'으로 시작하는 문장은 0.18초) 여유, 끝 0.08초 페이드. 음악 m983 -3dB, 덕킹 threshold 0.1 · ratio 2.
 
 ## 다시 렌더하기
-
 ```bash
 npm install
+mkdir -p src/mixkit/hd && for i in 41229 3574 42124 50477 2710 223; do curl -L -o src/mixkit/hd/$i.mp4 https://assets.mixkit.co/videos/$i/$i-1080.mp4; done
+python3 make_timeline.py && python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/스벅헬로키티_쇼츠_v2.mp4
 ```
-
-```bash
-mkdir -p src/mixkit/hd && for i in 41229 15914 46549 46551 223; do curl -L -o src/mixkit/hd/$i.mp4 https://assets.mixkit.co/videos/$i/$i-720.mp4; done
-```
-
-```bash
-python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/스벅헬로키티_쇼츠_v1.mp4
-```
-
-## 바꿔 넣으면 좋은 것
-- **0~3초 후킹**: 매장 앞 줄을 직접 찍은 영상이 있으면 `media` 첫 구간을 `"type": "clip"`으로 바꾸고 `src/mixkit/hd/`에 넣은 파일 이름을 `src`에 적는다 (무료 영상에 매장 앞 대기 줄 장면이 없어서 v1은 그래픽으로 대신함)
-- **3~5초**: 직접 받은 컵 영상으로 바꾸면 현장감이 훨씬 산다
-- 내레이션: 녹음 파일을 주면 `captions`·`media` 구간을 문장 길이에 맞추고 음악을 -12dB 정도 덕킹해서 v2로 뽑는다
+v1(내레이션 없음, 720 클립 포함)의 렌더 소스는 git 기록(커밋 '003 스벅 헬로키티 v1 영상 렌더')에 있다.
