@@ -66,12 +66,57 @@ def build(spec):
     return timeline
 
 
+def ending_report(spec, data):
+    """마지막 컷을 기준으로 편집 기록만 만든다. 렌더 데이터는 건드리지 않는다."""
+    if "ending" not in spec:
+        return None
+    ending = spec["ending"]
+    if not isinstance(ending, dict) or ending.get("type") not in ("결론형", "경험질문형", "후속예고형"):
+        raise ValueError("ending.type에 결론형, 경험질문형, 후속예고형 중 하나를 지정하세요.")
+    action = ending.get("action", "없음")
+    if action not in ("없음", "댓글", "구독", "관련동영상"):
+        raise ValueError("ending.action에 없음, 댓글, 구독, 관련동영상 중 하나를 지정하세요.")
+    if "confirmed" in ending and not isinstance(ending["confirmed"], bool):
+        raise ValueError("ending.confirmed에는 true 또는 false를 사용하세요.")
+    if ending["type"] == "후속예고형" and ending.get("confirmed") is not True:
+        raise ValueError("후속 근거와 공개 일정을 확인한 뒤 ending.confirmed를 true로 지정하세요.")
+
+    fps = data["fps"]
+    start = round(data["media"][-1]["start"] * fps)
+    frames = round(data["duration"] * fps) - start
+    report = {"엔딩": ending["type"], "엔딩시작초": round(start / fps, 3),
+              "행동유도": action, "엔딩길이초": round(frames / fps, 3),
+              "마지막자막": data["captions"][-1]["text"]}
+    if action == "없음":
+        args = ["--no-cta"]
+        report["참여요청점검"] = "해당 없음"
+    else:
+        # 마지막 자막 도중 음성으로만 요청한다면 그 부분의 길이만 확인한다.
+        offset = round(number(ending.get("actionOffset", 0), "ending.actionOffset") * fps)
+        if offset >= frames:
+            raise ValueError("ending.actionOffset은 마지막 컷 길이보다 짧아야 합니다.")
+        args = ["--cta-start", str((start + offset) / fps)]
+        span = (frames - offset) / fps
+        report["참여요청초"] = round(span, 3)
+        report["참여요청점검"] = "2~3초 범위" if 2 <= span <= 3 else "2~3초 범위 밖 · 직접 확인"
+    for cut in data["media"]:
+        if cut["type"] == "graphic":
+            args.extend(["--graph-ready", f"{cut['id']}=0"])
+    report["검수인자"] = args
+    return report
+
+
 def create(source, work):
-    data = build(json.loads(source.read_text(encoding="utf-8-sig")))
+    spec = json.loads(source.read_text(encoding="utf-8-sig"))
+    data = build(spec)
+    ending = ending_report(spec, data)
     work.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(Path(__file__).with_name("overlay.html"), work / "overlay.html")
     (work / "timeline.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if ending is not None:
+        (work / "ending.json").write_text(
+            json.dumps(ending, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

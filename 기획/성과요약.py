@@ -84,17 +84,20 @@ def stats(rows):
     def middle(values):
         return (median(values) if values else None, len(values))
 
-    # 조회가 양수이며 구독 증가도 기록된 영상만 분자·분모 양쪽에 사용한다.
-    pairs = [r for r in rows if r[VIEWS] and r[SUBS] is not None]
     drops = [r[BEFORE] - r[LAST] for r in rows if r[BEFORE] is not None and r[LAST] is not None]
     medians = [middle([r[k] for r in rows if r[k] is not None]) for k in (VIEWS, STAY, AVG)]
-    checked = [r for r in pairs if r[KNOWN] is not None]
-    adjusted = (1000 * sum(r[SUBS] - r[KNOWN] for r in checked) / sum(r[VIEWS] for r in checked)
-                if checked else None)
     leads = [r[LEADS] for r in rows if r[LEADS] is not None]
     return [medians[0], per_thousand(rows, SUBS), *medians[1:], middle(drops),
             middle([r[SECONDS] for r in rows if r[SECONDS] is not None]),
-            (adjusted, len(checked)), (sum(leads) if leads else None, len(leads))]
+            adjusted_subs(rows), (sum(leads) if leads else None, len(leads))]
+
+
+def adjusted_subs(rows):
+    """지인 구독 건수가 미확인인 편은 참여조회 분모에서도 뺀다."""
+    checked = [r for r in rows if r[VIEWS] and r[SUBS] is not None and r[KNOWN] is not None]
+    if not checked:
+        return (None, 0)
+    return (1000 * sum(r[SUBS] - r[KNOWN] for r in checked) / sum(r[VIEWS] for r in checked), len(checked))
 
 
 def per_thousand(rows, key):
@@ -123,6 +126,36 @@ def window(rows, period):
     keys = METRICS if period == "48h" else WEEK
     return [{**r, **{dst: r[src] for dst, src in zip(METRICS, keys)}}
             for r in rows if any(r[k] is not None for k in keys)]
+
+
+def practical_comparison(rows):
+    """같은 시리즈·소재에서 실용정보 유무 양쪽에 측정값이 있는 지표만 나란히 보여 준다."""
+    groups = {}
+    options = GROUPS["실용정보"]
+    for row in rows:
+        if row["소재군"] and row.get("실용정보") in options:
+            key = row["시리즈"], row["소재군"]
+            groups.setdefault(key, {choice: [] for choice in options})[row["실용정보"]].append(row)
+    lines = ["", "### 같은 시리즈·소재군에서 실용정보 유무 비교", ""]
+    comparisons = []
+    for (series, topic), buckets in sorted(groups.items()):
+        if not all(buckets.values()):
+            continue
+        cells = []
+        for pair in ([adjusted_subs(buckets[c]) for c in options],
+                     [per_thousand(buckets[c], SHARES) for c in options]):
+            if all(n for _, n in pair):
+                cells.extend(f"{value:,.2f} ({n})" for value, n in pair)
+            else:
+                cells.extend(["—", "—"])
+        if any(cell != "—" for cell in cells):
+            comparisons.append(f"| {series} · {topic.replace('|', '｜')} | " + " | ".join(cells) + " |")
+    if not comparisons:
+        return [*lines, "같은 시리즈·소재군에서 실용정보가 있는 편과 없는 편을 비교할 자료가 아직 없습니다."]
+    return [*lines, "| 시리즈 · 소재군 | 지인 제외 구독 · 정보 있음 | 지인 제외 구독 · 정보 없음 | 공유 · 정보 있음 | 공유 · 정보 없음 |",
+            "|---|---:|---:|---:|---:|", *comparisons, "",
+            "있음·없음은 실용정보 유무입니다. 지표별로 양쪽 모두 계산 가능한 경우만 참여조회 1천 회당 값을 표시합니다.",
+            "한쪽에만 자료가 있으면 양쪽을 —로 표시합니다. 소재군 미입력분은 제외합니다."]
 
 
 def report(rows, period="48h"):
@@ -163,19 +196,22 @@ def report(rows, period="48h"):
     ]
     lines += [
         "", f"## {label_time} 실용정보·행동유도·엔딩 비교", "",
-        "| 구분 | 기록 편수 | 구독/1천 회 | 공유/1천 회 | 유효경험댓글/1천 회 | 엔딩 하락(%p) |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| 구분 | 기록 편수 | 구독/1천 회 | 공유/1천 회 | 유효경험댓글/1천 회 | 엔딩 하락(%p) | 확인 지인 제외 구독/1천 회 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for field, options in {**GROUPS, "엔딩": ENDINGS}.items():
         for choice in options:
             group = [r for r in rows if r.get(field) == choice]
             values = [per_thousand(group, key) for key in (SUBS, SHARES, EXPERIENCE)]
-            lines.append(table_line(f"{field} · {choice}", group, values + [stats(group)[4]]))
+            summary = stats(group)
+            lines.append(table_line(f"{field} · {choice}", group, values + [summary[4], summary[6]]))
     lines += [
         "", "분류 미입력은 해당 분류에서만 제외합니다. ‘없음’은 확인된 선택입니다.",
         "1천 회당 지표의 분모는 해당 건수가 있고 참여조회가 양수인 영상의 참여조회 합계입니다.",
-        "유효경험댓글은 영상별로 구체적인 경험을 전한 고유 작성자 수입니다. 운영자와 중복 작성자는 제외합니다.",
+        "유효경험댓글은 운영자와 확인된 지인을 뺀 뒤 구체적인 경험을 전한 사람을 영상당 한 번씩 센 값입니다.",
+        "시리즈와 소재 비중이 다르면 합산 결과가 달라질 수 있습니다. 아래 비교를 먼저 확인하세요.",
     ]
+    lines.extend(practical_comparison(rows))
     lines.extend(["", "## 연결 상태", "",
                   "계획과 실제 연결 여부를 따로 셉니다. 첫 48시간 이후에 연결하면 48시간 성과는 연결 전일 수 있습니다.",
                   f"측정된 쇼츠 {len(rows)}편 중 연계 계획 {sum(bool(r.get('연계계획')) for r in rows)}편, "

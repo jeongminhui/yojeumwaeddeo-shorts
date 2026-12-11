@@ -53,8 +53,14 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(len(plans), 20)
         for offset in range(0, 20, 5):
             self.assertEqual(sum(row["시리즈"] == "국내" for row in plans[offset:offset+5]), 3)
-        for weekday in range(5):
-            self.assertEqual({row["시리즈"] for row in plans[weekday::5]}, {"국내", "해외"})
+        # CSV는 주제 번호순이다. 요일은 실제 편성 메모로 비교한다.
+        for day in "월화수금일":
+            day_rows = [r for r in plans if r["메모"][:4].endswith("주 " + day)]
+            self.assertEqual(len(day_rows), 4)
+            self.assertEqual({r["시리즈"] for r in day_rows}, {"국내", "해외"})
+        for week in range(1, 5):
+            linked = [r for r in plans if r["연계계획"] == f"L{week}"]
+            self.assertCountEqual([r["메모"][:4] for r in linked], [f"{week}주 금", f"{week}주 일"])
         self.assertEqual([r["번호"] for r in plans if r["연계계획"]],
                          ["S02", "S04", "S06", "S08", "S11", "S13", "S17", "S18"])
         self.assertEqual([r["연계계획"] for r in plans if r["연계계획"]],
@@ -121,6 +127,25 @@ class SummaryTests(unittest.TestCase):
         self.assertIn("| 실용정보 · 있음 | 2 | — | — | 7.50 (1) |", week)
         self.assertIn("| 행동유도 · 관련동영상 | 1 | — | — | 0.00 (1) |", week)
         self.assertIn("| 행동유도 · 댓글 | 1 | — | — | 7.50 (1) |", week)
+
+    def test_practical_comparison(self):
+        rows = self.read(
+            {"소재군": "뷰티", "실용정보": "있음", "참여조회48h": 100, "구독증가48h": 1,
+             "확인지인구독48h": 1, "공유48h": 0, "참여조회7d": 200, "공유7d": 2},
+            {"소재군": "뷰티", "실용정보": "있음", "참여조회48h": 900, "구독증가48h": 10},
+            {"소재군": "뷰티", "실용정보": "없음", "참여조회48h": 500, "구독증가48h": 2,
+             "확인지인구독48h": 0, "참여조회7d": 1000, "공유7d": 0},
+            {"소재군": "뷰티", "시리즈": "해외", "실용정보": "없음", "참여조회48h": 500, "공유48h": 3},
+            {"소재군": "식품", "실용정보": "없음", "참여조회48h": 500, "공유48h": 3},
+            {"소재군": "뷰티", "실용정보": "없음", "참여조회48h": 0, "공유48h": 0})
+        short = summary.report(rows)
+        self.assertIn("| 국내 · 뷰티 | 0.00 (1) | 4.00 (1) | — | — |", short)
+        self.assertIn("| 실용정보 · 있음 | 2 | 11.00 (2) | 0.00 (1) | — | — | 0.00 (1) |", short)
+        self.assertIn("| 국내 · 뷰티 | — | — | 10.00 (1) | 0.00 (1) |", summary.report(rows, "7d"))
+        for subset in (rows[:2] + rows[3:], self.read(
+                {"실용정보": "있음", "참여조회48h": 100, "공유48h": 0},
+                {"실용정보": "없음", "참여조회48h": 200, "공유48h": 0})):
+            self.assertIn("비교할 자료가 아직 없습니다", summary.report(subset))
 
     def test_partial_and_unmeasured(self):
         for period in ("48h", "7d"):

@@ -1,0 +1,43 @@
+{
+  "series": "국내",
+  "kicker": "딸기 샌드위치",
+  "title": "다 먹고도 남는 건?",
+  "ending": {
+    "type": "경험질문형",
+    "action": "댓글"
+  },
+  "cuts": [
+    {
+      "seconds": 3.3,
+      "clip": "sandwich",
+      "caption": "이 샌드위치는\n다 먹어도 하나가 남아요."
+    },
+    {
+      "seconds": 3.7,
+      "clip": "sticker-open",
+      "caption": "GS25 복심이 딸기샌드위치에\n들어 있는 스티커예요."
+    },
+    {
+      "seconds": 3.7,
+      "fact": "띠부씰 50종 중\n무작위 1종",
+      "source": "GS25 상품 발표 · 연합뉴스 2026.12.8",
+      "caption": "종류는 쉰 가지인데\n한 팩에 딱 한 장."
+    },
+    {
+      "seconds": 3.8,
+      "clip": "sticker-turn",
+      "caption": "어떤 게 나올지는\n뜯어 봐야 알 수 있어요."
+    },
+    {
+      "seconds": 3.2,
+      "clip": "sticker-detail",
+      "caption": "간식은 한 번 먹고 끝나도\n스티커는 모을 수 있죠."
+    },
+    {
+      "seconds": 2.6,
+      "clip": "sticker-detail",
+      "caption": "무슨 스티커 모아 보셨어요?",
+      "in": 3.2
+    }
+  ]
+}
