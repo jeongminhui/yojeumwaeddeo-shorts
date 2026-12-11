@@ -111,6 +111,31 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #g5 #tB{left:728px;top:226px}
 #g5 #drop{position:absolute;left:728px;top:420px;font-weight:900;font-size:72px;color:var(--cold);letter-spacing:-3px;white-space:nowrap}
 #g5 #warn{position:absolute;left:728px;top:510px;font-weight:900;font-size:36px;color:#fff;background:var(--red);border-radius:12px;padding:6px 16px 10px;letter-spacing:-1px;white-space:nowrap}
+
+/* g6: El Nino lasting until March */
+#g6 #track{position:absolute;left:120px;right:120px;top:300px;height:8px;background:#333;border-radius:4px}
+#g6 #prog{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);border-radius:4px}
+#g6 .mo{position:absolute;top:262px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:#2A2A2A;border:4px solid #444;
+  font-weight:900;font-size:30px;color:#888;line-height:76px;text-align:center;letter-spacing:-1px}
+#g6 .mo.on{background:var(--acc);border-color:var(--acc);color:#111}
+#g6 #pl{position:absolute;left:0;right:0;top:400px;text-align:center;font-weight:800;font-size:38px;color:#DADADA;letter-spacing:-1px}
+#g6 #pv{position:absolute;left:0;right:0;top:450px;text-align:center;font-weight:900;font-size:180px;color:var(--acc);letter-spacing:-8px;line-height:1}
+#g6 #pn{position:absolute;left:0;right:0;top:640px;text-align:center;font-weight:700;font-size:26px;color:var(--muted);letter-spacing:-.5px}
+
+/* g7: ending poll on black */
+#g7{background:#000}
+#g7 .q1{position:absolute;top:110px;width:100%;text-align:center;font-weight:600;font-size:40px;color:var(--muted);letter-spacing:-1px}
+#g7 .q2{position:absolute;top:178px;width:100%;text-align:center;font-weight:900;font-size:104px;color:#fff;letter-spacing:-4px;line-height:1.05}
+#g7 .q3{position:absolute;top:296px;width:100%;text-align:center;font-weight:900;font-size:118px;color:var(--acc);letter-spacing:-5px;line-height:1.05}
+#g7 .card{position:absolute;top:490px;width:430px;height:206px;background:#1A1A1A;border:3px solid #333;border-radius:28px}
+#g7 .card .ab{position:absolute;top:24px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--acc)}
+#g7 .card .tx{position:absolute;top:80px;left:0;right:0;text-align:center;font-weight:900;font-size:58px;color:#fff;letter-spacing:-2px}
+#g7 .card .sb{position:absolute;top:150px;left:0;right:0;text-align:center;font-weight:700;font-size:28px;color:var(--muted);letter-spacing:-.5px}
+#g7 #cA{left:85px}
+#g7 #cB{left:565px}
+#g7 #vs{position:absolute;top:562px;left:50%;transform:translateX(-50%);font-weight:900;font-size:40px;color:#777}
+#g7 .cm{position:absolute;top:748px;width:100%;text-align:center;font-weight:700;font-size:38px;color:#C8C8C8;letter-spacing:-1px}
+#g7 .cm b{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -212,6 +237,31 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
   <div class="gt">1월, 북극 한파 변수</div>
   <div class="gs">겨울 전체는 포근해도 한파는 올 수 있다</div>
   <div class="src">자료: 기상청 3개월 전망(2026.11.23) · 뉴스핌(12.10)</div>
+</div>
+
+
+<!-- g6: 엘니뇨 내년 3월까지 -->
+<div id="g6" class="panel">
+  <div class="gt">엘니뇨, 언제까지?</div>
+  <div class="gs">세계기상기구(WMO) 2026.12.3 전망</div>
+  <div id="track"><div id="prog"></div></div>
+  <div class="mo" id="m0" style="left:120px">12월</div>
+  <div class="mo" id="m1" style="left:400px">1월</div>
+  <div class="mo" id="m2" style="left:680px">2월</div>
+  <div class="mo" id="m3" style="left:960px">3월</div>
+  <div id="pl">2027년 3월까지 엘니뇨 지속 확률</div>
+  <div id="pv">0%</div>
+  <div class="src">자료: WMO 엘니뇨·라니냐 업데이트(2026.12.3, '거의 100%') · 뉴스핌(12.10)</div>
+</div>
+
+<!-- g7: A/B ending -->
+<div id="g7" class="panel">
+  <div class="q1">여러분은?</div>
+  <div class="q2">어떤 겨울이</div>
+  <div class="q3">좋으세요?</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">포근한 겨울</div><div class="sb">비 와도 따뜻하게</div></div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx">눈 오는 겨울</div><div class="sb">추워도 하얗게</div></div>
+  <div class="cm">댓글로 <b>A / B</b> 알려주세요!</div>
 </div>
 
 <div id="cap"></div>
@@ -321,6 +371,23 @@ function renderG5(u, seg){
   stamp($('warn'), u, seg.warnAt||(t0+0.75));
 }
 
+function renderG6(u, seg){
+  const k = easeInOut((u-0.15)/1.3);
+  $('prog').style.width=(k*100).toFixed(2)+'%';
+  ['m0','m1','m2','m3'].forEach((id,i)=>{ const el=$(id); const t0=0.15+1.3*(i/3)*0.92; pop(el,u,Math.max(0.05,t0-0.15),0.18,0,20); el.className='mo'+(u>=t0?' on':''); });
+  pop($('pl'), u, 1.3, 0.2, 0, 14);
+  const kv=easeOutCubic((u-1.45)/0.9); const v=$('pv'); v.style.opacity=clamp((u-1.45)/0.1).toFixed(3);
+  v.textContent=Math.round(100*kv)+'%';
+  if (u>1.45) v.style.transform='scale('+(1+0.08*Math.max(0,1-Math.abs(u-2.4)/0.18)).toFixed(3)+')';
+}
+function renderG7(u){
+  const g=$('g7'); const pp=(el,t0,dur,dy)=>{ const k=(u-t0)/dur; el.style.opacity=clamp(k*1.6).toFixed(3);
+    el.style.transform=(el.dataset.base||'')+' translateY('+(dy*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.9+0.1*easeOutBack(k)).toFixed(4)+')'; };
+  pp(g.querySelector('.q1'),0.00,0.18,12); pp(g.querySelector('.q2'),0.05,0.20,18); pp(g.querySelector('.q3'),0.12,0.22,18);
+  pp($('cA'),0.40,0.22,40); pp($('cB'),0.75,0.22,40);
+  pp(g.querySelector('.cm'),1.15,0.25,10);
+}
+
 function render(t){
   const seg = segAt(t);
   const u = t - seg.start;
@@ -328,9 +395,9 @@ function render(t){
   if (seg.label) $('label').textContent = seg.label;
   $('split').style.display = seg.type==='split' ? 'block' : 'none';
   if (seg.type==='split'){ pop($('tL'), u, 0.05, 0.2, -24, 0); pop($('tR'), u, seg.tagRAt||0.5, 0.2, -24, 0); }
-  ['g1','g2','g3','g4','g5'].forEach(id => { $(id).style.display = (seg.type==='graphic' && seg.id===id) ? 'block' : 'none'; });
+  ['g1','g2','g3','g4','g5','g6','g7'].forEach(id => { $(id).style.display = (seg.type==='graphic' && seg.id===id) ? 'block' : 'none'; });
   if (seg.type === 'graphic'){
-    ({g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4,g5:renderG5})[seg.id](u, seg);
+    ({g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4,g5:renderG5,g6:renderG6,g7:renderG7})[seg.id](u, seg);
   }
   setCaption(t);
 }
