@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Medium.otf);font-weight:500}
+:root{--acc:#38BDF8;--ink:#06202E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+
+/* header: 배지(시리즈 색) · 1줄차 하늘색 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:64px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+
+/* captions */
+#cap{position:absolute;left:50px;right:50px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:76px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+.stroke b{font-weight:900}
+
+/* ---------- black graphic panels (001·002 방식) ---------- */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);
+  background:radial-gradient(120% 90% at 50% 35%, #1E1E1E 0%, #141414 60%, #101010 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px;white-space:nowrap}
+.gt{position:absolute;left:72px;top:72px;font-weight:800;font-size:52px;color:#fff;letter-spacing:-2px;white-space:nowrap}
+.gt b{color:var(--acc)}
+.gs{position:absolute;left:72px;top:140px;font-weight:600;font-size:29px;color:var(--muted);letter-spacing:-.8px;white-space:nowrap}
+.lab{position:absolute;left:72px;font-weight:800;font-size:38px;color:#DADADA;letter-spacing:-1.2px;white-space:nowrap}
+.lab small{font-weight:600;font-size:26px;color:var(--muted);margin-left:10px;letter-spacing:-.6px}
+.val{position:absolute;right:72px;font-weight:900;font-size:54px;color:#fff;letter-spacing:-2px;text-align:right;white-space:nowrap}
+.tr{position:absolute;left:72px;right:72px;height:78px;background:#1E242B;border-radius:18px;overflow:hidden}
+.tr .f{position:absolute;left:0;top:0;bottom:0;border-radius:18px}
+.fg{background:#59606A}.fb{background:var(--acc)}
+.tag{position:absolute;top:0;height:60px;line-height:56px;padding:0 24px;border-radius:14px;background:#262626;font-weight:900;font-size:36px;color:#fff;letter-spacing:-1px;white-space:nowrap}
+.tag.on{background:var(--acc);color:var(--ink)}
+.stamp{position:absolute;font-weight:900;color:var(--acc);border:7px solid var(--acc);border-radius:16px;padding:0 22px 8px;letter-spacing:-1px;background:rgba(16,16,16,.85);white-space:nowrap}
+
+/* g1: 서울역 마트 4개월 연속 1위 */
+#g1 .row{position:absolute;left:72px;right:72px;height:78px;border-radius:18px;background:#1E242B}
+#g1 .row .m{position:absolute;left:28px;top:50%;transform:translateY(-54%);font-weight:900;font-size:40px;color:#DADADA;letter-spacing:-1.4px;white-space:nowrap;width:110px}
+#g1 .row .t{position:absolute;left:150px;top:50%;transform:translateY(-54%);font-weight:800;font-size:38px;color:#DADADA;letter-spacing:-1.4px;white-space:nowrap}
+#g1 .row .r{position:absolute;right:20px;top:50%;transform:translateY(-50%);height:54px;line-height:52px;padding:0 20px;border-radius:12px;background:var(--acc);color:var(--ink);font-weight:900;font-size:34px;letter-spacing:-1px}
+#g1 .row.on{background:rgba(56,189,248,.16);box-shadow:inset 0 0 0 3px var(--acc)}
+#g1 .row.on .m,#g1 .row.on .t{color:#fff}
+#g1 #streak{top:552px;right:64px;font-size:62px;padding:0 24px 10px;transform-origin:100% 50%}
+
+/* g2: 누적 판매량 */
+#g2 #x400{top:548px;right:64px;font-size:62px;padding:0 24px 10px;transform-origin:100% 50%}
+/* g4: 까만 A/B 엔딩 */
+#g4{background:#000}
+#g4 .q1{position:absolute;top:120px;width:100%;text-align:center;font-weight:700;font-size:46px;color:var(--muted);letter-spacing:-1.5px}
+#g4 .q2{position:absolute;top:190px;width:100%;text-align:center;font-weight:900;font-size:104px;color:#fff;letter-spacing:-4px;line-height:1.05}
+#g4 .q3{position:absolute;top:306px;width:100%;text-align:center;font-weight:900;font-size:110px;color:var(--acc);letter-spacing:-5px;line-height:1.05}
+#g4 .card{position:absolute;top:490px;width:430px;height:206px;background:#1A1A1A;border:3px solid #333;border-radius:28px}
+#g4 .card .ab{position:absolute;top:24px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--acc)}
+#g4 .card .tx{position:absolute;top:80px;left:0;right:0;text-align:center;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2px}
+#g4 .card .sb{position:absolute;top:152px;left:0;right:0;text-align:center;font-weight:700;font-size:28px;color:var(--muted);letter-spacing:-.5px}
+#g4 #cA{left:85px}
+#g4 #cB{left:565px}
+#g4 #vs{position:absolute;top:566px;left:50%;transform:translateX(-50%);font-weight:900;font-size:40px;color:#777}
+#g4 .cm{position:absolute;top:752px;width:100%;text-align:center;font-weight:700;font-size:40px;color:#C8C8C8;letter-spacing:-1px}
+#g4 .cm b{color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="label">자료화면</div>
+
+<!-- g1: 서울역 마트 라면 매출 4개월 연속 1위 -->
+<div id="g1" class="panel">
+  <div class="gt">서울역 마트 <b>라면 매출 1위</b></div>
+  <div class="gs">롯데마트 제타플렉스 서울역점 · 전체 라면류 월별 매출</div>
+  <div class="row" id="r0" style="top:192px"><div class="m">8월</div><div class="t">닭한마리 칼국수</div><div class="r">1위</div></div>
+  <div class="row" id="r1" style="top:280px"><div class="m">9월</div><div class="t">닭한마리 칼국수</div><div class="r">1위</div></div>
+  <div class="row" id="r2" style="top:368px"><div class="m">10월</div><div class="t">닭한마리 칼국수</div><div class="r">1위</div></div>
+  <div class="row" id="r3" style="top:456px"><div class="m">11월</div><div class="t">닭한마리 칼국수</div><div class="r">1위</div></div>
+  <div class="stamp" id="streak">4개월 연속</div>
+  <div class="src">자료: 오뚜기 발표 (2026.12.11 보도) · 내국인 구매도 포함된 매장 매출 순위</div>
+</div>
+
+<!-- g2: 누적 판매량 -->
+<div id="g2" class="panel">
+  <div class="gt">닭한마리 칼국수 <b>누적 판매량</b></div>
+  <div class="gs">오뚜기 '동대문식 닭한마리 칼국수' · 2026년 7월 출시</div>
+  <div class="lab" id="lA2" style="top:230px">출시 18일 <small>(7월 30일 기준)</small></div>
+  <div class="tr" style="top:286px"><div class="f fg" id="pA"></div></div>
+  <div class="val" id="vA2" style="top:220px">50만 개</div>
+  <div class="lab" id="lB2" style="top:404px;color:var(--acc)">출시 5개월 <small>(12월 발표)</small></div>
+  <div class="tr" style="top:460px"><div class="f fb" id="pB"></div></div>
+  <div class="val" id="vB2" style="top:394px;color:var(--acc)">0만 개</div>
+  <div class="stamp" id="x400">400만 개 돌파</div>
+  <div class="src">자료: 오뚜기 발표 (2026.8.4 · 2026.12.11 보도)</div>
+</div>
+
+<!-- g4: A/B ending -->
+<div id="g4" class="panel">
+  <div class="q1">외국인 친구한텐</div>
+  <div class="q2">뭘 추천</div>
+  <div class="q3">하실래요?</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">불닭</div><div class="sb">매운맛 끝판왕</div></div>
+  <div id="vs">vs</div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx" style="font-size:48px;top:88px">닭한마리 칼국수</div><div class="sb">진하고 담백한 흰 국물</div></div>
+  <div class="cm">댓글로 <b>A / B</b> 알려주세요!</div>
+</div>
+
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>60){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy,pre){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform=(pre||'')+'translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function stamp(el,u,t0){const k=(u-t0)/0.16;el.style.opacity=clamp(k*2).toFixed(3);
+  el.style.transform='rotate(-8deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+function head(g,u){pop(g.querySelector('.gt'),u,0,0.2,0,12);pop(g.querySelector('.gs'),u,0.05,0.2,0,12)}
+
+function renderG1(u){const g=$('g1');head(g,u);
+  for(let i=0;i<4;i++){const r=$('r'+i),a=CUR.rowAt+i*CUR.rowStep;pop(r,u,a,0.2,-30,0);r.classList.toggle('on',u>=a+0.12)}
+  stamp($('streak'),u,CUR.winAt)}
+function renderG2(u){const g=$('g2');head(g,u);const W=936;
+  pop($('lA2'),u,CUR.aAt,0.2,0,10);const kA=easeOutCubic((u-CUR.aAt)/0.4);$('pA').style.width=(W*50/400*kA)+'px';
+  $('vA2').style.opacity=clamp((u-CUR.aAt)/0.2);
+  pop($('lB2'),u,CUR.bAt-0.1,0.2,0,10);const kB=easeOutCubic((u-CUR.bAt)/1.1);$('pB').style.width=(W*kB)+'px';
+  $('vB2').style.opacity=clamp((u-CUR.bAt)/0.2);$('vB2').textContent=Math.round(400*kB)+'만 개';
+  stamp($('x400'),u,CUR.xAt)}
+function renderG4(u){const g=$('g4');const pp=(el,t0,dur,dy,pre)=>{const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+    el.style.transform=(pre||'')+' translateY('+(dy*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.9+0.1*easeOutBack(k)).toFixed(4)+')'};
+  pp(g.querySelector('.q1'),0.00,0.18,12);pp(g.querySelector('.q2'),0.05,0.20,18);pp(g.querySelector('.q3'),0.15,0.22,18);
+  pp($('cA'),CUR.aAt,0.22,40);pp($('vs'),CUR.aAt+0.2,0.2,0,'translateX(-50%)');pp($('cB'),CUR.bAt,0.22,40);
+  pp(g.querySelector('.cm'),CUR.cmAt,0.25,10)}
+const G={g1:renderG1,g2:renderG2,g4:renderG4};
+function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
+  $('label').style.display=seg.type==='clip'?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.keys(G).forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
+  if(seg.type==='graphic')G[seg.id](u);
+  setCaption(t)}
+</script>
+</body></html>
