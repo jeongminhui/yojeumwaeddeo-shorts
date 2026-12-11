@@ -1,28 +1,41 @@
 #!/usr/bin/env python3
 """015 닭한마리 칼국수 timeline.json 생성 (내레이션 없음 · 자막은 대본 문장 그대로)."""
 import json
-D = 27.2
+# v2: 본인 녹음(make_voice.py → src/voice/cuts.json) 시점에 맞춤. 컷은 말보다 0.1초 먼저 바뀜
+C = json.load(open('src/voice/cuts.json'))
+L = 0.1
+b1 = C[0]['splits'][0] - L          # 외국인들이 한국에서 | 매운 불닭만
+b2 = C[1]['start'] - L              # 서울역 마트에서
+b3 = C[1]['splits'][0] - L          # 넉 달째 라면 일등은
+b4 = C[2]['start'] - L              # 오뚜기 동대문식
+b5 = C[3]['start'] - L              # 칠 월 출시 후
+b6 = C[4]['start'] - L              # 진한 닭육수와
+b7 = C[4]['splits'][0] - L          # 시식한 관광객들이
+b8 = C[5]['start'] - L              # 외국인 친구한텐 (까만 A/B 엔딩)
+D = round(C[5]['end'] + 1.6, 1)
 media = [
-    dict(start=0, end=1.7, type='clip', src='51255', **{'in': 0.6}, cx=.5, cy=.42, label='자료화면'),
-    dict(start=1.7, end=3.4, type='clip', src='51257', **{'in': 3.2}, cx=.5, cy=.55, label='자료화면'),
-    dict(start=3.4, end=5.2, type='clip', src='4390', **{'in': 0.3}, cx=.5, cy=.5, label='자료화면'),
-    dict(start=5.2, end=8.6, type='graphic', id='g1', rowAt=0.25, rowStep=0.28, winAt=1.75),
-    dict(start=8.6, end=11.2, type='clip', src='41350', **{'in': 1.6}, cx=.5, cy=.5, label='자료화면'),
-    dict(start=11.2, end=15.4, type='graphic', id='g2', aAt=0.3, bAt=0.9, xAt=2.2),
-    dict(start=15.4, end=17.6, type='clip', src='43041', **{'in': 1.0}, cx=.5, cy=.5, label='자료화면'),
-    dict(start=17.6, end=20.8, type='clip', src='12158', **{'in': 0.8}, cx=.5, cy=.5, label='자료화면'),
-    dict(start=20.8, end=D, type='graphic', id='g4', aAt=0.55, bAt=0.95, cmAt=1.5),
+    dict(start=0, end=b1, type='clip', src='51255', **{'in': 0.6}, cx=.5, cy=.42, label='자료화면'),
+    dict(start=b1, end=b2, type='clip', src='51257', **{'in': 3.2}, cx=.5, cy=.55, label='자료화면'),
+    dict(start=b2, end=b3, type='clip', src='4390', **{'in': 0.3}, cx=.5, cy=.5, label='자료화면'),
+    dict(start=b3, end=b4, type='graphic', id='g1', rowAt=0.15, rowStep=0.2, winAt=1.15),
+    dict(start=b4, end=b5, type='clip', src='41350', **{'in': 1.6}, cx=.5, cy=.5, label='자료화면'),
+    dict(start=b5, end=b6, type='graphic', id='g2', aAt=0.25, bAt=0.7, xAt=1.9),
+    dict(start=b6, end=b7, type='clip', src='43041', **{'in': 1.0}, cx=.5, cy=.5, label='자료화면'),
+    dict(start=b7, end=b8, type='clip', src='12158', **{'in': 0.8}, cx=.5, cy=.5, label='자료화면'),
+    dict(start=b8, end=D, type='graphic', id='g4', aAt=0.55, bAt=0.95, cmAt=1.5),
 ]
+media = [dict(m, start=round(m['start'], 3), end=round(m['end'], 3)) for m in media]
 captions = [
-    (0.1, 1.7, '**외국인들**이\n한국에서'),
-    (1.7, 3.4, '**매운 불닭**만 쓸어갈 줄\n아셨죠?'),
-    (3.4, 5.2, '**서울역 마트**에서'),
-    (5.2, 8.6, '넉 달째 라면 **일등**은\n따로 있습니다'),
-    (8.6, 11.2, '오뚜기 **동대문식**\n**닭한마리 칼국수**인데요'),
-    (11.2, 15.4, '7월 출시 후 **5달 만에**\n**400만 개** 넘게 팔렸습니다'),
-    (15.4, 17.6, '진한 **닭육수**와\n**마늘·후추** 향에'),
-    (17.6, 20.8, '시식한 관광객들이\n**바로 집어 간다**네요'),
+    (0.05, b1, '**외국인들**이\n한국에서'),
+    (b1, b2, '**매운 불닭**만 쓸어갈 줄\n아셨죠?'),
+    (b2, b3, '**서울역 마트**에서'),
+    (b3, b4, '넉 달째 라면 **일등**은\n따로 있습니다'),
+    (b4, b5, '오뚜기 **동대문식**\n**닭한마리 칼국수**인데요'),
+    (b5, b6, '7월 출시 후 **5달 만에**\n**400만 개** 넘게 팔렸습니다'),
+    (b6, b7, '진한 **닭육수**와\n**마늘·후추** 향에'),
+    (b7, b8, '시식한 관광객들이\n**바로 집어 간다**네요'),
 ]
+captions = [(round(a, 3), round(b, 3), t) for a, b, t in captions]
 sfx = [(0.02, 's3005.mp3', -8)]
 for m in media[1:]:
     sfx.append((m['start'] - 0.03, 's166.mp3', -10))
@@ -38,7 +51,8 @@ tl = dict(fps=30, duration=D,
           header=dict(chip='해외', kicker='서울역 마트 라면 1위', titleHTML="'닭한마리 칼국수'"),
           media=media,
           captions=[dict(start=a, end=b, text=t) for a, b, t in captions],
-          music=dict(file='m983.mp3', offset=0.49, gainDb=-3),
+          music=dict(file='m983.mp3', offset=0.49, gainDb=-3, duck=True, duckThreshold=0.1, duckRatio=2),
+          voice=dict(file='narration_v2.wav'),
           sfx=[dict(t=round(t, 3), file=f, gainDb=g) for t, f, g in sorted(sfx)])
 json.dump(tl, open('timeline.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok', len(tl['sfx']), 'sfx')
