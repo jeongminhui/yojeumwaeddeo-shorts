@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Medium.otf);font-weight:500}
+:root{--acc:#38BDF8;--ink:#06202E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+
+/* header: 첫 장면은 배지 · 1줄차 하늘색 · 2줄차 흰색, 이후 배지 + 2줄차 한 줄로 접음 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15;white-space:nowrap}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:64px;letter-spacing:-2.5px;line-height:1.1;white-space:nowrap}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+body.compact #kicker{display:none}
+body.compact #chip{top:auto;bottom:calc(1920px - 512px);left:var(--cx);transform:none;font-size:30px}
+body.compact #title{top:auto;bottom:calc(1920px - 518px);left:var(--tx);right:auto;text-align:left;font-size:64px;letter-spacing:-2.4px}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+
+/* captions */
+#cap{position:absolute;left:50px;right:50px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:inline-block}
+.capline{font-weight:900;font-size:76px;line-height:1.2;letter-spacing:-2.8px;white-space:pre}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+.stroke b{font-weight:900}
+
+/* ---------- black graphic panels (001·002 방식) ---------- */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);
+  background:radial-gradient(120% 90% at 50% 35%, #1E1E1E 0%, #141414 60%, #101010 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px;white-space:nowrap}
+.gt{position:absolute;left:72px;top:72px;font-weight:800;font-size:52px;color:#fff;letter-spacing:-2px;white-space:nowrap}
+.gt b{color:var(--acc)}
+.gs{position:absolute;left:72px;top:140px;font-weight:600;font-size:29px;color:var(--muted);letter-spacing:-.8px;white-space:nowrap}
+.lab{position:absolute;left:72px;font-weight:800;font-size:38px;color:#DADADA;letter-spacing:-1.2px;white-space:nowrap}
+.lab small{font-weight:600;font-size:26px;color:var(--muted);margin-left:10px;letter-spacing:-.6px}
+.val{position:absolute;right:72px;font-weight:900;font-size:54px;color:#fff;letter-spacing:-2px;text-align:right;white-space:nowrap}
+.tr{position:absolute;left:72px;right:72px;height:72px;background:#1E242B;border-radius:18px;overflow:hidden}
+.tr .f{position:absolute;left:0;top:0;bottom:0;border-radius:18px}
+.fg{background:#59606A}.fb{background:var(--acc)}
+.tag{position:absolute;height:64px;line-height:60px;padding:0 24px;border-radius:14px;background:var(--acc);font-weight:900;font-size:36px;color:var(--ink);letter-spacing:-1px;white-space:nowrap}
+.tag small{font-weight:700;font-size:26px;margin-left:8px;letter-spacing:-.6px}
+.stamp{position:absolute;font-weight:900;color:var(--acc);border:7px solid var(--acc);border-radius:16px;padding:0 22px 8px;letter-spacing:-1px;background:rgba(16,16,16,.85);white-space:nowrap;font-size:56px;transform-origin:100% 50%}
+
+/* g1: 월 수출 4,300만 달러 */
+#g1 .line{position:absolute;width:0;border-left:5px dashed #E8E8E8;opacity:.9}
+#g1 .ll{position:absolute;top:526px;font-weight:700;font-size:27px;color:#E8E8E8;letter-spacing:-.6px;white-space:nowrap;transform:translateX(-50%)}
+#g1 #first{top:572px;right:64px}
+#g1 #pct{top:580px;left:72px}
+
+/* g2: 메디큐브 누적 800만 대 */
+#g2 #big{position:absolute;left:72px;top:198px;font-weight:900;font-size:124px;color:#fff;letter-spacing:-5px;white-space:nowrap}
+#g2 #big small{font-size:64px;letter-spacing:-2px;margin-left:8px}
+#g2 .tr{top:372px;height:100px;border-radius:22px}
+#g2 .tr .f{border-radius:22px}
+#g2 #ov .tx{position:absolute;left:26px;top:50%;transform:translateY(-54%);font-weight:900;font-size:38px;color:var(--ink);letter-spacing:-1.2px;white-space:nowrap}
+#g2 #dom{position:absolute;right:26px;top:50%;transform:translateY(-54%);font-weight:800;font-size:34px;color:#E4E4E4;letter-spacing:-1px;white-space:nowrap}
+#g2 #note{position:absolute;left:72px;top:492px;font-weight:700;font-size:29px;color:#C8C8C8;letter-spacing:-.8px;white-space:nowrap}
+#g2 #x60{top:566px;right:64px}
+
+/* g3: 미국 오프라인 매장 */
+#g3 .row{position:absolute;left:72px;right:72px;height:88px;border-radius:18px;background:rgba(56,189,248,.12);box-shadow:inset 0 0 0 3px var(--acc)}
+#g3 .row .t{position:absolute;left:30px;top:50%;transform:translateY(-54%);font-weight:900;font-size:44px;color:#fff;letter-spacing:-1.6px;white-space:nowrap}
+#g3 .row .t small{font-weight:700;font-size:30px;color:#CFCFCF;margin-left:12px;letter-spacing:-.8px}
+#g3 .row .r{position:absolute;right:20px;top:50%;transform:translateY(-50%);height:58px;line-height:56px;padding:0 22px;border-radius:12px;background:var(--acc);color:var(--ink);font-weight:900;font-size:36px;letter-spacing:-1px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="label">자료화면</div>
+
+<!-- g1: 가정용 미용기기 월 수출 -->
+<div id="g1" class="panel">
+  <div class="gt">가정용 미용기기 <b>월 수출</b></div>
+  <div class="gs">한국 수출액 · 같은 달 1년 전과 비교</div>
+  <div class="lab" id="lA1" style="top:214px">2025년 11월 <small>1년 전</small></div>
+  <div class="tr" style="top:270px"><div class="f fg" id="pA1"></div></div>
+  <div class="lab" id="lB1" style="top:374px;color:var(--acc)">2026년 11월</div>
+  <div class="tr" style="top:430px"><div class="f fb" id="pB1"></div></div>
+  <div class="val" id="vB1" style="top:364px;color:var(--acc)">0만 달러</div>
+  <div class="line" id="ln1" style="top:258px;height:96px"></div>
+  <div class="line" id="ln2" style="top:418px;height:96px"></div>
+  <div class="ll" id="llab">월 4,000만 달러</div>
+  <div class="tag" id="pct">+275% <small>1년 전보다</small></div>
+  <div class="stamp" id="first">사상 첫 돌파</div>
+  <div class="src">자료: 아시아경제 2026.12.12 보도 · 2026년 11월 한국 가정용 미용기기 수출액</div>
+</div>
+
+<!-- g2: 메디큐브 '에이지알' 누적 판매 -->
+<div id="g2" class="panel">
+  <div class="gt">메디큐브 기기 <b>누적 판매</b></div>
+  <div class="gs">에이피알 '에이지알' 뷰티 디바이스 · 2026년 8월 말 기준</div>
+  <div id="big">0<small>만 대</small></div>
+  <div class="tr"><div class="f fg" id="pAll"><div id="dom">국내</div></div><div class="f fb" id="ov"><div class="tx">해외 500만 대+</div></div></div>
+  <div id="note">해외 누적 500만 대 돌파 = 전체의 60% 이상</div>
+  <div class="stamp" id="x60">해외 60% 이상</div>
+  <div class="src">자료: 에이피알 발표 (2026.9.17 보도)</div>
+</div>
+
+<!-- g3: 미국 오프라인 입점 -->
+<div id="g3" class="panel">
+  <div class="gt">미국 <b>오프라인 매장</b>에도</div>
+  <div class="gs">한국 가정용 미용기기 입점처 · 회사 발표</div>
+  <div class="row" id="s0" style="top:200px"><div class="t">세포라<small>580여 개 매장</small></div><div class="r">앳홈 '톰'</div></div>
+  <div class="row" id="s1" style="top:306px"><div class="t">얼타뷰티</div><div class="r">메디큐브</div></div>
+  <div class="row" id="s2" style="top:412px"><div class="t">월마트</div><div class="r">메디큐브</div></div>
+  <div class="src">자료: 앳홈 발표 (2026.8.10 보도) · 에이피알 (아시아경제 2026.12.12 보도)</div>
+</div>
+
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const W=936,MAX1=4800;
+let curCap=-1,compact=null;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>60){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function layoutCompact(){ // 배지 + 제목을 가운데 한 줄로
+  const cw=$('chip').getBoundingClientRect().width,tw=$('tspan').getBoundingClientRect().width,gap=22;
+  const x0=(1080-(cw+gap+tw))/2;document.body.style.setProperty('--cx',x0+'px');document.body.style.setProperty('--tx',(x0+cw+gap)+'px')}
+function setCompact(on){if(on===compact)return;compact=on;document.body.classList.toggle('compact',on);
+  if(on){$('title').style.top='';$('title').style.fontSize='';layoutCompact()}else fitTitle()}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  const x=72+W*4000/MAX1;['ln1','ln2'].forEach(id=>$(id).style.left=(x-2)+'px');$('llab').style.left=x+'px';
+  window.READY=document.fonts.ready.then(()=>{fitTitle();compact=false})}
+function pop(el,u,t0,dur,dx,dy,pre){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform=(pre||'')+'translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function stamp(el,u,t0){const k=(u-t0)/0.16;el.style.opacity=clamp(k*2).toFixed(3);
+  el.style.transform='rotate(-6deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function fitCap(){const el=$('cap'),w=el.querySelectorAll('.capline');let fs=76;
+  const set=v=>w.forEach(x=>{x.style.fontSize=v+'px';x.style.letterSpacing=(-2.8*v/76).toFixed(2)+'px'});set(fs);
+  while(el.querySelector('.capwrap').getBoundingClientRect().width>980&&fs>56){fs-=2;set(fs)}}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>';fitCap()}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+function head(g,u){pop(g.querySelector('.gt'),u,0,0.2,0,12);pop(g.querySelector('.gs'),u,0.05,0.2,0,12)}
+const won=n=>n.toLocaleString('en-US');
+
+function renderG1(u){const g=$('g1');head(g,u);
+  pop($('lA1'),u,CUR.aAt-0.1,0.2,0,10);$('pA1').style.width=(W*(4300/3.75)/MAX1*easeOutCubic((u-CUR.aAt)/0.4))+'px';
+  pop($('lB1'),u,CUR.bAt-0.1,0.2,0,10);const kB=easeOutCubic((u-CUR.bAt)/CUR.bDur);
+  $('pB1').style.width=(W*4300/MAX1*kB)+'px';$('vB1').style.opacity=clamp((u-CUR.bAt)/0.2);
+  $('vB1').textContent=won(Math.round(4300*kB/10)*10)+'만 달러';
+  ['ln1','ln2','llab'].forEach(id=>$(id).style.opacity=clamp((u-CUR.aAt)/0.25).toFixed(3));
+  stamp($('first'),u,CUR.xAt);pop($('pct'),u,CUR.pAt,0.22,-24,0)}
+function renderG2(u){const g=$('g2');head(g,u);const k=easeOutCubic((u-CUR.aAt)/CUR.aDur);
+  $('big').innerHTML=Math.round(800*k)+'<small>만 대</small>';pop($('big'),u,CUR.aAt-0.1,0.2,0,12);
+  $('pAll').style.width=(W*k)+'px';$('dom').style.opacity=clamp((u-CUR.aAt-CUR.aDur)/0.2);
+  $('ov').style.width=(W*0.625*easeOutCubic((u-CUR.sAt)/0.35))+'px';$('ov').querySelector('.tx').style.opacity=clamp((u-CUR.sAt-0.15)/0.15);
+  pop($('note'),u,CUR.sAt+0.1,0.22,0,10);stamp($('x60'),u,CUR.xAt)}
+function renderG3(u){const g=$('g3');head(g,u);[0,1,2].forEach(i=>pop($('s'+i),u,CUR['r'+i],0.2,-30,0))}
+const G={g1:renderG1,g2:renderG2,g3:renderG3};
+function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
+  setCompact(t>=TL.header.compactAt);
+  $('label').style.display=seg.type==='clip'?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.keys(G).forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
+  if(seg.type==='graphic')G[seg.id](u);
+  setCaption(t)}
+</script>
+</body></html>
