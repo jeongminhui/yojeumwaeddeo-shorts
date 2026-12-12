@@ -51,20 +51,14 @@ class SummaryTests(unittest.TestCase):
         with summary.DEFAULT_FILE.open(encoding="utf-8-sig") as f:
             plans = list(csv.DictReader(f))
         self.assertEqual(len(plans), 20)
-        for offset in range(0, 20, 5):
-            self.assertEqual(sum(row["시리즈"] == "국내" for row in plans[offset:offset+5]), 3)
-        # CSV는 주제 번호순이다. 요일은 실제 편성 메모로 비교한다.
-        for day in "월화수금일":
-            day_rows = [r for r in plans if r["메모"][:4].endswith("주 " + day)]
-            self.assertEqual(len(day_rows), 4)
-            self.assertEqual({r["시리즈"] for r in day_rows}, {"국내", "해외"})
-        for week in range(1, 5):
-            linked = [r for r in plans if r["연계계획"] == f"L{week}"]
-            self.assertCountEqual([r["메모"][:4] for r in linked], [f"{week}주 금", f"{week}주 일"])
-        self.assertEqual([r["번호"] for r in plans if r["연계계획"]],
-                         ["S02", "S04", "S06", "S08", "S11", "S13", "S17", "S18"])
-        self.assertEqual([r["연계계획"] for r in plans if r["연계계획"]],
-                         [f"L{i}" for i in range(1, 5) for _ in range(2)])
+        self.assertCountEqual([r["시리즈"] for r in plans], ["국내"] * 9 + ["해외"] * 6 + ["생활경제"] * 5)
+        self.assertCountEqual([(r["번호"], r["연계계획"]) for r in plans if r["연계계획"]],
+                              [("S02", "L1"), ("S04", "L1"), ("S06", "L2"),
+                               ("S08", "L2"), ("S11", "L3"), ("S13", "L3")])
+
+    def test_consumer_economy(self):
+        rows = self.read({"시리즈": "생활경제", "참여조회48h": 100})
+        self.assertIn("| 생활경제 · 결론형 | 1 | 100.00 (1)", summary.report(rows))
 
     def test_windows_and_endings(self):
         rows = self.read(

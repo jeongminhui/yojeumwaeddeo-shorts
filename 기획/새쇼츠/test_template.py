@@ -16,7 +16,7 @@ class TemplateTest(unittest.TestCase):
             dict(seconds=2, clip="b", caption="결론")])
 
     def test_no_extra_ending_or_audio(self):
-        for series in ("국내", "해외"):
+        for series in ("국내", "해외", "생활경제"):
             self.spec["series"] = series
             data = build(self.spec)
             self.assertEqual(data["header"]["chip"], series)

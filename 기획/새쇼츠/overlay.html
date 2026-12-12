@@ -40,7 +40,8 @@ function init(data){
   tl=data;
   get('head').classList.remove('compact');
   get('chip').textContent=tl.header.chip;
-  document.documentElement.style.setProperty('--ink',tl.header.chip==='국내'?'#FFD400':'#38BDF8');
+  const colors={'국내':'#FFD400','해외':'#38BDF8','생활경제':'#4ADE80'};
+  document.documentElement.style.setProperty('--ink',colors[tl.header.chip]);
   window.READY=document.fonts.ready.then(()=>{
     fit('kicker',tl.header.kicker,68,44);
     fit('title',tl.header.titleHTML,104,54);
