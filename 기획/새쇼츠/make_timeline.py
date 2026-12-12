@@ -28,8 +28,8 @@ def filename(value):
 
 
 def build(spec):
-    if not isinstance(spec, dict) or spec.get("series") not in ("국내", "해외"):
-        raise ValueError("series에는 국내 또는 해외를 지정하세요.")
+    if not isinstance(spec, dict) or spec.get("series") not in ("국내", "해외", "생활경제"):
+        raise ValueError("series에는 국내, 해외, 생활경제 중 하나를 지정하세요.")
     cuts = spec.get("cuts")
     if not isinstance(cuts, list) or not cuts:
         raise ValueError("cuts에 영상 컷을 하나 이상 입력하세요.")

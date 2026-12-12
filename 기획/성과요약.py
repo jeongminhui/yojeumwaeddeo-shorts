@@ -16,7 +16,7 @@ WEEK = [name.replace("48h", "7d") for name in METRICS]
 PILOT_FIELDS = OLD_FIELDS + ["연계계획", "영상ID", "버전", "엔딩시작초", "관련동영상연결일", "행동유도", "실용정보"] + WEEK[:-1]
 FIELDS = PILOT_FIELDS + [EXPERIENCE, WEEK[-1]]
 GROUPS = {"실용정보": ("있음", "없음"), "행동유도": ("없음", "댓글", "구독", "관련동영상")}
-SERIES, ENDINGS = ("국내", "해외"), ("결론형", "경험질문형", "후속예고형")
+SERIES, ENDINGS = ("국내", "해외", "생활경제"), ("결론형", "경험질문형", "후속예고형")
 DEFAULT_FILE = Path(__file__).with_name("성과실험.csv")
 
 
@@ -72,7 +72,7 @@ def read_rows(path):
                 allowed = SERIES + (("꿀팁",) if reader.fieldnames == OLD_FIELDS else ())
                 row["엔딩"] = {"결론": "결론형", "질문": "경험질문형"}.get(row["엔딩"], row["엔딩"])
                 if not uid or row["시리즈"] not in allowed or (row["엔딩"] and row["엔딩"] not in ENDINGS):
-                    raise ValueError("번호, 시리즈(국내/해외), 엔딩(결론형/경험질문형/후속예고형)을 확인하세요.")
+                    raise ValueError("번호, 시리즈(국내/해외/생활경제), 엔딩(결론형/경험질문형/후속예고형)을 확인하세요.")
                 rows.append(row)
             except ValueError as error:
                 raise ValueError(f"{reader.line_num}행 오류 — {error}") from error
