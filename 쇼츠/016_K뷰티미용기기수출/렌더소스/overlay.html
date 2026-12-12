@@ -162,7 +162,7 @@ function renderG2(u){const g=$('g2');head(g,u);const k=easeOutCubic((u-CUR.aAt)/
 function renderG3(u){const g=$('g3');head(g,u);[0,1,2].forEach(i=>pop($('s'+i),u,CUR['r'+i],0.2,-30,0))}
 const G={g1:renderG1,g2:renderG2,g3:renderG3};
 function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
-  setCompact(t>=TL.header.compactAt);
+  setCompact(TL.header.compactAt!=null&&t>=TL.header.compactAt); // 016: compactAt 없음 → 두 줄 고정
   $('label').style.display=seg.type==='clip'?'block':'none';if(seg.label)$('label').textContent=seg.label;
   Object.keys(G).forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
   if(seg.type==='graphic')G[seg.id](u);

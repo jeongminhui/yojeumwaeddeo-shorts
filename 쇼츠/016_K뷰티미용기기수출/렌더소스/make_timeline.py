@@ -65,8 +65,7 @@ sfx += [(g2['start'] + g2['aAt'], 's2354.mp3', -8), (g2['start'] + g2['sAt'], 's
 sfx += [(g3['start'] + g3[k], 's2568.mp3', -10) for k in ('r0', 'r1', 'r2')]
 
 tl = dict(fps=FPS, duration=D,
-          header=dict(chip='해외', kicker='화장품 다음 K-뷰티', titleHTML='월 수출 첫 4천만 달러',
-                      compactAt=media[2]['start']),
+          header=dict(chip='해외', kicker='화장품 다음 K-뷰티', titleHTML='월 수출 첫 4천만 달러'),
           media=media, captions=captions,
           music=dict(file='m983.mp3', offset=0.49, gainDb=-3, fadeOut=0.9),
           sfx=[dict(t=round(x, 3), file=f, gainDb=gn) for x, f, gn in sorted(sfx)])
