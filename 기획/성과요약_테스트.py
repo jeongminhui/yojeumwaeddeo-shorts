@@ -60,6 +60,19 @@ class SummaryTests(unittest.TestCase):
         rows = self.read({"시리즈": "생활경제", "참여조회48h": 100})
         self.assertIn("| 생활경제 · 결론형 | 1 | 100.00 (1)", summary.report(rows))
 
+    def test_choice_alias_and_action_are_independent(self):
+        rows = self.read(
+            {"엔딩": "A/B", "행동유도": "댓글", "참여조회48h": 200, "참여조회7d": 500},
+            {"엔딩": "선택형", "행동유도": "없음", "참여조회48h": 100, "참여조회7d": 300},
+            {"엔딩": "경험질문형", "행동유도": "댓글", "참여조회48h": 50, "참여조회7d": 100})
+        for period in ("48h", "7d"):
+            report = summary.report(rows, period)
+            self.assertIn("| 국내 · 선택형 | 2 |", report)
+            self.assertIn("| 엔딩 · 선택형 | 2 |", report)
+            self.assertIn("| 엔딩 · 경험질문형 | 1 |", report)
+            self.assertIn("| 행동유도 · 없음 | 1 |", report)
+            self.assertIn("| 행동유도 · 댓글 | 2 |", report)
+
     def test_windows_and_endings(self):
         rows = self.read(
             {"참여조회48h": 100, "구독증가48h": 5, "참여조회7d": 200, "구독증가7d": 6},

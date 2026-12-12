@@ -81,6 +81,21 @@ class TemplateTest(unittest.TestCase):
             self.assertIn("참여 화면 2.000초", output)
             self.assertIn("fact2 완성 후 3.000초", output)
 
+    def test_choice_is_metadata_and_action_is_optional(self):
+        self.spec["cuts"][-1]["caption"] = "포장할까요, 배달시킬까요?"
+        data = build(self.spec)
+        for kind in ("선택형", "A/B"):
+            for action in (None, "댓글"):
+                ending = {"type": kind}
+                if action:
+                    ending["action"] = action
+                spec = dict(self.spec, ending=ending)
+                self.assertEqual(build(spec), data)
+                info = ending_report(spec, data)
+                self.assertEqual(info["엔딩"], "선택형")
+                self.assertEqual(info["행동유도"], action or "없음")
+                self.assertEqual(info["검수인자"][0], "--cta-start" if action else "--no-cta")
+
     def test_only_explicit_requests_have_a_length_target(self):
         self.spec["cuts"][-1]["seconds"] = 4
         data = build(self.spec)
