@@ -71,20 +71,23 @@ def ending_report(spec, data):
     if "ending" not in spec:
         return None
     ending = spec["ending"]
-    if not isinstance(ending, dict) or ending.get("type") not in ("결론형", "경험질문형", "후속예고형"):
-        raise ValueError("ending.type에 결론형, 경험질문형, 후속예고형 중 하나를 지정하세요.")
+    kind = ending.get("type") if isinstance(ending, dict) else None
+    if kind == "A/B":
+        kind = "선택형"
+    if kind not in ("결론형", "경험질문형", "선택형", "후속예고형"):
+        raise ValueError("ending.type에 결론형, 경험질문형, 선택형(A/B), 후속예고형 중 하나를 지정하세요.")
     action = ending.get("action", "없음")
     if action not in ("없음", "댓글", "구독", "관련동영상"):
         raise ValueError("ending.action에 없음, 댓글, 구독, 관련동영상 중 하나를 지정하세요.")
     if "confirmed" in ending and not isinstance(ending["confirmed"], bool):
         raise ValueError("ending.confirmed에는 true 또는 false를 사용하세요.")
-    if ending["type"] == "후속예고형" and ending.get("confirmed") is not True:
+    if kind == "후속예고형" and ending.get("confirmed") is not True:
         raise ValueError("후속 근거와 공개 일정을 확인한 뒤 ending.confirmed를 true로 지정하세요.")
 
     fps = data["fps"]
     start = round(data["media"][-1]["start"] * fps)
     frames = round(data["duration"] * fps) - start
-    report = {"엔딩": ending["type"], "엔딩시작초": round(start / fps, 3),
+    report = {"엔딩": kind, "엔딩시작초": round(start / fps, 3),
               "행동유도": action, "엔딩길이초": round(frames / fps, 3),
               "마지막자막": data["captions"][-1]["text"]}
     if action == "없음":
