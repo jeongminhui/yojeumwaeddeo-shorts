@@ -5,7 +5,10 @@ import math
 from pathlib import Path
 import shutil
 
+from make_narration import narration_text, synthesize
+
 FPS = 30
+NARRATION_FILE = "narration-leda.wav"
 
 
 def line(value, name, max_lines=1):
@@ -58,11 +61,16 @@ def build(spec):
 
     timeline = dict(fps=FPS, duration=frame / FPS, header=header, media=media,
                     captions=captions, sfx=[])
-    if "voice" in spec:
+    if "narration" in spec:
+        if "voice" in spec:
+            raise ValueError("대본으로 생성할 때는 narration, 준비된 음성을 쓸 때는 voice 하나만 지정하세요.")
+        narration_text(spec["narration"])
+        timeline["voice"] = dict(file=NARRATION_FILE)
+    elif "voice" in spec:
         timeline["voice"] = dict(file=filename(spec["voice"]))
     if "music" in spec:
         timeline["music"] = dict(file=filename(spec["music"]), offset=0, gainDb=-18,
-                                 duck="voice" in spec)
+                                 duck="voice" in timeline)
     return timeline
 
 
@@ -113,7 +121,25 @@ def create(source, work):
     spec = json.loads(source.read_text(encoding="utf-8-sig"))
     data = build(spec)
     ending = ending_report(spec, data)
+    if work.exists():
+        raise FileExistsError(f"렌더소스 폴더가 이미 있습니다: {work}")
+    if "narration" in spec:
+        audio, seconds = synthesize(spec["narration"])
+        if seconds > data["duration"]:
+            raise ValueError(
+                f"내레이션은 {seconds:.2f}초, 컷 합계는 {data['duration']:.2f}초입니다. "
+                "컷을 늘리거나 make_narration.py로 WAV를 먼저 생성해 음성 길이에 맞춰 편집하세요."
+            )
     work.mkdir(parents=True, exist_ok=False)
+    if "narration" in spec:
+        voice_dir = work / "src" / "voice"
+        voice_dir.mkdir(parents=True)
+        voice_path = voice_dir / NARRATION_FILE
+        voice_path.write_bytes(audio)
+        if "music" not in data:
+            mix_dir = work / "build"
+            mix_dir.mkdir()
+            shutil.copyfile(voice_path, mix_dir / "mix.wav")
     shutil.copyfile(Path(__file__).with_name("overlay.html"), work / "overlay.html")
     (work / "timeline.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

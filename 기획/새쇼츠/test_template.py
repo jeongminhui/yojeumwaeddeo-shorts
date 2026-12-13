@@ -1,9 +1,14 @@
+import base64
+import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+import wave
 
 from make_timeline import build, create, ending_report
 
@@ -33,6 +38,60 @@ class TemplateTest(unittest.TestCase):
         data = build(dict(self.spec, voice="vo.wav", music="bg.mp3"))
         self.assertEqual(data["voice"]["file"], "vo.wav")
         self.assertTrue(data["music"]["duck"])
+
+    def test_script_generates_leda_audio_for_the_existing_renderer(self):
+        transcript = "다이소는 어떻게 오천 원에 옷을 팔까요?\n가격표부터 볼게요."
+        audio = io.BytesIO()
+        with wave.open(audio, "wb") as wav:
+            wav.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
+            wav.writeframes(b"\x00\x00" * 48000)
+        response = {"status": "completed", "steps": [{"type": "model_output", "content": [{
+            "type": "audio", "data": base64.b64encode(audio.getvalue()).decode("ascii"),
+        }]}]}
+
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            source = root / "input.json"
+            source.write_text(json.dumps(dict(self.spec, narration=transcript, music="bg.mp3")),
+                              encoding="utf-8")
+            work = root / "render"
+            with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}), patch(
+                "make_narration.urllib.request.urlopen",
+                side_effect=lambda *args, **kwargs: io.BytesIO(json.dumps(response).encode("utf-8")),
+            ) as urlopen:
+                create(source, work)
+                with self.assertRaises(FileExistsError):
+                    create(source, work)
+                urlopen.assert_called_once()
+                source.write_text(json.dumps(dict(self.spec, narration=transcript)), encoding="utf-8")
+                no_music = root / "no-music"
+                create(source, no_music)
+                self.assertEqual((no_music / "build" / "mix.wav").read_bytes(), audio.getvalue())
+
+            request = json.loads(urlopen.call_args.args[0].data)
+            self.assertEqual(request["model"], "gemini-3.8-flash-tts")
+            self.assertEqual(request["generation_config"]["speech_config"], [{"voice": "Leda"}])
+            speech = request["input"][0]["content"][0]
+            self.assertEqual(speech["text"], transcript)
+            self.assertIn("밝은 에너지", speech["annotations"][0]["style"])
+            self.assertNotIn("3,900원", speech["annotations"][0]["style"])
+            timeline = json.loads((work / "timeline.json").read_text(encoding="utf-8"))
+            self.assertTrue(timeline["music"]["duck"])
+            wav_path = work / "src" / "voice" / timeline["voice"]["file"]
+            self.assertEqual(wav_path.read_bytes(), audio.getvalue())
+
+    def test_narration_does_not_replace_an_existing_recording_or_get_cut_off(self):
+        with self.assertRaisesRegex(ValueError, "하나만 지정"):
+            build(dict(self.spec, narration="안녕하세요", voice="recording.wav"))
+        with tempfile.TemporaryDirectory() as name:
+            parent = Path(name)
+            source = parent / "input.json"
+            source.write_text(json.dumps(dict(self.spec, narration="안녕하세요")), encoding="utf-8")
+            work = parent / "render"
+            with patch("make_timeline.synthesize", return_value=(b"wav", 25)):
+                with self.assertRaisesRegex(ValueError, "컷을 늘리거나"):
+                    create(source, work)
+            self.assertFalse(work.exists())
 
     def test_rejected_inputs(self):
         for patch in [dict(series="꿀팁"), dict(cuts=[]), dict(voice="../old.wav"),
