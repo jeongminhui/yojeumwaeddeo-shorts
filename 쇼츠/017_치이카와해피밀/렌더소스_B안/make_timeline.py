@@ -26,7 +26,7 @@ def s(i):  # i번째 문장 컷 시작(말보다 0.1초 먼저)
     return L[i]['start'] - 0.1
 
 
-HOOK_SPLIT = L[1]['start'] + 1.40          # '햄버거 세트 사려고,' 뒤 쉼 — 밤거리 → 맥도날드
+HOOK_SPLIT = V.get('hook_split', L[1]['start'] + 1.40)   # '햄버거 세트 사려고,' 뒤 쉼 — 밤거리 → 맥도날드
 PHOTO_SPLIT = (s(2) + s(3)) / 2           # 치이카와 사진 두 장을 반씩
 D = fr(L[9]['end'] + 0.35)
 
@@ -87,7 +87,7 @@ tl = dict(fps=FPS, duration=D,
           header=dict(chip='국내', kicker='새벽 4시 오픈런', titleHTML='햄버거 말고 장난감'),
           media=media, captions=captions,
           music=dict(file='m983.mp3', offset=0.49, gainDb=-3, fadeOut=0.9, duck=True, duckThreshold=0.1, duckRatio=2),
-          voice=dict(file='narration_tts.wav'),
+          voice=dict(file=V.get('file', 'narration_tts.wav')),
           sfx=[dict(t=round(x, 3), file=f, gainDb=gn) for x, f, gn in sorted(sfx)])
 json.dump(tl, open('timeline.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok', D, 's,', len(media), 'cuts,', len(captions), 'captions,', len(tl['sfx']), 'sfx')
