@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Medium.otf);font-weight:500}
+:root{--acc:#FFD400;--ink:#231C00;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+
+/* header: 배지 · 1줄차 노랑 · 2줄차 흰색 — 끝까지 두 줄 고정 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15;white-space:nowrap}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:64px;letter-spacing:-2.5px;line-height:1.1;white-space:nowrap}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+
+/* captions */
+#cap{position:absolute;left:50px;right:50px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:inline-block}
+.capline{font-weight:900;font-size:76px;line-height:1.2;letter-spacing:-2.8px;white-space:pre}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+.stroke b{font-weight:900}
+
+/* ---------- black graphic panels ---------- */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);
+  background:radial-gradient(120% 90% at 50% 35%, #1E1E1E 0%, #141414 60%, #101010 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px;white-space:nowrap}
+.gt{position:absolute;left:72px;top:72px;font-weight:800;font-size:52px;color:#fff;letter-spacing:-2px;white-space:nowrap}
+.gt b{color:var(--acc)}
+.gs{position:absolute;left:72px;top:140px;font-weight:600;font-size:29px;color:var(--muted);letter-spacing:-.8px;white-space:nowrap}
+.tag{position:absolute;height:64px;line-height:60px;padding:0 24px;border-radius:14px;background:var(--acc);font-weight:900;font-size:36px;color:var(--ink);letter-spacing:-1px;white-space:nowrap}
+.stamp{position:absolute;font-weight:900;color:var(--acc);border:7px solid var(--acc);border-radius:16px;padding:0 22px 8px;letter-spacing:-1px;background:rgba(16,16,16,.85);white-space:nowrap;font-size:56px;transform-origin:100% 50%}
+
+/* g1: 세트 4,800원 = 피규어 1개, 일부 매장 품절 */
+#g1 .box{position:absolute;top:222px;width:400px;height:250px;border-radius:24px;background:#1E242B;text-align:center}
+#g1 .box .k{position:absolute;left:0;right:0;top:40px;font-weight:700;font-size:34px;color:#CFCFCF;letter-spacing:-1px}
+#g1 .box .v{position:absolute;left:0;right:0;top:100px;font-weight:900;font-size:84px;color:#fff;letter-spacing:-3px;white-space:nowrap}
+#g1 .box .v small{font-size:46px;margin-left:4px;letter-spacing:-1.5px}
+#g1 #bB{background:rgba(255,212,0,.12);box-shadow:inset 0 0 0 4px var(--acc)}
+#g1 #bB .v{color:var(--acc)}
+#g1 #eq{position:absolute;top:290px;left:0;right:0;text-align:center;font-weight:900;font-size:96px;color:#fff}
+#g1 #sold{top:530px;right:64px}
+
+/* g2: 정가 vs 중고 */
+.lab{position:absolute;left:72px;font-weight:800;font-size:38px;color:#DADADA;letter-spacing:-1.2px;white-space:nowrap}
+.lab small{font-weight:600;font-size:26px;color:var(--muted);margin-left:10px;letter-spacing:-.6px}
+.val{position:absolute;right:72px;font-weight:900;font-size:54px;color:#fff;letter-spacing:-2px;text-align:right;white-space:nowrap}
+.tr{position:absolute;left:72px;right:72px;height:72px;background:#1E242B;border-radius:18px;overflow:hidden}
+.tr .f{position:absolute;left:0;top:0;bottom:0;border-radius:18px}
+.fg{background:#59606A}.fb{background:var(--acc)}
+#g2 #note{position:absolute;left:72px;top:540px;font-weight:700;font-size:29px;color:#C8C8C8;letter-spacing:-.8px;white-space:nowrap}
+
+/* g3: 8종 = 4종씩 두 번 */
+#g3 .st{position:absolute;left:72px;right:72px;border-radius:20px;height:176px;background:#1E242B}
+#g3 .st .d{position:absolute;left:30px;top:24px;font-weight:900;font-size:46px;color:#fff;letter-spacing:-1.6px;white-space:nowrap}
+#g3 .st .d small{font-weight:700;font-size:30px;margin-left:12px;color:#BDBDBD;letter-spacing:-.8px}
+#g3 .st .m{position:absolute;left:30px;top:98px;font-weight:800;font-size:38px;color:#DADADA;letter-spacing:-1.4px;white-space:nowrap}
+#g3 .st.on{background:rgba(255,212,0,.12);box-shadow:inset 0 0 0 4px var(--acc)}
+#g3 .st.on .d{color:var(--acc)}#g3 .st.on .m{color:#fff}
+#g3 .st.off{background:#1A1D21}#g3 .st.off .d,#g3 .st.off .m,#g3 .st.off .d small{color:#7A7A7A}
+#g3 #rest{top:610px;right:64px}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="label">자료화면</div>
+
+<!-- g1: 세트 1개 = 피규어 1개 -->
+<div id="g1" class="panel">
+  <div class="gt">치이카와 해피밀 <b>4,800원</b></div>
+  <div class="gs">한국맥도날드 · 2026년 12월 10일 1차 판매</div>
+  <div class="box" id="bA" style="left:72px"><div class="k">해피밀 세트 1개</div><div class="v" id="vA">0<small>원</small></div></div>
+  <div id="eq">=</div>
+  <div class="box" id="bB" style="right:72px"><div class="k">피규어</div><div class="v">1<small>개</small></div></div>
+  <div class="stamp" id="sold">일부 매장 품절</div>
+  <div class="src">자료: 아시아경제 2026.12.11 (맥도날드 관계자 "일부 매장 품절") · 이데일리 2026.12.13</div>
+</div>
+
+<!-- g2: 정가 vs 중고 -->
+<div id="g2" class="panel">
+  <div class="gt">장난감만 <b>중고로</b></div>
+  <div class="gs">중고거래 매물 호가 · 보도된 사례</div>
+  <div class="lab" id="lA" style="top:214px">해피밀 세트 정가 <small>장난감 포함</small></div>
+  <div class="val" id="vA2" style="top:204px">4,800원</div>
+  <div class="tr" style="top:270px"><div class="f fg" id="pA"></div></div>
+  <div class="lab" id="lB" style="top:374px;color:var(--acc)">중고 장난감 1개</div>
+  <div class="val" id="vB" style="top:364px;color:var(--acc)">1만 원+</div>
+  <div class="tr" style="top:430px"><div class="f fb" id="pB"></div></div>
+  <div id="note">4개 묶음 4만 원 · 1개 3만 5천 원 호가까지 (12.11~13 보도)</div>
+  <div class="src">자료: 프라임경제 2026.12.11 · 머니투데이 2026.12.13 보도</div>
+</div>
+
+<!-- g3: 8종을 4종씩 두 번 -->
+<div id="g3" class="panel">
+  <div class="gt">8종을 <b>4종씩 두 번</b></div>
+  <div class="gs">세트 1개에 1개 · 다 모으려면 해피밀 8개</div>
+  <div class="st" id="st1" style="top:200px"><div class="d">12.10<small>1차 4종</small></div><div class="m">치이카와 · 하치와레 · 랏코 · 쿠리만쥬</div></div>
+  <div class="st" id="st2" style="top:396px"><div class="d">12.17<small>2차 4종</small></div><div class="m">우사기 · 모몽가 · 카니 · 시사</div></div>
+  <div class="tag" id="rest">남은 4종 12월 17일</div>
+  <div class="src">자료: 아시아경제 2026.12.11 · 이데일리 2026.12.13 보도</div>
+</div>
+
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>60){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  window.READY=document.fonts.ready.then(()=>{fitTitle()})}
+function pop(el,u,t0,dur,dx,dy,pre){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform=(pre||'')+'translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function stamp(el,u,t0){const k=(u-t0)/0.16;el.style.opacity=clamp(k*2).toFixed(3);
+  el.style.transform='rotate(-6deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function fitCap(){const el=$('cap'),w=el.querySelectorAll('.capline');let fs=76;
+  const set=v=>w.forEach(x=>{x.style.fontSize=v+'px';x.style.letterSpacing=(-2.8*v/76).toFixed(2)+'px'});set(fs);
+  while(el.querySelector('.capwrap').getBoundingClientRect().width>980&&fs>56){fs-=2;set(fs)}}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>';fitCap()}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+function head(g,u){pop(g.querySelector('.gt'),u,0,0.2,0,12);pop(g.querySelector('.gs'),u,0.05,0.2,0,12)}
+const won=n=>n.toLocaleString('en-US');
+
+function renderG1(u){const g=$('g1');head(g,u);
+  pop($('bA'),u,CUR.aAt,0.22,-30,0);const k=easeOutCubic((u-CUR.aAt)/CUR.aDur);
+  $('vA').innerHTML=won(Math.round(4800*k/100)*100)+'<small>원</small>';
+  pop($('eq'),u,CUR.eAt,0.18,0,0);pop($('bB'),u,CUR.eAt+0.08,0.22,30,0);stamp($('sold'),u,CUR.xAt)}
+const BW=936,BMAX=12000;
+function renderG2(u){const g=$('g2');head(g,u);
+  pop($('lA'),u,CUR.aAt-0.1,0.2,0,10);pop($('vA2'),u,CUR.aAt,0.2,0,10);
+  $('pA').style.width=(BW*4800/BMAX*easeOutCubic((u-CUR.aAt)/0.4))+'px';
+  pop($('lB'),u,CUR.bAt-0.1,0.2,0,10);const kB=easeOutCubic((u-CUR.bAt)/CUR.bDur);
+  $('pB').style.width=(BW*10000/BMAX*kB)+'px';$('vB').style.opacity=clamp((u-CUR.bAt-CUR.bDur+0.2)/0.2);
+  pop($('note'),u,CUR.nAt,0.22,0,10)}
+function renderG3(u){const g=$('g3');head(g,u);pop($('st1'),u,CUR.aAt,0.2,0,12);pop($('st2'),u,CUR.bAt,0.24,0,16);
+  const hi=u>=CUR.hAt;$('st1').className='st'+(hi?' off':' on');$('st2').className='st'+(hi?' on':'');
+  pop($('rest'),u,CUR.hAt,0.22,-24,0)}
+const G={g1:renderG1,g2:renderG2,g3:renderG3};
+function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
+  $('label').style.display=seg.type==='clip'?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  const v=seg.view||seg.id;  // 같은 그래픽을 두 번 쓰는 컷은 id를 달리하고 view로 화면을 지정
+  Object.keys(G).forEach(id=>{$(id).style.display=(seg.type==='graphic'&&v===id)?'block':'none'});
+  if(seg.type==='graphic')G[v](u);
+  setCaption(t)}
+</script>
+</body></html>
