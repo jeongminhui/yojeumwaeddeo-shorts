@@ -4,7 +4,8 @@ A안 `../렌더소스/`의 엔진(`build.py`·`render.js`)을 그대로 쓰고, 
 
 - v1(22.5초, 그래픽 g1·g2·g3 중심): 실사를 더 넣으라는 요청으로 v2로 대체
 - v2(23.4초): 그래픽은 숫자가 꼭 필요한 g1·g3만, 나머지는 실사(밤 맥도날드·치이카와 래핑 열차/트램·중고 쇼핑 휴대폰·실제 대기 줄·서울 비 오는 거리). `overlay.html`의 g2는 남아 있지만 쓰지 않음
-- v3(20.5초, 현재): v2에서 마지막 경험 질문 컷(서울 비 오는 거리)을 빼고 17일 그래픽(g3b)에서 끝냄
+- v3(20.5초): v2에서 마지막 경험 질문 컷(서울 비 오는 거리)을 빼고 17일 그래픽(g3b)에서 끝냄
+- v4(22.5초, 현재): 치이카와 사진 두 장을 2.6·2.4초로 늘리고 캐릭터 쪽으로 바짝 크롭(확대 1.03배)
 
 ## 소스 받기 (git에 안 올림)
 
@@ -15,8 +16,8 @@ curl -L -o src/mixkit/hd/px6229548.mp4  https://videos.pexels.com/video-files/62
 curl -L -o /tmp/19193257.mp4 https://videos.pexels.com/video-files/19193257/19193257-hd_1080_1920_30fps.mp4
 ffmpeg -y -i /tmp/19193257.mp4 -vf "eq=gamma=1.35:brightness=0.02:saturation=1.1" -c:v libx264 -crf 15 -an src/mixkit/hd/px19193257.mp4
 # 사진: 위키미디어 공용(upload.wikimedia.org 썸네일 경로). 출처·라이선스는 ../라이선스_출처.md M08·M10
-python3 photo2clip.py src/photo/tram.jpg p_tram 0.47 0.6 0.72 4.5 1.07
-python3 photo2clip.py src/photo/hankyu.jpg p_hankyu .40 .58 .62 3 1.07
+python3 photo2clip.py src/photo/tram.jpg p_tram .40 .70 .44 3 1.03
+python3 photo2clip.py src/photo/hankyu.jpg p_hankyu .44 .62 .46 3 1.03
 ```
 
 음악·효과음(`src/mixkit/audio/`)은 A안과 같다.
@@ -24,6 +25,6 @@ python3 photo2clip.py src/photo/hankyu.jpg p_hankyu .40 .58 .62 3 1.07
 ## 렌더·검수
 
 ```bash
-python3 make_timeline.py && python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/치이카와해피밀_쇼츠_B안_v3.mp4
+python3 make_timeline.py && python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final ../영상/치이카와해피밀_쇼츠_B안_v4.mp4
 cd ../../.. && python3 -B 기획/쇼츠편집검수.py 쇼츠/017_치이카와해피밀/렌더소스_B안/timeline.json --no-cta --graph-ready g1=2.46 --graph-ready g3=0.84 --graph-ready g3b=0.4 --answer "치이카와" --reveal-at 2.8
 ```
