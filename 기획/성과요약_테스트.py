@@ -51,7 +51,7 @@ class SummaryTests(unittest.TestCase):
         with summary.DEFAULT_FILE.open(encoding="utf-8-sig") as f:
             plans = list(csv.DictReader(f))
         self.assertEqual(len(plans), 20)
-        self.assertCountEqual([r["시리즈"] for r in plans], ["국내"] * 9 + ["해외"] * 6 + ["생활경제"] * 5)
+        self.assertCountEqual([r["시리즈"] for r in plans], ["해외"] * 12 + ["국내"] * 8)
         self.assertCountEqual([(r["번호"], r["연계계획"]) for r in plans if r["연계계획"]],
                               [("S02", "L1"), ("S04", "L1"), ("S06", "L2"),
                                ("S08", "L2"), ("S11", "L3"), ("S13", "L3")])
