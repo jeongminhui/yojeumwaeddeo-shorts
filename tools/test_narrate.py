@@ -52,6 +52,25 @@ class NarrationTest(unittest.TestCase):
         self.assertTrue(short.endswith("이번 편 연출: 숫자를 강조하세요."))
         self.assertNotIn("초당 여섯 음절", local.style_for(preset, "long"))
 
+    @patch.object(narrate.subprocess, "run", side_effect=OSError)
+    def test_tiktok_uses_same_style_in_both_paths(self, gh):
+        spec = importlib.util.spec_from_file_location("local_leda", narrate.PRESET_PATH.with_name("make_narration.py"))
+        local = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(local)
+        preset = json.loads(local.PRESET_PATH.read_text(encoding="utf-8"))
+        for preview, note in ((True, ""), (False, "  비교 금액을 강조하세요. ")):
+            with self.assertRaises(OSError):
+                narrate.run("첫 문장.\n마지막 답.", note, preview, None, video_format="tiktok")
+            inputs = json.loads(gh.call_args.kwargs["input"])["inputs"]
+            self.assertEqual(inputs["format"], "shorts")
+            self.assertEqual(inputs["script"], "첫 문장.\n마지막 답.")
+            self.assertEqual(inputs["preview"], preview)
+            style = local.style_for(preset, "tiktok", note)
+            self.assertEqual(local.style_for(preset, "shorts", inputs["direction"]), style)
+            self.assertEqual(style.count("초당 여섯 음절"), 1)
+            self.assertEqual(style.count(preset["tiktok_direction"]), 1)
+            self.assertTrue(style.endswith(note.strip() or preset["tiktok_direction"]))
+
     @patch("builtins.print")
     def test_pace(self, output):
         narrate.report_pace("오늘은,\n여기요!", 1.0)
