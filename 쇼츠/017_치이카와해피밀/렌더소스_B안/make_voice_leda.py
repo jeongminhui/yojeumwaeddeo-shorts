@@ -100,10 +100,14 @@ def main():
     chosen.reverse()
     starts = [speech_start] + [b for a, b in chosen]
     ends = [a for a, b in chosen] + [speech_end]
-    # 1번 문장 안 쉼(쉼표) — 밤거리 → 맥도날드 컷 전환 위치
-    in1 = [(a, b) for a, b in sil if starts[0] + 0.4 < a and b < ends[0] - 0.4]
-    hook = max(in1, key=lambda x: x[1] - x[0]) if in1 else None
-    hook_split = (hook[1] - 0.05) if hook else starts[0] + (ends[0] - starts[0]) * 0.4
+    # 1번 문장 안 쉼(첫 쉼표) — 밤거리 → 맥도날드 컷 전환 위치
+    # 쉼표 앞 글자 비율로 예상한 위치에 가장 가까운 짧은 쉼(0.06초 이상)을 고른다
+    t1 = LINES[0][1]
+    ratio = len(re.sub(r'[\s,.?]', '', t1.split(',')[0])) / len(re.sub(r'[\s,.?]', '', t1))
+    guess = starts[0] + (ends[0] - starts[0]) * ratio
+    in1 = [(a, b) for a, b in silences(raw, d=0.06) if starts[0] + 0.4 < a and b < ends[0] - 0.4]
+    hook = min(in1, key=lambda x: abs((x[0] + x[1]) / 2 - guess)) if in1 else None
+    hook_split = (hook[1] - 0.05) if hook else guess
     # 앞에 LEAD 무음
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', f'adelay={int(LEAD * 1000)}:all=1',
                     '-ar', '48000', str(OUT / 'narration_leda.wav')], check=True)
