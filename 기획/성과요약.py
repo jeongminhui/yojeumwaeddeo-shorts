@@ -16,7 +16,10 @@ WEEK = [name.replace("48h", "7d") for name in METRICS]
 PILOT_FIELDS = OLD_FIELDS + ["연계계획", "영상ID", "버전", "엔딩시작초", "관련동영상연결일", "행동유도", "실용정보"] + WEEK[:-1]
 FIELDS = PILOT_FIELDS + [EXPERIENCE, WEEK[-1]]
 GROUPS = {"실용정보": ("있음", "없음"), "행동유도": ("없음", "댓글", "구독", "관련동영상")}
-SERIES, ENDINGS = ("국내", "해외", "생활경제"), ("결론형", "경험질문형", "선택형", "후속예고형")
+SERIES, ENDINGS = ("국내", "해외"), ("결론형", "경험질문형", "선택형", "후속예고형")
+# 2026-12-14 2축 개편 전 기록은 지우지 않고 그대로 읽는다. 생활경제는 현행 서식에도, 꿀팁은 이전 48시간 서식에만 남아 있다.
+LEGACY_SERIES = ("생활경제",)
+OLD_SERIES = ("꿀팁",)
 DEFAULT_FILE = Path(__file__).with_name("성과실험.csv")
 
 
@@ -69,10 +72,10 @@ def read_rows(path):
                 # 이전 48시간 파일의 측정값은 원래 분류를 보존한다.
                 if reader.fieldnames == OLD_FIELDS and row["시리즈"] == "생활꿀팁":
                     row["시리즈"] = "꿀팁"
-                allowed = SERIES + (("꿀팁",) if reader.fieldnames == OLD_FIELDS else ())
+                allowed = SERIES + LEGACY_SERIES + (OLD_SERIES if reader.fieldnames == OLD_FIELDS else ())
                 row["엔딩"] = {"결론": "결론형", "질문": "경험질문형", "A/B": "선택형"}.get(row["엔딩"], row["엔딩"])
                 if not uid or row["시리즈"] not in allowed or (row["엔딩"] and row["엔딩"] not in ENDINGS):
-                    raise ValueError("번호, 시리즈(국내/해외/생활경제), 엔딩(결론형·경험질문형·선택형(A/B)·후속예고형)을 확인하세요.")
+                    raise ValueError("번호, 시리즈(해외/국내 — 과거 기록은 생활경제·꿀팁), 엔딩(결론형·경험질문형·선택형(A/B)·후속예고형)을 확인하세요.")
                 rows.append(row)
             except ValueError as error:
                 raise ValueError(f"{reader.line_num}행 오류 — {error}") from error
@@ -160,7 +163,7 @@ def practical_comparison(rows):
 
 def report(rows, period="48h"):
     rows = window(rows, period)
-    series_names = SERIES + (("꿀팁",) if any(r["시리즈"] == "꿀팁" for r in rows) else ())
+    series_names = SERIES + tuple(s for s in LEGACY_SERIES + OLD_SERIES if any(r["시리즈"] == s for r in rows))
     label_time = "48시간" if period == "48h" else "7일"
     lines = [
         f"## 쇼츠 게시 후 {label_time} 성과", "",
