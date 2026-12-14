@@ -47,10 +47,10 @@ class NarrationTest(unittest.TestCase):
         spec.loader.exec_module(local)
         preset = json.loads(local.PRESET_PATH.read_text(encoding="utf-8"))
         short = local.style_for(preset, "shorts", "  숫자를 강조하세요. ")
-        self.assertEqual(short.count("초당 여섯 음절"), 1)
+        self.assertEqual(short.count("친구에게 방금 발견한 이야기를 들려주듯"), 1)
         self.assertIn("끝 음절을 짧고 선명하게", short)
         self.assertTrue(short.endswith("이번 편 연출: 숫자를 강조하세요."))
-        self.assertNotIn("초당 여섯 음절", local.style_for(preset, "long"))
+        self.assertNotIn("친구에게 방금 발견한 이야기를 들려주듯", local.style_for(preset, "long"))
 
     @patch.object(narrate.subprocess, "run", side_effect=OSError)
     def test_tiktok_uses_same_style_in_both_paths(self, gh):
@@ -67,7 +67,7 @@ class NarrationTest(unittest.TestCase):
             self.assertEqual(inputs["preview"], preview)
             style = local.style_for(preset, "tiktok", note)
             self.assertEqual(local.style_for(preset, "shorts", inputs["direction"]), style)
-            self.assertEqual(style.count("초당 여섯 음절"), 1)
+            self.assertEqual(style.count("친구에게 방금 발견한 이야기를 들려주듯"), 1)
             self.assertEqual(style.count(preset["tiktok_direction"]), 1)
             self.assertTrue(style.endswith(note.strip() or preset["tiktok_direction"]))
 
