@@ -1,0 +1,249 @@
+{
+  "version": "v2",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 30.8,
+  "audio_duration": 30.107791666666667,
+  "speech_end": 29.98,
+  "tempo_factor_applied_to_audio": 1.1,
+  "script_sha256": "0f972bf1f3a758f4a94b99f5d3a49b13b69e06884335078f557f32b2f08e51ab",
+  "timing_source": "../../내레이션/speech_timing_v2.json",
+  "product_reveal": 5.98,
+  "export_amount_hold": 1.68,
+  "assets": {
+    "product": "work/assets/bichobi-lotte.jpg",
+    "packages": "work/assets/bichobi-korea.jpg"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5.98,
+      "preview_at": 1.9,
+      "fold_title_at": 3.1,
+      "contrast_at": 4.34,
+      "category_at": 5.7,
+      "contrast_cross_at": 5.16
+    },
+    {
+      "id": "reveal",
+      "start": 5.98,
+      "end": 7.68,
+      "preview_at": 6.84
+    },
+    {
+      "id": "share40",
+      "start": 7.68,
+      "end": 11.04,
+      "number_at": 8.88,
+      "preview_at": 10.1
+    },
+    {
+      "id": "rank",
+      "start": 11.04,
+      "end": 14.5,
+      "summary_at": 11.78,
+      "preview_at": 13.5
+    },
+    {
+      "id": "three",
+      "start": 14.5,
+      "end": 16.06,
+      "preview_at": 15.6
+    },
+    {
+      "id": "share",
+      "start": 16.06,
+      "end": 18.32,
+      "preview_at": 17.55
+    },
+    {
+      "id": "korea",
+      "start": 18.32,
+      "end": 20.76,
+      "preview_at": 19.6
+    },
+    {
+      "id": "price",
+      "start": 20.76,
+      "end": 22.32,
+      "preview_at": 21.8
+    },
+    {
+      "id": "exports",
+      "start": 22.32,
+      "end": 27.5,
+      "growth_at": 24.52,
+      "amount_at": 25.82,
+      "preview_at": 26.4
+    },
+    {
+      "id": "ending",
+      "start": 27.5,
+      "end": 30.8,
+      "punch_at": 29.24,
+      "preview_at": 29.65
+    }
+  ],
+  "captions": [
+    {
+      "start": 0,
+      "end": 1.66,
+      "text": "서울역 마트에서 외국인들이"
+    },
+    {
+      "start": 1.66,
+      "end": 3.2,
+      "text": "제일 많이 사 가는 기념품,"
+    },
+    {
+      "start": 3.38,
+      "end": 4.2,
+      "text": "뭘까요?"
+    },
+    {
+      "start": 4.34,
+      "end": 5.44,
+      "text": "부채나 인삼이 아니라"
+    },
+    {
+      "start": 5.44,
+      "end": 5.98,
+      "text": "바로 과자"
+    },
+    {
+      "start": 5.98,
+      "end": 7.68,
+      "text": "비쵸비 대한민국입니다."
+    },
+    {
+      "start": 7.68,
+      "end": 8.88,
+      "text": "외국인 매출 비중이"
+    },
+    {
+      "start": 8.88,
+      "end": 9.76,
+      "text": "40%나 되는"
+    },
+    {
+      "start": 9.76,
+      "end": 11.04,
+      "text": "서울역 대형마트에서"
+    },
+    {
+      "start": 11.04,
+      "end": 12.46,
+      "text": "10개월 중 9개월이나"
+    },
+    {
+      "start": 12.46,
+      "end": 14.5,
+      "text": "판매량 1위를 차지했거든요."
+    },
+    {
+      "start": 14.5,
+      "end": 16.06,
+      "text": "이유는 딱 세 가지예요."
+    },
+    {
+      "start": 16.06,
+      "end": 16.98,
+      "text": "낱개 포장이라"
+    },
+    {
+      "start": 16.98,
+      "end": 18.32,
+      "text": "회사에 나눠주기 좋고,"
+    },
+    {
+      "start": 18.32,
+      "end": 19.46,
+      "text": "한국적인 포장이라"
+    },
+    {
+      "start": 19.46,
+      "end": 20.76,
+      "text": "여행 인증까지 되는데"
+    },
+    {
+      "start": 20.76,
+      "end": 22.32,
+      "text": "가격은 가볍거든요."
+    },
+    {
+      "start": 22.32,
+      "end": 23.78,
+      "text": "실제로 올해 10월까지"
+    },
+    {
+      "start": 23.78,
+      "end": 24.52,
+      "text": "과자 수출은"
+    },
+    {
+      "start": 24.52,
+      "end": 25.82,
+      "text": "7.7% 늘어난"
+    },
+    {
+      "start": 25.82,
+      "end": 27.2,
+      "text": "6억 7천만 달러,"
+    },
+    {
+      "start": 27.2,
+      "end": 28.36,
+      "text": "관광객의 캐리어가"
+    },
+    {
+      "start": 28.36,
+      "end": 29.24,
+      "text": "K푸드 수출의"
+    },
+    {
+      "start": 29.24,
+      "end": 30.8,
+      "text": "씨앗이 되고 있습니다."
+    }
+  ],
+  "emphasis_cues": [
+    {
+      "time": 5.98,
+      "kind": "product-reveal"
+    },
+    {
+      "time": 8.88,
+      "kind": "ratio"
+    },
+    {
+      "time": 11.78,
+      "kind": "rank-summary"
+    },
+    {
+      "time": 16.06,
+      "kind": "packets-spread"
+    },
+    {
+      "time": 18.32,
+      "kind": "packaging-detail"
+    },
+    {
+      "time": 20.76,
+      "kind": "price"
+    },
+    {
+      "time": 24.52,
+      "kind": "export-growth"
+    },
+    {
+      "time": 25.82,
+      "kind": "export-amount"
+    },
+    {
+      "time": 29.24,
+      "kind": "ending-punch"
+    }
+  ]
+}

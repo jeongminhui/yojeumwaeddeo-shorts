@@ -1,0 +1,20 @@
+{
+  "version": "ko-KR v3",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "requested_privacy": "private",
+  "status": "blocked_daily_upload_limit",
+  "video_id": null,
+  "youtube_url": null,
+  "method": "YouTube Studio file chooser",
+  "upload_file_name": "Bichobi_ko-KR_v3.mp4",
+  "observed_message": "일일 업로드 한도 도달",
+  "observed_guidance": "일회성 인증을 통해 하루에 더 많은 동영상을 업로드하거나 24시간을 기다리세요.",
+  "new_video_link_observed": false,
+  "source_video_id": "XNAncuFNiKc",
+  "previous_v2_video_id": "dVij_KNNJCU",
+  "sha256": "4d33c5c497d1f8099f37b7d0b86e00e14bcae8509909a5b35692e11463246cc8",
+  "size_bytes": 1909680,
+  "duration_seconds": 33.907,
+  "retry_automation_id": "Automation_be88e08288c88191a12ede56b06108de",
+  "retry_registration_status": "pending_commit_reference"
+}

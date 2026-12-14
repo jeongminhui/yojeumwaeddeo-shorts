@@ -1,0 +1,24 @@
+{
+  "file": "work/Bichobi_ko-KR_v2_silent.mp4",
+  "codec_name": "h264",
+  "width": 1080,
+  "height": 1920,
+  "pix_fmt": "yuv420p",
+  "r_frame_rate": "30/1",
+  "avg_frame_rate": "30/1",
+  "duration": "30.800000",
+  "nb_frames": "924",
+  "fps": 30,
+  "frames": 924,
+  "bytes": 1987803,
+  "sha256": "9f953d602913a59c0fe839965517d8d79545f50517a10b90a99d1224bf12a21e",
+  "product_name_first_frame": 180,
+  "product_name_first_visible_seconds": 6.0,
+  "export_final_number_frames": [
+    775,
+    824
+  ],
+  "export_final_number_hold_seconds": 1.6666666666666667,
+  "audio": "none; root mixes final narration and BGM",
+  "report_path_fix": "Output path normalized to absolute in render.py after successful encoding; report regenerated from ffprobe."
+}

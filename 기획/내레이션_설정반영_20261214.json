@@ -1,0 +1,11 @@
+{
+  "user_requested": "참고 쇼츠에 따라 편별로 내레이션 속도 조절 지침 반영",
+  "voice_repository": "jeongminhui/leda-voice-automation",
+  "voice_commit": "90678cbd35a5e0d3fa4637d1db1f79366fd5ba29",
+  "voice_branch": "main",
+  "local_profile": "기획/새쇼츠/leda.json",
+  "remote_profile": "shorts.json",
+  "profile_content_match": true,
+  "existing_voice_tests_passed": 6,
+  "existing_videos_rerendered_by_policy_update": false
+}

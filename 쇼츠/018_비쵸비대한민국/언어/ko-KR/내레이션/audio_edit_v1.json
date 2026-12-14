@@ -1,0 +1,42 @@
+{
+  "raw_file": "Bichobi_Leda_raw_v1.wav",
+  "output_file": "Bichobi_Leda_v1.wav",
+  "source_duration": 35.2,
+  "duration": 33.90683333333333,
+  "sample_rate": 24000,
+  "channels": 1,
+  "removed_silence_intervals": [
+    [
+      4.17,
+      4.27
+    ],
+    [
+      16.99,
+      17.24
+    ],
+    [
+      25.834,
+      25.934
+    ]
+  ],
+  "removed_seconds": 0.45000000000000107,
+  "tempo": 1.03,
+  "lead_padding_seconds": 0.06,
+  "tail_padding_seconds": 0.1,
+  "loudness_target_lufs": -16,
+  "true_peak_target_dbtp": -1.5,
+  "source_sha256": "ff51ba8757fe6e8948adc4f1fa46bc4ba717dcc17789f47dc15b94afd3e911de",
+  "output_sha256": "2bfab7ed554b7adc2c051ae4ab211e5ccc437bf1251486a71dd15aa221f0a468",
+  "loudnorm_first_pass": {
+    "input_i": "-13.58",
+    "input_tp": "1.03",
+    "input_lra": "3.50",
+    "input_thresh": "-23.94",
+    "output_i": "-17.06",
+    "output_tp": "-3.42",
+    "output_lra": "2.20",
+    "output_thresh": "-27.43",
+    "normalization_type": "dynamic",
+    "target_offset": "1.06"
+  }
+}

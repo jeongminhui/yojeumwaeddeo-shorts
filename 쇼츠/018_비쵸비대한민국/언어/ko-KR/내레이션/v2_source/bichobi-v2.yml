@@ -1,0 +1,43 @@
+name: Bichobi v2 Leda narration
+on:
+  push:
+    branches: ['claude/018-bichobi-ko-v2']
+    paths: ['jobs/018_bichobi_v2.txt']
+permissions:
+  contents: write
+concurrency:
+  group: bichobi-v2-${{ github.ref }}
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate with the current channel shorts settings
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 -B - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path("jobs").resolve()))
+          from narrate_client import read_script
+          from make_narration import settings, synthesize_settings, pace_note
+          script_path = Path("jobs/018_bichobi_v2.txt")
+          config = settings(read_script(script_path), "요즘왜떠", video_format="shorts")
+          shorts = json.loads(Path("shorts.json").read_text())
+          assert config["style"] == shorts["요즘왜떠"]
+          Path("jobs/018_bichobi_v2.settings.json").write_text(
+              json.dumps(config, ensure_ascii=False, indent=2) + "\n")
+          audio, duration = synthesize_settings(config)
+          with open("jobs/018_bichobi_v2.wav", "xb") as out:
+              out.write(audio)
+          print(f"{duration:.3f}초", pace_note(config, duration))
+          PY
+      - name: Commit this generated take
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f jobs/018_bichobi_v2.wav jobs/018_bichobi_v2.settings.json
+          git commit -m "018 비쵸비 v2 Leda 원본 생성"
+          git push
