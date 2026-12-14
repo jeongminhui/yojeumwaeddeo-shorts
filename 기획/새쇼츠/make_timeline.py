@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 import shutil
+import sys
 
 FPS = 30
 SERIES = ("국내", "해외")
@@ -28,6 +29,13 @@ def filename(value):
     if value in (".", "..") or any(c in value for c in "/\\:"):
         raise ValueError("경로를 제외한 파일명만 입력하세요.")
     return value
+
+
+def check_tiktok_duration(seconds):
+    if number(seconds, "틱톡 해설형 길이") < 60:
+        raise ValueError(f"틱톡 해설형은 60초 이상이어야 합니다. 현재 {seconds:.3f}초")
+    if not 65 <= seconds <= 90:
+        print(f"편집 참고 · {seconds:.3f}초, 틱톡 해설형 권장 범위는 65~90초입니다.", file=sys.stderr)
 
 
 def build(spec):
@@ -66,6 +74,14 @@ def build(spec):
     if "music" in spec:
         timeline["music"] = dict(file=filename(spec["music"]), offset=0, gainDb=-18,
                                  duck="voice" in spec)
+    if spec.get("format", "shorts") not in ("shorts", "tiktok"):
+        raise ValueError("세로 편집 서식의 format은 shorts 또는 tiktok입니다.")
+    if spec.get("format") == "tiktok":
+        if spec["series"] not in SERIES or "voice" not in timeline:
+            raise ValueError("틱톡 해설형에는 국내 또는 해외 배지와 내레이션 파일명(voice)이 필요합니다.")
+        # 원고에 적힌 초의 합이 아니라 프레임으로 환산한 실제 편집 길이를 쓴다.
+        check_tiktok_duration(timeline["duration"])
+        timeline["format"] = "tiktok"
     return timeline
 
 

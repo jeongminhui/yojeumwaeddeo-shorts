@@ -19,6 +19,9 @@ header.compact #title{margin:0;max-width:760px;width:max-content}
 #source{color:#d3d4d6;margin-top:50px;letter-spacing:0}
 #label{position:absolute;top:590px;left:36px;font-size:30px;padding:6px 12px;background:#111d;border-radius:5px}
 #caption{position:absolute;bottom:490px;left:60px;paint-order:stroke fill;-webkit-text-stroke:13px #070707;text-shadow:0 5px 20px #000}
+/* 틱톡의 우측 버튼을 피해 근거·출처·자막을 왼쪽 60~900px 안에 맞춘다. */
+body.tiktok #fact,body.tiktok #source,body.tiktok #caption{width:840px}
+body.tiktok #fact,body.tiktok #source{margin-inline:60px auto}
 </style>
 <header id="head"><div id="chip"></div><div id="kicker"></div><div id="title"></div></header>
 <div id="panel"><div id="fact"></div><div id="source"></div></div>
@@ -38,6 +41,7 @@ function fit(id,text,size,min){
 }
 function init(data){
   tl=data;
+  document.body.classList.toggle('tiktok',tl.format==='tiktok');
   get('head').classList.remove('compact');
   get('chip').textContent=tl.header.chip;
   const colors={'국내':'#FFD400','해외':'#38BDF8','생활경제':'#4ADE80'};

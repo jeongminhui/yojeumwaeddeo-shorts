@@ -34,9 +34,11 @@ def wav_duration(audio):
 
 
 def style_for(preset, video_format, direction=""):
-    if video_format not in ("shorts", "long"):
-        raise ValueError("영상 형식은 shorts 또는 long을 사용하세요.")
-    profile = preset if video_format == "shorts" else preset["long"]
+    if video_format not in ("shorts", "tiktok", "long"):
+        raise ValueError("영상 형식은 shorts, tiktok 또는 long을 사용하세요.")
+    profile = preset["long"] if video_format == "long" else preset
+    if video_format == "tiktok":
+        direction = preset["tiktok_direction"] + "\n" + direction.strip()
     style = profile["style"] + "\n" + profile["channel_style"]
     if direction.strip():
         style += "\n이번 편 연출: " + direction.strip()
@@ -103,7 +105,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path, help="실제로 읽을 UTF-8 텍스트 대본")
     parser.add_argument("output", type=Path, help="저장할 새 WAV 파일")
-    parser.add_argument("--format", choices=("shorts", "long"), default="shorts")
+    parser.add_argument("--format", choices=("shorts", "tiktok", "long"), default="shorts")
     parser.add_argument("--direction", default="", help="이번 편 추가 연출")
     args = parser.parse_args()
     try:

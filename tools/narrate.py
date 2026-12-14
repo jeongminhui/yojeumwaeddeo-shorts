@@ -9,6 +9,7 @@ import wave
 
 REPO = "jeongminhui/leda-voice-automation"
 CHANNEL = "요즘왜떠"
+PRESET_PATH = Path(__file__).resolve().parents[1] / "기획" / "새쇼츠" / "leda.json"
 
 
 def read_script(path):
@@ -48,8 +49,13 @@ def report_pace(script, duration):
 
 
 def run(script, direction, preview, output, *, video_format="shorts"):
-    # 채널과 형식으로 음성 저장소에서 연출을 한 번만 선택한다.
-    inputs = dict(channel=CHANNEL, format=video_format, script=script,
+    # 원격 워크플로의 형식은 shorts와 long이다. 틱톡은 쇼츠의 목소리와 속도를 유지한다.
+    remote_format = video_format
+    if video_format == "tiktok":
+        remote_format = "shorts"
+        preset = json.loads(PRESET_PATH.read_text(encoding="utf-8"))
+        direction = (preset["tiktok_direction"] + "\n" + direction.strip()).strip()
+    inputs = dict(channel=CHANNEL, format=remote_format, script=script,
                   direction=direction, preview=preview)
     result = subprocess.run(
         ["gh", "api", f"repos/{REPO}/actions/workflows/channel-narration.yml/dispatches",
@@ -73,16 +79,18 @@ def run(script, direction, preview, output, *, video_format="shorts"):
         with output.open("xb") as target:
             target.write(data)
         print(f"{output} ({duration:.2f}초)")
-        if video_format == "shorts":
+        if remote_format == "shorts":
             report_pace(script, duration)
+        if video_format == "tiktok":
+            print("틱톡 해설형 완성본 목표 65~90초. 녹음에 맞춰 컷을 정하고 최종 MP4를 검사하세요.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path)
     parser.add_argument("output", type=Path, nargs="?")
-    parser.add_argument("--format", choices=("shorts", "long"), default="shorts",
-                        help="쇼츠 전용 리듬(기본) 또는 기존 롱폼 연출")
+    parser.add_argument("--format", choices=("shorts", "tiktok", "long"), default="shorts",
+                        help="쇼츠(기본), 틱톡 1분 이상 해설형 또는 롱폼")
     parser.add_argument("--direction", default="", help="이번 편 추가 연출")
     parser.add_argument("--preview", action="store_true", help="GitHub에서 설정만 확인 (합성 생략)")
     args = parser.parse_args()
