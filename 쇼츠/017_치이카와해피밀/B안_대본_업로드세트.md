@@ -125,6 +125,24 @@
 #치이카와 #해피밀 #맥도날드 #오픈런 #한정판
 ```
 
+### 영어 제목 (스튜디오 '자막 → 언어 추가 → 영어' 번역 칸)
+```
+Lining up at 4 a.m. for a Happy Meal? Chiikawa toys hit McDonald's Korea
+```
+
+### 영어 설명
+```
+McDonald's Korea launched its first Chiikawa Happy Meal on Dec 10, 2026. Each ₩4,800 set comes with one figure — some stores sold out right after opening, and resale listings for the toys alone topped ₩10,000. With 8 figures released 4 at a time, collectors rushed in on day one. The other 4 (Usagi, Momonga, Kani, Shisa) drop on Dec 17.
+Would you line up for a limited edition?
+📰 Sources: Asia Economy (Dec 11, 2026) · Edaily (Dec 13, 2026) · Prime Economy (Dec 11, 2026) · Money Today (Dec 13, 2026)
+📷 Photos: Chiikawa train — 5156Y517, CC BY-SA 4.0 / Hong Kong Chiikawa tram — km30192002, CC BY 4.0 (Wikimedia Commons)
+🎬 Footage: Pexels · Mixkit
+※ Resale prices are reported asking prices. Purchase limits for the second drop had not been announced as of Dec 13.
+
+#Chiikawa #HappyMeal #McDonalds #Korea #요즘왜떠
+```
+- `유튜브업로드.json`의 localizations.en으로 직접 업로드 때 함께 올라감
+
 ### 시트 반영용 한 줄
 ```
 2026-12-14 · 치이카와 해피밀 새벽 4시 오픈런 B안 (017, Claude 제안 대본) · 국내 · B안 v7 31.9초 (Leda AI 내레이션·실사 위주·자막·음악, 경험 질문 엔딩) · 제작 완료·업로드 대기 (A안 대신 업로드, 2차 12/17 전)

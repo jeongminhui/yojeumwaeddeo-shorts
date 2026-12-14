@@ -22,5 +22,11 @@
  "madeForKids": false,
  "syntheticMedia": false,
  "privacy": "private",
- "memo": "고정댓글·쇼츠 썸네일은 앱/스튜디오에서. syntheticMedia=false: 실존 인물을 흉내 내지 않은 AI 내레이션은 유튜브 공개 대상 예시(실존 인물·실제 사건 변경·사실적 가상 장면·AI 음악)에 해당하지 않음(2026-12-14 도움말 확인)"
+ "memo": "고정댓글·쇼츠 썸네일은 앱/스튜디오에서. syntheticMedia=false: 실존 인물을 흉내 내지 않은 AI 내레이션은 유튜브 공개 대상 예시(실존 인물·실제 사건 변경·사실적 가상 장면·AI 음악)에 해당하지 않음(2026-12-14 도움말 확인)",
+ "localizations": {
+  "en": {
+   "title": "Lining up at 4 a.m. for a Happy Meal? Chiikawa toys hit McDonald's Korea",
+   "description": "McDonald's Korea launched its first Chiikawa Happy Meal on Dec 10, 2026. Each ₩4,800 set comes with one figure — some stores sold out right after opening, and resale listings for the toys alone topped ₩10,000. With 8 figures released 4 at a time, collectors rushed in on day one. The other 4 (Usagi, Momonga, Kani, Shisa) drop on Dec 17.\nWould you line up for a limited edition?\n📰 Sources: Asia Economy (Dec 11, 2026) · Edaily (Dec 13, 2026) · Prime Economy (Dec 11, 2026) · Money Today (Dec 13, 2026)\n📷 Photos: Chiikawa train — 5156Y517, CC BY-SA 4.0 / Hong Kong Chiikawa tram — km30192002, CC BY 4.0 (Wikimedia Commons)\n🎬 Footage: Pexels · Mixkit\n※ Resale prices are reported asking prices. Purchase limits for the second drop had not been announced as of Dec 13.\n\n#Chiikawa #HappyMeal #McDonalds #Korea #요즘왜떠"
+  }
+ }
 }
