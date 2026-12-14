@@ -1,0 +1,81 @@
+{
+  "audio": "Bichobi_Leda_v1.wav",
+  "duration": 33.90683333333333,
+  "timing_method": "Whisper medium word timestamps on final edited WAV",
+  "estimated_timing_tolerance_seconds": 0.15,
+  "notes": [
+    "자막 표기는 확정 낭독문이며 ASR 인식 원문은 별도 보관한다.",
+    "일위와 씨앗이는 medium 모델에서 정상 인식. 낱개는 낮게로 적혔으며 유사한 음가 때문에 표기 오인 가능성이 있다.",
+    "모델이 오디오 입력을 지원하지 않아 직접 청취 완료로 기록하지 않는다."
+  ],
+  "utterances": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 4.06,
+      "text": "서울역 마트에서 외국인들이 제일 많이 사 가는 기념품, 뭘까요?"
+    },
+    {
+      "id": 2,
+      "start": 4.74,
+      "end": 9.28,
+      "text": "부채나 인삼이 아니라 바로 과자 비쵸비 대한민국입니다."
+    },
+    {
+      "id": 3,
+      "start": 9.28,
+      "end": 13.12,
+      "text": "외국인 매출 비중이 40%나 되는 서울역 대형마트에서"
+    },
+    {
+      "id": 4,
+      "start": 13.12,
+      "end": 16.52,
+      "text": "10개월 중 9개월이나 판매량 1위를 차지했거든요."
+    },
+    {
+      "id": 5,
+      "start": 16.52,
+      "end": 18.34,
+      "text": "이유는 딱 세 가지예요."
+    },
+    {
+      "id": 6,
+      "start": 18.34,
+      "end": 20.96,
+      "text": "낱개 포장이라 회사에 나눠주기 좋고,"
+    },
+    {
+      "id": 7,
+      "start": 20.96,
+      "end": 25.18,
+      "text": "한국적인 포장이라 여행 인증까지 되는데 가격은 가볍거든요."
+    },
+    {
+      "id": 8,
+      "start": 25.18,
+      "end": 30.62,
+      "text": "실제로 올해 10월까지 과자 수출은 7.7% 늘어난 6억 7천만 달러,"
+    },
+    {
+      "id": 9,
+      "start": 30.62,
+      "end": 33.72,
+      "text": "관광객의 캐리어가 K푸드 수출의 씨앗이 되고 있습니다."
+    }
+  ],
+  "visual_cues": {
+    "product_name_reveal": 7.34,
+    "foreign_share_start": 9.28,
+    "rank_grid_start": 13.12,
+    "reasons_start": 16.52,
+    "individual_wrapping": 18.34,
+    "korean_packaging": 20.96,
+    "light_price": 23.42,
+    "export_start": 25.18,
+    "export_growth_spoken": 27.64,
+    "export_amount_spoken": 29.06,
+    "ending_start": 30.62,
+    "ending_punch_word": 32.96
+  }
+}

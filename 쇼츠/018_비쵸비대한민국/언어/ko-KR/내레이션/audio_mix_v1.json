@@ -1,0 +1,23 @@
+{
+  "voice_file": "Bichobi_Leda_v1.wav",
+  "timeline": "../편집/v1/timeline.json",
+  "sound_file": "Bichobi_original_sound_v1.wav",
+  "mix_file": "Bichobi_final_mix_v1.wav",
+  "duration": 33.90683333333333,
+  "sample_rate": 48000,
+  "target_lufs": -14,
+  "target_true_peak_db": -1.5,
+  "music_and_sfx": "Original deterministic synthesis; seed=180014; no third-party samples",
+  "premix_measurement": {
+    "input_i": "-13.09",
+    "input_tp": "-2.31",
+    "input_lra": "2.10",
+    "input_thresh": "-23.43",
+    "output_i": "-14.43",
+    "output_tp": "-3.61",
+    "output_lra": "1.80",
+    "output_thresh": "-24.80",
+    "normalization_type": "dynamic",
+    "target_offset": "0.43"
+  }
+}

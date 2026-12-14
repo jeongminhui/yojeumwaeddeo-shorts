@@ -1,0 +1,58 @@
+{
+  "requested_privacy": "private",
+  "uploadId": "daa0714f-760f-4e3a-9bfe-75b968c8da41",
+  "revision": "4fa956eb",
+  "publication": {
+    "destinations": [
+      {
+        "publicationId": "c62470ff-4443-4097-a319-8606f563f411",
+        "postId": "d8d810e8-637c-4c79-aaf7-0ed88bb95e5e",
+        "platform": "YOUTUBE",
+        "platformAccountId": "UCj7OIquSSLtTcwTVxcYHyNw",
+        "status": "completed",
+        "scheduledFor": null,
+        "waitingUntil": null,
+        "postUrl": "https://www.youtube.com/watch?v=XNAncuFNiKc",
+        "platformPostId": "XNAncuFNiKc",
+        "stats": {
+          "tool": "vidiq_video_stats",
+          "arguments": {
+            "videoId": "XNAncuFNiKc",
+            "granularity": "daily"
+          }
+        },
+        "failureCode": null,
+        "failureReason": null,
+        "stage": null,
+        "percent": null,
+        "attempts": 1
+      }
+    ],
+    "finished": true,
+    "next": "YouTube: a video given a publish time stays private until that time. To change or cancel it before then, pass it to vidiq_social_post_draft_update with replaceScheduled true.",
+    "_credits": {
+      "used": 0
+    }
+  },
+  "verification": {
+    "method": "YouTube Studio live UI",
+    "videoId": "XNAncuFNiKc",
+    "channelId": "UCj7OIquSSLtTcwTVxcYHyNw",
+    "title": "서울역 마트 외국인 판매 1위… 비쵸비가 기념품이 된 이유",
+    "privacyStatus": "private",
+    "durationDisplayed": "0:34",
+    "sdProcessing": "complete",
+    "hdProcessing": "complete",
+    "madeForKids": false,
+    "ageRestricted": false,
+    "paidPromotion": false,
+    "aiDisclosure": true,
+    "videoLanguage": "한국어",
+    "titleDescriptionLanguage": "한국어",
+    "saveConfirmation": "모든 변경사항이 저장되었습니다.",
+    "studioUrl": "https://studio.youtube.com/video/XNAncuFNiKc/edit"
+  },
+  "file_sha256": "34f50bfea1455f12bb59fb5916de6307969c4f89ccefae867a474a9649b56f16",
+  "publication_date": "2026-12-14",
+  "time_zone": "Asia/Seoul"
+}
