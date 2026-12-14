@@ -16,5 +16,8 @@
   "size_bytes": 1909680,
   "duration_seconds": 33.907,
   "retry_automation_id": "Automation_be88e08288c88191a12ede56b06108de",
-  "retry_registration_status": "pending_commit_reference"
+  "retry_registration_status": "registered",
+  "retry_schedule": "hourly condition watch; existing schedule preserved",
+  "retry_next_check_kst": "2026-12-14T21:51:32+09:00",
+  "artifact_commit": "9d695769c39788d20749097c13e8e385ffd62ba4"
 }
