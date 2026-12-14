@@ -19,7 +19,6 @@ import urllib.error
 import urllib.request
 
 API = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status'
-# 업로드정보.json에 "localizations": {"en": {"title", "description"}}가 있으면 번역 제목·설명도 함께 올린다
 
 ap = argparse.ArgumentParser()
 ap.add_argument('meta')
@@ -37,12 +36,6 @@ body = dict(
     status=dict(privacyStatus=a.privacy or meta.get('privacy', 'private'),
                 selfDeclaredMadeForKids=meta.get('madeForKids', False),
                 containsSyntheticMedia=meta.get('syntheticMedia', False)))
-if meta.get('localizations'):
-    body['localizations'] = meta['localizations']
-    API += ',localizations'
-    for lang, loc in meta['localizations'].items():
-        assert len(loc['title']) <= 100, f'{lang} 제목 100자 초과'
-        assert len(loc['description'].encode('utf-8')) <= 5000, f'{lang} 설명 5000바이트 초과'
 assert len(meta['title']) <= 100, '제목 100자 초과'
 assert len(meta['description'].encode('utf-8')) <= 5000, '설명 5000바이트 초과'
 assert sum(len(t) for t in body['snippet']['tags']) + 2 * len(body['snippet']['tags']) <= 500, '태그 500자 초과'
