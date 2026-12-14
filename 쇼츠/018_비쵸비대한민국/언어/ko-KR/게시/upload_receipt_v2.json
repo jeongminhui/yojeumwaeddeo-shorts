@@ -1,0 +1,48 @@
+{
+  "revision": "ko-KR v2",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "video_id": "dVij_KNNJCU",
+  "video_url": "https://www.youtube.com/shorts/dVij_KNNJCU",
+  "studio_url": "https://studio.youtube.com/video/dVij_KNNJCU/edit",
+  "requested_privacy": "private",
+  "final_privacy": "private",
+  "status": "completed_and_studio_verified",
+  "upload": {
+    "upload_id": "cf2073ee-5315-4317-95e9-9a835b433bf1",
+    "post_id": "2e9a59c5-9a1d-4514-a4d6-2b23a8b4059b",
+    "publication_id": "a113fd08-4731-419c-ad40-be2949bea1e1",
+    "status": "completed",
+    "attempts": 1
+  },
+  "studio_verification": {
+    "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+    "displayed_duration": "0:31",
+    "hd_processing": "complete",
+    "visibility": "비공개",
+    "made_for_kids": false,
+    "paid_promotion": false,
+    "contains_synthetic_media": true,
+    "video_language": "한국어",
+    "title_description_language": "한국어",
+    "save_confirmation": "모든 변경사항이 저장되었습니다.",
+    "save_button_disabled": true
+  },
+  "privacy_correction": {
+    "requested": "private",
+    "initial_studio_observed": "public",
+    "action": "Changed to private immediately after detection and saved in YouTube Studio.",
+    "verified_final": "private",
+    "audience_or_notification_exposure": "not_measured",
+    "user_informed": true
+  },
+  "file": {
+    "path": "../영상/Bichobi_ko-KR_v2.mp4",
+    "size_bytes": 2751153,
+    "duration_seconds": 30.8,
+    "sha256": "77984bc10810bb1994f92d0a38bc8c446322f34ad4718e4488563a9f2f119055"
+  },
+  "previous_video_id": "XNAncuFNiKc",
+  "approved_script_unchanged": true,
+  "narration_speed": 1.1,
+  "note": "The 1.1x tempo is the historical setting requested for v2. Later user feedback requests adaptive pacing guidelines for future production."
+}

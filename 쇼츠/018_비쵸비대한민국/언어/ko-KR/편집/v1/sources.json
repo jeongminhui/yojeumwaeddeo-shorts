@@ -1,0 +1,24 @@
+{
+  "product": {
+    "url": "https://lottemartzetta.com/images-v3/932dcbc7-fca8-4d43-bcde-f73d1ce3cc7d/efaa924e-e7a7-4fc7-8498-6a07f9946fa2/500x500.jpg",
+    "source_page": "https://lottemartzetta.com/products/OS8801117195014/details",
+    "sha256": "3954208acdafb76c8f105d731c9fab12a87a4d32252cbd8058b8289047eda3fa",
+    "filename": "bichobi-lotte.jpg",
+    "credit": "제품 사진: 롯데마트 제타 상품정보 / 오리온",
+    "purpose": "오리온 비쵸비 대한민국125g 제품 외형과 한국적 포장 설명을 위한 인용. 원본 파일은 커밋하지 않음."
+  },
+  "fonts": {
+    "family": "Pretendard",
+    "version": "1.3.9",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/orioncactus/pretendard"
+  },
+  "packages": {
+    "url": "https://www.orionworld.com/upload/editor/20240905/8093279695.jpg",
+    "source_page": "https://www.orionworld.com/board/view/87?boardno=1307",
+    "sha256": "f7d0300ffa97170a06b79185414c1b926258dff75fe3aa4973ac5531ccb60bdf",
+    "filename": "bichobi-korea.jpg",
+    "credit": "제품 사진: 오리온 · 코리아 에디션(2024)",
+    "purpose": "해당 제품의 외형, 낱개 포장과 한국적인 디자인을 설명하는 구간의 인용 자료. 원본 재배포용 파일은 커밋하지 않음."
+  }
+}

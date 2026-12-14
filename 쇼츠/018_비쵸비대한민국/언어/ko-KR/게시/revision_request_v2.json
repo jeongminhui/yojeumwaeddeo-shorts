@@ -1,0 +1,22 @@
+{
+  "version": "ko-KR v2",
+  "revision_scope": [
+    "visual_edit",
+    "licensed_background_music",
+    "new_narration_current_project_settings",
+    "narration_1.1x"
+  ],
+  "approved_script": "../대본/낭독문_v1.txt",
+  "approved_script_sha256": "0f972bf1f3a758f4a94b99f5d3a49b13b69e06884335078f557f32b2f08e51ab",
+  "script_changed": false,
+  "narration_speed_multiplier": 1.1,
+  "preserve_pitch": true,
+  "project_settings_commit": "d1ebb2fd76e351b60db224e49f22f3d2aa9dce63",
+  "previous_version_commit": "7a468d239a95c2964e1a725b514634282964bd48",
+  "previous_video_id": "XNAncuFNiKc",
+  "publication_target": {
+    "channelId": "UCj7OIquSSLtTcwTVxcYHyNw",
+    "privacyStatus": "private"
+  },
+  "branch": "production/018-bichobi-ko-v2"
+}

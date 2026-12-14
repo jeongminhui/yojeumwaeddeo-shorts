@@ -1,0 +1,155 @@
+{
+  "product": {
+    "url": "https://lottemartzetta.com/images-v3/932dcbc7-fca8-4d43-bcde-f73d1ce3cc7d/efaa924e-e7a7-4fc7-8498-6a07f9946fa2/500x500.jpg",
+    "source_page": "https://lottemartzetta.com/products/OS8801117195014/details",
+    "sha256": "3954208acdafb76c8f105d731c9fab12a87a4d32252cbd8058b8289047eda3fa",
+    "filename": "bichobi-lotte.jpg",
+    "credit": "제품 사진: 롯데마트 제타 상품정보 / 오리온",
+    "purpose": "오리온 비쵸비 대한민국125g 제품 외형과 한국적 포장 설명을 위한 인용. 원본 파일은 커밋하지 않음.",
+    "author": "오리온 (상품 포장), 롯데마트 제타 상품정보 (게시)",
+    "accessed": "2026-12-14",
+    "width": 500,
+    "height": 500,
+    "license_status": "공개 재사용 라이선스는 별도 확인되지 않음. 제품 비평·사실 전달 인용 검토로 사용. 원본 재배포 안 함.",
+    "use_intervals_seconds": [
+      [
+        5.98,
+        7.68
+      ],
+      [
+        20.76,
+        22.32
+      ],
+      [
+        27.5,
+        30.8
+      ]
+    ],
+    "crop_xyxy": [
+      40,
+      90,
+      468,
+      391
+    ],
+    "quotation_review": {
+      "purpose": "비쵸비 대한민국125g 외형을 소개하고 선물용 과자라는 해설을 설명",
+      "amount_and_context": "단일 상자 상품 사진만, 총6.56초. 장면별 제품명·분석 자막·출처와 결합하며 외부원본만 독립제공하지 않음.",
+      "originality_and_balance": "원자료 밖의 판매자료·선물편의 해설과 자체 그래픽이 전체 영상의 논리를 구성. 실물 식별에 필요한 범위만 사용.",
+      "market_substitution": "낮은 해상도 상품 이미지를 짧게 인용하며 원본 사진 다운로드·재판매를 대체하지 않음.",
+      "credit": "각 사용 장면 하단에 제품 사진: 롯데마트 제타 상품정보 / 오리온 표시"
+    }
+  },
+  "fonts": {
+    "family": "Pretendard",
+    "version": "1.3.9",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/orioncactus/pretendard",
+    "files": {
+      "Pretendard-Black.otf": {
+        "sha256": "94628b0bcea8936b6e5c30d98d685eb9bbaffb0fe2ed255542ecc656c248e021",
+        "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-Black.otf"
+      },
+      "Pretendard-Bold.otf": {
+        "sha256": "2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7",
+        "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-Bold.otf"
+      },
+      "Pretendard-ExtraBold.otf": {
+        "sha256": "c35fe941b7568d52a96010561540e47f9d3948dfde66ba25bc1908233e0a40cd",
+        "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-ExtraBold.otf"
+      },
+      "Pretendard-SemiBold.otf": {
+        "sha256": "c89bc43027dc7cde5726e96223376f8eec09302b2fc1f8147fd5b57cfc376118",
+        "url": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/public/static/Pretendard-SemiBold.otf"
+      }
+    }
+  },
+  "packages": {
+    "url": "https://www.orionworld.com/upload/editor/20240905/8093279695.jpg",
+    "source_page": "https://www.orionworld.com/board/view/87?boardno=1307",
+    "sha256": "f7d0300ffa97170a06b79185414c1b926258dff75fe3aa4973ac5531ccb60bdf",
+    "filename": "bichobi-korea.jpg",
+    "credit": "제품 사진: 오리온 · 코리아 에디션(2024)",
+    "purpose": "해당 제품의 외형, 낱개 포장과 한국적인 디자인을 설명하는 구간의 인용 자료. 원본 재배포용 파일은 커밋하지 않음.",
+    "author": "오리온",
+    "published": "2024-09-05",
+    "accessed": "2026-12-14",
+    "width": 2265,
+    "height": 1530,
+    "license_status": "공개 재사용 라이선스는 별도 확인되지 않음. 제품 포장 구조와 디자인 설명을 위한 인용 검토로 사용. 원본 재배포 안 함.",
+    "use_intervals_seconds": [
+      [
+        16.06,
+        18.32
+      ],
+      [
+        18.32,
+        20.76
+      ]
+    ],
+    "crops": {
+      "individual_packets": [
+        [
+          831,
+          824,
+          1065,
+          1490
+        ],
+        [
+          1304,
+          824,
+          1536,
+          1490
+        ],
+        [
+          1777,
+          824,
+          2001,
+          1490
+        ]
+      ],
+      "traditional_ornament_pan": [
+        [
+          1235,
+          35,
+          1793,
+          735
+        ],
+        [
+          1330,
+          35,
+          1793,
+          735
+        ]
+      ],
+      "traditional_clothing": [
+        829,
+        855,
+        1772,
+        1200
+      ]
+    },
+    "quotation_review": {
+      "purpose": "낱개 포장과 한국적 문양/의상이 실제로 보이는 부분을 확대해 대본의 이유를 입증",
+      "amount_and_context": "원본 전체가 아닌 낱개3종, 전통장식·의상 크롭을 총4.70초 사용. 최신구매현장으로 표현하지 않고2024년자료표기.",
+      "originality_and_balance": "실제 포장구조에 맞춘 분리/확대 편집과 회사 선물·여행 인증 해설. AI로 제품이나 매장반응을 재현하지 않음.",
+      "market_substitution": "광고 원본 대신 세부설명용크롭만 분석문맥에 사용. 원본파일은 배포하지 않음.",
+      "credit": "제품 사진: 오리온 · 코리아 에디션(2024년 자료)"
+    }
+  },
+  "facts": [
+    {
+      "name": "서울역점 외국인매출비중 및10개월중9개월판매1위",
+      "url": "https://www.proconsumer.co.kr/ko-kr/articles/18360",
+      "published": "2026-12-11",
+      "scope": "롯데마트 제타플렉스 서울역점 한 지점. 2025·2026년 각1~5월."
+    },
+    {
+      "name": "2026년1~10월과자류전체수출",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790105",
+      "published": "2026-11-19",
+      "scope": "과자류 전체6억7,710만달러,+7.7%. 특정브랜드실적 아님."
+    }
+  ],
+  "stock_video_used": false,
+  "original_graphics": "도입 영수증, 비중막대, 순위표, 이유3가지 타이포그래피, 여행가방과수요연결은 직접그린해설그래픽이다. 실제매장·영수증·관광객행동을재현한자료가아니다."
+}

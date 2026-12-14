@@ -1,0 +1,84 @@
+{
+  "version": "v2",
+  "channel": "요즘왜떠",
+  "language": "ko-KR",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Leda",
+  "video_format": "shorts",
+  "script_preservation": {
+    "source": "../대본/낭독문_v1.txt",
+    "copy": "../대본/낭독문_v2.txt",
+    "bytes_identical": true,
+    "byte_count": 668,
+    "sha256": "0f972bf1f3a758f4a94b99f5d3a49b13b69e06884335078f557f32b2f08e51ab",
+    "remote_job_blob_sha": "d3ed8f2565ea56d1ff9a8f978a6c6f4baaefff22",
+    "parser": "tools/narrate.py read_script; trims outer whitespace only"
+  },
+  "settings": {
+    "selected": "Current main shorts.json['요즘왜떠'] without any added direction",
+    "source_repository": "jeongminhui/leda-voice-automation",
+    "source_commit": "ec5de390924eb8557dcc089a6ca49e248a214b9d",
+    "shorts_blob_sha": "bbf1117371a656c27784049478c792e1a5831db5",
+    "channels_blob_sha": "958d9e989b92a6f4c97c0221cd457c010a38513f",
+    "base_preset_blob_sha": "74e99ac3fe04fb5f0e75adcdb19a6948c88460ac",
+    "generator_blob_sha": "c71fc0a5a5f364380690a2d25685bfc4ea42f604",
+    "source_workflow_blob_sha": "08b2b21f2aef2436205ffd897e7a251cda7a42b3",
+    "narrate_client_blob_sha": "8b056cf01d77a0059e12a2dffb03423cad8f73a0",
+    "generated_settings_blob_sha": "72a7bcca7fb1d3dd95aefefe59bd43729d97c988",
+    "local_settings_file": "settings_v2.json",
+    "source_snapshots_directory": "v2_source"
+  },
+  "generation": {
+    "branch": "claude/018-bichobi-ko-v2",
+    "request_commit": "fddfb7d69ddedc432f24ceb78b3ea5d525455508",
+    "generated_commit": "d72a7d8e13cf38ed6dfa25a3aa2e9a1348e4c49f",
+    "workflow_run_id": 49277613830,
+    "workflow_url": "https://github.com/jeongminhui/leda-voice-automation/actions/runs/49277613830",
+    "workflow_conclusion": "success",
+    "fallback_reason": "GitHub CLI is unauthenticated; use authorized Git connector and push workflow with the same current channel settings and narrate.py parser.",
+    "raw_file": "Bichobi_Leda_raw_v2.wav",
+    "raw_git_blob_sha": "9d6dfd824961f64084e8c6f75f5778503d206713",
+    "downloaded_git_blob_matches_remote": true,
+    "raw_duration_seconds": 33.11
+  },
+  "editing": {
+    "file": "Bichobi_Leda_1p1_v2.wav",
+    "tempo_factor": 1.1,
+    "tempo_applications": 1,
+    "pitch_preserved": true,
+    "output_duration_seconds": 30.107791666666667,
+    "trim_start_seconds": 0,
+    "trim_end_seconds": 0,
+    "interior_silence_removed_seconds": 0,
+    "detail": "audio_edit_v2.json",
+    "integrated_lufs": -16,
+    "true_peak_dbtp": -1.56,
+    "loudness_range_lu": 2.4,
+    "source_pcm_clipping_samples": 0,
+    "raw_hangul_syllables_per_second": 5.9499,
+    "edited_hangul_syllables_per_second": 6.5432,
+    "hangul_syllable_count": 197
+  },
+  "inspection": {
+    "asr_model": "Whisper medium",
+    "direct_audio_perception_available": false,
+    "asr_file": "Bichobi_Leda_1p1_v2_asr.json",
+    "timing_file": "speech_timing_v2.json",
+    "utterance_count": 9,
+    "script_wording_preserved": true,
+    "key_numbers_recognized": [
+      "40%",
+      "10개월 중 9개월",
+      "판매량 1위",
+      "7.7%",
+      "6억 7천만 달러"
+    ],
+    "last_phrase_recognized": "씨앗이 되고 있습니다",
+    "asr_orthographic_variants": [
+      "비초비 → 비쵸비",
+      "낮게 → 낱개",
+      "수출에 → 수출의"
+    ],
+    "source_pcm_clipping_samples": 0
+  }
+}

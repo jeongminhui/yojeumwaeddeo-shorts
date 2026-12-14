@@ -1,0 +1,31 @@
+{
+  "file": "work/Bichobi_ko-KR_v1_silent.mp4",
+  "sha256": "2cb386ddf23cf392b4620761fd091a2b966f9140d92469b4b72d8a69d51703fa",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "avg_frame_rate": "30/1",
+        "nb_frames": "1018"
+      }
+    ],
+    "format": {
+      "duration": "33.933333",
+      "size": "1039483"
+    }
+  },
+  "product_reveal_first_frame": 221,
+  "product_reveal_first_frame_seconds": 7.366666666666666,
+  "rank_grid_fully_visible_from": 13.825,
+  "rank_grid_hold_seconds": 2.6950000000000003,
+  "source_image_credits": "present on each actual image scene",
+  "caption_source": "../../자막/captions_v1.json",
+  "audio_included": false,
+  "note": "Silent intermediate for root audio mix; final MP4 should be kept outside work/."
+}

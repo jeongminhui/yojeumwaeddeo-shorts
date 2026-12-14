@@ -1,0 +1,33 @@
+{
+  "source_file": "Bichobi_Leda_raw_v2.wav",
+  "output_file": "Bichobi_Leda_1p1_v2.wav",
+  "source_duration_seconds": 33.11,
+  "output_duration_seconds": 30.107791666666667,
+  "tempo_factor": 1.1,
+  "tempo_applications": 1,
+  "pitch_preserved": true,
+  "trim_start_seconds": 0,
+  "trim_end_seconds": 0,
+  "interior_silence_removed_seconds": 0,
+  "source_sample_rate": 24000,
+  "source_channels": 1,
+  "output_sample_rate": 24000,
+  "output_channels": 1,
+  "loudness_target_lufs": -16,
+  "true_peak_target_dbtp": -1.5,
+  "audio_filter": "atempo=1.1,loudnorm=I=-16:TP=-1.5:LRA=9:measured_I=-16.20:measured_TP=-1.76:measured_LRA=2.40:measured_thresh=-26.54:offset=0.40:linear=true",
+  "source_sha256": "821f378fa1769eb55b1dccc71970fb56ae215396d3e56630c855a9b4c37a1a9f",
+  "output_sha256": "2829416485903ad256cc6b64c2eab57322e50bc7dfcc53e188626ad1f090aadb",
+  "loudnorm_first_pass": {
+    "input_i": "-16.20",
+    "input_tp": "-1.76",
+    "input_lra": "2.40",
+    "input_thresh": "-26.54",
+    "output_i": "-16.40",
+    "output_tp": "-1.60",
+    "output_lra": "2.40",
+    "output_thresh": "-26.76",
+    "normalization_type": "dynamic",
+    "target_offset": "0.40"
+  }
+}

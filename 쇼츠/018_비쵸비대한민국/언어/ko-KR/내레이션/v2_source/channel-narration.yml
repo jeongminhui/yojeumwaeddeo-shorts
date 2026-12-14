@@ -1,0 +1,78 @@
+name: 채널 내레이션
+run-name: ${{ inputs.channel }} · Leda · ${{ inputs.preview && '설정 미리보기' || 'WAV' }}
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 채널
+        type: choice
+        required: true
+        options:
+          - 요즘왜떠
+          - 사기전에봐
+      format:
+        description: 요즘왜떠 영상 형식 (다른 채널은 기존 연출 유지)
+        type: choice
+        default: shorts
+        options:
+          - shorts
+          - long
+      script:
+        description: 실제 읽을 대본만 입력하세요
+        type: string
+        required: true
+      direction:
+        description: 이번 편 추가 연출 (선택)
+        type: string
+        required: false
+      preview:
+        description: 설정과 대본만 확인 (Gemini 호출 없음)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  narration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare script and settings
+        run: |
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          from make_narration import settings
+
+          inputs = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["inputs"]
+          config = settings(inputs["script"], inputs["channel"], inputs.get("direction", ""),
+                            video_format=inputs.get("format") or "shorts")
+          Path("settings.json").write_text(json.dumps(config, ensure_ascii=False, indent=2))
+          print(config["channel"], config["voice"], len(config["script"]), "자")
+          PY
+      - name: Generate WAV
+        if: ${{ !inputs.preview }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          from make_narration import pace_note, synthesize_settings
+
+          config = json.loads(Path("settings.json").read_text())
+          audio, duration = synthesize_settings(config)
+          with open("narration.wav", "xb") as output:
+              output.write(audio)
+          print(f"{duration:.2f}초", pace_note(config, duration))
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: leda
+          path: ${{ inputs.preview && 'settings.json' || 'narration.wav' }}
+          if-no-files-found: error
+          retention-days: 7

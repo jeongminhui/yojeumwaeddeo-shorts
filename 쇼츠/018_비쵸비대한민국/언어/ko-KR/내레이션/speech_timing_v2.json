@@ -1,0 +1,497 @@
+{
+  "audio": "Bichobi_Leda_1p1_v2.wav",
+  "duration": 30.107791666666667,
+  "source_audio": "Bichobi_Leda_raw_v2.wav",
+  "source_duration": 33.11,
+  "tempo_factor": 1.1,
+  "tempo_applications": 1,
+  "timing_method": "Whisper medium word timestamps measured directly on final edited WAV",
+  "estimated_timing_tolerance_seconds": 0.15,
+  "script_sha256": "0f972bf1f3a758f4a94b99f5d3a49b13b69e06884335078f557f32b2f08e51ab",
+  "script_unchanged_from_v1": true,
+  "notes": [
+    "The spoken text field is the locked source script, with no wording changes.",
+    "ASR raw text and word spellings are retained separately; caption spellings should follow the locked source.",
+    "Direct audio perception is not supported in this model; timing and content checks use waveform, loudness measurements and Whisper medium."
+  ],
+  "utterances": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 3.84,
+      "text": "서울역 마트에서 외국인들이 제일 많이 사 가는 기념품, 뭘까요?",
+      "asr_text": " 서울역 마트에서 외국인들이 제일 많이 사가는 기념품, 뭘까요?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "word": " 서울역",
+          "probability": 0.6179546117782593
+        },
+        {
+          "start": 0.4,
+          "end": 1.02,
+          "word": " 마트에서",
+          "probability": 0.9405671159426371
+        },
+        {
+          "start": 1.02,
+          "end": 1.66,
+          "word": " 외국인들이",
+          "probability": 0.9835729151964188
+        },
+        {
+          "start": 1.66,
+          "end": 2.06,
+          "word": " 제일",
+          "probability": 0.9741135239601135
+        },
+        {
+          "start": 2.06,
+          "end": 2.28,
+          "word": " 많이",
+          "probability": 0.9983906745910645
+        },
+        {
+          "start": 2.28,
+          "end": 2.62,
+          "word": " 사가는",
+          "probability": 0.9648798704147339
+        },
+        {
+          "start": 2.62,
+          "end": 3.18,
+          "word": " 기념품,",
+          "probability": 0.9878142774105072
+        },
+        {
+          "start": 3.38,
+          "end": 3.84,
+          "word": " 뭘까요?",
+          "probability": 0.9850020408630371
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 4.34,
+      "end": 7.68,
+      "text": "부채나 인삼이 아니라 바로 과자 비쵸비 대한민국입니다.",
+      "asr_text": " 부채나 인삼이 아니라 바로 과자 비초비, 대한민국입니다",
+      "words": [
+        {
+          "start": 4.34,
+          "end": 4.72,
+          "word": " 부채나",
+          "probability": 0.8934137374162674
+        },
+        {
+          "start": 4.72,
+          "end": 5.16,
+          "word": " 인삼이",
+          "probability": 0.9822494238615036
+        },
+        {
+          "start": 5.16,
+          "end": 5.44,
+          "word": " 아니라",
+          "probability": 0.9957935810089111
+        },
+        {
+          "start": 5.44,
+          "end": 5.7,
+          "word": " 바로",
+          "probability": 0.9544796943664551
+        },
+        {
+          "start": 5.7,
+          "end": 5.98,
+          "word": " 과자",
+          "probability": 0.8904623985290527
+        },
+        {
+          "start": 5.98,
+          "end": 6.4,
+          "word": " 비초비,",
+          "probability": 0.896530881524086
+        },
+        {
+          "start": 6.6,
+          "end": 7.68,
+          "word": " 대한민국입니다",
+          "probability": 0.9749438166618347
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 7.68,
+      "end": 11.04,
+      "text": "외국인 매출 비중이 사십 퍼센트나 되는 서울역 대형마트에서",
+      "asr_text": " 외국인 매출비중이 40%나 되는 서울역 대형마트에서",
+      "words": [
+        {
+          "start": 7.68,
+          "end": 8.18,
+          "word": " 외국인",
+          "probability": 0.7510442634423574
+        },
+        {
+          "start": 8.18,
+          "end": 8.88,
+          "word": " 매출비중이",
+          "probability": 0.9281582136948904
+        },
+        {
+          "start": 8.88,
+          "end": 9.12,
+          "word": " 40",
+          "probability": 0.9914839863777161
+        },
+        {
+          "start": 9.12,
+          "end": 9.62,
+          "word": "%나",
+          "probability": 0.9711220860481262
+        },
+        {
+          "start": 9.62,
+          "end": 9.76,
+          "word": " 되는",
+          "probability": 0.9943779110908508
+        },
+        {
+          "start": 9.76,
+          "end": 10.12,
+          "word": " 서울역",
+          "probability": 0.9957041442394257
+        },
+        {
+          "start": 10.12,
+          "end": 11.04,
+          "word": " 대형마트에서",
+          "probability": 0.9273076295852661
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 11.04,
+      "end": 14.5,
+      "text": "십 개월 중 구 개월이나 판매량 일위를 차지했거든요.",
+      "asr_text": " 10개월 중 9개월이나 판매량 1위를 차지했거든요",
+      "words": [
+        {
+          "start": 11.04,
+          "end": 11.6,
+          "word": " 10개월",
+          "probability": 0.9739331404368082
+        },
+        {
+          "start": 11.6,
+          "end": 11.78,
+          "word": " 중",
+          "probability": 0.9473397135734558
+        },
+        {
+          "start": 11.78,
+          "end": 12.46,
+          "word": " 9개월이나",
+          "probability": 0.9721445739269257
+        },
+        {
+          "start": 12.46,
+          "end": 12.88,
+          "word": " 판매량",
+          "probability": 0.997738492488861
+        },
+        {
+          "start": 12.88,
+          "end": 13.24,
+          "word": " 1위를",
+          "probability": 0.9913628300031027
+        },
+        {
+          "start": 13.24,
+          "end": 14.5,
+          "word": " 차지했거든요",
+          "probability": 0.9860408306121826
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 14.5,
+      "end": 16.06,
+      "text": "이유는 딱 세 가지예요.",
+      "asr_text": " 이유는 딱 3가지예요",
+      "words": [
+        {
+          "start": 14.5,
+          "end": 15.0,
+          "word": " 이유는",
+          "probability": 0.9526543617248535
+        },
+        {
+          "start": 15.0,
+          "end": 15.18,
+          "word": " 딱",
+          "probability": 0.9889911413192749
+        },
+        {
+          "start": 15.18,
+          "end": 16.06,
+          "word": " 3가지예요",
+          "probability": 0.7677074472109476
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 16.06,
+      "end": 18.32,
+      "text": "낱개 포장이라 회사에 나눠주기 좋고,",
+      "asr_text": " 낮게 포장이라 회사에 나눠주기 좋고",
+      "words": [
+        {
+          "start": 16.06,
+          "end": 16.5,
+          "word": " 낮게",
+          "probability": 0.8322964310646057
+        },
+        {
+          "start": 16.5,
+          "end": 16.98,
+          "word": " 포장이라",
+          "probability": 0.9440892537434896
+        },
+        {
+          "start": 16.98,
+          "end": 17.38,
+          "word": " 회사에",
+          "probability": 0.9623644550641378
+        },
+        {
+          "start": 17.38,
+          "end": 17.74,
+          "word": " 나눠주기",
+          "probability": 0.9695109277963638
+        },
+        {
+          "start": 17.74,
+          "end": 18.32,
+          "word": " 좋고",
+          "probability": 0.9961312115192413
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 18.32,
+      "end": 22.32,
+      "text": "한국적인 포장이라 여행 인증까지 되는데 가격은 가볍거든요.",
+      "asr_text": " 한국적인 포장이라 여행 인증까지 되는데 가격은 가볍거든요",
+      "words": [
+        {
+          "start": 18.32,
+          "end": 18.9,
+          "word": " 한국적인",
+          "probability": 0.6362013071775436
+        },
+        {
+          "start": 18.9,
+          "end": 19.46,
+          "word": " 포장이라",
+          "probability": 0.9954301317532858
+        },
+        {
+          "start": 19.46,
+          "end": 19.82,
+          "word": " 여행",
+          "probability": 0.9960308372974396
+        },
+        {
+          "start": 19.82,
+          "end": 20.38,
+          "word": " 인증까지",
+          "probability": 0.9078054428100586
+        },
+        {
+          "start": 20.38,
+          "end": 20.76,
+          "word": " 되는데",
+          "probability": 0.9852584004402161
+        },
+        {
+          "start": 20.76,
+          "end": 21.42,
+          "word": " 가격은",
+          "probability": 0.9723187983036041
+        },
+        {
+          "start": 21.42,
+          "end": 22.32,
+          "word": " 가볍거든요",
+          "probability": 0.9902901351451874
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 22.32,
+      "end": 27.2,
+      "text": "실제로 올해 시월까지 과자 수출은 칠 점 칠 퍼센트 늘어난 육억 칠천만 달러,",
+      "asr_text": " 실제로 올해 10월까지 과자 수출은 7.7% 늘어난 6억 7천만 달러",
+      "words": [
+        {
+          "start": 22.32,
+          "end": 23.0,
+          "word": " 실제로",
+          "probability": 0.9898537993431091
+        },
+        {
+          "start": 23.0,
+          "end": 23.4,
+          "word": " 올해",
+          "probability": 0.9822990894317627
+        },
+        {
+          "start": 23.4,
+          "end": 23.78,
+          "word": " 10월까지",
+          "probability": 0.9935334523518881
+        },
+        {
+          "start": 23.78,
+          "end": 24.06,
+          "word": " 과자",
+          "probability": 0.9962388277053833
+        },
+        {
+          "start": 24.06,
+          "end": 24.52,
+          "word": " 수출은",
+          "probability": 0.8806799252827963
+        },
+        {
+          "start": 24.52,
+          "end": 24.76,
+          "word": " 7",
+          "probability": 0.970216691493988
+        },
+        {
+          "start": 24.76,
+          "end": 25.08,
+          "word": ".7",
+          "probability": 0.9894598722457886
+        },
+        {
+          "start": 25.08,
+          "end": 25.36,
+          "word": "%",
+          "probability": 0.9831323027610779
+        },
+        {
+          "start": 25.36,
+          "end": 25.82,
+          "word": " 늘어난",
+          "probability": 0.9341626962025961
+        },
+        {
+          "start": 25.82,
+          "end": 26.16,
+          "word": " 6억",
+          "probability": 0.9757238030433655
+        },
+        {
+          "start": 26.16,
+          "end": 26.58,
+          "word": " 7천만",
+          "probability": 0.9628294557332993
+        },
+        {
+          "start": 26.58,
+          "end": 27.2,
+          "word": " 달러",
+          "probability": 0.8001055717468262
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start": 27.2,
+      "end": 29.98,
+      "text": "관광객의 캐리어가 케이푸드 수출의 씨앗이 되고 있습니다.",
+      "asr_text": " 관광객의 캐리어가 K-푸드 수출에 씨앗이 되고 있습니다",
+      "words": [
+        {
+          "start": 27.2,
+          "end": 27.86,
+          "word": " 관광객의",
+          "probability": 0.9873988926410675
+        },
+        {
+          "start": 27.86,
+          "end": 28.36,
+          "word": " 캐리어가",
+          "probability": 0.9820600152015686
+        },
+        {
+          "start": 28.36,
+          "end": 28.62,
+          "word": " K",
+          "probability": 0.7794000506401062
+        },
+        {
+          "start": 28.62,
+          "end": 28.8,
+          "word": "-푸드",
+          "probability": 0.6459488682448864
+        },
+        {
+          "start": 28.8,
+          "end": 29.24,
+          "word": " 수출에",
+          "probability": 0.898902952671051
+        },
+        {
+          "start": 29.24,
+          "end": 29.6,
+          "word": " 씨앗이",
+          "probability": 0.9398180246353149
+        },
+        {
+          "start": 29.6,
+          "end": 29.68,
+          "word": " 되고",
+          "probability": 0.9960390329360962
+        },
+        {
+          "start": 29.68,
+          "end": 29.98,
+          "word": " 있습니다",
+          "probability": 0.9876393675804138
+        }
+      ]
+    }
+  ],
+  "visual_cues": {
+    "product_name_reveal": 5.98,
+    "foreign_share_start": 7.68,
+    "foreign_share_number": 8.88,
+    "rank_grid_start": 11.04,
+    "rank_nine_months": 11.78,
+    "rank_first_place": 12.88,
+    "reasons_start": 14.5,
+    "individual_wrapping": 16.06,
+    "korean_packaging": 18.32,
+    "light_price": 20.76,
+    "export_start": 22.32,
+    "export_growth_spoken": 24.52,
+    "export_amount_spoken": 25.82,
+    "ending_start": 27.2,
+    "suitcase_spoken": 27.86,
+    "ending_punch_word": 29.24,
+    "speech_end": 29.98
+  }
+}

@@ -45,11 +45,11 @@ def report_pace(script, duration):
     if not count or count != sum(c.isalnum() for c in script):
         print("숫자와 영문을 한글 발음으로 풀어 쓰면 속도를 계산할 수 있습니다.")
         return
-    print(f"쉼 포함 약 {count / duration:.2f}음절/초 (쇼츠 목표 약 6음절/초)")
+    print(f"쉼 포함 약 {count / duration:.2f}음절/초 (측정값; 속도는 참고 영상·정보량·미리듣기로 결정)")
 
 
 def run(script, direction, preview, output, *, video_format="shorts"):
-    # 원격 워크플로의 형식은 shorts와 long이다. 틱톡은 쇼츠의 목소리와 속도를 유지한다.
+    # 원격 워크플로의 형식은 shorts와 long이다. 틱톡은 쇼츠의 목소리에 틱톡 전용 연출을 더한다.
     remote_format = video_format
     if video_format == "tiktok":
         remote_format = "shorts"
@@ -112,3 +112,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

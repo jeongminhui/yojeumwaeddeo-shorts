@@ -1,0 +1,46 @@
+{
+  "version": "v2",
+  "scope": "silent video and burned-in/subtitle captions only; final audio mix and upload handled by root",
+  "actual_mp4": "work/Bichobi_ko-KR_v2_silent.mp4",
+  "render_report": "silent_render_report.json",
+  "preview_contact": "../../미리보기/v2/018_v2_contact.jpg",
+  "encoded_frame_contact": "../../미리보기/v2/018_v2_render_check.jpg",
+  "reviewed_all_scene_representatives": true,
+  "encoded_frames_reviewed": [
+    179,
+    180,
+    594,
+    775,
+    824,
+    923
+  ],
+  "checks": {
+    "script_byte_identical_to_v1": true,
+    "script_sha256": "0f972bf1f3a758f4a94b99f5d3a49b13b69e06884335078f557f32b2f08e51ab",
+    "all_captions_match_timeline": true,
+    "nonoverlapping_caption_cues": true,
+    "caption_count": 24,
+    "large_opening_title_folded_at": 3.1,
+    "no_episode_headline_after_hook": true,
+    "product_hidden_through_frame_179": true,
+    "product_first_visible_frame_180_time": 6.0,
+    "spoken_product_cue": 5.98,
+    "export_final_amount_hold_frames": 50,
+    "export_final_amount_hold_seconds": 1.6666666666666667,
+    "export_scope_labeled_as_all_confectionery": true,
+    "rank_grid_ten_months_and_one_exception": true,
+    "photo_credits_visible_and_not_overlaid": true,
+    "korean_text_visually_unclipped": true,
+    "actual_last_frame_923_normal": true,
+    "frame_count": 924,
+    "duration_seconds": 30.8,
+    "speech_end_seconds": 29.98,
+    "end_reading_time_seconds": 0.82,
+    "external_stock_footage_used": false,
+    "fabricated_actual_store_or_tourist_footage_used": false
+  },
+  "limits": [
+    "시각검수와검증은silent영상기준. 오디오의주관적청취및BGM음량은root최종믹스에서확인.",
+    "제품사진은공개재사용허가로표시하지않았으며sources.json의인용검토범위로사용."
+  ]
+}

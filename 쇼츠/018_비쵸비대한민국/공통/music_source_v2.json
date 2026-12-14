@@ -1,0 +1,88 @@
+{
+  "asset_id": "mixkit-m983",
+  "title": "Cherry on Top",
+  "artist": "Michael Ramir C.",
+  "composer": "Michael Ramir C.",
+  "provider": "Mixkit",
+  "source_page_url": "https://mixkit.co/free-stock-music/instrument/brass/",
+  "item_download_page_url": "https://mixkit.co/free-stock-music/download/983/?context=item+grid",
+  "download_url": "https://assets.mixkit.co/music/983/983.mp3",
+  "original_url": "https://assets.mixkit.co/music/983/983.mp3",
+  "license": "Mixkit Stock Music Free License",
+  "license_url": "https://mixkit.co/license/modal/musicFree/",
+  "terms_url": "https://mixkit.co/terms/",
+  "terms_revision_date": "2025-10-02",
+  "confirmed_date": "2026-12-14",
+  "verification_status": "조건 확인",
+  "verification_evidence": [
+    "공식 Brass 목록의 Cherry on Top 카드에서 제목·작곡가·1:46 길이를 확인했다.",
+    "동일 카드의 다운로드 버튼 data-algolia-analytics-item-id=983 및 data-download--button-modal-url-value=/free-stock-music/download/983/?context=item+grid를 직접 확인했다.",
+    "동일 카드의 공식 오디오 플레이어 data-audio-player-preview-url-value=https://assets.mixkit.co/music/983/983.mp3와 item-id=983을 직접 확인했다.",
+    "공식 음악 라이선스 본문에서 상업·비상업 온라인 영상 및 YouTube 사용 허용을 확인했다."
+  ],
+  "local_original_path": "/workspace/scratch/5eb69ec0ee11/assets/mixkit-m983-cherry-on-top.mp3",
+  "original_filename": "983.mp3",
+  "stored_filename": "mixkit-m983-cherry-on-top.mp3",
+  "sha256": "9a3351adaef0e8b1613074b60e587bcfe3c7231a916ca3b044d0d1da11ec32d8",
+  "bytes": 3377990,
+  "duration_seconds": 105.534694,
+  "codec": "mp3",
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "bit_rate_bps": 256066,
+  "official_tags": [
+    "Funk",
+    "Lively",
+    "Cheerful",
+    "Bass",
+    "Travel"
+  ],
+  "selection_reason": "기존 채널 지정곡 m983이다. 공식 분류가 밝고 경쾌한 Funk·Travel이라 관광객의 기념품 구매 소재와 맞고, 30.8초 분량을 반복 없이 사용할 수 있다.",
+  "vocal_verification_note": "공식 카드의 곡 제목·작곡가·장르·악기 분류를 확인했다. 최종 음성 가림과 가사 유무는 렌더 청취 QA에서 확인한다.",
+  "planned_use": {
+    "platform": "YouTube Shorts",
+    "video": "018_비쵸비대한민국 v2",
+    "start_seconds": 0.0,
+    "end_seconds": 30.8,
+    "edits": [
+      "영상 길이에 맞게 컷",
+      "시작과 끝 짧은 페이드",
+      "음량 정규화",
+      "내레이션을 기준으로 약한 덕킹"
+    ],
+    "loop_required": false
+  },
+  "license_summary_ko": "상업·비상업 YouTube 및 웹·SNS 영상에 배경음악으로 사용할 수 있다. 음악 단독 리믹스/트랙 제작, 본인 저작물 주장, 권리관리 서비스 등록은 금지된다. 원음의 독립 제공은 이번 영상 이용과 구분한다.",
+  "redistribution": {
+    "raw_source_git_allowed": false,
+    "raw_source_policy": "원본 MP3 및 음악만 분리한 파생 파일은 Git에 넣지 않는다. 공식 URL·해시·사용 구간·복원 방법만 기록한다.",
+    "basis": "User Terms 9(4)의 제3자 제공 제한과 음악 라이선스의 허용 범위를 함께 적용해 원음을 독립 재배포하지 않는다.",
+    "edited_video_distribution_allowed": true,
+    "allowed_scope": "해당 음악이 영상·내레이션과 결합된 완성 영상의 YouTube/웹/SNS 배포",
+    "content_id_registration_allowed": false
+  },
+  "suggested_credit": "Music: Cherry on Top — Michael Ramir C. / Mixkit",
+  "credit_note": "제작 출처를 남기기 위한 권장 표기. 이 기록에서 별도의 필수 저작자 표시 의무를 임의로 추가하지 않는다.",
+  "measured_first_30_8_seconds": {
+    "integrated_lufs": -18.1,
+    "true_peak_dbfs": -2.45,
+    "loudness_range_lu": 2.7,
+    "measurement_filter": "atrim=start=0:end=30.8,asetpts=PTS-STARTPTS,loudnorm=I=-24.6:TP=-2:LRA=11:print_format=json"
+  },
+  "mix_recommendation": {
+    "music_start_seconds": 0,
+    "music_target_after_ducking_lufs": -24.6,
+    "narration_target_lufs": -13,
+    "combined_target_lufs": -14,
+    "sidechain_threshold": 0.1,
+    "sidechain_ratio": 2,
+    "guideline_gain_db": -3,
+    "raw_file_gain_to_minus_24_6_lufs_before_ducking_db": -6.5,
+    "note": "원음 자체가 약 -18 LUFS이므로 -3 dB만 낮추면 지침의 음악 목표보다 클 수 있다. -3 dB는 전처리된 베드에 적용하고, 덕킹 이후 음악 스템과 최종 합성본을 실측해 조정한다. 첫 박자부터 음악을 남기고 끝은 짧게 페이드한다."
+  },
+  "restore": {
+    "download_command": "curl --fail --location --output assets/mixkit-m983-cherry-on-top.mp3 https://assets.mixkit.co/music/983/983.mp3",
+    "sha256_command": "sha256sum assets/mixkit-m983-cherry-on-top.mp3",
+    "instruction": "공식 원본을 다시 내려받아 위 SHA-256과 일치하는지 확인한다. URL이나 라이선스가 변경되면 현재 공식 카드와 조건을 다시 확인한다."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Leda",
+  "channel": "요즘왜떠",
+  "language": "ko-KR",
+  "repository": "jeongminhui/leda-voice-automation",
+  "branch": "claude/018-bichobi-ko-1214",
+  "base_commit": "55c295ff1a8b7eaf980cc04bea8d319353e0a16d",
+  "request_commit": "ffd016ea1f615dc45c267d5b632b63ee234b6abc",
+  "generated_commit": "83be40d744a41a6cf9d3f41f663bfbf337798607",
+  "workflow_run_id": 49268958735,
+  "workflow_url": "https://github.com/jeongminhui/leda-voice-automation/actions/runs/49268958735",
+  "raw_git_blob_sha": "b162dcc8aea2d3ac344f8bbbacbce8f0fbcd7cd5",
+  "raw_duration_seconds": 35.2,
+  "script_file": "../대본/낭독문_v1.txt",
+  "settings_file": "leda_v1.json",
+  "edited_file": "Bichobi_Leda_v1.wav",
+  "raw_file": "Bichobi_Leda_raw_v1.wav",
+  "verification": {
+    "remote_blob_matches_local": true,
+    "words_check": "Whisper small and medium; direct audio perception unavailable",
+    "medium_recognized_key_words": [
+      "판매량 1위",
+      "수출의 씨앗이"
+    ],
+    "recognition_ambiguities": [
+      "낱개 -> 낮게 (similar Korean phonetics)"
+    ],
+    "edited_integrated_lufs": -16.09,
+    "edited_true_peak_dbtp": -2.32
+  }
+}

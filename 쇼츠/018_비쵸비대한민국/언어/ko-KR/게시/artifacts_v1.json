@@ -1,0 +1,310 @@
+{
+  "episode": "018",
+  "version": "ko-KR v1",
+  "youtube_video_id": "XNAncuFNiKc",
+  "youtube_privacy": "private",
+  "repository": "jeongminhui/yojeumwaeddeo-shorts",
+  "branch": "production/018-bichobi-ko-v1",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 10844,
+      "sha256": "88ccb52dfd9199639038da02d98375fb68ae360bcb0e559b232523fd31708670",
+      "git_blob_sha1": "84bb2904cfe2d8691450d3f6ebb001d126692c8a"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/README.md",
+      "size": 5878,
+      "sha256": "e428213fd92220fd3b6d4af3a6966a739b9e354c5a7794db4f899d30810694eb",
+      "git_blob_sha1": "36f77dc60760d33b51e84974f099d3f00960c59c"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/공통/v1_라이선스_출처.md",
+      "size": 7942,
+      "sha256": "f4c3c7c7508dd7614260e0abe34cf0a53cb06b8d7238c55a02a85998b39031da",
+      "git_blob_sha1": "0345401f42ae4334be59788125975e5b1e505a0a"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/대본_업로드세트.md",
+      "size": 13512,
+      "sha256": "c5080a1983886d34cc1e15bdfafe0154d48625a08d9817caa8df6e107c21d0e5",
+      "git_blob_sha1": "921241bde93e5a087d565d7d92b2cc370eeb14be"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/라이선스_출처.md",
+      "size": 9820,
+      "sha256": "339a38dc0dd8f97791721a290d534c62cf08e14954a0965b486d802ff3bec5a8",
+      "git_blob_sha1": "81b5dcc4b5b74db806741e65a5f8362ccf11a83b"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/게시/qa_v1.json",
+      "size": 1171,
+      "sha256": "eecff9f31967d51767cb03fb976b4e661b231afd1f659c5b3cbcbfab0f899543",
+      "git_blob_sha1": "ce42d257ac9d95958b395e68ebe8e71de14f6e98"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/게시/upload_receipt_v1.json",
+      "size": 1999,
+      "sha256": "2c162eb861845ceb36e86ad734583a016655b6b334788cc36993c832749b3aff",
+      "git_blob_sha1": "e2fffc8be10b0559765c870b57786622ec61293b"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/게시/v1_업로드가이드.md",
+      "size": 8546,
+      "sha256": "1ea37d840ef48b2fab66075634c18ccbb7abc6fc7f560f93f1a708d1cedc622c",
+      "git_blob_sha1": "e3bf16f4af631ebd731ff5846e7e22a3c62d5e4b"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/게시/youtube_v1.json",
+      "size": 2744,
+      "sha256": "a3a823e81e6997669b99c04b3cdc3148607dc61bc23d2cd0c51a69ec5d788933",
+      "git_blob_sha1": "7fac508026d8e2d7c9b2d43a24bc95cee7425fa2"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/Bichobi_Leda_raw_v1.wav",
+      "size": 1697360,
+      "sha256": "ff51ba8757fe6e8948adc4f1fa46bc4ba717dcc17789f47dc15b94afd3e911de",
+      "git_blob_sha1": "b162dcc8aea2d3ac344f8bbbacbce8f0fbcd7cd5"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/Bichobi_Leda_raw_v1_asr.json",
+      "size": 10887,
+      "sha256": "22ce2ddabc8b1312fd691b0814cdc36d8f1c23c41206928543cb360bf2b7da4a",
+      "git_blob_sha1": "8dd14f395ed4356ccb77039908ab7b74bdc0a9b0"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/Bichobi_Leda_v1.wav",
+      "size": 1627606,
+      "sha256": "2bfab7ed554b7adc2c051ae4ab211e5ccc437bf1251486a71dd15aa221f0a468",
+      "git_blob_sha1": "dd3751d4b9c7ccfd2fceb55568c41bd1d73c19d0"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/Bichobi_Leda_v1_asr.json",
+      "size": 10720,
+      "sha256": "9829fe63a90cb393e662ba7ad38f0f916bad72b146e782ce4606a64738e92875",
+      "git_blob_sha1": "08d4f17d5ec552688552a4f89f5d0a661003e8f5"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/Bichobi_final_mix_v1.wav",
+      "size": 6510190,
+      "sha256": "a4915e40f05b7f71004e541378a72793b51e6fb44c00bc50826c82ee739cdb33",
+      "git_blob_sha1": "01dca6e2b0faa59a534d9bc78ffc88a898a55be0"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/Bichobi_original_sound_v1.wav",
+      "size": 3255100,
+      "sha256": "0b75ecd12e36fcb265dfd5e2b484e9bb7a38c385eec2e457997aeab34bb31288",
+      "git_blob_sha1": "5c652e015f66c35b3e67ef615aa8a8466b5c3c4c"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/README.md",
+      "size": 2657,
+      "sha256": "2b89a1e13c5af983e0128b0ae185ac55f53cad00d9eb30aafeaac5d93638c06c",
+      "git_blob_sha1": "f81a4a381307a9488a5c75d55c150163371a968d"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/audio_edit_v1.json",
+      "size": 1005,
+      "sha256": "4aa4d0dac32ccf4362804b7d6a04570a69560fd7071e4ec1c0a0c3bd68d7a6b2",
+      "git_blob_sha1": "3b5944d95938f421ae4ff55fc07555749a56f65d"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/audio_mix_v1.json",
+      "size": 689,
+      "sha256": "597111e7325ef5198bf21ea16cd84a210b54083f567dae031c78de4804252e65",
+      "git_blob_sha1": "74f506060ac5de7c8e3b7041a1fad437a231a21b"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/edit_voice.py",
+      "size": 2454,
+      "sha256": "103829119ffe71e6285f90d770607788ed5f2675464faccc83cb502c27721862",
+      "git_blob_sha1": "9f2ea7bc27829b6de76369a4c0935de8ebbce0c1"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/generation_v1.json",
+      "size": 1198,
+      "sha256": "c1196caf217f01692e28baee7a95b820fd5d1971caa54a5a5301f2668ce9eea2",
+      "git_blob_sha1": "da6f4556fa509b7015cac63a73d9231e56659c4f"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/leda_v1.json",
+      "size": 2953,
+      "sha256": "8540c2d9a5e0aa44365fcda80e2df3ef0eb491fd45f4c0f93a3b4602b11bd105",
+      "git_blob_sha1": "6159f5d7618ffa358c79b008a871ee94b08c29d1"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/measure_voice.py",
+      "size": 1115,
+      "sha256": "4e995dbee39b34786ba5d3be413b570338dad713315ae867e26caadd5dc22038",
+      "git_blob_sha1": "755488209cce0f2ebb12a7ed1f89667fc36baf09"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/내레이션/speech_timing_v1.json",
+      "size": 2364,
+      "sha256": "1cf6aa73857d543983fb8bf6b59cb071c4c85c0347f615cb3319e4d8ecd2a405",
+      "git_blob_sha1": "6242be76792133965cb775a7da24f42e46e7557e"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/대본/v1_제작기록.md",
+      "size": 3152,
+      "sha256": "a2a5afe32a9298f113cab2cb8d9881135bee2b7ff21a74d84d814dfcd04416ac",
+      "git_blob_sha1": "72707ae215e1efcf03bd5dcade335b60c1704f95"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/대본/낭독문_v1.txt",
+      "size": 668,
+      "sha256": "0f972bf1f3a758f4a94b99f5d3a49b13b69e06884335078f557f32b2f08e51ab",
+      "git_blob_sha1": "d3ed8f2565ea56d1ff9a8f978a6c6f4baaefff22"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_contact.jpg",
+      "size": 276499,
+      "sha256": "5f87cc52086c7e8c93202c26494c1a63519b2142b4cf3c8627d4d7b2ee54df83",
+      "git_blob_sha1": "9b634830c53edc6441acaa4e6f4d296325dcf358"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_ending.jpg",
+      "size": 166184,
+      "sha256": "1abf632fe16effe5fe2edbf51eb1590b7bc573a9013ee279a7530f4b68c60080",
+      "git_blob_sha1": "fbd08f0af9ff7734911a580d972e6a1e4867c77a"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_exports.jpg",
+      "size": 131922,
+      "sha256": "23e2024ce6a4fad57c856368ac015123ae2a5a4bdd6e405fb6ff4ac6ba00227f",
+      "git_blob_sha1": "36862649e3e0da3669b104604629fb253f6975f2"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_hook.jpg",
+      "size": 133856,
+      "sha256": "6ecb2827674e87cd8b2f606752b7f0b69cb1db4ed8ec06066bd5914c2ca4d4dc",
+      "git_blob_sha1": "48b909015b6e492e2b91ebcd8d4e54e14bfb9420"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_korea.jpg",
+      "size": 220272,
+      "sha256": "d87784bf9d3966e0f306fbda2a36a897cffce6db2fd76904e3768107968568cf",
+      "git_blob_sha1": "d7128a5839c8ad7b035ad3e26abf3371d9183a82"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_price.jpg",
+      "size": 127506,
+      "sha256": "a7d06a3a6feceba321030a358cf0614aeeaa59fe61dc6ad631960f69e8cd06a6",
+      "git_blob_sha1": "88de4474693b188e399b8a008d9b72e6c173f29a"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_rank.jpg",
+      "size": 161203,
+      "sha256": "4393e4f7de43bd3d87fe14c353255be3ddb3251a2fc332254423397061a2d270",
+      "git_blob_sha1": "95d3c6d02d6d4355d6de44dd0e84d312aa5a2a95"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_render_check.jpg",
+      "size": 366109,
+      "sha256": "215b2d4155176c10bbfdd842b3dad2a013a4c7bbf3ad4f40f6cf7d21fc88158b",
+      "git_blob_sha1": "ebd4dcacf200a632a12e70dfc2929242f826fc03"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_reveal.jpg",
+      "size": 205437,
+      "sha256": "ea8a6d82735590cf027658719449764ae881188580b495e33376f13b3fb0aebe",
+      "git_blob_sha1": "28da524b15491709922f49585047c5f5fb0e8866"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_share.jpg",
+      "size": 252659,
+      "sha256": "ddb1de70b13e9c339ad82416352b8c00cf4470e4c642cbaacf69570400360656",
+      "git_blob_sha1": "0787165785aa1200caf35f9eb6da4fc56d422cc5"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_share40.jpg",
+      "size": 136711,
+      "sha256": "b38136b1a974cc7ecbd91ed94af09b62f498ae814a0ec2b6aa89862a56070238",
+      "git_blob_sha1": "b86a17531734314edb78ea27ffee1a4926c78342"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/미리보기/018_v1_three.jpg",
+      "size": 97032,
+      "sha256": "9bb46287dac3ffa329bf7f6ab7de2fcef4ab0d073a34466ec51696b317bfc494",
+      "git_blob_sha1": "d189b78865a20d64cda146a638186a4c5ecfe200"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/영상/Bichobi_ko-KR_v1.mp4",
+      "size": 1877717,
+      "sha256": "34f50bfea1455f12bb59fb5916de6307969c4f89ccefae867a474a9649b56f16",
+      "git_blob_sha1": "59eb42b03deb7e863c1e42d775bdebecd178ece2"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/자막/Bichobi_ko-KR_v1.srt",
+      "size": 1292,
+      "sha256": "56b78ffc5526a949d98dcef499276427318b0abe3f2cb9affb7d3473a8a3038f",
+      "git_blob_sha1": "568904a2a4e24e811383a5678fafb10b964822b6"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/자막/captions_v1.json",
+      "size": 1830,
+      "sha256": "f28485d4c78ac598487d05e70789c30574badfbbc412d36f9e30848ebc2f2c63",
+      "git_blob_sha1": "2448042500e4553381e22ae6c02d44ef93ba7627"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/편집/audio_mix.py",
+      "size": 5560,
+      "sha256": "2faf700c79903e698eac68bb267eb675401f9b7973d1cc60708d59ee6babc06e",
+      "git_blob_sha1": "29d55112a2867043699fdc6bdfa432249f1e77af"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/편집/v1/.gitignore",
+      "size": 19,
+      "sha256": "7c0e3807a109f275f04fa607825e26c8d69f2e23f684cf4ca68e03df1173780a",
+      "git_blob_sha1": "e958bd443a07b337de86fd83592db2590e91f359"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/편집/v1/README.md",
+      "size": 2518,
+      "sha256": "b7ea616cd396a2c3356750ed498013587d6747fb612c5bcb49e25da02f7c9dca",
+      "git_blob_sha1": "f931f8cecf2bd449e63728a07f6e66c9f5d91909"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/편집/v1/prepare.py",
+      "size": 1968,
+      "sha256": "df43f1fdb8f672ad028bc139bf6a153256607d4ccd1448dcf4ce9125c1627219",
+      "git_blob_sha1": "0df87492234d895774fa895c86f06d608599dcff"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/편집/v1/render.py",
+      "size": 16469,
+      "sha256": "3529a542e63198fbdde50be523150d3c779552de79f90400a45225fdb6998bf4",
+      "git_blob_sha1": "c5335a8d6848a5dbce838e63d583af2927024a2c"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/편집/v1/requirements.txt",
+      "size": 30,
+      "sha256": "2144b2c9d6350be7bcc30ad0c3a46ff9b52dfc1005f915d1ba4003084ae51136",
+      "git_blob_sha1": "e7875b1870dfd05272d6d55c7d8ca246e39e9407"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/편집/v1/silent_render_report.json",
+      "size": 922,
+      "sha256": "f1ae60db30f22ba1a0234b4c8fe1f9e5e12cdc8c651e224e18a37aaf9dc04b33",
+      "git_blob_sha1": "1c4e38475037efdf7d460e46a8946a5717bef174"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/편집/v1/sources.json",
+      "size": 1301,
+      "sha256": "9894f0362936c4972c2cc489a574e9a2bcfa38fc473f7923380cb33512fe8967",
+      "git_blob_sha1": "7177785850d471d40f33c694139f5a6094bbc096"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/언어/ko-KR/편집/v1/timeline.json",
+      "size": 4366,
+      "sha256": "3e554fc8d4b1d3c57ac213222a0da2e42b644fc7d635a239090e82fdd5191e79",
+      "git_blob_sha1": "1ac2b03bbc6980ecf8b6fb28564e8d1835cc7ac0"
+    },
+    {
+      "path": "쇼츠/018_비쵸비대한민국/업로드가이드.md",
+      "size": 6687,
+      "sha256": "4c648fe6babbcde94807690a7fe8d825e9ad7db9ab6e7afeb51ab09f5762f1dc",
+      "git_blob_sha1": "bb3f58e3c5bd5bef386b2d40d0ede75be697a54c"
+    }
+  ]
+}
