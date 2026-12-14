@@ -41,7 +41,8 @@ def synthesize(text):
 
     preset = json.loads(PRESET_PATH.read_text(encoding="utf-8"))
     reference = preset["reference"]
-    style = reference["style"] if text == reference["script"] else preset["style"]
+    style = (reference["style"] if text == reference["script"]
+             else preset["style"] + "\n" + preset["channel_style"])
     payload = {
         "model": preset["model"],
         "store": False,
