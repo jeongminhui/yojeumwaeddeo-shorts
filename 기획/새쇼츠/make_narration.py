@@ -33,16 +33,24 @@ def wav_duration(audio):
         raise ValueError("Gemini 응답을 WAV로 읽을 수 없습니다.") from error
 
 
-def synthesize(text):
+def style_for(preset, video_format, direction=""):
+    if video_format not in ("shorts", "long"):
+        raise ValueError("영상 형식은 shorts 또는 long을 사용하세요.")
+    profile = preset if video_format == "shorts" else preset["long"]
+    style = profile["style"] + "\n" + profile["channel_style"]
+    if direction.strip():
+        style += "\n이번 편 연출: " + direction.strip()
+    return style
+
+
+def synthesize(text, *, video_format="shorts", direction=""):
     text = narration_text(text)
     key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
     if not key:
         raise ValueError("실행 환경에 GEMINI_API_KEY를 설정하세요.")
 
     preset = json.loads(PRESET_PATH.read_text(encoding="utf-8"))
-    reference = preset["reference"]
-    style = (reference["style"] if text == reference["script"]
-             else preset["style"] + "\n" + preset["channel_style"])
+    style = style_for(preset, video_format, direction)
     payload = {
         "model": preset["model"],
         "store": False,
@@ -95,13 +103,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path, help="실제로 읽을 UTF-8 텍스트 대본")
     parser.add_argument("output", type=Path, help="저장할 새 WAV 파일")
+    parser.add_argument("--format", choices=("shorts", "long"), default="shorts")
+    parser.add_argument("--direction", default="", help="이번 편 추가 연출")
     args = parser.parse_args()
     try:
         if args.output.suffix.lower() != ".wav":
             raise ValueError("출력 파일 이름의 확장자는 .wav여야 합니다.")
         if args.output.exists():
             raise FileExistsError(f"출력 파일이 이미 있습니다: {args.output}")
-        audio, duration = synthesize(args.script.read_text(encoding="utf-8-sig"))
+        audio, duration = synthesize(args.script.read_text(encoding="utf-8-sig"),
+                                     video_format=args.format, direction=args.direction)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("xb") as target:
             target.write(audio)

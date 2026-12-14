@@ -1,3 +1,4 @@
+import importlib.util
 import json
 from pathlib import Path
 import tempfile
@@ -32,8 +33,31 @@ class NarrationTest(unittest.TestCase):
         with self.assertRaises(OSError):
             narrate.run("첫 줄\n둘째 줄", "살짝 쉬기", True, None)
         body = json.loads(gh.call_args.kwargs["input"])
-        self.assertEqual(body["inputs"], dict(channel="요즘왜떠", script="첫 줄\n둘째 줄",
+        self.assertEqual(body["inputs"], dict(channel="요즘왜떠", format="shorts", script="첫 줄\n둘째 줄",
                                                direction="살짝 쉬기", preview=True))
+        with self.assertRaises(OSError):
+            narrate.run("첫 줄", "", False, Path("예시.wav"), video_format="long")
+        self.assertEqual(json.loads(gh.call_args.kwargs["input"])["inputs"],
+                         dict(channel="요즘왜떠", format="long", script="첫 줄", direction="", preview=False))
+
+    def test_local_styles(self):
+        source = Path(__file__).resolve().parents[1] / "기획" / "새쇼츠" / "make_narration.py"
+        spec = importlib.util.spec_from_file_location("local_leda", source)
+        local = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(local)
+        preset = json.loads(local.PRESET_PATH.read_text(encoding="utf-8"))
+        short = local.style_for(preset, "shorts", "  숫자를 강조하세요. ")
+        self.assertEqual(short.count("초당 여섯 음절"), 1)
+        self.assertIn("끝 음절을 짧고 선명하게", short)
+        self.assertTrue(short.endswith("이번 편 연출: 숫자를 강조하세요."))
+        self.assertNotIn("초당 여섯 음절", local.style_for(preset, "long"))
+
+    @patch("builtins.print")
+    def test_pace(self, output):
+        narrate.report_pace("오늘은,\n여기요!", 1.0)
+        self.assertIn("6.00음절/초", output.call_args.args[0])
+        narrate.report_pace("3.2배예요.", 1.0)
+        self.assertIn("한글", output.call_args.args[0])
 
 
 if __name__ == "__main__":

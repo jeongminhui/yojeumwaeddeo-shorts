@@ -39,17 +39,18 @@ def read_script(path):
     return text
 
 
-def direction_for(fmt, extra):
-    if fmt == "long":
-        return extra
-    path = Path(__file__).resolve().parents[1] / "기획" / "새쇼츠" / "leda.json"
-    preset = json.loads(path.read_text(encoding="utf-8"))
-    return "\n".join(filter(None, ["쇼츠에서는 다음 속도와 종결 지시를 우선합니다.",
-                                     preset["style"], preset["channel_style"], extra.strip()]))
+def report_pace(script, duration):
+    count = len(re.findall("[가-힣]", script))
+    if not count or count != sum(c.isalnum() for c in script):
+        print("숫자와 영문을 한글 발음으로 풀어 쓰면 속도를 계산할 수 있습니다.")
+        return
+    print(f"쉼 포함 약 {count / duration:.2f}음절/초 (쇼츠 목표 약 6음절/초)")
 
 
-def run(script, direction, preview, output):
-    inputs = dict(channel=CHANNEL, script=script, direction=direction, preview=preview)
+def run(script, direction, preview, output, *, video_format="shorts"):
+    # 채널과 형식으로 음성 저장소에서 연출을 한 번만 선택한다.
+    inputs = dict(channel=CHANNEL, format=video_format, script=script,
+                  direction=direction, preview=preview)
     result = subprocess.run(
         ["gh", "api", f"repos/{REPO}/actions/workflows/channel-narration.yml/dispatches",
          "-H", "X-GitHub-Api-Version: 2026-03-10", "--input", "-"],
@@ -66,10 +67,14 @@ def run(script, direction, preview, output):
         audio = Path(folder) / "narration.wav"
         with wave.open(str(audio), "rb") as wav:
             duration = wav.getnframes() / wav.getframerate()
+        if duration <= 0:
+            raise ValueError("내레이션 WAV가 비어 있습니다.")
         data = audio.read_bytes()
         with output.open("xb") as target:
             target.write(data)
         print(f"{output} ({duration:.2f}초)")
+        if video_format == "shorts":
+            report_pace(script, duration)
 
 
 def main():
@@ -92,7 +97,7 @@ def main():
             if args.output.exists():
                 parser.error(f"파일이 이미 있습니다: {args.output}")
             args.output.parent.mkdir(parents=True, exist_ok=True)
-        run(text, direction_for(args.format, args.direction), args.preview, args.output)
+        run(text, args.direction, args.preview, args.output, video_format=args.format)
     except (ValueError, OSError, wave.Error, subprocess.CalledProcessError) as error:
         parser.error(str(error))
 
