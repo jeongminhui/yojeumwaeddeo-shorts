@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(font/Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(font/ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(font/Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(font/SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--row:#222;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 트렌드 배지(노랑) · 1줄차 노랑 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--acc);color:#111;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.45);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+.src2{margin-top:12px;font-weight:600;font-size:22px;color:#8A8A8A;letter-spacing:-.3px}
+/* stamp: 품절 대란 */
+#st .s{position:absolute;left:620px;top:110px;width:400px;height:400px;border-radius:50%;border:16px solid var(--acc);color:var(--acc);
+  text-align:center;background:rgba(0,0,0,.55);box-shadow:0 0 50px rgba(255,212,0,.35)}
+#st .s .a{position:absolute;left:0;right:0;top:60px;font-weight:800;font-size:42px;letter-spacing:-1px;color:#fff}
+#st .s .b{position:absolute;left:0;right:0;top:112px;font-weight:900;font-size:150px;letter-spacing:-8px;line-height:1}
+#st .s .c{position:absolute;left:0;right:0;top:272px;font-weight:800;font-size:48px;letter-spacing:-1.5px;color:#fff}
+
+#small{position:absolute;top:232px;display:flex;align-items:center;justify-content:center;gap:20px;width:100%;font-size:50px;color:white;font-weight:900;letter-spacing:-1.7px}
+#small b{color:#111;background:var(--acc);font-size:29px;border-radius:8px;padding:6px 16px 8px;letter-spacing:-.5px}
+#label{top:375px;font-size:28px;background:#000a}
+#area{position:absolute;top:350px;height:1170px;width:100%;color:white;text-align:center;font-weight:800;letter-spacing:-2px}
+#area .dark{height:100%;width:100%;background:linear-gradient(0deg,#0008,#000a 80%,#0006)}
+.box{position:absolute;top:105px;left:64px;width:918px;border-radius:26px;background:#fffffff2;color:#111;padding:37px 40px 45px;text-align:left;box-shadow:0 14px 45px #0004;font-size:44px}
+.box .value{font-size:100px;line-height:1.13;margin-top:10px;font-weight:900;letter-spacing:-4px}
+.box .value span{font-size:57px;letter-spacing:-2px}
+em{font-style:normal;color:#111;background:var(--acc);padding:4px 15px 6px;border-radius:9px;}
+#area .src{font-size:30px;letter-spacing:-.5px;color:#ccc;font-weight:600}
+.math{position:absolute;top:177px;left:50px;width:940px;text-align:left}
+.math .calc{font-size:82px;margin-top:30px;letter-spacing:-3px}
+.math .answer{margin:29px 0 26px;padding-top:30px;border-top:3px dashed #fff9;color:var(--acc);font-size:158px;font-weight:900;letter-spacing:-7px}
+.math .answer span{font-size:83px}
+.menu{position:absolute;top:88px;left:60px;text-align:left;width:890px;font-size:49px}
+.menu .row{font-size:53px;display:flex;justify-content:space-between;align-items:baseline;line-height:1.2}
+.menu strong{font-size:92px;letter-spacing:-4px;font-weight:900}
+.tray{display:flex;gap:11px;margin-top:14px}
+.tray i{width:47px;height:69px;background:#ffffff;border-radius:7px;display:block;transform:rotate(-4deg)}
+.tray i.gold{background:var(--acc)}
+#area .hint{margin-top:13px;font-size:38px;color:#eee;font-weight:600;letter-spacing:-1px}
+.menu .src{margin-top:25px}
+.end{position:absolute;width:100%;top:202px;font-size:57px;text-shadow:0 5px 20px #000;line-height:1.14}
+.end strong{font-size:134px;letter-spacing:-6px;font-weight:900;color:var(--acc);display:block;margin:12px 0 32px}
+#area .note{position:absolute;background:#191919;top:0;width:100%;height:176px;text-align:left;font-size:48px;padding:32px 28px;line-height:1.18}
+.note .src{margin-bottom:8px}
+</style></head><body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="small"><b>국내</b>CU 원이 도시락</div>
+<div id="area"></div><div id="label">자료화면</div>
+<div class="deco" id="st"><div class="s"><div class="a">한 사람이</div><div class="b">90개</div><div class="c">예약 구매</div></div></div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+function renderST(u){const s=$('st').querySelector('.s'),k=(u-CUR.stampAt)/0.18;s.style.opacity=clamp(k*2).toFixed(3);
+  s.style.transform='rotate(-8deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'}
+
+function draw(n,alt){
+const t=n/30; CUR={stampAt:0.95};
+for (let id of ['chip','kicker','title','st'])$(id).style.display=n<80?'block':'none';
+$('small').style.display=n<80?'none':'flex';
+$('label').style.top=n<80?'582px':'375px';$('label').style.display=n>=80&&n<192&&!alt?'none':'block';
+const area=$('area'),dark='<div class="dark"></div>';
+let txt='',since=-9;
+if(n<80){renderST(t)}
+else if(n<192){
+txt=alt?'<div class="box"><div>CU × 리센느 원이</div><div class="value" style="font-size:79px">김치제육 · 간장찜닭</div></div>':'<div class="note"><div class="src">사진 인용　BGF리테일 · 2026.12.08</div>원이김치제육　/　원이간장찜닭</div>';
+}
+else if(t<10.25){
+txt='<div class="box"><div>포켓CU 예약 판매 <em>총 22일간</em></div><div class="value" id="beat"><span>1인 최다</span> 90개</div></div>';since=6.63
+}else if(t<13.9){
+txt=dark+'<div class="math"><div style="font-size:47px">CU 원이 도시락 · 정가 기준</div><div class="calc">5,900원 × 90개</div><div class="answer" id="beat">531,000<span> 원</span></div><div class="src">자료　BGF리테일 · 2026.12.08</div></div>';since=11.53
+}else if(n<681){
+let ii=t>=17.53, jj=t>=19.8;
+txt=dark+'<div class="menu"><div class="row">도시락 메뉴<strong>2종</strong></div><div class="hint">김치제육 · 간장찜닭</div><div style="height:3px;margin:36px 0 20px;background:#fff6"></div>';
+if(ii){txt+='<div id="beat"><div class="row" style="color:var(--acc)">포토카드<strong>15종</strong></div><div class="tray">'+Array.from({length:15},(_,i)=>'<i class="'+(!jj||i===7?'gold':'')+'" style="'+(jj?(i===7?'transform:translateY(-10px) rotate(7deg) scale(1.24)':'opacity:.42'):'')+'"></i>').join('')+'</div></div>';since=17.53}
+if(jj)txt+='<div style="font-size:54px;margin-top:50px">도시락 한 개에 <em>랜덤 1장</em></div>';
+txt+='<div class="src">자료　BGF리테일 · 2026.11.02</div></div>';
+}else{
+txt=dark+'<div class="end">CU가 꼽은 인기 비결 중 하나<strong id="beat">모으는 재미</strong><div style="font-size:49px">포토카드 15종 중 랜덤 1장</div><div class="src" style="margin-top:28px">자료　BGF리테일 · 2026.12.08</div></div>';since=24.55
+}
+area.innerHTML=txt;if($('beat'))pop($('beat'),t,since,.20,0,18);setCaption(t+.022);
+}
+</script></body></html>
