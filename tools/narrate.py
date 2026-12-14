@@ -39,6 +39,15 @@ def read_script(path):
     return text
 
 
+def direction_for(fmt, extra):
+    if fmt == "long":
+        return extra
+    path = Path(__file__).resolve().parents[1] / "기획" / "새쇼츠" / "leda.json"
+    preset = json.loads(path.read_text(encoding="utf-8"))
+    return "\n".join(filter(None, ["쇼츠에서는 다음 속도와 종결 지시를 우선합니다.",
+                                     preset["style"], preset["channel_style"], extra.strip()]))
+
+
 def run(script, direction, preview, output):
     inputs = dict(channel=CHANNEL, script=script, direction=direction, preview=preview)
     result = subprocess.run(
@@ -67,6 +76,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path)
     parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--format", choices=("shorts", "long"), default="shorts",
+                        help="쇼츠 전용 리듬(기본) 또는 기존 롱폼 연출")
     parser.add_argument("--direction", default="", help="이번 편 추가 연출")
     parser.add_argument("--preview", action="store_true", help="GitHub에서 설정만 확인 (합성 생략)")
     args = parser.parse_args()
@@ -81,7 +92,7 @@ def main():
             if args.output.exists():
                 parser.error(f"파일이 이미 있습니다: {args.output}")
             args.output.parent.mkdir(parents=True, exist_ok=True)
-        run(text, args.direction, args.preview, args.output)
+        run(text, direction_for(args.format, args.direction), args.preview, args.output)
     except (ValueError, OSError, wave.Error, subprocess.CalledProcessError) as error:
         parser.error(str(error))
 
