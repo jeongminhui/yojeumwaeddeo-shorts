@@ -39,8 +39,18 @@ def read_script(path):
     return text
 
 
-def run(script, direction, preview, output):
-    inputs = dict(channel=CHANNEL, script=script, direction=direction, preview=preview)
+def report_pace(script, duration):
+    count = len(re.findall("[가-힣]", script))
+    if not count or count != sum(c.isalnum() for c in script):
+        print("숫자와 영문을 한글 발음으로 풀어 쓰면 속도를 계산할 수 있습니다.")
+        return
+    print(f"쉼 포함 약 {count / duration:.2f}음절/초 (쇼츠 목표 약 6음절/초)")
+
+
+def run(script, direction, preview, output, *, video_format="shorts"):
+    # 채널과 형식으로 음성 저장소에서 연출을 한 번만 선택한다.
+    inputs = dict(channel=CHANNEL, format=video_format, script=script,
+                  direction=direction, preview=preview)
     result = subprocess.run(
         ["gh", "api", f"repos/{REPO}/actions/workflows/channel-narration.yml/dispatches",
          "-H", "X-GitHub-Api-Version: 2026-03-10", "--input", "-"],
@@ -57,16 +67,22 @@ def run(script, direction, preview, output):
         audio = Path(folder) / "narration.wav"
         with wave.open(str(audio), "rb") as wav:
             duration = wav.getnframes() / wav.getframerate()
+        if duration <= 0:
+            raise ValueError("내레이션 WAV가 비어 있습니다.")
         data = audio.read_bytes()
         with output.open("xb") as target:
             target.write(data)
         print(f"{output} ({duration:.2f}초)")
+        if video_format == "shorts":
+            report_pace(script, duration)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path)
     parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--format", choices=("shorts", "long"), default="shorts",
+                        help="쇼츠 전용 리듬(기본) 또는 기존 롱폼 연출")
     parser.add_argument("--direction", default="", help="이번 편 추가 연출")
     parser.add_argument("--preview", action="store_true", help="GitHub에서 설정만 확인 (합성 생략)")
     args = parser.parse_args()
@@ -81,7 +97,7 @@ def main():
             if args.output.exists():
                 parser.error(f"파일이 이미 있습니다: {args.output}")
             args.output.parent.mkdir(parents=True, exist_ok=True)
-        run(text, args.direction, args.preview, args.output)
+        run(text, args.direction, args.preview, args.output, video_format=args.format)
     except (ValueError, OSError, wave.Error, subprocess.CalledProcessError) as error:
         parser.error(str(error))
 
