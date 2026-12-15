@@ -1,0 +1,514 @@
+{
+ "note": "문장(cue) 번호 또는 장 안의 초(t)에서 컷이 바뀐다. photo·video 경로는 restore.py로 받은 자료 폴더 기준. 그래픽 이름은 graphics.py.",
+ "chapters": {
+  "ch01": [
+   {
+    "cue": 0,
+    "photo": "wm_Seoul_Station_West_Side.jpg",
+    "kb": [
+     1.0,
+     1.07,
+     0.55,
+     0.55
+    ]
+   },
+   {
+    "cue": 1,
+    "video": "45509.mp4",
+    "in": 3.0
+   },
+   {
+    "cue": 2,
+    "video": "27795.mp4",
+    "in": 4.0
+   },
+   {
+    "cue": 3,
+    "photo": "fl_lottemart_watchsmart.jpg",
+    "kb": [
+     1.0,
+     1.08,
+     0.55,
+     0.35
+    ]
+   },
+   {
+    "cue": 4,
+    "graphic": "share40"
+   },
+   {
+    "cue": 5,
+    "photo": "fl_myeongdong_crowd.jpg",
+    "kb": [
+     1.06,
+     1.0,
+     0.5,
+     0.6
+    ]
+   },
+   {
+    "cue": 6,
+    "graphic": "title"
+   }
+  ],
+  "ch02": [
+   {
+    "cue": 0,
+    "video": "25438.mp4",
+    "in": 1.0
+   },
+   {
+    "cue": 2,
+    "video": "14991.mp4",
+    "in": 0.5
+   },
+   {
+    "cue": 3,
+    "photo": "fl_korean_snackfoods.jpg",
+    "kb": [
+     1.0,
+     1.08,
+     0.45,
+     0.5
+    ],
+    "tag": "peter"
+   },
+   {
+    "cue": 4,
+    "video": "14991.mp4",
+    "in": 4.6,
+    "tag": "peter"
+   },
+   {
+    "cue": 5,
+    "video": "49137.mp4",
+    "in": 2.0
+   },
+   {
+    "cue": 7,
+    "photo": "wm_Lotte_mart_Sangmu.jpg",
+    "kb": [
+     1.0,
+     1.06,
+     0.45,
+     0.45
+    ]
+   },
+   {
+    "cue": 8,
+    "graphic": "onestore"
+   },
+   {
+    "t": 27.6,
+    "photo": "fl_lottemart_watchsmart.jpg",
+    "kb": [
+     1.12,
+     1.02,
+     0.5,
+     0.3
+    ]
+   },
+   {
+    "cue": 10,
+    "video": "27795.mp4",
+    "in": 20.0
+   }
+  ],
+  "ch03": [
+   {
+    "cue": 0,
+    "photo": "wm_AREX-Seoul_Stn-gate.jpg",
+    "kb": [
+     1.0,
+     1.06,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "cue": 1,
+    "graphic": "twist",
+    "phase": 0
+   },
+   {
+    "cue": 2,
+    "graphic": "twist",
+    "phase": 1
+   },
+   {
+    "cue": 3,
+    "video": "46586.mp4",
+    "in": 3.0,
+    "tag": "bella"
+   },
+   {
+    "cue": 4,
+    "video": "28180.mp4",
+    "in": 2.0,
+    "tag": "bella"
+   },
+   {
+    "cue": 5,
+    "video": "45509.mp4",
+    "in": 12.0
+   },
+   {
+    "cue": 7,
+    "video": "40663.mp4",
+    "in": 3.0
+   }
+  ],
+  "ch04": [
+   {
+    "cue": 0,
+    "photo": "wm_AREX_Seoul_Station_Terminal.jpg",
+    "kb": [
+     1.0,
+     1.08,
+     0.45,
+     0.3
+    ],
+    "step": "① 자리"
+   },
+   {
+    "cue": 2,
+    "graphic": "route",
+    "step": "① 자리"
+   },
+   {
+    "cue": 4,
+    "photo": "fl_shin_ramyun.jpg",
+    "kb": [
+     1.0,
+     1.07,
+     0.55,
+     0.5
+    ],
+    "step": "① 자리",
+    "tag": "riho"
+   },
+   {
+    "cue": 6,
+    "video": "46338.mp4",
+    "in": 2.0,
+    "step": "① 자리"
+   },
+   {
+    "cue": 8,
+    "video": "28180.mp4",
+    "in": 7.0,
+    "step": "① 자리"
+   },
+   {
+    "cue": 9,
+    "video": "45506.mp4",
+    "in": 0.0,
+    "step": "② 짐"
+   },
+   {
+    "cue": 11,
+    "video": "45507.mp4",
+    "in": 0.0,
+    "step": "② 짐"
+   },
+   {
+    "cue": 12,
+    "graphic": "services",
+    "step": "② 짐"
+   },
+   {
+    "cue": 14,
+    "photo": "fl_korean_snackfoods.jpg",
+    "kb": [
+     1.1,
+     1.0,
+     0.6,
+     0.45
+    ],
+    "step": "② 짐"
+   },
+   {
+    "cue": 15,
+    "video": "4065.mp4",
+    "in": 5.0,
+    "step": "② 짐"
+   }
+  ],
+  "ch05": [
+   {
+    "cue": 0,
+    "video": "14991.mp4",
+    "in": 2.0,
+    "step": "③ 장바구니"
+   },
+   {
+    "cue": 1,
+    "graphic": "musthave",
+    "step": "③ 장바구니"
+   },
+   {
+    "t": 7.42,
+    "video": "49349.mp4",
+    "in": 1.0,
+    "step": "③ 장바구니"
+   },
+   {
+    "cue": 5,
+    "graphic": "top5",
+    "phase": 0,
+    "step": "③ 장바구니"
+   },
+   {
+    "t": 16.3,
+    "graphic": "top5",
+    "phase": 1,
+    "step": "③ 장바구니"
+   },
+   {
+    "t": 18.5,
+    "graphic": "top5",
+    "phase": 2,
+    "step": "③ 장바구니"
+   },
+   {
+    "cue": 7,
+    "video": "25438.mp4",
+    "in": 8.0,
+    "step": "③ 장바구니"
+   },
+   {
+    "cue": 9,
+    "video": "49350.mp4",
+    "in": 1.0,
+    "step": "③ 장바구니",
+    "tag": "lotte"
+   },
+   {
+    "cue": 10,
+    "video": "49358.mp4",
+    "in": 12.0,
+    "step": "③ 장바구니",
+    "tag": "lotte"
+   },
+   {
+    "cue": 11,
+    "video": "49137.mp4",
+    "in": 9.0,
+    "step": "③ 장바구니",
+    "tag": "lina"
+   },
+   {
+    "t": 35.62,
+    "video": "49349.mp4",
+    "in": 6.5,
+    "step": "③ 장바구니",
+    "tag": "lina"
+   },
+   {
+    "cue": 13,
+    "photo": "fl_shibuya_damasio.jpg",
+    "kb": [
+     1.0,
+     1.07,
+     0.5,
+     0.5
+    ],
+    "step": "④ 광고"
+   },
+   {
+    "cue": 14,
+    "photo": "fl_shibuya_dtj.jpg",
+    "kb": [
+     1.08,
+     1.0,
+     0.5,
+     0.45
+    ],
+    "step": "④ 광고"
+   },
+   {
+    "cue": 16,
+    "graphic": "slogan",
+    "step": "④ 광고"
+   },
+   {
+    "cue": 17,
+    "graphic": "japan6",
+    "step": "④ 광고"
+   }
+  ],
+  "ch06": [
+   {
+    "cue": 0,
+    "video": "4390.mp4",
+    "in": 0.0
+   },
+   {
+    "cue": 1,
+    "photo": "fl_lottemart_watchsmart.jpg",
+    "kb": [
+     1.0,
+     1.1,
+     0.35,
+     0.3
+    ]
+   },
+   {
+    "cue": 2,
+    "video": "40663.mp4",
+    "in": 10.0
+   },
+   {
+    "cue": 3,
+    "video": "46499.mp4",
+    "in": 3.0
+   },
+   {
+    "cue": 5,
+    "graphic": "visitors",
+    "phase": 0
+   },
+   {
+    "t": 20.5,
+    "graphic": "visitors",
+    "phase": 1
+   },
+   {
+    "cue": 7,
+    "video": "49358.mp4",
+    "in": 1.0
+   },
+   {
+    "cue": 8,
+    "graphic": "miyeok",
+    "phase": 0
+   },
+   {
+    "t": 29.7,
+    "graphic": "miyeok",
+    "phase": 1
+   },
+   {
+    "cue": 10,
+    "graphic": "dakhanmari"
+   },
+   {
+    "cue": 11,
+    "photo": "wm_Seoul_Station_West_Side.jpg",
+    "kb": [
+     1.15,
+     1.05,
+     0.75,
+     0.6
+    ]
+   }
+  ],
+  "ch07": [
+   {
+    "cue": 0,
+    "photo": "wm_AREX_Seoul_Station_building.jpg",
+    "kb": [
+     1.0,
+     1.06,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "cue": 1,
+    "video": "25438.mp4",
+    "in": 12.0
+   },
+   {
+    "t": 6.38,
+    "video": "45509.mp4",
+    "in": 17.0
+   },
+   {
+    "cue": 2,
+    "photo": "fl_korean_snackfoods.jpg",
+    "kb": [
+     1.0,
+     1.1,
+     0.35,
+     0.4
+    ]
+   },
+   {
+    "cue": 4,
+    "video": "45506.mp4",
+    "in": 2.5
+   },
+   {
+    "cue": 5,
+    "photo": "wm_Seoul_Station_West_Side.jpg",
+    "kb": [
+     1.0,
+     1.08,
+     0.5,
+     0.55
+    ]
+   }
+  ]
+ },
+ "highlight": {
+  "ch01:4": [
+   "열에 넷"
+  ],
+  "ch01:7": [
+   "동네 마트"
+  ],
+  "ch02:4": [
+   "두 배"
+  ],
+  "ch02:9": [
+   "셋 중 둘 이상"
+  ],
+  "ch03:2": [
+   "몇 번째 날"
+  ],
+  "ch03:4": [
+   "마지막 기회"
+  ],
+  "ch03:6": [
+   "마지막이라서"
+  ],
+  "ch04:1": [
+   "공항철도가 출발하는 역"
+  ],
+  "ch04:15": [
+   "출국 전 한 시간"
+  ],
+  "ch05:2": [
+   "한국의 필수템"
+  ],
+  "ch05:8": [
+   "미역국"
+  ],
+  "ch05:10": [
+   "한국의 일상"
+  ],
+  "ch05:17": [
+   "여섯 명 중 한 명"
+  ],
+  "ch06:6": [
+   "스무 분의 일"
+  ],
+  "ch06:11": [
+   "테스트베드"
+  ],
+  "ch07:1": [
+   "한국의 일상"
+  ],
+  "ch07:4": [
+   "한국 그 자체"
+  ]
+ },
+ "tags": {
+  "peter": "호주 관광객 피터 · MTN 2026.2.24",
+  "bella": "독일 관광객 벨라 마이어(33) · MTN 2026.2.24",
+  "riho": "일본 관광객 리호(23) · MTN 2026.2.24",
+  "lotte": "롯데마트 관계자 · 더팩트 2026.2.16",
+  "lina": "중국 상하이 관광객 장리나(31) · 더팩트 2026.2.16"
+ }
+}
