@@ -3,7 +3,10 @@ from plan import *
 import numpy as np, ctypes as ct, wave
 from scipy import signal,ndimage
 from scipy.io import wavfile
-R=48000;N=int(D*R);rng=np.random.default_rng(1989)
+PROFILE=json.loads(Path(__file__).with_name('longform_audio.json').read_text(encoding='utf-8'))
+assert PROFILE['format']=='long' and PROFILE['narration_speed']==1 and PROFILE['mix']['channels']==2
+MIX=PROFILE['mix']
+R=MIX['sample_rate_hz'];N=int(D*R);rng=np.random.default_rng(1989)
 def read(f):
  rate,a=wavfile.read(f)
  assert a.dtype==np.int16
@@ -17,7 +20,7 @@ def voice():
  y=np.zeros(N,'f')
  for i,(s,lead) in enumerate(zip(OLD,LEAD)):
   a=read('L04-%d.wav'%(i+1));k=round((s+lead)*R)
-  a*=db(-17.5)/rms(a)
+  a*=db(MIX["voice_rms_dbfs"])/rms(a)
   a[:24]*=np.linspace(0,1,24);a[-120:]*=np.linspace(1,0,120)
   y[k:k+len(a)]=a
  return y
@@ -133,7 +136,7 @@ def music():
  # Short-window gain by cue. Preserve designed stops and accent tails.
  env=np.mean(p.reshape(-1,2400,2)**2,axis=(1,2))
  lev=np.sqrt(ndimage.gaussian_filter1d(env,sigma=10)+1e-9)
- control=ndimage.gaussian_filter1d(np.clip(db(-27)/np.maximum(lev,.003),.6,6),3)
+ control=ndimage.gaussian_filter1d(np.clip(db(MIX["music_rms_dbfs"])/np.maximum(lev,.003),.6,6),3)
  p*=np.interp(np.arange(N)/2400,np.arange(len(lev)),control).astype('f')[:,None]
  for a,b in [(7.65,8.08),(43.91,44.50),(63.18,65.23),(77.43,81.52),(131.39,134.83),(147.8,148.72),(163,164.02),(171.71,175.59),(201.3,202.63)]:
   k,l=round(a*R),round(b*R)

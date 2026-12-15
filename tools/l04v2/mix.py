@@ -79,7 +79,7 @@ sw(96.29,-14,.46);tap(96.55,-16)
 for k in range(7):tap(99.35+.16*k,-18+k%2,.14*(k%3-1),1.05+.11*(k%3))
 ping(101.91,880,-16,.19,False);sw(102.64,-16)
 wash(102.65,4.1,-31,86,380,'warehouse')
-for k in range(10):tap(107+k*.195,-22,.1,None or (.78+k*.055))
+for k in range(10):tap(107+k*.195,-22,.1,(.78+k*.055))
 ping(110.15,988,-17);tap(112.34,-15)
 for s in [114.68,122.23]:
  sw(s,-19,.23)
@@ -110,9 +110,10 @@ Path('cue_v2.json').write_text(json.dumps(cue,ensure_ascii=False))
 vox=voice()
 _,song=wavfile.read('score.wav')
 # Smooth narration ducking from 20 ms RMS. No time stretch, pitch correction or hard gating.
-curve=np.sqrt(np.mean(vox.reshape(-1,960)**2,axis=1)+1e-10)
-key=ndimage.gaussian_filter1d(ndimage.maximum_filter1d(np.clip(curve/.096,0,1),size=9),4)
-gain=np.interp(np.arange(N)/960,np.arange(len(key)),db(1.5-3.3*key)).astype('f')
+step=round(MIX['detector_window_ms']*R/1000)
+curve=np.sqrt(np.mean(vox.reshape(-1,step)**2,axis=1)+1e-10)
+key=ndimage.gaussian_filter1d(ndimage.maximum_filter1d(np.clip(curve/MIX['detector_rms'],0,1),size=MIX['peak_hold_windows']),MIX['smoothing_windows'])
+gain=np.interp(np.arange(N)/step,np.arange(len(key)),db(MIX['music_gain_db']-MIX['duck_db']*key)).astype('f')
 song*=gain[:,None]
 for x,y,amp in [(55,77.4,.74),(167.6,175.8,.82),(183,201,1.08),(202.9,218,1.07)]:
  song[round(x*R):round(y*R)]*=amp

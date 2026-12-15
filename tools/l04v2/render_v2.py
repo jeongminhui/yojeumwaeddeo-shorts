@@ -8,6 +8,8 @@ LANG=ROOT/'롱폼/L04_다이소가격/언어/ko-KR'
 def run(*xs):
  subprocess.run(list(map(str,xs)),check=True)
 def bootstrap(work):
+ for name in ('longform_audio.json','audio_audit.py','video_audit.py'):
+  shutil.copy(HERE.parent/'longform'/name,work/name)
  for name in ('plan.py','film.py','prep.py','score.py','mix.py','finish.sh','check.py'):
   shutil.copy(HERE/name,work/name)
  for i in range(4):shutil.copy(LANG/'내레이션'/f'L04-{i+1}.wav',work)
@@ -34,8 +36,9 @@ def main():
  for key in ('glass','body','rim'):
   run('ffmpeg','-v','error','-i','raw/'+key+'.webm','-vn','-ar','48000','-ac','1','raw/'+key+'.wav')
  run(sys.executable,'plan.py')
+ run(sys.executable,'video_audit.py','timeline_v2.json',HERE/'manifest.json')
  if arg.prepare_only:return
  run(sys.executable,'film.py','render')
  for name in ['score.py','mix.py']:run(sys.executable,name)
- run('bash','finish.sh');run(sys.executable,'check.py')
+ run('bash','finish.sh');run(sys.executable,'check.py');run(sys.executable,'audio_audit.py','L04_ko-KR_v2.mp4')
 if __name__=='__main__':main()
