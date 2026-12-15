@@ -1,0 +1,37 @@
+name: L04 licensed footage review
+on:
+  push:
+    branches: [production/l04-motion-sound-v2]
+    paths: ['.github/workflows/l04-footage.yml']
+permissions:
+  contents: read
+jobs:
+  footage:
+    timeout-minutes: 8
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build private edit proxies and check source integrity
+        run: |
+          set -eu
+          mkdir review
+          python3 - <<'PY'
+          import urllib.request, hashlib, urllib.parse, pathlib
+          for id, file in [('glass', 'Glass blowing- forming the body, part 1.webm'),('pack', 'Packaging - manual and machine.webm')]:
+            name=file.replace(' ','_')
+            md=hashlib.md5(name.encode()).hexdigest()
+            url='https://upload.wikimedia.org/wikipedia/commons/'+md[:1]+'/'+md[:2]+'/'+urllib.parse.quote(name)
+            try:
+              print(file,url)
+              req=urllib.request.Request(url,headers={'User-Agent':'YojeumL04/1.0 (https://github.com/jeongminhui)'})
+              buf=urllib.request.urlopen(req,timeout=40).read(50000000)
+              print(len(buf),hashlib.sha256(buf).hexdigest())
+              pathlib.Path('review/'+id+'.webm').write_bytes(buf)
+            except Exception as e: print(e)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: L04-cc-by-3-originals
+          path: review/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
