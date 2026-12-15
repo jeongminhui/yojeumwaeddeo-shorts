@@ -1,0 +1,98 @@
+{
+  "channel": "요즘왜떠",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "date_kst": "2026-12-15",
+  "episodes": [
+    {
+      "episode": "023",
+      "title": "북미 여행객은 왜 한국 편의점에서 바나나우유 라떼를 직접 만들까?",
+      "format": "shorts",
+      "locale": "ko-KR",
+      "version": "v1",
+      "file": "쇼츠/023_북미바나나우유라떼/언어/ko-KR/영상/023_ko-KR_v1.mp4",
+      "sha256": "6d9c755404c0a562819f48c995eb78136088c6ce321d1d7cf91133f8748d7394",
+      "duration": 31.3,
+      "video_id": "G4VrKuCABTY",
+      "url": "https://youtube.com/shorts/G4VrKuCABTY",
+      "visibility": "private"
+    },
+    {
+      "episode": "024",
+      "title": "동묘 2만 원대 패딩, 러시아에선 30만 원? 모스크바에서 찾아온 이유",
+      "format": "shorts",
+      "locale": "ko-KR",
+      "version": "v1",
+      "file": "쇼츠/024_러시아동묘패딩/언어/ko-KR/영상/024_ko-KR_v1.mp4",
+      "sha256": "f727a2da4a0e270f484d7b251d142673d80daa5d07b434f7fbe53e58532ef0b1",
+      "duration": 34.1,
+      "video_id": "2dlfNCE-XEc",
+      "url": "https://youtube.com/shorts/2dlfNCE-XEc",
+      "visibility": "private"
+    },
+    {
+      "episode": "025",
+      "title": "CU 플래터 매출 7.5배, 친구 한 명 초대할 때 왜 편의점에 갈까?",
+      "format": "shorts",
+      "locale": "ko-KR",
+      "version": "v1",
+      "file": "쇼츠/025_편의점연말플래터/언어/ko-KR/영상/025_ko-KR_v1.mp4",
+      "sha256": "0fdd448f3d26027567783262e7c3ba07d6b8e87b99b6bbbf3790b915b9c95266",
+      "duration": 33.1,
+      "video_id": "dfimeQz9ah8",
+      "url": "https://youtube.com/shorts/dfimeQz9ah8",
+      "visibility": "private"
+    },
+    {
+      "episode": "026",
+      "title": "카디비가 김에 싸 먹은 고추참치, 미국에서 다시 발견한 한 끼",
+      "format": "shorts",
+      "locale": "ko-KR",
+      "version": "v1",
+      "file": "쇼츠/026_카디비고추참치/언어/ko-KR/영상/026_ko-KR_v1.mp4",
+      "sha256": "f5a5e10dc6836283443eed0a4c6029dc411a0c7dc88bbf95aec3643952a3c165",
+      "duration": 30.4,
+      "video_id": "U_F6QCM4RhE",
+      "url": "https://youtube.com/shorts/U_F6QCM4RhE",
+      "visibility": "private"
+    },
+    {
+      "episode": "027",
+      "title": "대만에서 산 한국 화장품, 주문도 하기 전에 바다를 건넜다고?",
+      "format": "shorts",
+      "locale": "ko-KR",
+      "version": "v1",
+      "file": "쇼츠/027_쿠팡대만K뷰티/언어/ko-KR/영상/027_ko-KR_v1.mp4",
+      "sha256": "a8ffe19d3342adc31cb09b4f11169363c9308e4fffa15988112b909dc8ba3612",
+      "duration": 32.4,
+      "video_id": "2XTGKLarI2c",
+      "url": "https://youtube.com/shorts/2XTGKLarI2c",
+      "visibility": "private"
+    },
+    {
+      "episode": "L03",
+      "title": "스트레이 키즈 앨범 98만 장, 산 사람도 98만 명일까? 일본 음반이 팔리는 이유",
+      "format": "long",
+      "locale": "ko-KR",
+      "version": "v1",
+      "file": "롱폼/L03_K팝실물앨범/언어/ko-KR/영상/L03_ko-KR_v1.mp4",
+      "sha256": "5dd517a8a65d87fecf7f5ac26ba1141ba183466073f4f2b82f05398b974664c2",
+      "duration": 223,
+      "video_id": "qcOiQPNJNQw",
+      "url": "https://youtu.be/qcOiQPNJNQw",
+      "visibility": "private"
+    },
+    {
+      "episode": "L04",
+      "title": "다이소엔 왜 1,100원짜리가 없을까? 유리컵 하나의 가격이 정해지는 과정",
+      "format": "long",
+      "locale": "ko-KR",
+      "version": "v1",
+      "file": "롱폼/L04_다이소가격/언어/ko-KR/영상/L04_ko-KR_v1.mp4",
+      "sha256": "409afe3c5d3639da1b4af433283c05484a760395d555d2bca4a9a4b3aaca833e",
+      "duration": 216.5,
+      "video_id": "oGPv_pVQzFg",
+      "url": "https://youtu.be/oGPv_pVQzFg",
+      "visibility": "private"
+    }
+  ]
+}
