@@ -82,7 +82,7 @@ def process(ep):
             source='공통/장면재현_v1.png' if p.isdigit() else 'tools/dec15/long_v1.png'
             meta.append(f"- {p} · {', '.join(cuts)} · {source} · AI 재현. 현장 및 제품의 세부 모습은 예시.")
         else:
-            md=json.loads((TOOLS/'commons'/('p'+p+'.json')).read_text())
+            md=json.loads((TOOLS/'commons'/('pc'+p+'.json')).read_text())
             short=md['title'].removeprefix('File:')
             license=md['link'] or md['license']
             if 'publicdomain/zero/' in license:license='CC0 1.0'
@@ -110,7 +110,7 @@ def process(ep):
 
 [완성 MP4](언어/ko-KR/영상/{name}.mp4) · [장면 검수](언어/ko-KR/미리보기/storyboard_v1.jpg) · [실제 녹음 대본](언어/ko-KR/대본/낭독문_v1.txt) · [원음과 설정](언어/ko-KR/내레이션) · [자막](언어/ko-KR/자막/{name}.srt) · [컷과 자막 시점](언어/ko-KR/편집/timeline_v1.json) · [사실과 화면 출처](공통/라이선스_출처_v1.md) · [게시 정보](언어/ko-KR/게시/youtube_v1.json)
 
-편집은 저장소 루트에서 \`python3 tools/dec15/render.py {ep}\`로 재현합니다. [공통 소스와 환경](../../tools/dec15/README.md)을 참고하세요. 영상 상태는 게시 기록을 기준으로 확인합니다.
+편집은 저장소 루트에서 `python3 tools/dec15/render.py {ep}`로 재현합니다. [공통 소스와 환경](../../tools/dec15/README.md)을 참고하세요. 영상 상태는 게시 기록을 기준으로 확인합니다.
 """
         save(read,readme+('\n---\n\n## 초기 기획 이력 · 제작 전 기록\n\n'+prev if prev else ''))
 if __name__=='__main__':process(sys.argv[1])

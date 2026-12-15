@@ -129,7 +129,7 @@ class Stage:
     def src(self,p):
         if p.isdigit():return tile(self.grid,int(p),2)
         if p.startswith('e'):return tile(self.extra,int(p[1:])+(self.i-5)*4,4)
-        return Image.open(TOOLS/'commons'/('p'+p+'.jpg')).convert('RGB')
+        return Image.open(TOOLS/'commons'/('pc'+p+'.jpg')).convert('RGB')
     def scene(self,sh,j):
         self.sh=sh;self.j=j;self.cached={}
         self.top=408 if j==0 and self.i<5 else (215 if self.i<5 else 0)
@@ -144,7 +144,7 @@ class Stage:
         m=(u if self.j%2==0 else 1-u)
         z=(1.00+.074*m+.021*(self.j%3==2))/1.13
         ax=.5
-        if self.sh['photo']=='c00':ax=.953
+        if self.sh['photo']=='c00':ax=.976
         if self.sh['photo']=='d00':ax=.46
         if self.sh['photo']=='c51':ax=.42
         dx=(p.shape[1]*z-self.w)*(ax+.037*(u-.5))
