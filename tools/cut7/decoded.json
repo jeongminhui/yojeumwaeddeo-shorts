@@ -1,0 +1,112 @@
+{
+ "023": {
+  "decoded_frames": 741,
+  "longest_exact_hold_frames": 0,
+  "low_motion_reviews": []
+ },
+ "024": {
+  "decoded_frames": 808,
+  "longest_exact_hold_frames": 0,
+  "low_motion_reviews": []
+ },
+ "025": {
+  "decoded_frames": 762,
+  "longest_exact_hold_frames": 0,
+  "low_motion_reviews": []
+ },
+ "026": {
+  "decoded_frames": 766,
+  "longest_exact_hold_frames": 0,
+  "low_motion_reviews": []
+ },
+ "027": {
+  "decoded_frames": 781,
+  "longest_exact_hold_frames": 0,
+  "low_motion_reviews": []
+ },
+ "L03": {
+  "decoded_frames": 5865,
+  "longest_exact_hold_frames": 1,
+  "low_motion_reviews": []
+ },
+ "L04": {
+  "decoded_frames": 6036,
+  "longest_exact_hold_frames": 1,
+  "low_motion_reviews": [
+   {
+    "start": 1765,
+    "end": 1780,
+    "shots": [
+     "switch"
+    ],
+    "changed_frames": 13,
+    "total": 15
+   },
+   {
+    "start": 2103,
+    "end": 2121,
+    "shots": [
+     "stop"
+    ],
+    "changed_frames": 18,
+    "total": 18
+   },
+   {
+    "start": 2140,
+    "end": 2158,
+    "shots": [
+     "stop",
+     "waste"
+    ],
+    "changed_frames": 18,
+    "total": 18
+   },
+   {
+    "start": 2158,
+    "end": 2197,
+    "shots": [
+     "waste"
+    ],
+    "changed_frames": 39,
+    "total": 39
+   },
+   {
+    "start": 2197,
+    "end": 2244,
+    "shots": [
+     "waste",
+     "relight"
+    ],
+    "changed_frames": 47,
+    "total": 47
+   },
+   {
+    "start": 2249,
+    "end": 2274,
+    "shots": [
+     "relight"
+    ],
+    "changed_frames": 25,
+    "total": 25
+   },
+   {
+    "start": 2286,
+    "end": 2303,
+    "shots": [
+     "relight"
+    ],
+    "changed_frames": 17,
+    "total": 17
+   },
+   {
+    "start": 2303,
+    "end": 2324,
+    "shots": [
+     "relight"
+    ],
+    "changed_frames": 21,
+    "total": 21
+   }
+  ]
+ }
+}
