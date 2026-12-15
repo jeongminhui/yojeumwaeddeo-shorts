@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 import graphics as art
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / '미리보기' / 'L03_SeoulMart_cover.jpg'
+OUT = HERE.parent / '미리보기' / 'L05_SeoulMart_cover.jpg'
 
 
 def main(assets):

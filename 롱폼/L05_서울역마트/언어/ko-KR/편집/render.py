@@ -1,4 +1,4 @@
-"""L03 서울역 마트 롱폼 렌더.
+"""L05 서울역 마트 롱폼 렌더.
 
 python3 -B render.py 자료폴더 [--preview] [--cache 폴더]
 자료폴더에는 restore.py로 받은 사진·영상·음악·글꼴과 장별 Leda 원음(ch01~07.wav)이 있어야 한다.
@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 FPS = 30
 LEAD, GAP, HOLD, OUTRO = 0.2, 0.35, 1.6, 6.0
-OUTPUT = ROOT / '영상' / 'L03_SeoulMart_ko-KR_v1.mp4'
+OUTPUT = ROOT / '영상' / 'L05_SeoulMart_ko-KR_v1.mp4'
 CREDITS = {
     'wm_Seoul_Station_West_Side.jpg': '사진: Minseong Ki · CC BY-SA 4.0 · Wikimedia Commons',
     "wm_AREX_Seoul_Station_building.jpg": '사진: Minseong Ki · CC BY-SA 4.0 · Wikimedia Commons',
@@ -254,7 +254,7 @@ def write_meta(tl):
     blocks = [f"{i}\n{srt_time(c['start'])} --> {srt_time(c['end'] - 0.03)}\n{c['text']}"
               for i, c in enumerate(tl['captions'], 1)]
     (ROOT / '자막').mkdir(exist_ok=True)
-    (ROOT / '자막' / 'L03_ko-KR.srt').write_text('\n\n'.join(blocks) + '\n', encoding='utf-8')
+    (ROOT / '자막' / 'L05_ko-KR.srt').write_text('\n\n'.join(blocks) + '\n', encoding='utf-8')
 
 
 def storyboard(tl, us, assets, dest):
@@ -284,7 +284,7 @@ def storyboard(tl, us, assets, dest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('assets', type=Path)
-    parser.add_argument('--cache', type=Path, default=Path(tempfile.gettempdir()) / 'l03-seoulmart')
+    parser.add_argument('--cache', type=Path, default=Path(tempfile.gettempdir()) / 'l05-seoulmart')
     parser.add_argument('--preview', action='store_true')
     args = parser.parse_args()
     art.FONTS = args.assets
@@ -305,7 +305,7 @@ def main():
     audio = mix(tl, args.assets, args.cache)
     OUTPUT.parent.mkdir(exist_ok=True)
     check(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(concat),
-           '-i', str(audio), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
+           '-i', str(audio), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-cutoff', '18000', '-movflags', '+faststart',
            '-shortest', str(OUTPUT)])
     print(OUTPUT)
 

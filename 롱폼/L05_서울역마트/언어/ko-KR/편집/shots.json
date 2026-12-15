@@ -64,14 +64,9 @@
    },
    {
     "cue": 3,
-    "photo": "fl_korean_snackfoods.jpg",
-    "kb": [
-     1.0,
-     1.08,
-     0.45,
-     0.5
-    ],
-    "tag": "peter"
+    "tag": "peter",
+    "video": "49137.mp4",
+    "in": 17.5
    },
    {
     "cue": 4,
@@ -100,18 +95,13 @@
    },
    {
     "t": 27.6,
-    "photo": "fl_lottemart_watchsmart.jpg",
-    "kb": [
-     1.12,
-     1.02,
-     0.5,
-     0.3
-    ]
+    "video": "28180.mp4",
+    "in": 10.1
    },
    {
     "cue": 10,
-    "video": "27795.mp4",
-    "in": 20.0
+    "video": "40663.mp4",
+    "in": 14.5
    }
   ],
   "ch03": [
@@ -218,14 +208,9 @@
    },
    {
     "cue": 14,
-    "photo": "fl_korean_snackfoods.jpg",
-    "kb": [
-     1.1,
-     1.0,
-     0.6,
-     0.45
-    ],
-    "step": "② 짐"
+    "step": "② 짐",
+    "video": "49349.mp4",
+    "in": 7.5
    },
    {
     "cue": 15,
@@ -237,9 +222,9 @@
   "ch05": [
    {
     "cue": 0,
-    "video": "14991.mp4",
-    "in": 2.0,
-    "step": "③ 장바구니"
+    "step": "③ 장바구니",
+    "video": "25438.mp4",
+    "in": 4.8
    },
    {
     "cue": 1,
@@ -299,8 +284,8 @@
    },
    {
     "t": 35.62,
-    "video": "49349.mp4",
-    "in": 6.5,
+    "video": "49350.mp4",
+    "in": 4.5,
     "step": "③ 장바구니",
     "tag": "lina"
    },
@@ -345,13 +330,8 @@
    },
    {
     "cue": 1,
-    "photo": "fl_lottemart_watchsmart.jpg",
-    "kb": [
-     1.0,
-     1.1,
-     0.35,
-     0.3
-    ]
+    "video": "49137.mp4",
+    "in": 13.0
    },
    {
     "cue": 2,
@@ -394,13 +374,8 @@
    },
    {
     "cue": 11,
-    "photo": "wm_Seoul_Station_West_Side.jpg",
-    "kb": [
-     1.15,
-     1.05,
-     0.75,
-     0.6
-    ]
+    "video": "49358.mp4",
+    "in": 17.0
    }
   ],
   "ch07": [
@@ -417,7 +392,7 @@
    {
     "cue": 1,
     "video": "25438.mp4",
-    "in": 12.0
+    "in": 12.6
    },
    {
     "t": 6.38,
@@ -437,17 +412,12 @@
    {
     "cue": 4,
     "video": "45506.mp4",
-    "in": 2.5
+    "in": 4.8
    },
    {
     "cue": 5,
-    "photo": "wm_Seoul_Station_West_Side.jpg",
-    "kb": [
-     1.0,
-     1.08,
-     0.5,
-     0.55
-    ]
+    "video": "46586.mp4",
+    "in": 20.0
    }
   ]
  },

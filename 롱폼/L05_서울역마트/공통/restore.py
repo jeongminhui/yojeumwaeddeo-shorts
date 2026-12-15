@@ -23,7 +23,7 @@ for name, info in json.loads((root / 'assets.json').read_text(encoding='utf-8'))
     if target.exists():
         data = target.read_bytes()
     else:
-        req = Request(info['src'], headers={'User-Agent': 'L03 source recovery/1.0'})
+        req = Request(info['src'], headers={'User-Agent': 'L05 source recovery/1.0'})
         with urlopen(req, timeout=60) as stream:
             data = stream.read()
         time.sleep(1)
