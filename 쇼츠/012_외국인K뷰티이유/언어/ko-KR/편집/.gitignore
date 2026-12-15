@@ -1,0 +1,7 @@
+/assets
+/v2/assets
+/v2/src
+/v2/build
+/v3/build
+/node_modules
+**/__pycache__

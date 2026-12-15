@@ -1,0 +1,673 @@
+{
+  "3582.mp4": {
+    "url": "https://mixkit.co/free-stock-video/barista-putting-the-lid-on-an-espresso-3582/",
+    "src": "https://assets.mixkit.co/videos/3582/3582-720.mp4",
+    "name": "Barista putting the lid on an espresso",
+    "sha256": "8fa248c9e617dd7e820dca2f5dbe13521e95d0b4b93d37a65cb07cc7fc889193",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 2.0,
+        "source_out": 7.5667,
+        "in": 0.0,
+        "out": 5.5667
+      },
+      {
+        "source_in": 4.0,
+        "source_out": 6.6,
+        "in": 56.3,
+        "out": 58.9
+      },
+      {
+        "source_in": 5.0,
+        "source_out": 8.4,
+        "in": 252.7333,
+        "out": 256.1333
+      }
+    ],
+    "thumbnail_second": 2.47
+  },
+  "236.mp4": {
+    "url": "https://mixkit.co/free-stock-video/filling-a-white-cup-of-coffee-236/",
+    "src": "https://assets.mixkit.co/videos/236/236-720.mp4",
+    "name": "Filling a white cup of coffee ",
+    "sha256": "56e384c16b943e22c1ebfe7b646fcd322abed3e979b0a27d2abdccc0feb2d231",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 2.0,
+        "source_out": 4.4667,
+        "in": 5.5667,
+        "out": 8.0333
+      }
+    ]
+  },
+  "813.mp4": {
+    "url": "https://mixkit.co/free-stock-video/coffee-bar-waiter-813/",
+    "src": "https://assets.mixkit.co/videos/813/813-720.mp4",
+    "name": "Coffee bar waiter",
+    "sha256": "2e8affc603b14290b913e1dc49e367f832b442a63ebc2b584824a613fb025082",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 5.6,
+        "in": 8.0333,
+        "out": 12.6333
+      }
+    ]
+  },
+  "3571.mp4": {
+    "url": "https://mixkit.co/free-stock-video/coffee-maker-serving-an-espresso-3571/",
+    "src": "https://assets.mixkit.co/videos/3571/3571-720.mp4",
+    "name": "Coffee maker serving an espresso",
+    "sha256": "cff03b71b55839f4f7ed8d294b8b13edf5a834a8d17287971892fd0eda7db367",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 8.0667,
+        "in": 12.6333,
+        "out": 19.7
+      },
+      {
+        "source_in": 4.0,
+        "source_out": 9.0666,
+        "in": 87.0667,
+        "out": 92.1333
+      },
+      {
+        "source_in": 6.0,
+        "source_out": 10.5666,
+        "in": 281.8333,
+        "out": 286.4
+      }
+    ]
+  },
+  "1741.mp4": {
+    "url": "https://mixkit.co/free-stock-video/writing-on-a-notebook-at-a-coffee-shop-1741/",
+    "src": "https://assets.mixkit.co/videos/1741/1741-720.mp4",
+    "name": "Writing on a notebook at a coffee shop",
+    "sha256": "7a701e62885ad618ba799c9e98be725221d03b3e3d745b5dfa603c967ec0f0b8",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 2.0,
+        "source_out": 7.6666,
+        "in": 19.7,
+        "out": 25.3667
+      },
+      {
+        "source_in": 14.0,
+        "source_out": 21.5667,
+        "in": 79.5,
+        "out": 87.0667
+      }
+    ]
+  },
+  "4982.mp4": {
+    "url": "https://mixkit.co/free-stock-video/coffee-beans-falling-on-a-layer-of-more-beans-4982/",
+    "src": "https://assets.mixkit.co/videos/4982/4982-720.mp4",
+    "name": "Coffee beans falling on a layer of more beans",
+    "sha256": "6316b5d662fa8ae1828004bead13b9f21ae6047f9b6fdbb7e1c0964d205fd360",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 5.6,
+        "in": 25.3667,
+        "out": 29.9667
+      },
+      {
+        "source_in": 7.0,
+        "source_out": 14.8333,
+        "in": 226.1,
+        "out": 233.9333
+      }
+    ]
+  },
+  "3577.mp4": {
+    "url": "https://mixkit.co/free-stock-video/coffee-and-steam-machine-in-a-coffee-shop-3577/",
+    "src": "https://assets.mixkit.co/videos/3577/3577-720.mp4",
+    "name": "Coffee and steam machine in a coffee shop",
+    "sha256": "11c7a431d89d0b90514cbfbee6ba87f76436d84b9f39c4a62acb7828e43928e4",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 8.2333,
+        "in": 29.9667,
+        "out": 37.2
+      }
+    ]
+  },
+  "1744.mp4": {
+    "url": "https://mixkit.co/free-stock-video/a-person-writing-on-a-notebook-at-a-coffee-shop-1744/",
+    "src": "https://assets.mixkit.co/videos/1744/1744-720.mp4",
+    "name": "A person writing on a notebook at a coffee shop",
+    "sha256": "9d95fa129790f9ed62b2fab4fdc631d2d37a1059f4c84c28177250a4c73ea307",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 7.0,
+        "source_out": 12.4,
+        "in": 37.2,
+        "out": 42.6
+      }
+    ]
+  },
+  "3578.mp4": {
+    "url": "https://mixkit.co/free-stock-video/coffee-maker-making-coffee-3578/",
+    "src": "https://assets.mixkit.co/videos/3578/3578-720.mp4",
+    "name": "Coffee maker making coffee",
+    "sha256": "4931c9514f470012e0d54f413ac8194d1476344000f928b6c6d3ccd971054a5b",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 3.0,
+        "source_out": 10.0,
+        "in": 42.6,
+        "out": 49.6
+      }
+    ]
+  },
+  "10335.mp4": {
+    "url": "https://mixkit.co/free-stock-video/coffee-machine-serving-coffee-low-view-10335/",
+    "src": "https://assets.mixkit.co/videos/10335/10335-720.mp4",
+    "name": "Coffee machine serving coffee, low view",
+    "sha256": "5f14b46aafac5cb9c8dae39abea1ea0d49c8347a7c8f6a85b19e895b9c1f6e22",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 4.7333,
+        "in": 49.6,
+        "out": 53.3333
+      }
+    ]
+  },
+  "3572.mp4": {
+    "url": "https://mixkit.co/free-stock-video/tamping-coffee-for-a-coffee-maker-3572/",
+    "src": "https://assets.mixkit.co/videos/3572/3572-720.mp4",
+    "name": "tamping coffee for a coffee maker",
+    "sha256": "19e755dffb36caa47c30e6c221b4349b8b4717dd4106dac3ca02ecb267bd071c",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 2.0,
+        "source_out": 4.9667,
+        "in": 53.3333,
+        "out": 56.3
+      }
+    ]
+  },
+  "4992.mp4": {
+    "url": "https://mixkit.co/free-stock-video/cup-of-coffee-on-top-of-coffee-beans-4992/",
+    "src": "https://assets.mixkit.co/videos/4992/4992-720.mp4",
+    "name": "Cup of coffee on top of coffee beans",
+    "sha256": "d2f182f06dcaab3c7792679042dcf739015f59da0c48fbc481508b7602606d63",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 0.0,
+        "source_out": 9.0333,
+        "in": 58.9,
+        "out": 67.9333
+      }
+    ]
+  },
+  "2846.mp4": {
+    "url": "https://mixkit.co/free-stock-video/window-on-a-rainy-day-2846/",
+    "src": "https://assets.mixkit.co/videos/2846/2846-720.mp4",
+    "name": "Window on a rainy day",
+    "sha256": "50c6a4e9ea79e77cc1752842a2f626046374d375fc0002eb8f411ac77f998e14",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 2.0,
+        "source_out": 8.4333,
+        "in": 67.9333,
+        "out": 74.3667
+      }
+    ]
+  },
+  "1322.mp4": {
+    "url": "https://mixkit.co/free-stock-video/couple-walking-in-the-street-using-an-umbrella-1322/",
+    "src": "https://assets.mixkit.co/videos/1322/1322-720.mp4",
+    "name": "Couple walking in the street using an umbrella",
+    "sha256": "793c3eaee5f65a7168cb54d3a5d68d551596d95945bd17a8715ada8cb5e3245c",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 4.0,
+        "source_out": 9.1334,
+        "in": 74.3667,
+        "out": 79.5
+      }
+    ]
+  },
+  "41860.mp4": {
+    "url": "https://mixkit.co/free-stock-video/employee-serving-a-cup-of-coffee-from-a-machine-41860/",
+    "src": "https://assets.mixkit.co/videos/41860/41860-720.mp4",
+    "name": "Employee serving a cup of coffee from a machine",
+    "sha256": "7b533e0ccb60401abceea980d23425bf3e4fbdd5d9dcc92a30afaaaef95ac2af",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 0.0,
+        "source_out": 6.7,
+        "in": 92.1333,
+        "out": 98.8333
+      }
+    ]
+  },
+  "98.mp4": {
+    "url": "https://mixkit.co/free-stock-video/person-walking-on-crosswalk-98/",
+    "src": "https://assets.mixkit.co/videos/98/98-720.mp4",
+    "name": "Person walking on crosswalk",
+    "sha256": "74931a5cfef169e4e28b65373279d273f09b7b7f8fa45e374635255da12fadd1",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 4.0333,
+        "in": 98.8333,
+        "out": 101.8667
+      },
+      {
+        "source_in": 6.0,
+        "source_out": 9.4333,
+        "in": 263.0,
+        "out": 266.4333
+      }
+    ]
+  },
+  "3574.mp4": {
+    "url": "https://mixkit.co/free-stock-video/serving-coffee-in-a-cup-at-a-coffee-shop-3574/",
+    "src": "https://assets.mixkit.co/videos/3574/3574-720.mp4",
+    "name": "Serving coffee in a cup at a coffee shop",
+    "sha256": "0a15d026cb54ec3764f4b2667bbea7f7fd2c34fb6b4ee00e171020152640d600",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 5.3,
+        "in": 101.8667,
+        "out": 106.1667
+      }
+    ]
+  },
+  "41861.mp4": {
+    "url": "https://mixkit.co/free-stock-video/operating-a-large-coffee-machine-in-a-coffee-shop-41861/",
+    "src": "https://assets.mixkit.co/videos/41861/41861-720.mp4",
+    "name": "Operating a large coffee machine in a coffee shop",
+    "sha256": "7a4c9b2228c37d112f062c96780232e20682aa8a8ac635ad60ba169bce668fd1",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 0.0,
+        "source_out": 5.5333,
+        "in": 106.1667,
+        "out": 111.7
+      }
+    ]
+  },
+  "222.mp4": {
+    "url": "https://mixkit.co/free-stock-video/waiter-pouring-a-cup-of-coffee-222/",
+    "src": "https://assets.mixkit.co/videos/222/222-720.mp4",
+    "name": "Waiter pouring a cup of coffee",
+    "sha256": "9ac73c7e0b4457ed205957604847756baa4fc12af02af56db043672dd4adcf57",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 3.0,
+        "source_out": 7.6,
+        "in": 111.7,
+        "out": 116.3
+      }
+    ]
+  },
+  "43941.mp4": {
+    "url": "https://mixkit.co/free-stock-video/pouring-coffee-in-a-cup-43941/",
+    "src": "https://assets.mixkit.co/videos/43941/43941-720.mp4",
+    "name": "Pouring coffee in a cup",
+    "sha256": "b258a4d247d2da42286ae775772c437526207c9b37db65c15d6ddec8d6df90c3",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 0.0,
+        "source_out": 12.7333,
+        "in": 116.3,
+        "out": 129.0333
+      }
+    ]
+  },
+  "4401.mp4": {
+    "url": "https://mixkit.co/free-stock-video/crowds-of-people-cross-a-street-junction-4401/",
+    "src": "https://assets.mixkit.co/videos/4401/4401-720.mp4",
+    "name": "Crowds of people cross a street junction",
+    "sha256": "b29ec34d988135dcd357bab00ab667b3fa6b22d8caea82fdf65fde27e6bca9be",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 2.0,
+        "source_out": 5.8,
+        "in": 129.0333,
+        "out": 132.8333
+      },
+      {
+        "source_in": 10.0,
+        "source_out": 16.8667,
+        "in": 256.1333,
+        "out": 263.0
+      }
+    ]
+  },
+  "41229.mp4": {
+    "url": "https://mixkit.co/free-stock-video/two-girls-choosing-at-the-counter-in-a-coffee-shop-41229/",
+    "src": "https://assets.mixkit.co/videos/41229/41229-720.mp4",
+    "name": "Two girls choosing at the counter in a coffee shop",
+    "sha256": "4f0733c7857ecc0c280ff9cbbbda15b91d963fd9c4fc31cd891cbf7f12397152",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 0.0,
+        "source_out": 6.0,
+        "in": 132.8333,
+        "out": 138.8333
+      }
+    ]
+  },
+  "39824.mp4": {
+    "url": "https://mixkit.co/free-stock-video/metal-analog-clock-moving-fast-in-a-close-up-shot-39824/",
+    "src": "https://assets.mixkit.co/videos/39824/39824-720.mp4",
+    "name": "Metal analog clock moving fast in a close up shot",
+    "sha256": "b4fb0f0e216a6b79f17c19a157b586a3c12dd7181ba885b7108c9d8a69e3dc9d",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 8.0,
+        "in": 138.8333,
+        "out": 145.8333
+      }
+    ]
+  },
+  "4989.mp4": {
+    "url": "https://mixkit.co/free-stock-video/video-sequence-of-the-coffee-preparation-process-4989/",
+    "src": "https://assets.mixkit.co/videos/4989/4989-720.mp4",
+    "name": "Video sequence of the coffee preparation process",
+    "sha256": "407c95f695dca9c8b25fb586b3a2eae8736747bf7a4b021f1c1b179101601a50",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 3.0,
+        "source_out": 8.4333,
+        "in": 145.8333,
+        "out": 151.2667
+      }
+    ]
+  },
+  "4343.mp4": {
+    "url": "https://mixkit.co/free-stock-video/traffic-in-a-crossroads-4343/",
+    "src": "https://assets.mixkit.co/videos/4343/4343-720.mp4",
+    "name": "Traffic in a crossroads",
+    "sha256": "a6d3de670543ba884a1385137c5f262fabf4aa3da435b080943abf8924686048",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 0.0,
+        "source_out": 3.2333,
+        "in": 151.2667,
+        "out": 154.5
+      }
+    ]
+  },
+  "253.mp4": {
+    "url": "https://mixkit.co/free-stock-video/two-people-work-in-a-coffee-shop-253/",
+    "src": "https://assets.mixkit.co/videos/253/253-720.mp4",
+    "name": "Two people work in a coffee shop",
+    "sha256": "a85a6b7c75df70a5946cac8389b4cbc0ca5eaf738dffd99552f7fe72a93e98a5",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 3.0,
+        "source_out": 5.3667,
+        "in": 166.3333,
+        "out": 168.7
+      }
+    ]
+  },
+  "41857.mp4": {
+    "url": "https://mixkit.co/free-stock-video/coffee-shop-worker-using-a-coffee-machine-41857/",
+    "src": "https://assets.mixkit.co/videos/41857/41857-720.mp4",
+    "name": "Coffee shop worker using a coffee machine",
+    "sha256": "59296ac6b57c68bc94d352034572909b2361710590dae713685b223a1dab6966",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 0.0,
+        "source_out": 3.2333,
+        "in": 168.7,
+        "out": 171.9333
+      }
+    ]
+  },
+  "61.mp4": {
+    "url": "https://mixkit.co/free-stock-video/aerial-view-of-people-at-pedestrian-crossing-61/",
+    "src": "https://assets.mixkit.co/videos/61/61-720.mp4",
+    "name": "Aerial view of people at pedestrian crossing",
+    "sha256": "baed59da05bc93811440556f42d7f8b475c169563ce9504f84382caa91b7a76a",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 17.0,
+        "source_out": 23.9666,
+        "in": 171.9333,
+        "out": 178.9
+      }
+    ]
+  },
+  "4385.mp4": {
+    "url": "https://mixkit.co/free-stock-video/customers-in-a-minimalist-style-restaurant-4385/",
+    "src": "https://assets.mixkit.co/videos/4385/4385-720.mp4",
+    "name": "Customers in a minimalist style restaurant",
+    "sha256": "0949077e575842910401fda801dea0aaa47f259064ccd0d32d89f53652a45af3",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 5.8333,
+        "in": 178.9,
+        "out": 183.7333
+      }
+    ]
+  },
+  "4350.mp4": {
+    "url": "https://mixkit.co/free-stock-video/urban-coffee-shop-4350/",
+    "src": "https://assets.mixkit.co/videos/4350/4350-720.mp4",
+    "name": "Urban coffee shop",
+    "sha256": "cac47c7bc7ff0af9083356ab0615adaef2db2e8ef363127b525b1aa37d6042a5",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 8.0,
+        "source_out": 14.1667,
+        "in": 183.7333,
+        "out": 189.9
+      }
+    ]
+  },
+  "41856.mp4": {
+    "url": "https://mixkit.co/free-stock-video/skilled-employee-working-in-a-coffee-shop-41856/",
+    "src": "https://assets.mixkit.co/videos/41856/41856-720.mp4",
+    "name": "Skilled employee working in a coffee shop",
+    "sha256": "d95fe16704e34aa95d1888df2460a17d7e8f3be0ce01789a183c101e2ee71f80",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 0.0,
+        "source_out": 6.0,
+        "in": 189.9,
+        "out": 195.9
+      }
+    ]
+  },
+  "817.mp4": {
+    "url": "https://mixkit.co/free-stock-video/barista-cleaning-a-coffee-machine-817/",
+    "src": "https://assets.mixkit.co/videos/817/817-720.mp4",
+    "name": "Barista cleaning a coffee machine",
+    "sha256": "10910dcab842fb4ae19739cb715f9824ec2aa3d9986de2d7a7eaefba0bf72b5d",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 2.0,
+        "source_out": 4.5667,
+        "in": 195.9,
+        "out": 198.4667
+      }
+    ]
+  },
+  "4985.mp4": {
+    "url": "https://mixkit.co/free-stock-video/coffee-beans-falling-into-a-coffee-pot-4985/",
+    "src": "https://assets.mixkit.co/videos/4985/4985-720.mp4",
+    "name": "Coffee beans falling into a coffee pot",
+    "sha256": "f14b3075813e823c8082c0306301f6681109ae60f5eb43db5392fc80ffd87454",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 9.6,
+        "in": 203.0,
+        "out": 211.6
+      }
+    ]
+  },
+  "4987.mp4": {
+    "url": "https://mixkit.co/free-stock-video/roasted-coffee-beans-in-a-grinder-4987/",
+    "src": "https://assets.mixkit.co/videos/4987/4987-720.mp4",
+    "name": "Roasted coffee beans in a grinder",
+    "sha256": "f09affa51e5e2ead4f289e134a0fa69f9ab26237b180968e7ab6eb82ceb07eb5",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 5.8333,
+        "in": 211.6,
+        "out": 216.4333
+      }
+    ]
+  },
+  "4984.mp4": {
+    "url": "https://mixkit.co/free-stock-video/coffee-powder-being-poured-on-the-coffee-maker-filter-4984/",
+    "src": "https://assets.mixkit.co/videos/4984/4984-720.mp4",
+    "name": "Coffee powder being poured on the coffee maker filter",
+    "sha256": "a1ed0a13af07bea634f6fcb9e473951a8bb733fa42c5faeefd72eaa6f8d4cded",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 3.0,
+        "source_out": 7.5667,
+        "in": 233.9333,
+        "out": 238.5
+      }
+    ]
+  },
+  "3570.mp4": {
+    "url": "https://mixkit.co/free-stock-video/young-man-preparing-coffee-in-a-coffee-shop-3570/",
+    "src": "https://assets.mixkit.co/videos/3570/3570-720.mp4",
+    "name": "Young man preparing coffee in a coffee shop",
+    "sha256": "710f0b0390fb0bf97cd0b0b550d43837f7258687686cf716fdd7007fe0b57fab",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 1.0,
+        "source_out": 7.6333,
+        "in": 238.5,
+        "out": 245.1333
+      }
+    ]
+  },
+  "41222.mp4": {
+    "url": "https://mixkit.co/free-stock-video/two-girls-chatting-at-the-counter-of-a-coffee-shop-41222/",
+    "src": "https://assets.mixkit.co/videos/41222/41222-720.mp4",
+    "name": "Two girls chatting at the counter of a coffee shop",
+    "sha256": "9ccd14c9030d8c14d9edce661a209d644b5a18d3492b96edfee8f70afc246210",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 0.0,
+        "source_out": 8.4333,
+        "in": 273.4,
+        "out": 281.8333
+      }
+    ]
+  },
+  "223.mp4": {
+    "url": "https://mixkit.co/free-stock-video/woman-drinking-coffee-in-a-cafe-223/",
+    "src": "https://assets.mixkit.co/videos/223/223-720.mp4",
+    "name": "Woman drinking coffee in a cafe",
+    "sha256": "6d6fa88dc8efb2e7955af90efd5ad05b50b688a861fb25e3040eb1cace487055",
+    "license": "Mixkit Stock Video Free License",
+    "license_url": "https://mixkit.co/license/#videoFree",
+    "used": [
+      {
+        "source_in": 3.0,
+        "source_out": 6.3667,
+        "in": 286.4,
+        "out": 289.7667
+      }
+    ]
+  },
+  "Pretendard-ExtraBold.otf": {
+    "src": "https://raw.githubusercontent.com/orioncactus/pretendard/main/packages/pretendard/dist/public/static/Pretendard-ExtraBold.otf",
+    "url": "https://github.com/orioncactus/pretendard",
+    "license": "SIL Open Font License 1.1",
+    "license_url": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+    "sha256": "c35fe941b7568d52a96010561540e47f9d3948dfde66ba25bc1908233e0a40cd"
+  },
+  "Pretendard-SemiBold.otf": {
+    "src": "https://raw.githubusercontent.com/orioncactus/pretendard/main/packages/pretendard/dist/public/static/Pretendard-SemiBold.otf",
+    "url": "https://github.com/orioncactus/pretendard",
+    "license": "SIL Open Font License 1.1",
+    "license_url": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+    "sha256": "c89bc43027dc7cde5726e96223376f8eec09302b2fc1f8147fd5b57cfc376118"
+  }
+}

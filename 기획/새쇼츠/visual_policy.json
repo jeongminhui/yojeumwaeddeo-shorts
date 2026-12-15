@@ -1,0 +1,30 @@
+{
+  "target_percent": {
+    "실물": 50,
+    "해설": 25,
+    "스톡": 15,
+    "생성": 10
+  },
+  "roles": [
+    "대상",
+    "근거",
+    "설명"
+  ],
+  "statuses": {
+    "직접 제작": "조건 확인",
+    "공개 라이선스": "조건 확인",
+    "이용 허락": "조건 확인",
+    "인용 검토": "해당 편 인용 검토 완료",
+    "사실": "원문 확인",
+    "쇼츠 리믹스": "조건 확인"
+  },
+  "remix_platform": "YouTube Shorts",
+  "supported_platforms": [
+    "공통",
+    "YouTube Shorts",
+    "네이버 클립",
+    "TikTok",
+    "Instagram Reels",
+    "YouTube 롱폼"
+  ]
+}

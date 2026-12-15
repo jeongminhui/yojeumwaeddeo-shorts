@@ -1,0 +1,257 @@
+{
+  "fps": 30,
+  "frames": 935,
+  "platform": "공통",
+  "sources": {
+    "K": {
+      "basis": "인용 검토",
+      "status": "해당 편 인용 검토 완료",
+      "url": "https://lottemartzetta.com/products/OS8801117195014/details",
+      "review": "검토.md#k"
+    },
+    "N": {
+      "basis": "인용 검토",
+      "status": "해당 편 인용 검토 완료",
+      "url": "https://www.orionworld.com/goods/view/38?goodsno=102&page=1",
+      "review": "검토.md#n"
+    },
+    "C": {
+      "basis": "인용 검토",
+      "status": "해당 편 인용 검토 완료",
+      "url": "https://www.orionworld.com/goods/view/38?goodsno=102&page=1",
+      "review": "검토.md#c"
+    },
+    "P": {
+      "basis": "인용 검토",
+      "status": "해당 편 인용 검토 완료",
+      "url": "https://www.orionworld.com/board/view/87?boardno=1173",
+      "review": "검토.md#p"
+    },
+    "H": {
+      "basis": "인용 검토",
+      "status": "해당 편 인용 검토 완료",
+      "url": "https://www.orionworld.com/board/view/87?boardno=1307",
+      "review": "검토.md#h"
+    },
+    "F": {
+      "basis": "사실",
+      "status": "원문 확인",
+      "url": "https://www.orionworld.com/board/view/87?boardno=1424&page=1"
+    },
+    "G": {
+      "basis": "공개 라이선스",
+      "status": "조건 확인",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+    },
+    "S": {
+      "basis": "공개 라이선스",
+      "status": "조건 확인",
+      "url": "https://commons.wikimedia.org/wiki/File:Seoul-station-20181122-072342.jpg"
+    },
+    "J": {
+      "basis": "공개 라이선스",
+      "status": "조건 확인",
+      "url": "https://commons.wikimedia.org/wiki/File:Jagalchi_Market_20200523_019.jpg"
+    }
+  },
+  "cuts": [
+    {
+      "start": 0,
+      "end": 50,
+      "kind": "실물",
+      "line": "비쵸비가 가장 많이 팔린 곳",
+      "visual": "코리아 에디션 상자 식별",
+      "ids": [
+        "K",
+        "F"
+      ],
+      "credit": "포장 사진  롯데마트 제타 · 오리온"
+    },
+    {
+      "start": 50,
+      "end": 99,
+      "kind": "실물",
+      "line": "1위는 서울역이에요",
+      "visual": "판매처 1위 서울역 외관",
+      "ids": [
+        "S",
+        "F"
+      ],
+      "credit": "서울역  LERK · CC BY-SA 4.0"
+    },
+    {
+      "start": 99,
+      "end": 135,
+      "kind": "실물",
+      "line": "그런데 2위가…",
+      "visual": "두 번째 판매처 외관부터 공개",
+      "ids": [
+        "J",
+        "F"
+      ],
+      "credit": "자갈치시장  Mobius6 · CC BY-SA 4.0"
+    },
+    {
+      "start": 135,
+      "end": 193,
+      "kind": "실물",
+      "line": "부산 자갈치시장이래요",
+      "visual": "자갈치시장과 순위 확인",
+      "ids": [
+        "J",
+        "F"
+      ],
+      "credit": "자갈치시장  Mobius6 · CC BY-SA 4.0"
+    },
+    {
+      "start": 193,
+      "end": 277,
+      "kind": "실물",
+      "line": "이 과자가 왜|여행 기념품이 됐을까요?",
+      "visual": "출시 당시 원래 제품과 낱개 포장",
+      "ids": [
+        "P"
+      ],
+      "credit": "출시 당시 모습  오리온 · 2022"
+    },
+    {
+      "start": 277,
+      "end": 361,
+      "kind": "실물",
+      "line": "비스킷 사이에|통초콜릿이 쏙 들어간 비쵸비",
+      "visual": "통초콜릿 층이 드러나는 단면",
+      "ids": [
+        "C"
+      ],
+      "credit": "제품 단면  오리온"
+    },
+    {
+      "start": 361,
+      "end": 443,
+      "kind": "실물",
+      "line": "일반판이랑 코리아 에디션을|한번 비교해 보세요",
+      "visual": "동일 폭으로 두 포장 앞면 비교",
+      "ids": [
+        "N",
+        "K"
+      ],
+      "credit": "제품 사진  오리온 · 롯데마트 제타"
+    },
+    {
+      "start": 443,
+      "end": 483,
+      "kind": "실물",
+      "line": "상자만 바뀐 줄 알았는데",
+      "visual": "바깥 포장의 그림 비교",
+      "ids": [
+        "N",
+        "K"
+      ],
+      "credit": "제품 사진  오리온 · 롯데마트 제타"
+    },
+    {
+      "start": 483,
+      "end": 563,
+      "kind": "실물",
+      "line": "뜯어보면 봉지마다|한복을 입고 있어요",
+      "visual": "한복을 입은 낱개 포장 디자인 예시",
+      "ids": [
+        "H"
+      ],
+      "credit": "낱개 포장 예시  오리온"
+    },
+    {
+      "start": 563,
+      "end": 610,
+      "kind": "해설",
+      "line": "실제로 매출 상위 10곳은",
+      "visual": "판매처 분포를 지역별로 묶은 지도",
+      "ids": [
+        "G",
+        "F"
+      ],
+      "credit": "오리온 · 2026. 9. 10.   /   Natural Earth"
+    },
+    {
+      "start": 610,
+      "end": 675,
+      "kind": "해설",
+      "line": "모두 관광지나 교통 거점이었고",
+      "visual": "수도권 6곳과 부산 3곳, 제주 1곳",
+      "ids": [
+        "G",
+        "F"
+      ],
+      "credit": "오리온 · 2026. 9. 10.   /   Natural Earth"
+    },
+    {
+      "start": 675,
+      "end": 711,
+      "kind": "해설",
+      "line": "올해 8월까지 매출은",
+      "visual": "제품 전체 동일 기간 매출지수",
+      "ids": [
+        "F"
+      ],
+      "credit": "자료  오리온 · 2026. 9. 10."
+    },
+    {
+      "start": 711,
+      "end": 746,
+      "kind": "해설",
+      "line": "작년 같은 기간보다",
+      "visual": "비교 기준 2025년 1~8월을 100으로 표시",
+      "ids": [
+        "F"
+      ],
+      "credit": "자료  오리온 · 2026. 9. 10."
+    },
+    {
+      "start": 746,
+      "end": 799,
+      "kind": "해설",
+      "line": "53% 늘었어요",
+      "visual": "증가율과 비교기간을 함께 유지",
+      "ids": [
+        "F"
+      ],
+      "credit": "자료  오리온 · 2026. 9. 10."
+    },
+    {
+      "start": 799,
+      "end": 840,
+      "kind": "실물",
+      "line": "한 상자에 다섯 봉지",
+      "visual": "125g 구성과 포장 5개 예시",
+      "ids": [
+        "H",
+        "K"
+      ],
+      "credit": "포장 예시  오리온 · 수량  롯데마트 제타"
+    },
+    {
+      "start": 840,
+      "end": 871,
+      "kind": "실물",
+      "line": "하나씩 나눠 줘도",
+      "visual": "분리해도 남는 한국적 디자인",
+      "ids": [
+        "H",
+        "K"
+      ],
+      "credit": "포장 예시  오리온 · 수량  롯데마트 제타"
+    },
+    {
+      "start": 871,
+      "end": 935,
+      "kind": "실물",
+      "line": "어디 다녀왔는지 딱 보이죠",
+      "visual": "낱개로 전달되는 기념품의 특징",
+      "ids": [
+        "H",
+        "K"
+      ],
+      "credit": "포장 예시  오리온 · 수량  롯데마트 제타"
+    }
+  ]
+}
