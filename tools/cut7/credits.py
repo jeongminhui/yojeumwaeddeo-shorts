@@ -64,6 +64,6 @@ if __name__=='__main__':
  for e in root:
   a,m=rec(e)
   print(e,len(a),len(m['description']),m['title'][:11])
-  for k,o in a.items():d[o['sha256'],o.get('tile')].append(e+'/'+k)
+  for k,o in a.items():d[o.get('original_sha256') or o['sha256'],o.get('tile')].append(e+'/'+k)
  print('duplicate assets', [g for g in d.values() if len(g)>1])
 
