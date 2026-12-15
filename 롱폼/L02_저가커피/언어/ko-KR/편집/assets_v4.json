@@ -1,0 +1,286 @@
+{
+ "p08": {
+  "id": "5972859",
+  "page": "https://www.pexels.com/video/close-up-shot-of-espresso-machine-dripping-5972859/",
+  "url": "https://videos.pexels.com/video-files/5972859/5972859-hd_1280_720_50fps.mp4",
+  "sha256": "a37491c097cae3c29fd0d2437a005eac54c3891bddfebe40fcb24986c58e8f39",
+  "license": "https://www.pexels.com/license/",
+  "at": 0.1,
+  "to": 2.3667
+ },
+ "p17": {
+  "id": "3044454",
+  "page": "https://www.pexels.com/video/a-woman-orders-a-cup-of-coffee-from-a-coffee-shop-3044454/",
+  "url": "https://videos.pexels.com/video-files/3044454/3044454-hd_1280_720_50fps.mp4",
+  "sha256": "d0eaeb0e4bbf24a19a68e16ac052f5a1ea7f4098d3abe81669c1cea0c05fe5cd",
+  "license": "https://www.pexels.com/license/",
+  "at": 3.4,
+  "to": 5.6
+ },
+ "mixkit-4982": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 382,
+  "to_frame": 520,
+  "stock_id": "4982",
+  "offset": 1.0
+ },
+ "p30": {
+  "id": "8935796",
+  "page": "https://www.pexels.com/video/man-giving-the-order-of-coffee-8935796/",
+  "url": "https://videos.pexels.com/video-files/8935796/8935796-hd_720_1280_50fps.mp4",
+  "sha256": "db9a4c4352703b5424f9f921a47f14259235e3fcf12e963b8d0e339e16658219",
+  "license": "https://www.pexels.com/license/",
+  "at": 0.22,
+  "to": 6.6867
+ },
+ "p53": {
+  "id": "2853794",
+  "page": "https://www.pexels.com/video/a-cup-of-hot-coffee-2853794/",
+  "url": "https://videos.pexels.com/video-files/2853794/2853794-hd_1280_720_24fps.mp4",
+  "sha256": "c8360602fbcf8ed1b93b01a6272f92d9a86ff909d8f9e8c017703aaa05847cb8",
+  "license": "https://www.pexels.com/license/",
+  "at": 0.85,
+  "to": 7.1167
+ },
+ "p50": {
+  "id": "9399042",
+  "page": "https://www.pexels.com/video/a-machine-pouring-coffee-in-a-cup-9399042/",
+  "url": "https://videos.pexels.com/video-files/9399042/9399042-hd_1280_720_50fps.mp4",
+  "sha256": "16f54991a0c3051f48b82662d9b8fb8449fa6b8781fe4948adf028d7ebfbef68",
+  "license": "https://www.pexels.com/license/",
+  "at": 3.25,
+  "to": 6.65
+ },
+ "mixkit-3572": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 1221,
+  "to_frame": 1310,
+  "stock_id": "3572",
+  "offset": 2.0
+ },
+ "mixkit-3582": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 1310,
+  "to_frame": 1388,
+  "stock_id": "3582",
+  "offset": 4.0
+ },
+ "mixkit-2846": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 1659,
+  "to_frame": 1852,
+  "stock_id": "2846",
+  "offset": 2.0
+ },
+ "mixkit-1322": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 1852,
+  "to_frame": 2006,
+  "stock_id": "1322",
+  "offset": 4.0
+ },
+ "p07": {
+  "id": "4074925",
+  "page": "https://www.pexels.com/video/brewing-of-coffee-pouring-into-a-cup-4074925/",
+  "url": "https://videos.pexels.com/video-files/4074925/4074925-hd_1280_720_25fps.mp4",
+  "sha256": "c8db119c2ce2f08affcbfa663bd7431020a237ee930007657260fc23b5b5ea4c",
+  "license": "https://www.pexels.com/license/",
+  "at": 22.4,
+  "to": 24.8
+ },
+ "mixkit-3574": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 2677,
+  "to_frame": 2806,
+  "stock_id": "3574",
+  "offset": 1.0
+ },
+ "p15": {
+  "id": "3981540",
+  "page": "https://www.pexels.com/video/a-waitress-writing-down-orders-3981540/",
+  "url": "https://videos.pexels.com/video-files/3981540/3981540-hd_1280_720_30fps.mp4",
+  "sha256": "0ef4689148aef8aea3c1e6824de46abfdc7fedb9629cedaa2fa8d12b92551fbf",
+  "license": "https://www.pexels.com/license/",
+  "at": 0.2,
+  "to": 5.3333
+ },
+ "mixkit-222": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 2972,
+  "to_frame": 3110,
+  "stock_id": "222",
+  "offset": 3.0
+ },
+ "mixkit-4401": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 3492,
+  "to_frame": 3606,
+  "stock_id": "4401",
+  "offset": 2.0
+ },
+ "mixkit-41229": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 3606,
+  "to_frame": 3786,
+  "stock_id": "41229",
+  "offset": 0.0
+ },
+ "p01": {
+  "id": "9046228",
+  "page": "https://www.pexels.com/video/a-barista-preparing-coffee-9046228/",
+  "url": "https://videos.pexels.com/video-files/9046228/9046228-hd_720_1280_24fps.mp4",
+  "sha256": "c476aee568fe046d91ceb96105e958e0f140521351e68c88ec03ab2eb5b41495",
+  "license": "https://www.pexels.com/license/",
+  "at": 2.25,
+  "to": 7.2833
+ },
+ "p11": {
+  "id": "6602247",
+  "page": "https://www.pexels.com/video/female-worker-using-a-tablet-at-the-counter-6602247/",
+  "url": "https://videos.pexels.com/video-files/6602247/6602247-hd_720_1280_30fps.mp4",
+  "sha256": "542ebe17489d4b1d5a0c6b3185b61fb04acc61be073da0aac2ec5b4dcd2c815b",
+  "license": "https://www.pexels.com/license/",
+  "at": 1.4,
+  "to": 4.3667
+ },
+ "mixkit-253": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 4611,
+  "to_frame": 4682,
+  "stock_id": "253",
+  "offset": 3.0
+ },
+ "mixkit-41857": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 4682,
+  "to_frame": 4779,
+  "stock_id": "41857",
+  "offset": 0.0
+ },
+ "mixkit-4385": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 4988,
+  "to_frame": 5133,
+  "stock_id": "4385",
+  "offset": 1.0
+ },
+ "mixkit-4350": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 5133,
+  "to_frame": 5318,
+  "stock_id": "4350",
+  "offset": 8.0
+ },
+ "mixkit-41856": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 5318,
+  "to_frame": 5498,
+  "stock_id": "41856",
+  "offset": 0.0
+ },
+ "mixkit-817": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 5498,
+  "to_frame": 5575,
+  "stock_id": "817",
+  "offset": 2.0
+ },
+ "mixkit-4985": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 5711,
+  "to_frame": 5969,
+  "stock_id": "4985",
+  "offset": 1.0
+ },
+ "p21": {
+  "id": "8218629",
+  "page": "https://www.pexels.com/video/falling-roasted-coffee-beans-8218629/",
+  "url": "https://videos.pexels.com/video-files/8218629/8218629-hd_1280_720_24fps.mp4",
+  "sha256": "d5f7e3b3fa36a5194b5e6cb7da49861d53385a6005d6ea672264edaef60dd2ff",
+  "license": "https://www.pexels.com/license/",
+  "at": 4,
+  "to": 8.4667
+ },
+ "p05": {
+  "id": "6201691",
+  "page": "https://www.pexels.com/video/female-barista-making-coffee-close-up-6201691/",
+  "url": "https://videos.pexels.com/video-files/6201691/6201691-hd_1280_720_24fps.mp4",
+  "sha256": "5407c07924021c7162974e40fb651b77347d6d7affbfe7e81050aa5c89067720",
+  "license": "https://www.pexels.com/license/",
+  "at": 0.65,
+  "to": 7.8833
+ },
+ "mixkit-4984": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 6639,
+  "to_frame": 6776,
+  "stock_id": "4984",
+  "offset": 3.0
+ },
+ "mixkit-3570": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 6776,
+  "to_frame": 6975,
+  "stock_id": "3570",
+  "offset": 1.0
+ },
+ "p57": {
+  "id": "6770225",
+  "page": "https://www.pexels.com/video/close-up-video-of-a-hot-beverage-6770225/",
+  "url": "https://videos.pexels.com/video-files/6770225/6770225-hd_1280_720_24fps.mp4",
+  "sha256": "e307a11c4f5fd182e793e4df842c82a149a097a9fcddbca866c42be16210fb8a",
+  "license": "https://www.pexels.com/license/",
+  "at": 7,
+  "to": 10.2
+ },
+ "p41": {
+  "id": "18226444",
+  "page": "https://www.pexels.com/video/a-woman-walking-down-a-subway-train-with-people-inside-18226444/",
+  "url": "https://videos.pexels.com/video-files/18226444/18226444-hd_1280_720_60fps.mp4",
+  "sha256": "a338485e558794b24b1d0b6e23977eb44529925502c0dcf8e3e20b47e8d29cba",
+  "license": "https://www.pexels.com/license/",
+  "at": 0.16,
+  "to": 6.6267
+ },
+ "p34": {
+  "id": "9046259",
+  "page": "https://www.pexels.com/video/a-barista-giving-a-cup-of-coffee-to-a-customer-9046259/",
+  "url": "https://videos.pexels.com/video-files/9046259/9046259-hd_720_1280_24fps.mp4",
+  "sha256": "ca533fb1329e2cb9199025b5990b5769d506a76a1e3a312f0717ee02c1aadbab",
+  "license": "https://www.pexels.com/license/",
+  "at": 2.87,
+  "to": 6.1033
+ },
+ "p33": {
+  "id": "9046234",
+  "page": "https://www.pexels.com/video/a-happy-woman-at-a-cashier-counter-talking-to-a-customer-9046234/",
+  "url": "https://videos.pexels.com/video-files/9046234/9046234-hd_720_1280_24fps.mp4",
+  "sha256": "86aacd935f5d392c221e98a654d27b2369cc259c246279754c193b7b61caa39e",
+  "license": "https://www.pexels.com/license/",
+  "at": 2,
+  "to": 4.4667
+ },
+ "p35": {
+  "id": "13737091",
+  "page": "https://www.pexels.com/video/woman-getting-her-morning-coffee-13737091/",
+  "url": "https://videos.pexels.com/video-files/13737091/13737091-hd_1280_720_24fps.mp4",
+  "sha256": "c1f3e4268b5124b7dea9264517ba4c5778551eabb0eee4ce8e837bca7a50873c",
+  "license": "https://www.pexels.com/license/",
+  "at": 0.15,
+  "to": 5.65
+ },
+ "mixkit-3571": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 8076,
+  "to_frame": 8213,
+  "stock_id": "3571",
+  "offset": 6.0
+ },
+ "mixkit-223": {
+  "origin": "L02_Coffee_ko-KR_v3.mp4",
+  "from_frame": 8213,
+  "to_frame": 8314,
+  "stock_id": "223",
+  "offset": 3.0
+ }
+}
