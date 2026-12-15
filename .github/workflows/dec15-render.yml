@@ -1,0 +1,69 @@
+name: 요즘왜떠 완성본 출력
+on:
+  push:
+    branches: ['production/dec15-seven-korean']
+    paths: ['tools/dec15/render-set.json']
+permissions:
+  contents: write
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    outputs:
+      batch: ${{ steps.select.outputs.batch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/dec15
+      - id: select
+        run: echo "batch=$(cat tools/dec15/render-set.json)" >> "$GITHUB_OUTPUT"
+  assemble:
+    needs: queue
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: ${{ fromJson(needs.queue.outputs.batch) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            tools/dec15
+            쇼츠/023_북미바나나우유라떼
+            쇼츠/024_러시아동묘패딩
+            쇼츠/025_편의점연말플래터
+            쇼츠/026_카디비고추참치
+            쇼츠/027_쿠팡대만K뷰티
+            롱폼/L03_K팝실물앨범
+            롱폼/L04_다이소가격
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare renderer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk > /tmp/fonts.log
+          python -m pip install -q pillow numpy opencv-python-headless
+      - name: Render and decode entire episode
+        env:
+          EP: ${{ matrix.ep }}
+        run: python -Bu tools/dec15/render.py "$EP"
+      - name: Save only verified deliverables
+        env:
+          EP: ${{ matrix.ep }}
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          DIR=$(python -c "import glob,os; print(glob.glob('*/'+os.environ['EP']+'_*')[0])")
+          test -s "$DIR/언어/ko-KR/영상/${EP}_ko-KR_v1.mp4"
+          git add -f -- "$DIR"
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git commit -m "$EP 한국어 v1 최종 영상, 한국어 자막, 출처, 음원 검증 및 검수본"
+            for attempt in {1..7}; do
+              git pull --rebase origin "$GITHUB_REF_NAME"
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+              sleep $((3 + RANDOM % 10))
+            done
+            exit 1
+          fi
