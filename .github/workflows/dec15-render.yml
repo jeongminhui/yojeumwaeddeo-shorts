@@ -47,6 +47,14 @@ jobs:
         env:
           EP: ${{ matrix.ep }}
         run: python -Bu tools/dec15/render.py "$EP"
+      - name: Split local transfer for videos larger than 5 MB
+        env:
+          EP: ${{ matrix.ep }}
+        run: |
+          DIR=$(python -c "import glob,os; print(glob.glob('*/'+os.environ['EP']+'_*')[0])")
+          mkdir -p tools/dec15/transfer
+          split -d -b 4500000 "$DIR/언어/ko-KR/영상/${EP}_ko-KR_v1.mp4" "tools/dec15/transfer/$EP."
+          git add -f -- tools/dec15/transfer
       - name: Save only verified deliverables
         env:
           EP: ${{ matrix.ep }}
