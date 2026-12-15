@@ -51,6 +51,19 @@ def align(parts,words,y):
     print('시점',round(dur,2),'초, 문자 일치',round(mt.ratio(),3),'최단 구간',round(min(np.diff(cuts+[dur])),2),flush=True)
     return cuts,mt.ratio()
 
+def album_edit(y):
+    """앨범명 오독을 덜어낸다. 같은 원음의 '장이에요'에서 어미만 가져온다."""
+    s=R
+    b=y.copy()
+    b[round(35.01*s):round(36.15*s)]=0
+    end=round(34.965*s)
+    seg=y[round(45.025*s):round(45.49*s)].copy()
+    seg[:144]*=np.linspace(0,1,144)
+    seg[-144:]*=np.linspace(1,0,144)
+    b[end:end+len(seg)]=seg*.91
+    b[round(32.65*s):round(35.9*s)]=b[round(32.49*s):round(35.74*s)].copy()
+    return b
+
 def timeline(folder,jobs,plan):
     captions=[];shots=[];audio=[];chapters=[];offset=0
     for n,(job,section) in enumerate(zip(jobs,plan['s'].split('\n\n'),strict=True)):
@@ -65,6 +78,12 @@ def timeline(folder,jobs,plan):
             lines+=texts
         assert ' '.join(lines)==job['script'],('불일치',job['name'],' '.join(lines))
         cuts,match=align(lines,words,y)
+        if job['name']=='L03-1':
+            # 원음과 원본 TTS 입력 문자열은 변경하지 않고 편집본에만 적용.
+            idx=lines.index("스트레이 키즈의 일본 미니 앨범, 스이아츠예요.")
+            y=album_edit(y)
+            lines[idx]="스트레이 키즈의 일본 미니 앨범이에요."
+            cuts[idx]=33.045
         chapters.append(dict(time=round(offset,3),title=plan.get('chapters',[plan['k']])[n],match=round(match,3)))
         for asset,ix in entries:
             image,*info=asset.split('~')
