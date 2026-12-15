@@ -1,0 +1,28 @@
+name: 비공개 납품본 7편 일괄 검증
+on:
+  push:
+    branches: ['production/dec15-seven-korean']
+    paths: ['.github/workflows/dec15-verify.yml','기획/제작게시_023-027_L03-L04.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            tools/dec15
+            기획
+            쇼츠/023_북미바나나우유라떼
+            쇼츠/024_러시아동묘패딩
+            쇼츠/025_편의점연말플래터
+            쇼츠/026_카디비고추참치
+            쇼츠/027_쿠팡대만K뷰티
+            롱폼/L03_K팝실물앨범
+            롱폼/L04_다이소가격
+      - run: |
+          if ! command -v ffprobe; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /tmp/ffmpeg.log; fi
+          python3 -B tools/dec15/verify.py
+          python3 -m py_compile tools/dec15/*.py

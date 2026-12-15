@@ -5,7 +5,10 @@
   "target": "private",
   "locale": "ko-KR",
   "synthetic": true,
-  "status": "렌더 완료",
-  "video_id": null,
-  "sha256": "f727a2da4a0e270f484d7b251d142673d80daa5d07b434f7fbe53e58532ef0b1"
+  "status": "YouTube 비공개",
+  "video_id": "2dlfNCE-XEc",
+  "sha256": "f727a2da4a0e270f484d7b251d142673d80daa5d07b434f7fbe53e58532ef0b1",
+  "visibility": "private",
+  "video_url": "https://youtube.com/shorts/2dlfNCE-XEc",
+  "checked_kst": "2026-12-15"
 }

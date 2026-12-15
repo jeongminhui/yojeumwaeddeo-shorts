@@ -2,6 +2,8 @@
 
 ## v1 제작 기록
 
+[YouTube 비공개](https://youtube.com/shorts/G4VrKuCABTY) · 2026-12-15 · 영상 ID `G4VrKuCABTY`
+
 한국어 ko-KR · 31.23초 · 1080×1920 · 30 fps · Leda 원음 1.0배 · 비공개 검수용
 
 [완성 MP4](언어/ko-KR/영상/023_ko-KR_v1.mp4) · [장면 검수](언어/ko-KR/미리보기/storyboard_v1.jpg) · [실제 녹음 대본](언어/ko-KR/대본/낭독문_v1.txt) · [원음과 설정](언어/ko-KR/내레이션) · [자막](언어/ko-KR/자막/023_ko-KR_v1.srt) · [컷과 자막 시점](언어/ko-KR/편집/timeline_v1.json) · [사실과 화면 출처](공통/라이선스_출처_v1.md) · [게시 정보](언어/ko-KR/게시/youtube_v1.json)
