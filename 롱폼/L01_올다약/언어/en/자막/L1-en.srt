@@ -1,0 +1,411 @@
+1
+00:00:00,000 --> 00:00:03,350
+Imagine a friend visiting Korea who
+wants to buy a cream.
+
+2
+00:00:03,400 --> 00:00:07,400
+She walks past a beauty store and
+crosses the street to a pharmacy.
+
+3
+00:00:07,450 --> 00:00:10,350
+She even knows which branch to visit.
+
+4
+00:00:10,400 --> 00:00:12,950
+She has a photo of the product on her
+phone.
+
+5
+00:00:13,000 --> 00:00:16,950
+She saved a review saying the staff
+there spoke Japanese.
+
+6
+00:00:17,000 --> 00:00:18,900
+That's an imagined scene.
+
+7
+00:00:18,950 --> 00:00:23,670
+But a tourist interviewed in Myeongdong
+had a similar story.
+
+8
+00:00:23,720 --> 00:00:26,680
+She went to a dermatology clinic in
+Gangnam in the morning,
+
+9
+00:00:26,730 --> 00:00:29,780
+then shopped at a pharmacy in
+Myeongdong that afternoon.
+
+10
+00:00:29,830 --> 00:00:32,570
+Olive Young, Daiso and a pharmacy.
+
+11
+00:00:32,620 --> 00:00:35,260
+Why does this route even have a
+nickname, Ol-Da-Yak?
+
+12
+00:00:35,310 --> 00:00:39,070
+We looked at payments and traveler
+reviews separately.
+
+13
+00:00:39,120 --> 00:00:41,919
+They told two different stories.
+
+14
+00:00:41,969 --> 00:00:44,579
+Let's start with the spending.
+
+15
+00:00:44,629 --> 00:00:47,399
+From January through September 2026,
+
+16
+00:00:47,449 --> 00:00:50,149
+foreign customers spent an estimated
+
+17
+00:00:50,199 --> 00:00:52,949
+229.8 billion won at pharmacies in
+Korea.
+
+18
+00:00:52,999 --> 00:00:56,429
+That's nearly triple the same period a
+year earlier.
+
+19
+00:00:56,479 --> 00:01:00,149
+It would be easy to read that as
+spending on creams alone.
+
+20
+00:01:00,199 --> 00:01:02,089
+But that would be misleading.
+
+21
+00:01:02,139 --> 00:01:04,929
+We know the purchases happened at
+pharmacies.
+
+22
+00:01:04,979 --> 00:01:09,459
+Some could have been medicine for an
+illness.
+
+23
+00:01:09,509 --> 00:01:13,919
+So how can we tell what drew people
+inside?
+
+24
+00:01:13,969 --> 00:01:18,654
+One clue is the reviews travelers wrote
+after paying.
+
+25
+00:01:18,704 --> 00:01:23,254
+Let's look at data from WOWPASS, a
+payment service for travelers.
+
+26
+00:01:23,304 --> 00:01:27,774
+Of reviews that explained the visit,
+72% said
+
+27
+00:01:27,824 --> 00:01:31,554
+they came for beauty or health
+products.
+
+28
+00:01:31,604 --> 00:01:35,584
+That's different from polling 100
+pharmacy customers.
+
+29
+00:01:35,634 --> 00:01:38,594
+These are card users who left a review
+
+30
+00:01:38,644 --> 00:01:41,414
+and explained why they went.
+
+31
+00:01:41,464 --> 00:01:46,074
+What product came up most often?
+
+32
+00:01:46,124 --> 00:01:51,154
+Repair creams came first, then products
+for acne or troubled skin.
+
+33
+00:01:51,204 --> 00:01:54,654
+Here, first place means most mentions
+in reviews.
+
+34
+00:01:54,704 --> 00:01:57,723
+Actual sales rankings could look
+different.
+
+35
+00:01:57,773 --> 00:02:00,563
+The next detail caught my eye.
+
+36
+00:02:00,613 --> 00:02:02,933
+If you already knew what to buy,
+
+37
+00:02:02,983 --> 00:02:05,403
+wouldn't you just go to the nearest
+pharmacy?
+
+38
+00:02:05,453 --> 00:02:09,453
+Yet travelers even recommend specific
+branches to each other.
+
+39
+00:02:09,503 --> 00:02:11,563
+Picture this.
+
+40
+00:02:11,613 --> 00:02:15,773
+You're in a new city facing three
+nearly identical boxes of cream.
+
+41
+00:02:15,823 --> 00:02:18,943
+You're unsure which one matches your
+photo.
+
+42
+00:02:18,993 --> 00:02:23,093
+You can't read the label easily, and
+time is tight.
+
+43
+00:02:23,143 --> 00:02:27,073
+What if next door you could ask in your
+own language
+
+44
+00:02:27,123 --> 00:02:30,443
+and try the product on the back of your
+hand?
+
+45
+00:02:30,493 --> 00:02:34,643
+On a trip, going back to exchange the
+wrong item
+
+46
+00:02:34,693 --> 00:02:36,977
+could cost you half a day.
+
+47
+00:02:37,027 --> 00:02:41,487
+WOWPASS found that shoppers cared about
+language support,
+
+48
+00:02:41,537 --> 00:02:43,777
+whether they could try the cosmetics,
+
+49
+00:02:43,827 --> 00:02:46,517
+and recommendations from other buyers.
+
+50
+00:02:46,567 --> 00:02:50,197
+Each addresses a different concern.
+
+51
+00:02:50,247 --> 00:02:54,627
+Before you go in, you want to know who
+paid what and where.
+
+52
+00:02:54,677 --> 00:02:59,317
+Inside, you want to check you've found
+the right product.
+
+53
+00:02:59,367 --> 00:03:04,277
+Before you pay, it helps to know how it
+feels on your skin.
+
+54
+00:03:04,327 --> 00:03:09,077
+Even at the same price, a shop that
+covers all three steps
+
+55
+00:03:09,127 --> 00:03:11,367
+is more convenient for visitors.
+
+56
+00:03:11,417 --> 00:03:15,582
+That's one reason a pharmacy makes it
+onto an itinerary.
+
+57
+00:03:15,632 --> 00:03:18,622
+The pattern is clearer by neighborhood.
+
+58
+00:03:18,672 --> 00:03:22,362
+About 80% of the pharmacy spending
+WOWPASS analyzed
+
+59
+00:03:22,412 --> 00:03:25,432
+was in Myeongdong, Hongdae, Gangnam and
+Seongsu.
+
+60
+00:03:25,482 --> 00:03:30,482
+Business is unlikely to be booming
+equally everywhere.
+
+61
+00:03:30,532 --> 00:03:33,542
+Myeongdong had the largest share.
+
+62
+00:03:33,592 --> 00:03:36,082
+According to Aju Business Daily, by
+this September,
+
+63
+00:03:36,132 --> 00:03:39,602
+23 new pharmacies had opened on
+Myeongdong's streets.
+
+64
+00:03:39,652 --> 00:03:44,122
+That's already more than the 11 that
+opened all last year.
+
+65
+00:03:44,172 --> 00:03:47,622
+One caveat. These figures count
+openings.
+
+66
+00:03:47,672 --> 00:03:51,741
+We'd need closures too to measure the
+net increase.
+
+67
+00:03:51,791 --> 00:03:54,341
+Now let's look at the seller's side.
+
+68
+00:03:54,391 --> 00:03:57,151
+If visitors looking for skincare
+
+69
+00:03:57,201 --> 00:03:59,621
+shop at both pharmacies and beauty
+stores,
+
+70
+00:03:59,671 --> 00:04:02,471
+where should a company sell its
+products?
+
+71
+00:04:02,521 --> 00:04:06,251
+One option is a different product for
+each setting.
+
+72
+00:04:06,301 --> 00:04:10,051
+For example, PharmaResearch offers
+medical devices for clinics,
+
+73
+00:04:10,101 --> 00:04:12,491
+over-the-counter medicines at
+pharmacies,
+
+74
+00:04:12,541 --> 00:04:15,031
+and cosmetics as well.
+
+75
+00:04:15,081 --> 00:04:19,831
+Similar names or packaging can mask
+different uses and categories.
+
+76
+00:04:19,881 --> 00:04:23,341
+For shoppers, remembering the name is
+only part of it.
+
+77
+00:04:23,391 --> 00:04:26,831
+Knowing what they saw and where matters
+just as much.
+
+78
+00:04:26,881 --> 00:04:30,823
+The advice they expect can vary by
+store too.
+
+79
+00:04:30,873 --> 00:04:35,123
+Beauty retailers are making interesting
+moves too.
+
+80
+00:04:35,173 --> 00:04:39,253
+Olive Young launched skincare with
+pharmaceutical companies.
+
+81
+00:04:39,303 --> 00:04:44,543
+In four months, dedicated displays
+reached 650 stores nationwide.
+
+82
+00:04:44,593 --> 00:04:49,333
+In Hongdae, Musinsa Beauty even brought
+a pharmacy downstairs.
+
+83
+00:04:49,383 --> 00:04:52,113
+Pharmacies are becoming shopping
+destinations,
+
+84
+00:04:52,163 --> 00:04:56,843
+and pharmacies are moving into existing
+shopping spaces.
+
+85
+00:04:57,067 --> 00:05:01,588
+Remember the traveler who crossed the street to buy a face cream?
+
+86
+00:05:01,968 --> 00:05:08,215
+Abroad, you can know the name of a product and still have trouble asking if it suits your skin.
+
+87
+00:05:08,615 --> 00:05:14,849
+She had saved a photo of the cream and a review from someone who got help in Japanese.
+
+88
+00:05:15,399 --> 00:05:22,053
+To us, it was an everyday pharmacy sign. To her, it meant, “You can ask here.”
