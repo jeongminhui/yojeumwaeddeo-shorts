@@ -4,7 +4,7 @@ on:
     branches: ['production/yojeum-story-review-1215']
     paths: ['tools/renewal/check.txt']
 permissions:
-  contents: write
+  contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -31,18 +31,8 @@ jobs:
           python -B 기획/쇼츠편집검수_테스트.py
           python -B 기획/성과요약.py > /tmp/report.md
           python -B 기획/편별검수.py
-      - name: Extract listening samples from encoded clips
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/tmp/ffmpeg.log
-          mkdir -p tools/renewal/listen
-          for f in 쇼츠/02[3456]_*/언어/ko-KR/영상/02[3456]_ko-KR_v2.mp4 롱폼/L02_*/언어/ko-KR/영상/L02_Coffee_ko-KR_v3.mp4; do
-            id="$(basename "$f" | cut -c1-3)"
-            ffmpeg -v error -y -i "$f" -t 7 -ac 1 -ar 16000 "tools/renewal/listen/$id.wav"
+          python -B -m py_compile tools/renewal/assemble.py
+          for f in 쇼츠/02[3456]_*/언어/ko-KR/게시/youtube_v2.json 롱폼/L02_*/언어/ko-KR/게시/youtube_v3.json; do
+            python -B 기획/유튜브업로드.py "$f" --dry-run > /tmp/dry.txt
+            head -3 /tmp/dry.txt
           done
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f -- tools/renewal/listen
-          if ! git diff --cached --quiet; then
-            git commit -m "첫 7초 청취용 오디오 추출"
-            git push origin HEAD:"$GITHUB_REF_NAME"
-          fi

@@ -7,5 +7,17 @@
   "synthetic": true,
   "status": "렌더 완료",
   "video_id": null,
-  "sha256": "4ddb17e38c7b106791a949d062043eab5b71b0ceb3c769a7bf32f017a37d2a77"
+  "sha256": "4ddb17e38c7b106791a949d062043eab5b71b0ceb3c769a7bf32f017a37d2a77",
+  "file": "../영상/026_ko-KR_v2.mp4",
+  "privacy": "private",
+  "language": "ko",
+  "syntheticMedia": true,
+  "madeForKids": false,
+  "tags": [
+    "고추참치",
+    "카디비",
+    "참치마요",
+    "요즘왜떠"
+  ],
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw"
 }

@@ -43,7 +43,10 @@ def check(ep):
     target = load(folder / f"게시/youtube_{version}.json")
     tl = load(folder / f"편집/timeline_{version}.json")
     assert sha256(movie.read_bytes()).hexdigest() == report["sha256"] == target["sha256"], ep
-    assert target["target"] == "private" and target["locale"] == "ko-KR"
+    assert target["target"] == target["privacy"] == "private" and target["locale"] == "ko-KR"
+    assert target["channel_id"] == "UCj7OIquSSLtTcwTVxcYHyNw"
+    assert target["syntheticMedia"] == target["synthetic"] and target["madeForKids"] is False
+    assert (folder / "게시" / target["file"]).resolve() == movie.resolve()
     assert report["opening"]["decoded"] == 210 and min(report["opening"]["rms_dBFS"]) > -48
     assert (folder / f"미리보기/첫7초_{version}.jpg").stat().st_size > 10000
     validated_title(ep, target["title"])
