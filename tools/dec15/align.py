@@ -18,7 +18,11 @@ if __name__=='__main__':
     for path in sorted(Path().glob('*/[0L]*/언어/ko-KR/내레이션/*-?.wav')):
         dest=path.with_suffix('.asr.json')
         if dest.exists() or not any(path.stem.startswith(x) for x in ['023','024','025','026','027','L03','L04']): continue
-        segs,_=model.transcribe(str(path),beam_size=2,language='ko',word_timestamps=True,condition_on_previous_text=False)
+        import numpy as np, wave
+        with wave.open(str(path)) as w:
+            sig=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype('f')/32768
+            samples=np.interp(np.arange(0,len(sig),w.getframerate()/16000),np.arange(len(sig)),sig).astype('f')
+        segs,_=model.transcribe(samples,beam_size=2,language='ko',word_timestamps=True,condition_on_previous_text=False)
         raw=[[w.start,w.end,w.word.strip()] for s in segs for w in s.words]
         dest.write_text(json.dumps(raw,ensure_ascii=False))
         print(path.stem,' '.join(t[2] for t in raw),flush=True)
