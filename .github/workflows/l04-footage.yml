@@ -22,14 +22,15 @@ jobs:
           import time, json
           def ingest(id):
               d={'id':id,'checks':[]}
-              for tag in ('hd_1920_1080_25fps','hd_1920_1080_30fps','hd_1920_1080_24fps','hd_1280_720_25fps','hd_1280_720_30fps','hd_1280_720_24fps','hd_1080_1920_25fps','hd_1080_1920_30fps','hd_1080_1920_24fps'):
+              for tag in ('hd_1920_1080_25fps','hd_1920_1080_30fps','hd_1920_1080_24fps','hd_1280_720_25fps','hd_1280_720_30fps','hd_1280_720_24fps','hd_1080_1920_25fps','hd_1080_1920_30fps','hd_1080_1920_24fps','hd_1920_1080_50fps','hd_1920_1080_60fps','hd_1280_720_50fps','hd_1280_720_60fps','hd_1920_1080_30fps','uhd_3840_2160_25fps','uhd_3840_2160_30fps','uhd_3840_2160_24fps'):
+                  if id in [7520872,7519880,7520870,7519304,7219712,7876231] and not ('50fps' in tag or '60fps' in tag or 'uhd' in tag): continue
                   url=f'https://videos.pexels.com/video-files/{id}/{id}-{tag}.mp4'
                   try:
                       req=Request(url,headers={'User-Agent':'Yojeum L04 editor / 1.0'})
                       with urlopen(req,timeout=25) as res:
-                          if int(res.headers.get('Content-Length',0))>44000000: continue
-                          data=res.read(44000001)
-                          if b'ftyp' not in data[:64] or len(data)>44000000: continue
+                          if int(res.headers.get('Content-Length',0))>32000000: continue
+                          data=res.read(32000001)
+                          if b'ftyp' not in data[:64] or len(data)>32000000: continue
                       d.update(url=url,sha256=sha256(data).hexdigest(),size=len(data))
                       Path(f'review/p{id}.mp4').write_bytes(data)
                       break
@@ -40,12 +41,12 @@ jobs:
               print(id, d.get('size'),d['checks'][:1],flush=True)
               return d
           with ThreadPoolExecutor(4) as pool:
-              entries=list(pool.map(ingest, [5847857,7237090,4250584,4622861,8816380,10558760,7520872,7519880,7520870,7519304,8275531,8275451,31727146,5903898,5370836,10472351,6169414,6177008,6963484,7593891,8465191,3970164,5240899,7219712,7876231]))
-          Path('review/pexels.json').write_text(json.dumps(entries,indent=1))
+              entries=list(pool.map(ingest, [6025260,6739909,8276718,8509028,2311965,855185,10679318,9462945,5847788,7218143,4249559,7457422,9595330,29832466,30975008,26690702,18484628,3326258,6618037,6595371,4477613,5371527,5738747,4292581,7520872,7519880,7520870,7519304,7219712,7876231]))
+          Path('review/pextra.json').write_text(json.dumps(entries,indent=1))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: L04-stock-r2
+          name: L04-stock-r3
           path: review/
           retention-days: 1
           compression-level: 0
