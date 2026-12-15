@@ -1,0 +1,56 @@
+{
+  "mega": {
+    "source": "be3400dddf88ece996c10ef58164f5fe6b1076d7",
+    "voice": "쇼츠/020_메가커피컵어묵탕/언어/ko-KR/내레이션/mega_ko-KR_bright_1214.wav",
+    "video": "쇼츠/020_메가커피컵어묵탕/언어/ko-KR/영상/mega_ko-KR_bright_1214.mp4",
+    "videoBlob": "8381ea63c89d0afc92fd7cbb3ec29e547e0c06f1"
+  },
+  "tax": {
+    "source": "2dd2cb1e5ccc7617ba8f5079706245dae649c87e",
+    "voice": "쇼츠/002_연말정산/언어/ko-KR/내레이션/tax_ko-KR_bright_1214.wav",
+    "video": "쇼츠/002_연말정산/언어/ko-KR/영상/tax_ko-KR_bright_1214.mp4",
+    "videoBlob": "df49d73eec7aa89e68fbf24d13c647e7c269fe65"
+  },
+  "Onnuri": {
+    "source": "c3109276f99cad79425707188255685fc1f0eaf5",
+    "voice": "쇼츠/021_디지털온누리/언어/ko-KR/내레이션/Onnuri_ko-KR_bright_1214.wav",
+    "video": "쇼츠/021_디지털온누리/언어/ko-KR/영상/Onnuri_ko-KR_bright_1214.mp4",
+    "videoBlob": "fca9290e1ce39041ac6e8f4aace0b60bc711cc7a"
+  },
+  "skz": {
+    "source": "7873578608e8e6dd31191ec3bbf1d1a0b18979d5",
+    "voice": "쇼츠/022_스키즈일본앨범/언어/ko-KR/내레이션/skz_ko-KR_bright_1214.wav",
+    "video": "쇼츠/022_스키즈일본앨범/언어/ko-KR/영상/skz_ko-KR_bright_1214.mp4",
+    "videoBlob": "f95925b2db7f50db7954fa8ce988cf0759d91f54"
+  },
+  "device": {
+    "source": "015daade1cf572d5d171b60dc53a9b8764ae78d8",
+    "voice": "쇼츠/016_K뷰티미용기기수출/언어/ko-KR/내레이션/device_ko-KR_bright_1214.wav",
+    "video": "쇼츠/016_K뷰티미용기기수출/언어/ko-KR/영상/device_ko-KR_bright_1214.mp4",
+    "videoBlob": "461d33a2da570a691e927ab5213164229ada0d22"
+  },
+  "happy": {
+    "source": "4dce0ea24eef552b1bcd056f69ee71d5219ac925",
+    "voice": "쇼츠/017_치이카와해피밀/언어/ko-KR/내레이션/happy_ko-KR_bright_1214.wav",
+    "video": "쇼츠/017_치이카와해피밀/언어/ko-KR/영상/happy_ko-KR_bright_1214.mp4",
+    "videoBlob": "8c8beaa0f0f9f034d31a69ae31b6cbe25deef912"
+  },
+  "beauty2": {
+    "source": "7fdbb21a010a24bebf83c80b7c5d9756105c2550",
+    "voice": "쇼츠/012_외국인K뷰티이유/언어/ko-KR/내레이션/beauty2_ko-KR_bright_1214.wav",
+    "video": "쇼츠/012_외국인K뷰티이유/언어/ko-KR/영상/beauty2_ko-KR_bright_1214.mp4",
+    "videoBlob": "65ff00927d86615a2fd1d016aa4a537c485d9033"
+  },
+  "beauty3": {
+    "source": "9dc9b1430345489c6a2ee1896d53eff5a5dd2da8",
+    "voice": "쇼츠/012_외국인K뷰티이유/언어/ko-KR/내레이션/beauty3_ko-KR_bright_1214.wav",
+    "video": "쇼츠/012_외국인K뷰티이유/언어/ko-KR/영상/beauty3_ko-KR_bright_1214.mp4",
+    "videoBlob": "fde8596e4aa5fc4c84b0aeac06f185885813da17"
+  },
+  "weather": {
+    "source": "2974472411bd7beda3d0bb21f3ea8cdb2c295f66",
+    "voice": "쇼츠/013_슈퍼엘니뇨/언어/ko-KR/내레이션/weather_ko-KR_bright_1214.wav",
+    "video": "쇼츠/013_슈퍼엘니뇨/언어/ko-KR/영상/weather_ko-KR_bright_1214.mp4",
+    "videoBlob": "95c767dae3e30343c99bdd619c20c48d32ae0e87"
+  }
+}
