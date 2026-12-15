@@ -15,6 +15,7 @@ import sys
 
 SHORTS_CHARS = (160, 200)  # 공백 제외 글자 수, 프로젝트지침 '쇼츠'
 NUMBER_CAP = 2  # 소리로 읽는 대비 숫자, 프로젝트지침 '숫자 상한'
+LONG_NUMBER_CAP = 12  # 롱폼 전체에서 소리로 읽는 대비 숫자, 롱폼/README '롱폼 7가지 기준'
 
 TIME_UNITS = ("개월", "시간", "년", "월", "일", "주", "달", "시", "분", "초")
 AMOUNT_UNITS = ("퍼센트", "프로", "달러", "위안", "유로", "군데", "번째", "%", "배", "억", "만", "천",
@@ -48,6 +49,10 @@ PRESS = [
 ]
 SURVEY = re.compile(r"🅰|🅱|(?<![A-Za-z])A\s?(?:/|vs\.?|VS|대)\s?B(?![A-Za-z])|A냐\s?B냐|투표"
                     r"|댓글로\s?(?:골라|투표|알려)")
+# 롱폼 L01·L02 진단(2026-12-15): 가상 설정과 조사 과정 설명이 실제 장면을 밀어냈다.
+FICTION = re.compile(r"가상(?:의|으로)?\s?(?:매장|가게|카페|인물|손님|사례|장부)|상상(?:해\s?(?:보|봐|본)|한\s?(?:장면|가게))"
+                     r"|계산을\s?위해\s?만든|지어낸")
+PROCESS = re.compile(r"자료를\s?(?:보면|읽|찾아|살펴)|후기를\s?(?:읽어|살펴)|(?:두|세)\s?관점|검색해\s?보(?:면|니)")
 EMPTY_QUESTION = re.compile(r"여러분\s?(?:의\s?)?생각은|어떻게\s?생각하(?:세요|시나요|시죠)")
 
 
@@ -90,6 +95,9 @@ def inspect_script(text, fmt="shorts", title=None):
         lines.append("시점 표현(상한에서 제외): " + ", ".join(time))
     if fmt == "shorts" and len(amount) > NUMBER_CAP:
         warn.append(f"소리로 읽는 대비 숫자가 {len(amount)}개입니다. {NUMBER_CAP}개를 넘는 숫자는 화면·자막으로 옮깁니다.")
+    if fmt == "long" and len(amount) > LONG_NUMBER_CAP:
+        warn.append(f"롱폼에서 소리로 읽는 대비 숫자가 {len(amount)}개입니다. 막마다 1~2개(전체 {LONG_NUMBER_CAP}개 안팎)만 "
+                    "말하고 나머지는 체감 비유나 그래픽 화면으로 옮깁니다.")
 
     found = sentences(text)
     heads = [("제목", title)] if title else []
@@ -107,6 +115,10 @@ def inspect_script(text, fmt="shorts", title=None):
             warn.append(f"{i}번째 문장이 보고서식 “~다.”로 끝납니다: {sentence}")
         if SURVEY.search(sentence):
             warn.append(f"{i}번째 문장에 설문형 A/B·댓글 요청 흔적: {sentence}")
+        if fmt == "long" and FICTION.search(sentence):
+            warn.append(f"{i}번째 문장이 가상 설정입니다. 롱폼은 실제 장소·제품·사람으로 엽니다: {sentence}")
+        if fmt == "long" and PROCESS.search(sentence):
+            warn.append(f"{i}번째 문장이 조사 과정을 설명합니다. 찾은 결과와 장면을 바로 말합니다: {sentence}")
         if EMPTY_QUESTION.search(sentence):
             warn.append(f"{i}번째 문장이 빈 질문입니다. 영상 속 장면을 콕 집어 묻습니다: {sentence}")
 
@@ -130,7 +142,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("script", type=Path, help="낭독문 .txt 또는 업로드세트 .md")
     parser.add_argument("--format", choices=("shorts", "long"), default="shorts",
-                        help="long은 글자 수·숫자 상한을 빼고 나머지만 본다")
+                        help="long은 쇼츠 글자 수·숫자 상한 대신 롱폼 기준(가상 설정·조사 과정·숫자 개수)을 본다")
     parser.add_argument("--title", help="유튜브 제목 후보(목록형 여부 확인)")
     parser.add_argument("--strict", action="store_true", help="경고가 있으면 종료 코드 1")
     args = parser.parse_args(argv)

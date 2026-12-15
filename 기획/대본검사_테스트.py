@@ -34,6 +34,17 @@ class ScriptChecks(unittest.TestCase):
         self.assertIn("[주의] 공백 제외", report(CLEAN + "하나 더."))
         self.assertNotIn("[주의]", report("짧아요.", fmt="long"))
 
+    def test_long_form_checks(self):
+        fiction = "지금부터 볼 건 계산을 위해 만든 작은 가게예요.\n한번 상상해 본 장면인데요."
+        result = report(fiction, fmt="long")
+        self.assertEqual(result.count("가상 설정입니다"), 2)
+        self.assertNotIn("가상 설정", report(fiction))
+        self.assertIn("조사 과정을 설명합니다", report("자료를 보면 외국인이 늘었어요.", fmt="long"))
+        many = " ".join(f"{n}개" for n in range(1, 15)) + "가 팔렸어요."
+        self.assertIn("롱폼에서 소리로 읽는 대비 숫자가 14개", report(many, fmt="long"))
+        real = "서울역 롯데마트는 매출 열에 넷을 외국인 손님이 채운대요.\n독일에서 온 관광객은 마지막 기회라고 했어요."
+        self.assertNotIn("[주의]", report(real, fmt="long"))
+
     def test_number_cap_and_units(self):
         amount, time = numbers("1,500원짜리가 4,800원이 되고 매출은 3배, 2026년 12월 GS25에서요.")
         self.assertEqual(amount, ["1,500원", "4,800원", "3배"])
