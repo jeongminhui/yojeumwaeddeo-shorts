@@ -1,0 +1,65 @@
+"""Test the encoded files and primary sources across episodes, not filenames."""
+import argparse,json,subprocess as sp,hashlib,sys,itertools
+from pathlib import Path
+import numpy as np
+from credits import root,load,save,ver
+def orig_id(asset):return (asset['sha256'],asset.get('tile'))
+def check_assets(groups):
+ seen={}
+ for e,g in groups.items():
+  for k,v in g.items():
+   key=orig_id(v)
+   if key in seen:raise ValueError(f'{seen[key]} and {e}/{k} share a source')
+   seen[key]=e+'/'+k
+ return len(seen)
+def scan(movie,fps):
+ # Full frame decode. Exact holds and low-motion alerts are different tests.
+ p=sp.Popen(['ffmpeg','-xerror','-v','error','-nostdin','-threads','3','-filter_threads','1','-i',str(movie),'-vf','scale=320:180:flags=area','-an','-fps_mode','passthrough','-pix_fmt','gray','-f','rawvideo','-'],stdout=sp.PIPE)
+ n=0;last=b'';repeat=mx=0;delta=[]
+ while True:
+  b=p.stdout.read(320*180)
+  if not b:break
+  assert len(b)==320*180
+  if last:
+   a=np.frombuffer(b,np.uint8);w=np.frombuffer(last,np.uint8)
+   delta.append(int(np.count_nonzero(abs(a.astype(np.int16)-w)>3)))
+  repeat=repeat+1 if b==last else 0;mx=max(mx,repeat);last=b;n+=1
+ assert p.wait()==0 and mx<12,(movie,mx)
+ return n,mx,delta
+def pathset(e,repo):
+ v=ver(e);lang=Path(root[e])/'언어/ko-KR';w=Path('out')/e
+ if repo:
+  return [lang/'영상'/f'{e}_ko-KR_v{v}.mp4',lang/'편집'/f'timeline_v{v}.json',lang/'편집'/f'검증_v{v}.json',lang/'편집'/f'assets_v{v}.json',lang/'게시'/f'youtube_v{v}.json']
+ return [w/f'{e}_ko-KR_v{v}.mp4',w/'timeline.json',w/'qa.json',w/'assets.json',w/'post.json']
+def verify(repo):
+ groups={};result={}
+ for e in root:
+  movie,tl,qr,source,mp=pathset(e,repo);a=load(tl);q=load(qr);assets=load(source);meta=load(mp)
+  assert q['sha256']==hashlib.sha256(movie.read_bytes()).hexdigest()==meta['sha256']
+  assert meta['privacy']=='private' and meta['target']=='private'
+  assert meta['channel_id']=='UCj7OIquSSLtTcwTVxcYHyNw'
+  assert not meta.get('video_id') or meta.get('visibility')=='private'
+  for i,j in enumerate(a['shots']):
+   assert j['start']==(a['shots'][i-1]['end'] if i else 0) and j['end']>j['start']
+   if j['type']=='clip':
+    z=assets[str(j['src'])];assert abs(z['original_out']-z['original_in']-(j['end']-j['start'])*j['speed']/30)<.002
+  assert a['shots'][-1]['end']==q['frames']
+  assert all(c['end']>c['at'] and c['end']<=q['duration']+.001 for c in a['captions'])
+  assert len(assets)==sum(j['type'] in ('photo','clip') for j in a['shots'])
+  assert q['true_peak_dbtp']<=-1 and -16<=q['integrated_lufs']<=-13
+  groups[e]=assets;n,m,delta=scan(movie,30);assert q['frames']==n
+  c=[]
+  for k in q['scan']:
+   assert 'black_start' not in k and 'silence_start' not in k
+   if 'freeze_start' in k:start=round(float(k.split(': ')[1])*30)
+   if 'freeze_end' in k:
+    end=round(float(k.split(': ')[1])*30)
+    shots=[j for j in a['shots'] if j['start']<end and j['end']>start]
+    assert all(j['type'] in ['motion','animation'] for j in shots),shots
+    c.append(dict(start=start,end=end,shots=[j.get('name',j['src']) for j in shots],changed_frames=sum(i>0 for i in delta[start:end]),total=end-start))
+  result[e]=dict(decoded_frames=n,longest_exact_hold_frames=m,low_motion_reviews=c)
+  print(e,n,m,c[:1],flush=True)
+ print('unique asset count',check_assets(groups),flush=True)
+ if not repo:save('out/audit.json',result)
+if __name__=='__main__':verify('--repo' in sys.argv)
+
