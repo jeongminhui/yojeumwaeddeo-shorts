@@ -1,0 +1,38 @@
+{
+  "sha256": "e085cf92f98f46b705b6f0087d8fce6ac90dcc97c741dabe79b7c361a144f3eb",
+  "meta": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "duration": "219.500000",
+        "nb_frames": "6585"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "219.500000",
+        "nb_frames": "10291"
+      }
+    ]
+  },
+  "integrated_lufs": -14.4,
+  "true_peak_dbtp": -1.1,
+  "decode_ok": true,
+  "unchanged_captions": 69,
+  "overlap": false,
+  "repeated_photo": false,
+  "clips": 30,
+  "total_shots": 54,
+  "times": {
+    "clip": 145.5,
+    "photo": 7.4,
+    "animation": 66.6
+  }
+}
