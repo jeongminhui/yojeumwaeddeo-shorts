@@ -7,5 +7,17 @@
   "synthetic": true,
   "status": "렌더 완료",
   "video_id": null,
-  "sha256": "e4bbd474915d8c038faace69be1a04be407f49956fce432af5871f2870ceeee9"
+  "sha256": "e4bbd474915d8c038faace69be1a04be407f49956fce432af5871f2870ceeee9",
+  "file": "../영상/024_ko-KR_v2.mp4",
+  "privacy": "private",
+  "language": "ko",
+  "syntheticMedia": true,
+  "madeForKids": false,
+  "tags": [
+    "동묘",
+    "블랙야크",
+    "빈티지",
+    "요즘왜떠"
+  ],
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw"
 }

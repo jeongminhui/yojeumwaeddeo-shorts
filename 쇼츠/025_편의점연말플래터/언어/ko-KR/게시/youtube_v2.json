@@ -7,5 +7,17 @@
   "synthetic": true,
   "status": "렌더 완료",
   "video_id": null,
-  "sha256": "7918bcbaffbca0d505fe8fdac2beaf8d21ec532dbf329241b689afaaf1c7057c"
+  "sha256": "7918bcbaffbca0d505fe8fdac2beaf8d21ec532dbf329241b689afaaf1c7057c",
+  "file": "../영상/025_ko-KR_v2.mp4",
+  "privacy": "private",
+  "language": "ko",
+  "syntheticMedia": true,
+  "madeForKids": false,
+  "tags": [
+    "CU",
+    "편의점",
+    "홈파티",
+    "요즘왜떠"
+  ],
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw"
 }
