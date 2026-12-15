@@ -1,0 +1,39 @@
+name: 지난 녹음과 컷 시점 확인
+on:
+  push:
+    branches: ['production/dec15-seven-korean']
+    paths: ['tools/dec15/align.py', 'tools/dec15/takes.txt']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            tools/dec15
+            쇼츠/023_북미바나나우유라떼/언어/ko-KR/내레이션
+            쇼츠/024_러시아동묘패딩/언어/ko-KR/내레이션
+            쇼츠/025_편의점연말플래터/언어/ko-KR/내레이션
+            쇼츠/026_카디비고추참치/언어/ko-KR/내레이션
+            쇼츠/027_쿠팡대만K뷰티/언어/ko-KR/내레이션
+            롱폼/L03_K팝실물앨범/언어/ko-KR/내레이션
+            롱폼/L04_다이소가격/언어/ko-KR/내레이션
+      - run: python3 -m pip install --quiet pillow faster-whisper
+      - run: python3 -B tools/dec15/align.py
+        env:
+          HF_HUB_DISABLE_XET: "1"
+      - name: Save timings
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          find 쇼츠 롱폼 -name '*.asr.json' -print0 | xargs -0 -r git add -f --
+          git add -f -- tools/dec15/review.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "한국어 타이밍 확인용 음절 분석 및 사진 후보 대조"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
