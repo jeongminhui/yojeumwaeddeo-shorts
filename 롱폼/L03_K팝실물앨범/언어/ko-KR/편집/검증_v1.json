@@ -20,12 +20,12 @@
   ],
   "format": {
     "duration": "223.000000",
-    "size": "45795193"
+    "size": "45781632"
   },
   "levels": [
     "mean_volume: -15.8 dB",
     "max_volume: -1.6 dB"
   ],
-  "sha256": "0fb4a7d9c250826be85dcf61462ddf92ad77e64dcc6f36fe90b3377531507e42",
+  "sha256": "37034464bb7950895e1fd39898c83cd607ed390ef2f9862e27d56e8593b04b25",
   "version": "L03_ko-KR_v1"
 }
