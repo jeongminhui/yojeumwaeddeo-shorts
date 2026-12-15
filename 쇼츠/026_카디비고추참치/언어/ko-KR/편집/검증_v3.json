@@ -1,0 +1,23 @@
+{
+ "file": "026_ko-KR_v3.mp4",
+ "sha256": "c7b2d2d4f366a53d8c5126832f6684f94fd99865b835daefc5aeb419610fe259",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "frames": 766,
+ "duration": 25.533333333333335,
+ "seconds": {
+  "footage": 11.97,
+  "stills": 7.77,
+  "graphics": 5.8
+ },
+ "shots": 12,
+ "audio_rate": 48000,
+ "channels": 2,
+ "integrated_lufs": -14.6,
+ "true_peak_dbtp": -2.7,
+ "scan": [],
+ "bytes": 12892280
+}

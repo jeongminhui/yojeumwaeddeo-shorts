@@ -1,0 +1,48 @@
+{
+ "file": "L04_ko-KR_v3.mp4",
+ "sha256": "e723f5fe20a28a25bfd658bb659fb2fa80a1eaa786bb8ce9ddfb48e1b81dc91f",
+ "resolution": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "frames": 6036,
+ "duration": 201.2,
+ "seconds": {
+  "footage": 125.87,
+  "stills": 6.77,
+  "graphics": 68.57
+ },
+ "shots": 54,
+ "audio_rate": 48000,
+ "channels": 2,
+ "integrated_lufs": -14.6,
+ "true_peak_dbtp": -2.7,
+ "scan": [
+  "lavfi.freezedetect.freeze_start: 58.833333",
+  "lavfi.freezedetect.freeze_duration: 0.5",
+  "lavfi.freezedetect.freeze_end: 59.333333",
+  "lavfi.freezedetect.freeze_start: 70.1",
+  "lavfi.freezedetect.freeze_duration: 0.6",
+  "lavfi.freezedetect.freeze_end: 70.7",
+  "lavfi.freezedetect.freeze_start: 71.333333",
+  "lavfi.freezedetect.freeze_duration: 0.6",
+  "lavfi.freezedetect.freeze_end: 71.933333",
+  "lavfi.freezedetect.freeze_start: 71.933333",
+  "lavfi.freezedetect.freeze_duration: 1.3",
+  "lavfi.freezedetect.freeze_end: 73.233333",
+  "lavfi.freezedetect.freeze_start: 73.233333",
+  "lavfi.freezedetect.freeze_duration: 1.566667",
+  "lavfi.freezedetect.freeze_end: 74.8",
+  "lavfi.freezedetect.freeze_start: 74.966667",
+  "lavfi.freezedetect.freeze_duration: 0.833333",
+  "lavfi.freezedetect.freeze_end: 75.8",
+  "lavfi.freezedetect.freeze_start: 76.2",
+  "lavfi.freezedetect.freeze_duration: 0.566667",
+  "lavfi.freezedetect.freeze_end: 76.766667",
+  "lavfi.freezedetect.freeze_start: 76.766667",
+  "lavfi.freezedetect.freeze_duration: 0.7",
+  "lavfi.freezedetect.freeze_end: 77.466667"
+ ],
+ "bytes": 79914774
+}

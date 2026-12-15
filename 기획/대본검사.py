@@ -1,7 +1,7 @@
 """녹음 전 낭독문을 읽고 제작 지침과 어긋날 수 있는 곳을 표시한다. 원본은 바꾸지 않는다.
 
 python3 -B 기획/대본검사.py 쇼츠/026_카디비고추참치/언어/ko-KR/내레이션/낭독문.txt
-python3 -B 기획/대본검사.py 낭독문.txt --title "카디비가 반한 고추참치, 미국 수출은 왜 141% 뛰었을까?"
+python3 -B 기획/대본검사.py 낭독문.txt --title "카디비가 고추참치를 김에 싸 먹은 방법, 우리 집에도 다 있네"
 python3 -B 기획/대본검사.py 본편.txt --format long
 종료 코드 0은 검사 완료(경고 포함), 1은 --strict에서 경고가 있을 때, 2는 입력 오류다.
 
@@ -24,14 +24,19 @@ AMOUNT_UNITS = ("퍼센트", "프로", "달러", "위안", "유로", "군데", "
 UNIT = "|".join(sorted(TIME_UNITS + AMOUNT_UNITS, key=len, reverse=True))
 NATIVE = "두|세|네|다섯|여섯|일곱|여덟|아홉|열|스물|서른|마흔|쉰|예순|일흔|여든|아흔"
 # 단위 뒤에는 조사만 허용한다(“아흔 개나”, “오천 원짜리”는 세고 “천천히”, “세 배우”는 세지 않는다).
-AFTER = (r"(?:(?![가-힣])|(?=짜리|째|씩|가량|쯤|정도|이상|이하|까지|부터|이나|으로|이에요|예요|이죠|이었|였"
+AFTER = (r"(?:(?![가-힣])|(?=대(?:에|로|부|가|는|였|인|$|\s)|짜리|째|씩|가량|쯤|정도|이상|이하|까지|부터|이나|으로|입니다|에서|이에요|예요|이죠|이었|였"
          r"|이|가|은|는|을|를|에|의|도|나|로|과|와|죠|요|만))")
+DIGITS = "영공일이삼사오육칠팔구"
+SINO = rf"[{DIGITS}]*[십백천만억][{DIGITS}십백천만억]*(?:[ \t]+[{DIGITS}십백천만억]+)*"
+FRACTION = rf"(?:[ \t]*점[ \t]*[{DIGITS}]+)"
+KOREAN = rf"(?:{SINO}|[{DIGITS}])(?:{FRACTION})?"
+COUNT_WORD = rf"(?:{NATIVE})(?:\s?(?:하나|한|두|세|네|다섯|여섯|일곱|여덟|아홉))?"
+BAD_PRICE = re.compile(rf"(?<![가-힣])({COUNT_WORD})\s?(천|만|억)\s?원")
+CAUSE = re.compile(r"(?:때문에|하나로|덕분에|효과로|터지면서).{0,65}(?:매출|수출|증가|판매|급등|폭증|배)")
 NUMBER = re.compile(
-    rf"(?<![A-Za-z\d])\d[\d,]*(?:\.\d+)?(?:\s?(?:{UNIT}))?"
-    rf"|(?<![가-힣])[일이삼사오육칠팔구]*[십백천만억][일이삼사오육칠팔구십백천만억]*"
-    rf"(?:\s[일이삼사오육칠팔구십백천만억]+)*\s?(?:{UNIT}){AFTER}"
-    rf"|(?<![가-힣])(?:{NATIVE})(?:\s?(?:하나|한|두|세|네|다섯|여섯|일곱|여덟|아홉))?"
-    rf"\s?(?:배|개|명|잔|곳|장|달|살|시간|군데|번째){AFTER}")
+    rf"(?<![A-Za-z\d])\d[\d,]*(?:\.\d+)?(?:\s?(?:천|만|억)(?=\s?(?:원|달러|명|개|장|회)))?(?:\s?(?:{UNIT}))?"
+    rf"|(?<![가-힣]){KOREAN}\s?(?:{UNIT}){AFTER}"
+    rf"|(?<![가-힣]){COUNT_WORD}\s?(?:[천만억]\s?원|퍼센트|프로|배(?:\s반)?|개|명|잔|곳|장|달|살|시간|군데|번째|종){AFTER}")
 NUMERAL_UNITS = ("만", "억", "천")  # 같은 수를 단위 유무로 두 번 세지 않도록 남겨 두는 단위
 MISHEAR = re.compile(r"(?<![가-힣])(?:쉰|예순|일흔|여든|아흔)")
 
@@ -69,7 +74,11 @@ def numbers(text):
         unit = re.search(rf"(?:{UNIT})$", token)
         target = time if unit and unit.group() in TIME_UNITS else amount
         core = token[:unit.start()] if unit and unit.group() not in NUMERAL_UNITS else token
-        key = (target is time, re.sub(r"\s", "", core))
+        kind = unit.group() if unit and unit.group() not in NUMERAL_UNITS else ""
+        value = re.sub(r"[\s,]", "", core)
+        if not kind and any(prior == value for _, prior in seen):
+            continue
+        key = (kind, value)
         if key not in seen:
             seen.add(key)
             target.append(token)
@@ -99,6 +108,14 @@ def inspect_script(text, fmt="shorts", title=None):
         warn.append(f"롱폼에서 소리로 읽는 대비 숫자가 {len(amount)}개입니다. 막마다 1~2개(전체 {LONG_NUMBER_CAP}개 안팎)만 "
                     "말하고 나머지는 체감 비유나 그래픽 화면으로 옮깁니다.")
 
+    for match in BAD_PRICE.finditer(text):
+        example = " ‘삼십만 원’으로 읽습니다." if match.group(1, 2) == ("서른", "만") else ""
+        warn.append(f"금액 발음 ‘{match.group()}’을 확인하세요.{example}")
+    if re.search(r"(?:퍼센트|프로|%)[^.?!]{0,25}(?:늘|증가|올)[^.?!]*[.?!]\s*[^.?!]{0,18}배", text):
+        warn.append("증가율과 배수를 연달아 읽습니다. 같은 지표라면 하나만 말하세요.")
+    if title and CAUSE.search(title):
+        warn.append("제목의 인과 표현에 별도 근거가 있는지 확인하세요.")
+
     found = sentences(text)
     heads = [("제목", title)] if title else []
     heads.append(("첫 문장", found[0]))
@@ -106,6 +123,10 @@ def inspect_script(text, fmt="shorts", title=None):
         if LIST_HEAD.search(value):
             warn.append(f"{name}이 목록형입니다(“정리”·“N가지”): {value}")
     for i, sentence in enumerate(found, 1):
+        if fmt == "shorts" and len(re.findall("[가-힣]", sentence)) > 45:
+            warn.append(f"{i}번째 문장이 깁니다. 숫자와 설명 사이에 호흡을 나눌지 확인하세요.")
+        if CAUSE.search(sentence):
+            warn.append(f"{i}번째 문장에 인과 표현이 있습니다. 원인을 입증하는 별도 근거를 확인하세요.")
         if i > 1 and LIST_BODY.search(sentence):
             warn.append(f"{i}번째 문장에 목록형 표현: {sentence}")
         for pattern, label in PRESS:
