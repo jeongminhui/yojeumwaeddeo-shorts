@@ -157,7 +157,7 @@ class SummaryTests(unittest.TestCase):
     def test_partial_and_unmeasured(self):
         for period in ("48h", "7d"):
             self.assertIn("| 실용정보 · 없음 | 0 | — | — | — |", summary.report([], period))
-        rows = self.read({"참여조회48h": 120, "행동유도": "댓글"}, fields=summary.FIELDS[:-2])
+        rows = self.read({"참여조회48h": 120, "행동유도": "댓글"}, fields=summary.PILOT_FIELDS)
         self.assertIn("| 행동유도 · 댓글 | 1 | — | — | — |", summary.report(rows))
         self.assertFalse(self.read({"실용정보": "없음", "행동유도": "없음"}))
         self.assertEqual(len(self.read({"유효경험댓글48h": 0})), 1)
@@ -167,6 +167,18 @@ class SummaryTests(unittest.TestCase):
                     {"유효경험댓글48h": "1.5"}, {"유효경험댓글7d": -2}):
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "2행"):
                 self.read(bad)
+
+    def test_funnel_windows(self):
+        rows = self.read({"피드표시48h": "1,000", "25%지점유지율48h": "111%",
+                          "50%지점유지율7d": 42}, {"피드표시48h": 0})
+        self.assertIn("500.00 (2)", summary.report(rows))
+        self.assertIn("111.00 (1)", summary.report(rows))
+        self.assertNotIn("111.00 (1)", summary.report(rows, "7d"))
+        self.assertIn("42.00 (1)", summary.report(rows, "7d"))
+        old = self.read({"참여조회48h": 20}, fields=summary.PREVIOUS_FIELDS)
+        self.assertIsNone(old[0]["피드표시48h"])
+        with self.assertRaises(ValueError):
+            self.read({"피드표시7d": "2.5"})
 
     def test_invalid_data(self):
         for bad in ({"계속시청률48h": 101}, {"평균조회율48h": "NaN"}, {"공유48h": -1},

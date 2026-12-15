@@ -14,7 +14,12 @@ EXPERIENCE = "유효경험댓글48h"
 METRICS = OLD_FIELDS[5:15] + [EXPERIENCE]
 WEEK = [name.replace("48h", "7d") for name in METRICS]
 PILOT_FIELDS = OLD_FIELDS + ["연계계획", "영상ID", "버전", "엔딩시작초", "관련동영상연결일", "행동유도", "실용정보"] + WEEK[:-1]
-FIELDS = PILOT_FIELDS + [EXPERIENCE, WEEK[-1]]
+PREVIOUS_FIELDS = PILOT_FIELDS + [EXPERIENCE, WEEK[-1]]
+FEED, QUARTER, HALF = FUNNEL = ["피드표시48h", "25%지점유지율48h", "50%지점유지율48h"]
+WEEK_FUNNEL = [field.replace("48h", "7d") for field in FUNNEL]
+FIELDS = PREVIOUS_FIELDS + FUNNEL + WEEK_FUNNEL
+METRICS += FUNNEL
+WEEK += WEEK_FUNNEL
 GROUPS = {"실용정보": ("있음", "없음"), "행동유도": ("없음", "댓글", "구독", "관련동영상")}
 SERIES, ENDINGS = ("국내", "해외"), ("결론형", "경험질문형", "선택형", "후속예고형")
 # 2026-12-14 2축 개편 전 기록은 지우지 않고 그대로 읽는다. 생활경제는 현행 서식에도, 꿀팁은 이전 48시간 서식에만 남아 있다.
@@ -27,8 +32,8 @@ def number(key, value):
     key48 = key.replace("7d", "48h")
     if value.lower() in ("", "-", "—", "n/a", "null"):
         return None
-    integer = key48 in (VIEWS, SUBS, SHARES, KNOWN, LEADS, EXPERIENCE) or key in ("7일쇼츠유입조회", "7일전체조회", "7일구독증가")
-    if key48 in (STAY, AVG, BEFORE, LAST) and value.endswith("%"):
+    integer = key48 in (VIEWS, SUBS, SHARES, KNOWN, LEADS, EXPERIENCE, FEED) or key in ("7일쇼츠유입조회", "7일전체조회", "7일구독증가")
+    if key48 in (STAY, AVG, BEFORE, LAST, QUARTER, HALF) and value.endswith("%"):
         value = value[:-1].strip()
     pattern = r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)" + ("" if integer else r"(?:\.[0-9]+)?")
     if not re.fullmatch(pattern, value):
@@ -43,7 +48,7 @@ def read_rows(path):
     rows, seen = [], set()
     with Path(path).open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f, strict=True)
-        if reader.fieldnames not in (FIELDS, PILOT_FIELDS, OLD_FIELDS):
+        if reader.fieldnames not in (FIELDS, PREVIOUS_FIELDS, PILOT_FIELDS, OLD_FIELDS):
             raise ValueError("성과실험.csv의 헤더 이름과 순서를 확인하세요.")
         for raw in reader:
             try:
@@ -178,6 +183,18 @@ def report(rows, period="48h"):
                 continue
             label = " · ".join(filter(None, (series, ending))) or "전체"
             lines.append(table_line(label, group, stats(group)))
+    lines += [
+        "", "## 시청 단계별 중앙값", "",
+        "| 구분 | 기록 편수 | 피드 표시(회) | 계속 시청(%) | 25% 지점 유지율(%) | 50% 지점 유지율(%) | 마지막 유지율(%) |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for series in (None, *series_names):
+        group = [r for r in rows if not series or r["시리즈"] == series]
+        values = []
+        for field in (FEED, STAY, QUARTER, HALF, LAST):
+            found = [r[field] for r in group if r[field] is not None]
+            values.append((median(found) if found else None, len(found)))
+        lines.append(table_line(series or "전체", group, values))
     lines += [
         "", "괄호는 계산에 포함한 편수입니다. 빈칸은 제외하며 —는 계산할 자료가 없다는 뜻입니다.",
         "구독 지표는 참여조회가 양수이고 구독 증가가 기록된 영상의 합계로 계산합니다.",

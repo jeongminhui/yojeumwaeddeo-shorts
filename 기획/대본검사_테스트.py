@@ -7,7 +7,7 @@ import unittest
 
 from 대본검사 import inspect_script, main, numbers
 
-# 026 고추참치 낭독문(공백 제외 199자, 대비 숫자 2개, 목소리 질문 엔딩)
+# 분량·숫자 감지용 고정 예문. 최종 원고는 편별 검수에서 확인한다.
 CLEAN = """미국 래퍼 카디비가, 한인마트 고추참치를 라이브로 먹었습니다.
 밥에 비비고 마요네즈 얹어 김에 싸 먹고, 한국인들은 미쳤다고 했죠.
 영상은 유튜브에서 사백만 뷰를 넘겼고,
@@ -46,6 +46,19 @@ class ScriptChecks(unittest.TestCase):
         amount, _ = numbers("구십팔만 장이 팔렸고, 구십팔만이라는 숫자는요.")
         self.assertEqual(amount, ["구십팔만 장"])
         self.assertIn("[청취] ‘아흔’", report("도시락을 한 사람이 아흔 개나 샀다고요?"))
+
+    def test_spoken_money_and_percent(self):
+        self.assertEqual(numbers("이만 원대에 사서 삼십만 원 안팎에 올렸어요.")[0],
+                         ["이만 원", "삼십만 원"])
+        self.assertEqual(numbers("서른다섯 퍼센트로 육백오십이 점 육 퍼센트, 일곱 배 반입니다.")[0],
+                         ["서른다섯 퍼센트", "육백오십이 점 육 퍼센트", "일곱 배 반"])
+        self.assertEqual(numbers("2만 원, 30만 원, 30%, 30초, 30원, 30%")[0],
+                         ["2만 원", "30만 원", "30%", "30원"])
+        self.assertIn("삼십만 원", report("서른만 원입니다.", fmt="long"))
+        self.assertNotIn("[주의]", report("삼십만 원입니다.", fmt="long"))
+        self.assertIn("증가율과 배수", report("육백오십이 점 육 퍼센트 늘었어요. 일 년 만에 일곱 배 반입니다."))
+        self.assertIn("인과 표현", report("이 영상 하나로 수출이 늘었어요."))
+        self.assertIn("제목의 인과", report(CLEAN, title="카디비 덕분에 수출 증가?"))
 
     def test_list_format(self):
         self.assertIn("제목이 목록형", report(CLEAN, title="한국 화장품을 사는 이유 3가지"))

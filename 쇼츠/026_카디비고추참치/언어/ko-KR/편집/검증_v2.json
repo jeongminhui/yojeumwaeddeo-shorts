@@ -1,0 +1,51 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "avg_frame_rate": "30/1",
+      "duration": "30.400000",
+      "nb_frames": "912"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "avg_frame_rate": "0/0",
+      "duration": "30.400000",
+      "nb_frames": "1426"
+    }
+  ],
+  "format": {
+    "duration": "30.400000",
+    "size": "6089095"
+  },
+  "levels": [
+    "mean_volume: -16.0 dB",
+    "max_volume: -1.6 dB"
+  ],
+  "sha256": "4ddb17e38c7b106791a949d062043eab5b71b0ceb3c769a7bf32f017a37d2a77",
+  "version": "026_ko-KR_v2",
+  "opening": {
+    "frames": [
+      0,
+      30,
+      60,
+      90,
+      150,
+      207
+    ],
+    "rms_dBFS": [
+      -15.699999809265137,
+      -15.600000381469727,
+      -17.899999618530273,
+      -15.899999618530273,
+      -15.800000190734863,
+      -16.899999618530273,
+      -16.899999618530273
+    ],
+    "decoded": 210
+  }
+}
