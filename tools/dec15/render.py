@@ -9,27 +9,27 @@ def save(path,text):
     path.parent.mkdir(parents=True,exist_ok=True)
     if type(text) in [dict,list]:text=json.dumps(text,indent=2,ensure_ascii=False)
     path.write_text(text+'\n',encoding='utf-8')
-def process(ep):
+def process(ep, *, version="v1", stage_type=Stage, override=None):
     data=json.loads((TOOLS/'input.json').read_text())
     i=next(j for j,e in enumerate(data['subs']) if e.startswith(ep+'_'))
     home=Path('쇼츠' if i<5 else '롱폼')/data['subs'][i]
     dest=home/'언어/ko-KR'
     jobs=[x for x in data['jobs'] if x['name'].startswith(ep+'-')]
-    plan=json.loads((TOOLS/(ep+'.json')).read_text())
+    plan=override or json.loads((TOOLS/(ep+'.json')).read_text())
     for folder in ['미리보기','게시','자막','편집','영상','대본']:
         (dest/folder).mkdir(parents=True,exist_ok=True)
-    name=ep+'_ko-KR_v1'
-    save(dest/'대본/낭독문_v1.txt','\n\n'.join(j['script'] for j in jobs))
+    name=f'{ep}_ko-KR_{version}'
+    save(dest/f'대본/낭독문_{version}.txt','\n\n'.join(j['script'] for j in jobs))
     audio,shots,caps,chapters=timeline(dest,jobs,plan)
     assert all(c['match']>.60 for c in chapters),chapters
     assert all(c['end']>c['at'] for c in caps)
     save(dest/'자막'/f'{name}.srt',srt(caps))
-    save(dest/'편집/timeline_v1.json',dict(fps=30,chapters=chapters,shots=shots,captions=caps))
+    save(dest/f'편집/timeline_{version}.json',dict(fps=30,chapters=chapters,shots=shots,captions=caps))
     out=dest/'영상'/(name+'.mp4')
-    stage=Stage(i,home,plan)
+    stage=stage_type(i,home,plan)
     thumbs=[]
     length=len(audio)/R
-    if i>4:stage.cover().save(dest/'미리보기/thumbnail_v1.jpg',quality=95)
+    if i>4:stage.cover().save(dest/f'미리보기/thumbnail_{version}.jpg',quality=95)
     with tempfile.TemporaryDirectory() as tmp:
         mixfile=Path(tmp)/'mix.wav'
         mix(audio,i,shots,mixfile)
@@ -56,7 +56,7 @@ def process(ep):
     x,y=thumbs[0].size
     preview=Image.new('RGB',(n*(x+2),math.ceil(len(thumbs)/n)*(y+2)),'#17191f')
     for j,thumb in enumerate(thumbs):preview.paste(thumb,((j%n)*(x+2),(j//n)*(y+2)))
-    preview.save(dest/'미리보기/storyboard_v1.jpg',quality=88)
+    preview.save(dest/f'미리보기/storyboard_{version}.jpg',quality=88)
     probe=json.loads(sp.check_output(['ffprobe','-v','error','-show_entries','stream=codec_name,width,height,avg_frame_rate,duration,sample_rate,nb_frames:format=size,duration','-of','json',str(out)]))
     vid,sound=probe['streams']
     assert vid['codec_name']=='h264' and sound['codec_name']=='aac' and vid['avg_frame_rate']=='30/1'
@@ -68,7 +68,7 @@ def process(ep):
     probe['levels']=re.findall(r'(?:mean|max)_volume: [-.\d]+ dB',level.stderr)
     probe['sha256']=hashlib.sha256(out.read_bytes()).hexdigest()
     probe['version']=name
-    save(dest/'편집/검증_v1.json',probe)
+    save(dest/f'편집/검증_{version}.json',probe)
     print(ep,probe,flush=True)
     used={}
     for sh in shots:
@@ -92,12 +92,13 @@ def process(ep):
         marks='\n\n'+ '\n'.join(f"{int(c['time'])//60:02}:{int(c['time'])%60:02} {c['title']}" for c in chapters)
     desc=f"{plan['desc']}{marks}\n\n{plan['tags']}\n\n참고 자료\n{refs}{creditText}\n\n요즘왜떠 제작 · 일부 장면은 AI로 재현했고 한국어 AI 내레이션을 사용했습니다."
     assert len(desc)<4750 and len(plan['t'])<100
-    publish=dest/'게시/youtube_v1.json'
+    publish=dest/f'게시/youtube_{version}.json'
     current=json.loads(publish.read_text()) if publish.exists() else {}
     if not current.get('video_id'):
         save(publish,dict(title=plan['t'],description=desc,comment=plan['q'],target='private',locale='ko-KR',synthetic=True,status=current.get('status','렌더 완료'),video_id=current.get('video_id',None),sha256=probe['sha256']))
-    save(home/'공통/라이선스_출처_v1.md',f"# {ep} · 한국어 v1 자료 기록\n\n확인일 2026-12-15 · 요즘왜떠\n\n## 사실과 수치의 범위\n\n{plan['desc']}\n\n{refs}\n\n## 화면 사용 구간\n\n"+'\n'.join(meta)+"\n\n사진 원본 정보는 tools/dec15/commons의 ID별 JSON에 보관합니다. 크롭과 줌을 적용한 사진은 원본과 동일한 라이선스 조건을 따릅니다. AI 재현 컷은 시각적 설명용으로 만들었고 사실의 근거는 위의 보도와 공식 자료입니다. 음악과 전환음은 sound.py로 직접 합성했습니다. 음성은 채널의 Gemini Leda 설정으로 생성해 원음 속도를 유지했습니다.")
-    save(dest/'대본/대본_업로드세트_v1.md',f"# {plan['t']}\n\n"+'\n\n'.join(j['script'] for j in jobs)+f"\n\n## 소개글\n\n{desc}\n\n## 고정 댓글 후보\n\n{plan['q']}\n\n기존 기획은 이력으로 보존합니다. 최종 원고에서는 조사 대상과 기간을 명시하고 장면과 자료를 구분했습니다. 이 파일은 검수용이며 게시 기록은 게시/youtube_v1.json을 기준으로 합니다.")
+    save(home/f'공통/라이선스_출처_{version}.md',f"# {ep} · 한국어 {version} 자료 기록\n\n확인일 2026-12-15 · 요즘왜떠\n\n## 사실과 수치의 범위\n\n{plan['desc']}\n\n{refs}\n\n## 화면 사용 구간\n\n"+'\n'.join(meta)+"\n\n사진 원본 정보는 tools/dec15/commons의 ID별 JSON에 보관합니다. 크롭과 줌을 적용한 사진은 원본과 동일한 라이선스 조건을 따릅니다. AI 재현 컷은 시각적 설명용으로 만들었고 사실의 근거는 위의 보도와 공식 자료입니다. 음악과 전환음은 sound.py로 직접 합성했습니다. 음성은 채널의 Gemini Leda 설정으로 생성해 원음 속도를 유지했습니다.")
+    save(dest/f'대본/대본_업로드세트_{version}.md',f"# {plan['t']}\n\n"+'\n\n'.join(j['script'] for j in jobs)+f"\n\n## 소개글\n\n{desc}\n\n## 고정 댓글 후보\n\n{plan['q']}\n\n기존 기획은 이력으로 보존합니다. 최종 원고에서는 조사 대상과 기간을 명시하고 장면과 자료를 구분했습니다. 이 파일은 검수용이며 게시 기록은 게시/youtube_{version}.json을 기준으로 합니다.")
+    if version!='v1':return dest
     read=home/'README.md'
     prev=read.read_text() if read.exists() else ''
     if '## v1 제작 기록' not in prev:
