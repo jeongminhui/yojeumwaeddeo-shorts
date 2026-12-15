@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 import json
 import hashlib
+import re
 import subprocess as sp
 
 import cv2
@@ -124,10 +125,23 @@ def review(dest, movie, version):
     assert report['sha256'] == hashlib.sha256(movie.read_bytes()).hexdigest()
     report['opening'] = dict(frames=pts, rms_dBFS=db.tolist(), decoded=210)
     save(path, report)
+    upload = dest/f'게시/youtube_{version}.json'
+    meta = json.loads(upload.read_text(encoding='utf-8'))
+    assert meta['sha256'] == report['sha256'] and meta['target'] == 'private'
+    meta.update(file='../영상/'+movie.name, privacy=meta['target'], language='ko',
+                syntheticMedia=meta['synthetic'], madeForKids=False,
+                tags=re.findall(r'#([가-힣A-Za-z0-9]+)', meta['description']),
+                channel_id='UCj7OIquSSLtTcwTVxcYHyNw')
+    save(upload, meta)
 
 
 if __name__ == '__main__':
     ep = sys.argv[1]
+    edition = 'v3' if ep == 'L02' else 'v2'
+    group = '롱폼' if ep == 'L02' else '쇼츠'
+    for record in Path(group).glob(f'{ep}_*/언어/ko-KR/게시/youtube_{edition}.json'):
+        if json.loads(record.read_text(encoding='utf-8')).get('video_id'):
+            raise SystemExit(f'{ep} {edition} 등록본을 보존합니다. 새 버전으로 편집하세요.')
     if ep == 'L02':
         from coffee import edit
         dest, movie = edit()

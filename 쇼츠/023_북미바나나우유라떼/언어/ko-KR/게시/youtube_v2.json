@@ -7,5 +7,17 @@
   "synthetic": true,
   "status": "렌더 완료",
   "video_id": null,
-  "sha256": "da1bf226f3a528a32a403c2869eedd94b84e65fd98448ac738e5f871216554f4"
+  "sha256": "da1bf226f3a528a32a403c2869eedd94b84e65fd98448ac738e5f871216554f4",
+  "file": "../영상/023_ko-KR_v2.mp4",
+  "privacy": "private",
+  "language": "ko",
+  "syntheticMedia": true,
+  "madeForKids": false,
+  "tags": [
+    "바나나우유",
+    "편의점레시피",
+    "한국여행",
+    "요즘왜떠"
+  ],
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw"
 }

@@ -7,5 +7,16 @@
   "synthetic": true,
   "status": "렌더 완료",
   "video_id": null,
-  "sha256": "ae340b39d0300d915abd44d9e8d7fac535a7b15e7e4349e4872ee28ab1d886b4"
+  "sha256": "ae340b39d0300d915abd44d9e8d7fac535a7b15e7e4349e4872ee28ab1d886b4",
+  "file": "../영상/L02_Coffee_ko-KR_v3.mp4",
+  "privacy": "private",
+  "language": "ko",
+  "syntheticMedia": true,
+  "madeForKids": false,
+  "tags": [
+    "저가커피",
+    "아메리카노",
+    "요즘왜떠"
+  ],
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw"
 }
