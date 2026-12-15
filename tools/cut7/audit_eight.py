@@ -22,7 +22,11 @@ def verify(repo):
   assert all(0<=j['at']<j['end']<=q['duration']+.002 for j in tl['captions'])
   used=[str(j['src']) for j in tl['shots'] if j['type'] in ['clip','photo']]
   assert len(used)==len(src) and set(used)==set(src),(e,used)
-  groups[e]={k:dict(sha256=('mixkit-'+str(v0['stock_id'])) if 'stock_id' in v0 else v0['sha256'],tile=v0.get('tile')) for k,v0 in src.items()}
+  groups[e]={}
+  for k,v0 in src.items():
+   g=dict(sha256=('mixkit-'+str(v0['stock_id'])) if 'stock_id' in v0 else v0['sha256'],tile=v0.get('tile'))
+   if v0.get('original_sha256'):g['original_sha256']=v0['original_sha256']
+   groups[e][k]=g
   totals['frames']+=q['frames'];totals['shots']+=q['shots']
   for ty,flag in [('clip','clips'),('photo','photos')]:totals[flag]+=sum(j['type']==ty for j in tl['shots'])
  assert len(movies)==8
