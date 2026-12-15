@@ -53,6 +53,8 @@
 
 ## [L02 · 저가 커피는 1,500원에 팔아서 어떻게 돈을 벌까?](L02_저가커피/README.md)
 
+[한국어 v4 · 4분 14.5초](L02_저가커피/언어/ko-KR/영상/L02_Coffee_ko-KR_v4.mp4) · [49컷](L02_저가커피/언어/ko-KR/미리보기/storyboard_v4.jpg) · [게시 상태](L02_저가커피/언어/ko-KR/게시/youtube_v4.json)
+
 [한국어 본편 v3](L02_저가커피/언어/ko-KR/영상/L02_Coffee_ko-KR_v3.mp4) · [장면](L02_저가커피/언어/ko-KR/미리보기/storyboard_v3.jpg) · [게시 기록](L02_저가커피/언어/ko-KR/게시/youtube_v3.json)
 
 [한국어 본편 v2](L02_저가커피/언어/ko-KR/영상/L02_Coffee_ko-KR_v2.mp4) · 4분 50초 · Leda 원음 · [YouTube 비공개](https://youtu.be/qPlNXlPZ-Fc)

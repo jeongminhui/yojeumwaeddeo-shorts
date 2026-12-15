@@ -28,7 +28,7 @@ def sheets(dst,a,f):
  board([round(.47*j['start']+.53*j['end']) for j in a['shots']],5 if long else 7,'board.jpg')
 def tc(x):
  k=round(x*1000);return f'{k//3600000:02d}:{k//60000%60:02d}:{k//1000%60:02d},{k%1000:03d}'
-def mux(e):
+def mux(e,filename=None):
  dst=Path('out')/e;a=json.load(open(dst/'timeline.json'));shots=a['shots'];d=a['duration'];nf=round(d*30)
  src=[dst/'cuts'/('%02d.mp4'%j['i']) for j in shots]
  assert all(z.exists() for z in src)
@@ -36,7 +36,7 @@ def mux(e):
  assert all(j['start']==(shots[k-1]['end'] if k else 0) for k,j in enumerate(shots))
  cat=dst/'concat.txt';cat.write_text("".join("file 'cuts/"+f.name+"'\n" for f in src))
  version=3 if e in ['023','024','025','026','L04'] else 2
- f=dst/f'{e}_ko-KR_v{version}.mp4'
+ f=dst/(filename or f'{e}_ko-KR_v{version}.mp4')
  cs=a['captions'];f.with_suffix('.srt').write_text('\n'.join(f"{k+1}\n{tc(c['at'])} --> {tc(c['end'])}\n{c['text']}\n" for k,c in enumerate(cs)))
  i,tp,_=inspect(dst/'master.wav');gain=min(-14.55-i,-1.8-tp)
  read(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(cat),'-i',str(dst/'master.wav'),'-map','0:v','-map','1:a','-c:v','copy','-af',f'volume={gain:.2f}dB','-c:a','aac','-b:a','192k','-ar','48000','-metadata:s:a:0','language=kor','-movflags','+faststart',str(f)])
