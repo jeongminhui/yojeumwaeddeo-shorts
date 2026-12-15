@@ -1,0 +1,48 @@
+name: 수정본 파일과 프로젝트 기준 대조
+on:
+  push:
+    branches: ['production/yojeum-story-review-1215']
+    paths: ['tools/renewal/check.txt']
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            tools
+            기획
+            쇼츠/023_북미바나나우유라떼
+            쇼츠/024_러시아동묘패딩
+            쇼츠/025_편의점연말플래터
+            쇼츠/026_카디비고추참치
+            롱폼/L02_저가커피
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test and verify release
+        run: |
+          set -eu
+          python -B 기획/대본검사_테스트.py
+          python -B 기획/성과요약_테스트.py
+          python -B 기획/쇼츠편집검수_테스트.py
+          python -B 기획/성과요약.py > /tmp/report.md
+          python -B 기획/편별검수.py
+      - name: Extract listening samples from encoded clips
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/tmp/ffmpeg.log
+          mkdir -p tools/renewal/listen
+          for f in 쇼츠/02[3456]_*/언어/ko-KR/영상/02[3456]_ko-KR_v2.mp4 롱폼/L02_*/언어/ko-KR/영상/L02_Coffee_ko-KR_v3.mp4; do
+            id="$(basename "$f" | cut -c1-3)"
+            ffmpeg -v error -y -i "$f" -t 7 -ac 1 -ar 16000 "tools/renewal/listen/$id.wav"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- tools/renewal/listen
+          if ! git diff --cached --quiet; then
+            git commit -m "첫 7초 청취용 오디오 추출"
+            git push origin HEAD:"$GITHUB_REF_NAME"
+          fi
