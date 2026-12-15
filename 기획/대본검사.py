@@ -1,0 +1,146 @@
+"""녹음 전 낭독문을 읽고 제작 지침과 어긋날 수 있는 곳을 표시한다. 원본은 바꾸지 않는다.
+
+python3 -B 기획/대본검사.py 쇼츠/026_카디비고추참치/언어/ko-KR/내레이션/낭독문.txt
+python3 -B 기획/대본검사.py 낭독문.txt --title "카디비가 반한 고추참치, 미국 수출은 왜 141% 뛰었을까?"
+python3 -B 기획/대본검사.py 본편.txt --format long
+종료 코드 0은 검사 완료(경고 포함), 1은 --strict에서 경고가 있을 때, 2는 입력 오류다.
+
+경고는 판단용이다. 맥락상 맞는 문장이면 고치지 않고 그대로 둔다.
+"""
+import argparse
+import importlib.util
+from pathlib import Path
+import re
+import sys
+
+SHORTS_CHARS = (160, 200)  # 공백 제외 글자 수, 프로젝트지침 '쇼츠'
+NUMBER_CAP = 2  # 소리로 읽는 대비 숫자, 프로젝트지침 '숫자 상한'
+
+TIME_UNITS = ("개월", "시간", "년", "월", "일", "주", "달", "시", "분", "초")
+AMOUNT_UNITS = ("퍼센트", "프로", "달러", "위안", "유로", "군데", "번째", "%", "배", "억", "만", "천",
+                "원", "엔", "개", "명", "위", "장", "잔", "곳", "뷰", "회", "건", "톤", "kg", "km",
+                "평", "대", "종", "팀", "살", "L", "m")
+UNIT = "|".join(sorted(TIME_UNITS + AMOUNT_UNITS, key=len, reverse=True))
+NATIVE = "두|세|네|다섯|여섯|일곱|여덟|아홉|열|스물|서른|마흔|쉰|예순|일흔|여든|아흔"
+# 단위 뒤에는 조사만 허용한다(“아흔 개나”, “오천 원짜리”는 세고 “천천히”, “세 배우”는 세지 않는다).
+AFTER = (r"(?:(?![가-힣])|(?=짜리|째|씩|가량|쯤|정도|이상|이하|까지|부터|이나|으로|이에요|예요|이죠|이었|였"
+         r"|이|가|은|는|을|를|에|의|도|나|로|과|와|죠|요|만))")
+NUMBER = re.compile(
+    rf"(?<![A-Za-z\d])\d[\d,]*(?:\.\d+)?(?:\s?(?:{UNIT}))?"
+    rf"|(?<![가-힣])[일이삼사오육칠팔구]*[십백천만억][일이삼사오육칠팔구십백천만억]*"
+    rf"(?:\s[일이삼사오육칠팔구십백천만억]+)*\s?(?:{UNIT}){AFTER}"
+    rf"|(?<![가-힣])(?:{NATIVE})(?:\s?(?:하나|한|두|세|네|다섯|여섯|일곱|여덟|아홉))?"
+    rf"\s?(?:배|개|명|잔|곳|장|달|살|시간|군데|번째){AFTER}")
+NUMERAL_UNITS = ("만", "억", "천")  # 같은 수를 단위 유무로 두 번 세지 않도록 남겨 두는 단위
+MISHEAR = re.compile(r"(?<![가-힣])(?:쉰|예순|일흔|여든|아흔)")
+
+COUNT = r"(?:\d+|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s?가지"
+LIST_HEAD = re.compile(rf"{COUNT}|정리|체크리스트")  # 제목·첫 문장
+LIST_BODY = re.compile(rf"(?:이유|비결|방법|포인트|특징|팁)[은는이가]?\s?(?:딱\s?)?{COUNT}|총정리|체크리스트")
+PRESS = [
+    (re.compile(r"에\s?따르면"), "“~에 따르면”"),
+    (re.compile(r"(?:으로|로)\s?나타났"), "“~로 나타났다”"),
+    (re.compile(r"시사(?:한다|합니다|하는)"), "“~를 시사한다”"),
+    (re.compile(r"(?:것으로|걸로)\s?(?:알려졌|집계됐|조사됐|전해졌)"), "“~것으로 알려졌다”"),
+    (re.compile(r"밝혔(?:다|습니다)"), "“밝혔다”"),
+    (re.compile(r"전망(?:이다|입니다)"), "“~할 전망이다”"),
+    (re.compile(r"(?:씨앗|발판|청신호|신호탄|원동력)이\s?되고\s?있"), "“~의 씨앗이 되고 있다”식 교훈형 결말"),
+]
+SURVEY = re.compile(r"🅰|🅱|(?<![A-Za-z])A\s?(?:/|vs\.?|VS|대)\s?B(?![A-Za-z])|A냐\s?B냐|투표"
+                    r"|댓글로\s?(?:골라|투표|알려)")
+EMPTY_QUESTION = re.compile(r"여러분\s?(?:의\s?)?생각은|어떻게\s?생각하(?:세요|시나요|시죠)")
+
+
+def sentences(text):
+    parts = re.split(r"(?<=[.?!…])\s+|\n+", text.strip())
+    return [p.strip() for p in parts if p.strip()]
+
+
+def numbers(text):
+    """소리로 읽는 숫자를 대비 숫자와 시점 표현으로 나눈다. 같은 표현은 한 번만 센다."""
+    amount, time, seen = [], [], set()
+    for match in NUMBER.finditer(text):
+        token = match.group().strip()
+        unit = re.search(rf"(?:{UNIT})$", token)
+        target = time if unit and unit.group() in TIME_UNITS else amount
+        core = token[:unit.start()] if unit and unit.group() not in NUMERAL_UNITS else token
+        key = (target is time, re.sub(r"\s", "", core))
+        if key not in seen:
+            seen.add(key)
+            target.append(token)
+    return amount, time
+
+
+def inspect_script(text, fmt="shorts", title=None):
+    if fmt not in ("shorts", "long"):
+        raise ValueError("--format은 shorts 또는 long입니다.")
+    text = text.strip()
+    if not text:
+        raise ValueError("낭독문이 비어 있습니다.")
+    lines, warn = [], []
+    chars = len(re.sub(r"\s", "", text))
+    lines.append(f"분량: 공백 제외 {chars}자" + (" (쇼츠 기준 160~200자)" if fmt == "shorts" else ""))
+    if fmt == "shorts" and not SHORTS_CHARS[0] <= chars <= SHORTS_CHARS[1]:
+        warn.append(f"공백 제외 {chars}자로 쇼츠 기준 {SHORTS_CHARS[0]}~{SHORTS_CHARS[1]}자를 벗어납니다.")
+
+    amount, time = numbers(text)
+    lines.append(f"읽는 대비 숫자 {len(amount)}개: " + (", ".join(amount) or "없음")
+                 + (f" (상한 {NUMBER_CAP}개)" if fmt == "shorts" else ""))
+    if time:
+        lines.append("시점 표현(상한에서 제외): " + ", ".join(time))
+    if fmt == "shorts" and len(amount) > NUMBER_CAP:
+        warn.append(f"소리로 읽는 대비 숫자가 {len(amount)}개입니다. {NUMBER_CAP}개를 넘는 숫자는 화면·자막으로 옮깁니다.")
+
+    found = sentences(text)
+    heads = [("제목", title)] if title else []
+    heads.append(("첫 문장", found[0]))
+    for name, value in heads:
+        if LIST_HEAD.search(value):
+            warn.append(f"{name}이 목록형입니다(“정리”·“N가지”): {value}")
+    for i, sentence in enumerate(found, 1):
+        if i > 1 and LIST_BODY.search(sentence):
+            warn.append(f"{i}번째 문장에 목록형 표현: {sentence}")
+        for pattern, label in PRESS:
+            if pattern.search(sentence):
+                warn.append(f"{i}번째 문장에 보도자료식 표현 {label}: {sentence}")
+        if re.search(r"(?<!니)다[.!]?$", sentence):
+            warn.append(f"{i}번째 문장이 보고서식 “~다.”로 끝납니다: {sentence}")
+        if SURVEY.search(sentence):
+            warn.append(f"{i}번째 문장에 설문형 A/B·댓글 요청 흔적: {sentence}")
+        if EMPTY_QUESTION.search(sentence):
+            warn.append(f"{i}번째 문장이 빈 질문입니다. 영상 속 장면을 콕 집어 묻습니다: {sentence}")
+
+    for word in dict.fromkeys(MISHEAR.findall(text)):
+        lines.append(f"[청취] ‘{word}’ — 생성 후 들어 보고 다른 수로 들리면 화면에 숫자를 크게 둡니다.")
+    lines.extend(f"[주의] {w}" for w in warn)
+    lines.append("마무리: " + ("목소리 질문형" if found[-1].endswith("?") else "여운형(서술로 닫음)"))
+    return lines
+
+
+def read_text(path):
+    """tools/narrate.py와 같은 방식으로 .txt 또는 업로드세트 .md의 낭독 영역을 읽는다."""
+    narrate = Path(__file__).resolve().parents[1] / "tools" / "narrate.py"
+    spec = importlib.util.spec_from_file_location("narrate", narrate)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.read_script(path)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("script", type=Path, help="낭독문 .txt 또는 업로드세트 .md")
+    parser.add_argument("--format", choices=("shorts", "long"), default="shorts",
+                        help="long은 글자 수·숫자 상한을 빼고 나머지만 본다")
+    parser.add_argument("--title", help="유튜브 제목 후보(목록형 여부 확인)")
+    parser.add_argument("--strict", action="store_true", help="경고가 있으면 종료 코드 1")
+    args = parser.parse_args(argv)
+    try:
+        report = inspect_script(read_text(args.script), args.format, args.title)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    print("\n".join(report))
+    return 1 if args.strict and any(line.startswith("[주의]") for line in report) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

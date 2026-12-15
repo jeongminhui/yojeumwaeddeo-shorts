@@ -1,0 +1,89 @@
+"""python3 -B 기획/대본검사_테스트.py"""
+import contextlib
+import io
+from pathlib import Path
+import tempfile
+import unittest
+
+from 대본검사 import inspect_script, main, numbers
+
+# 026 고추참치 낭독문(공백 제외 199자, 대비 숫자 2개, 목소리 질문 엔딩)
+CLEAN = """미국 래퍼 카디비가, 한인마트 고추참치를 라이브로 먹었습니다.
+밥에 비비고 마요네즈 얹어 김에 싸 먹고, 한국인들은 미쳤다고 했죠.
+영상은 유튜브에서 사백만 뷰를 넘겼고,
+고추참치 담긴 참치캔의 미국 수출은 일 년 새 백사십일 퍼센트 늘었습니다.
+틱톡에선 따라 하는 영상이 퍼졌고, 미국 젊은 층이 특히 반응했죠.
+데우지 않고 비비면 한 끼, 매운맛에 단백질까지 있으니까요.
+익숙해서 그냥 반찬이던 게, 미국에선 새 한 끼가 됐네요. 여러분은 고추참치 뭐랑 비벼 드세요?"""
+
+
+def report(text, **options):
+    return "\n".join(inspect_script(text, **options))
+
+
+class ScriptChecks(unittest.TestCase):
+    def test_clean_script_has_no_warning(self):
+        result = report(CLEAN)
+        self.assertIn("공백 제외 199자", result)
+        self.assertIn("읽는 대비 숫자 2개: 사백만 뷰, 백사십일 퍼센트", result)
+        self.assertIn("목소리 질문형", result)
+        self.assertNotIn("[주의]", result)
+
+    def test_length_bounds(self):
+        self.assertIn("[주의] 공백 제외", report("짧아요."))
+        self.assertIn("[주의] 공백 제외", report(CLEAN + "하나 더."))
+        self.assertNotIn("[주의]", report("짧아요.", fmt="long"))
+
+    def test_number_cap_and_units(self):
+        amount, time = numbers("1,500원짜리가 4,800원이 되고 매출은 3배, 2026년 12월 GS25에서요.")
+        self.assertEqual(amount, ["1,500원", "4,800원", "3배"])
+        self.assertEqual(time, ["2026년", "12월"])
+        self.assertIn("[주의] 소리로 읽는 대비 숫자가 4개", report(CLEAN + " 오천 원짜리가 세 배."))
+
+    def test_korean_numbers_take_particles_but_not_words(self):
+        amount, _ = numbers("도시락을 한 사람이 아흔 개나 샀대요. 천천히 세 배우가 백화점에 갔죠.")
+        self.assertEqual(amount, ["아흔 개"])
+        amount, _ = numbers("구십팔만 장이 팔렸고, 구십팔만이라는 숫자는요.")
+        self.assertEqual(amount, ["구십팔만 장"])
+        self.assertIn("[청취] ‘아흔’", report("도시락을 한 사람이 아흔 개나 샀다고요?"))
+
+    def test_list_format(self):
+        self.assertIn("제목이 목록형", report(CLEAN, title="한국 화장품을 사는 이유 3가지"))
+        self.assertIn("첫 문장이 목록형", report("다이소 퍼 가방 품번 정리해 볼게요. " + CLEAN))
+        self.assertIn("목록형 표현", report(CLEAN + " 이유는 딱 세 가지예요."))
+        self.assertNotIn("목록형", report(CLEAN + " 메뉴는 두 가지만 있어요."))
+
+    def test_press_release_tone(self):
+        result = report(CLEAN + " 업계에 따르면 수요가 늘어난 것으로 나타났다.")
+        self.assertIn("“~에 따르면”", result)
+        self.assertIn("“~로 나타났다”", result)
+        self.assertIn("보고서식 “~다.”", result)
+        self.assertIn("교훈형 결말", report(CLEAN + " 관광객의 캐리어가 수출의 씨앗이 되고 있습니다."))
+        self.assertNotIn("[주의]", report(CLEAN.replace("늘었습니다", "늘었대요")))
+
+    def test_survey_and_empty_question(self):
+        self.assertIn("설문형 A/B", report(CLEAN + " 🅰️ 산다 vs 🅱️ 안 산다, 댓글로 알려 주세요!"))
+        self.assertIn("설문형 A/B", report(CLEAN + " 여러분은 A/B 중 어디?"))
+        self.assertIn("빈 질문", report(CLEAN + " 여러분 생각은요?"))
+        binary = report(CLEAN.replace("뭐랑 비벼 드세요?", "이 가격이면 사는 쪽이에요?"))
+        self.assertNotIn("설문형", binary)
+        self.assertNotIn("빈 질문", binary)
+
+    def test_ending_type(self):
+        self.assertIn("여운형", report(CLEAN.replace(" 여러분은 고추참치 뭐랑 비벼 드세요?", "")))
+
+    def test_cli_exit_codes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "낭독문.txt"
+            path.write_text(CLEAN, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main([str(path)]), 0)
+                self.assertEqual(main([str(path), "--strict"]), 0)
+                self.assertEqual(main([str(path), "--strict", "--title", "총정리"]), 1)
+            with self.assertRaises(SystemExit) as raised, contextlib.redirect_stderr(io.StringIO()):
+                main([str(Path(folder) / "없음.txt")])
+            self.assertEqual(raised.exception.code, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
