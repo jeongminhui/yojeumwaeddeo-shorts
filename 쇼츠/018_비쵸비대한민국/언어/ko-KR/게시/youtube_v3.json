@@ -23,11 +23,11 @@
   "containsSyntheticMedia": true,
   "paidPromotion": false,
   "requestedAction": "비공개 업로드",
-  "status": "upload_blocked_daily_limit",
+  "status": "uploaded_private",
   "defaultAudioLanguage": "ko",
   "defaultLanguage": "ko",
   "durationSeconds": 33.907,
-  "studioVerified": false,
+  "studioVerified": true,
   "version": "ko-KR v3",
   "sourceVideoId": "XNAncuFNiKc",
   "previousRevisionVideoId": "dVij_KNNJCU",
@@ -38,5 +38,8 @@
   "musicCredit": "Cherry on Top — Michael Ramir C. / Mixkit",
   "musicSource": "../../../공통/music_source_v3.json",
   "file": "../영상/Bichobi_ko-KR_v3.mp4",
-  "sha256": "4d33c5c497d1f8099f37b7d0b86e00e14bcae8509909a5b35692e11463246cc8"
+  "sha256": "4d33c5c497d1f8099f37b7d0b86e00e14bcae8509909a5b35692e11463246cc8",
+  "videoId": "qmErsiPSCWI",
+  "youtubeUrl": "https://youtube.com/shorts/qmErsiPSCWI",
+  "verifiedDateKst": "2026-12-15"
 }
