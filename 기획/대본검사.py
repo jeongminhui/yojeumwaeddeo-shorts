@@ -18,6 +18,13 @@ import story_v1 as story
 NUMBER_CAP = 2  # 소리로 읽는 대비 숫자, 프로젝트지침 '숫자 상한'
 LONG_NUMBER_CAP = 12  # 롱폼 전체에서 소리로 읽는 대비 숫자, 롱폼/README '롱폼 7가지 기준'
 
+# 초는 연출표의 권장 범위. 아래는 쇼츠 낭독의 밀도 상한으로 독립 적용한다.
+SHORT_BUDGET = {"유행": (230, 9), "반전": (330, 13), "서사": (430, 17)}
+HOOK_CAP = 32
+SENTENCE_HANGUL_CAP = 38
+CONNECTOR_CAP = 3
+CONNECTORS = re.compile(r"(?<![가-힣])(?:사실|그런데|그래서|그러니까|실제로|게다가|즉|결국)(?![가-힣])")
+
 TIME_UNITS = ("개월", "시간", "년", "월", "일", "주", "달", "시", "분", "초")
 AMOUNT_UNITS = ("퍼센트", "프로", "달러", "위안", "유로", "군데", "번째", "%", "배", "억", "만", "천",
                 "원", "엔", "개", "명", "위", "장", "잔", "곳", "뷰", "회", "건", "톤", "kg", "km",
@@ -128,14 +135,25 @@ def inspect_script(text, fmt="shorts", title=None, *, topic=None, duration=None,
         warn.append("제목의 인과 표현에 별도 근거가 있는지 확인하세요.")
 
     found = sentences(text)
+    if fmt == "shorts":
+        char_cap, sentence_cap = SHORT_BUDGET[topic or "유행"]
+        if chars > char_cap:
+            warn.append(f"쇼츠 낭독이 {chars}자입니다. {topic or '유행'} 상한은 {char_cap}자입니다.")
+        if len(found) > sentence_cap:
+            warn.append(f"쇼츠 낭독이 {len(found)}문장입니다. {topic or '유행'} 상한은 {sentence_cap}문장입니다.")
+        if len(re.sub(r"\s", "", found[0])) > HOOK_CAP:
+            warn.append(f"첫 훅은 공백 제외 {HOOK_CAP}자 이내로 다듬습니다.")
+        count = len(CONNECTORS.findall(text))
+        if count > CONNECTOR_CAP:
+            warn.append(f"설명 접속어가 {count}회입니다. {CONNECTOR_CAP}회 이하로 줄입니다.")
     heads = [("제목", title)] if title else []
     heads.append(("첫 문장", found[0]))
     for name, value in heads:
         if LIST_HEAD.search(value):
             warn.append(f"{name}이 목록형입니다(“정리”·“N가지”): {value}")
     for i, sentence in enumerate(found, 1):
-        if fmt == "shorts" and len(re.findall("[가-힣]", sentence)) > 45:
-            warn.append(f"{i}번째 문장이 깁니다. 숫자와 설명 사이에 호흡을 나눌지 확인하세요.")
+        if fmt == "shorts" and len(re.findall("[가-힣]", sentence)) > SENTENCE_HANGUL_CAP:
+            warn.append(f"{i}번째 문장은 한글 {SENTENCE_HANGUL_CAP}자 이내로 나눕니다.")
         if CAUSE.search(sentence):
             warn.append(f"{i}번째 문장에 인과 표현이 있습니다. 원인을 입증하는 별도 근거를 확인하세요.")
         if i > 1 and LIST_BODY.search(sentence):

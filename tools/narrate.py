@@ -1,6 +1,7 @@
 """이 채널의 낭독문을 비공개 Leda 워크플로로 보내고 결과를 받는다."""
 import argparse
 import json
+import sys
 from pathlib import Path
 import re
 import subprocess
@@ -10,6 +11,20 @@ import wave
 REPO = "jeongminhui/leda-voice-automation"
 CHANNEL = "요즘왜떠"
 PRESET_PATH = Path(__file__).resolve().parents[1] / "기획" / "새쇼츠" / "leda.json"
+
+
+# 숫자 전체 또는 지정한 단어만 바꾼다. 원고·자막에는 적용하지 않는다.
+PRONUNCIATION = (
+    (re.compile(r"(?<![\w.,])9[ \t]*센트(?!럴)"), "구 센트"),
+    (re.compile(r"(?<![가-힣])중화권과[ \t]+나란히"), "중화권과, 나란히"),
+    (re.compile(r"(?<![가-힣])한국갤럽(?=이|은|의|에서|\W|$)"), "한국 갤럽"),
+)
+
+
+def spoken_script(text):
+    for pattern, replacement in PRONUNCIATION:
+        text = pattern.sub(replacement, text)
+    return text
 
 
 def read_script(path):
@@ -60,7 +75,7 @@ def run(script, direction, preview, output, *, video_format="shorts", style=None
         remote_format = "shorts"
         preset = json.loads(PRESET_PATH.read_text(encoding="utf-8"))
         direction = (preset["tiktok_direction"] + "\n" + direction.strip()).strip()
-    inputs = dict(channel=CHANNEL, format=remote_format, script=script,
+    inputs = dict(channel=CHANNEL, format=remote_format, script=spoken_script(script),
                   direction=direction, preview=preview)
     result = subprocess.run(
         ["gh", "api", f"repos/{REPO}/actions/workflows/channel-narration.yml/dispatches",
@@ -117,6 +132,10 @@ def main():
                 args.style = "handdrawn"
             elif args.style:
                 parser.error("손그림 쇼츠 연출표를 지정하세요.")
+            if args.format == "shorts":
+                checker = Path(__file__).resolve().parents[1] / "기획" / "대본검사.py"
+                if subprocess.run([sys.executable, "-B", str(checker), str(args.script), "--strict"]).returncode:
+                    parser.error("쇼츠 낭독 검사를 통과해야 녹음할 수 있습니다.")
             text, direction = story.voice(plan, args.act)
             args.direction = (direction + " " + args.direction).strip()
         else:
