@@ -1,0 +1,40 @@
+name: 헬스장 롱폼 원본 일치 확인
+on:
+  push:
+    branches: [production/gym-1216-transfer-only]
+    paths: ['.github/workflows/gym-transfer.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/gym-yearend-1216-v1
+          fetch-depth: 1
+          sparse-checkout: |
+            롱폼/L06_헬스장
+      - name: 전송 단위별 무결성 검사와 원본 복원
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a4d75b51e0f48def7b3e03104fb3f12c1c45e492"
+          dest='롱폼/L06_헬스장/언어/ko-KR/영상/L06_ko-KR_v1.mp4'
+          mkdir -p "$(dirname "$dest")"
+          test ! -e "$dest"
+          for h in 733694802bd4593cafa7106a46b35b0428dd9bfb 8fabcf7bf7dd4705018a80d965f5453d5a717649 3b3af97c0e0fb374b1b453c5295f83b96ceda070 81210d8175552495e05345b3b0fd430aeaea2762 7b65e0c62ea3172fd3c56794c047ab89bd2f67cb 896efda3f29d86913e321d2f7156808d61840242 95260a14fadac4806fe95f7ecfc7245e3b1a9b4c a24b1e15dfe684b72e0bbb06c56278279c23ce50 f1c31b8887102ec0cfbacd95d442a04a1c324045 ce773d9b5ded004167ed88fc74b7b868623baf4c 44bd37fdddbf94b69dbc1d9e40a674754c262a8c 936cfa7bd1e80444bbfecc9560d97b99c9481f0e 4276151514d215fd451564e72bc0557c708650c5 3544402b879f8c16123a42cfe3a54d4ca518f09f 05ac1a5510b6d12058accb98f5ea947d9f2fa66e; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$h" -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/$h"
+            test "$(git hash-object "$RUNNER_TEMP/$h")" = "$h"
+            cat "$RUNNER_TEMP/$h" >> "$dest"
+          done
+          test "$(stat -c %s "$dest")" = "78112894"
+          echo "5a1af03f69b7ba36647ce818ce64809140b8df9971d9ea207bc6c92157ef3852  $dest" | sha256sum --check
+          test "$(git hash-object "$dest")" = "327151011c081fef6f58b5b6da5cd56dc74401cf"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest"
+          git commit -m '헬스장 L06 한국어 손그림 롱폼 완성본 v1 추가'
+          git push origin HEAD:refs/heads/production/gym-yearend-1216-v1
