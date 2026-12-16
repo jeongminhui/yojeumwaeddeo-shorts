@@ -1,0 +1,94 @@
+{
+  "format": "shorts",
+  "description": "쇼츠(20~35초) 음향·속도 기준. tools/audio/standard.py가 읽는다.",
+  "speed": {
+    "factor": [
+      1.05,
+      1.1
+    ],
+    "single_factor_per_episode": true,
+    "speech_chars_per_sec": [
+      5.8,
+      6.3
+    ],
+    "total_chars_per_sec": [
+      5.4,
+      5.8
+    ]
+  },
+  "speech": {
+    "high_shelf_hz": 9000,
+    "high_shelf_db": [
+      1.5,
+      2.0
+    ],
+    "deess": [
+      5000,
+      8500
+    ],
+    "compressor": {
+      "ratio": 2.0,
+      "attack_ms": 30,
+      "release_ms": 150,
+      "threshold_dbfs": -18.0,
+      "makeup_max_db": 2.0
+    },
+    "soft_saturation": "none"
+  },
+  "pacing": {
+    "pause_sec": [
+      0.25,
+      0.35
+    ],
+    "silence_ratio": [
+      0.08,
+      0.11
+    ],
+    "max_gap_sec": 0.6,
+    "silence_detect": {
+      "noise_db": -40,
+      "min_sec": 0.15
+    },
+    "plan": {
+      "min_sec": 0.08,
+      "ratio_center": 0.105,
+      "pause_center": 0.3
+    }
+  },
+  "mix": {
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "target_lufs": -14.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -1.5,
+    "voice_pan": "center",
+    "music_width": [
+      0.1,
+      0.15
+    ],
+    "music_rel_db": [
+      -20.0,
+      -18.0
+    ],
+    "duck_db": [
+      -8.0,
+      -6.0
+    ],
+    "duck_release_sec": 0.5,
+    "transition_sfx_every_cuts": [
+      2,
+      3
+    ],
+    "transition_sfx_max_db": -22.0,
+    "lra": [
+      4.0,
+      6.0
+    ],
+    "lra_gate": false
+  },
+  "output": {
+    "codec": "aac",
+    "bitrate": "192k",
+    "pix_fmt": "yuv420p"
+  }
+}

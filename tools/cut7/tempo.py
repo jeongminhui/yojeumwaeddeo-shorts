@@ -1,6 +1,6 @@
 """Offline dialogue edit. Run through rebuild.py in a clean directory."""
 from pathlib import Path
-import os,sys,math,json,ctypes as c
+import os,sys,math,json,re,ctypes as c
 import numpy as np
 from scipy.io import wavfile
 from scipy import signal,ndimage
@@ -11,6 +11,10 @@ sys.path.insert(0,'source')
 from sound import album_edit
 episodes='023 024 025 026 027 L03 L04'.split()
 R=24000
+# 쇼츠·롱폼 음향·속도 기준(기획/음향_속도_기준.md). 배속은 편당 하나만 쓴다.
+AUDIO=Path(__file__).resolve().parents[1]/'audio'
+PACE={e:json.loads((AUDIO/'profiles'/('long.json' if e[0]=='L' else 'shorts.json')).read_text(encoding='utf-8')) for e in episodes}
+def chars(t):return len(re.findall(r'[0-9A-Za-z가-힣]',t))
 def save(f,d):
  Path(f).write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n')
 lib=c.CDLL('librubberband.so.2')
@@ -62,12 +66,10 @@ def speech(e):
  gaps=np.flatnonzero(np.diff(np.r_[0,(~voiced).astype(int),0])).reshape(-1,2)/200
  gaps=[(s,t) for s,t in gaps if t-s>(.34 if long else .185) and .1<s and t<N/R-.04]
  if e=='L04':gaps=[]
- def speed(t):
-  if e=='L04':return 1.091
-  if long:return 1.065 if t>191 or 34<t<46 or 120<t<128 else 1.091
-  if t<1.7:return [1.186,1.15,1.195,1.148,1.19][episodes.index(e)]
-  if any(a-.16<=t<=b for a,b in dict(zip(episodes, [[(15,23.85)],[(1,6.5),(15,20.9)],[(16,21.6)],[(18,24.2)],[(20,25.2)]]))[e]):return 1.112
-  return (1.131 if t>N/R-5 else 1.155)
+ # 편당 단일 배속: 원음 발화 속도를 재어 기준 밴드 가운데로 한 번에 맞춘다.
+ pace=PACE[e];tgt=sum(pace['speed']['speech_chars_per_sec'])/2
+ factor=max(.9,min(1.2,tgt/(chars(''.join(c['text'] for c in tl['captions']))/max(.1,N/R-sum(b-a for a,b in gaps)))))
+ def speed(t):return factor
  start=.0
  if e=='027':start=.167
  chunks=[];sec=0;knots=[(0.,0.)];gv=[]
@@ -87,8 +89,9 @@ def speech(e):
   push(trimmed);knots.append((b,sec))
   if last:break
   g=(hi-lo)
-  keep=(min(g,.33) if long else min(.18 if g>.51 else .112,g*.63))
-  if long and any(lo<o<hi for o in old):keep=.46
+  pl,ph=pace['pacing']['pause_sec'];keep=min(max(g,pl),ph)
+  if long and g>=1.0:
+   cl,ch=pace['pacing']['chapter_silence_sec'];keep=min(max(g,cl),ch)
   gap=max(0.,keep-(.147 if long else .076)/t)
   push(np.zeros(clock(gap),'f'))
   start=hi-(.072 if long else .034)
@@ -99,7 +102,7 @@ def speech(e):
  lev=ndimage.gaussian_filter1d(ndimage.maximum_filter1d(v,8),5)
  g=np.clip((.235/np.maximum(.08,lev))**.50,.69,1.18)
  x*=np.interp(np.arange(len(x))/step,np.arange(len(g)),g)
- x*=.141/np.sqrt(np.mean(x*x)); x=np.tanh(x*.79)/.79
+ x*=.141/np.sqrt(np.mean(x*x))  # 포화 없음. 트루피크 리미터는 mixdown에서 건다.
  def at(t):return round(float(np.interp(t,*zip(*knots))),4)
  cues=tl['captions'];chs=tl.get('chapters',[])
  if e=='025':

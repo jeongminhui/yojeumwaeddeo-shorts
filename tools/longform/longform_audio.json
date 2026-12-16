@@ -5,23 +5,30 @@
     "sample_rate_hz": 48000,
     "channels": 2,
     "target_lufs": -14.0,
-    "tolerance_lu": 1.0,
-    "true_peak_ceiling_dbtp": -1.0,
+    "tolerance_lu": 0.5,
+    "true_peak_ceiling_dbtp": -1.5,
     "voice_rms_dbfs": -17.5,
     "music_rms_dbfs": -27.0,
     "music_gain_db": 1.5,
-    "duck_db": 3.3,
+    "duck_db": 5.0,
     "detector_window_ms": 20,
     "peak_hold_windows": 9,
     "smoothing_windows": 4,
     "detector_rms": 0.096,
     "limiter_amplitude": 0.832
   },
-  "tracks": ["narration", "score", "location", "foley"],
+  "tracks": [
+    "narration",
+    "score",
+    "location",
+    "foley"
+  ],
   "brief": [
     "답이 드러나는 소리는 무엇인가",
     "장소가 바뀔 때 어떤 음이 먼저 들어오는가",
     "일부러 음악을 멈춰야 할 단어는 무엇인가",
     "마지막 문장이 끝난 뒤 어떤 소리가 남는가"
-  ]
+  ],
+  "standard": "tools/audio/profiles/long.json",
+  "note": "쇼츠·롱폼 음향·속도 기준(기획/음향_속도_기준.md). 음압·트루피크·덕킹 값은 tools/audio/profiles/long.json과 같게 유지한다. music_rms_dbfs·music_gain_db·limiter_amplitude는 tools/l04v2 렌더러의 내부 제어값이다."
 }

@@ -1,24 +1,46 @@
-"""Run on an encoded long-form file. Uses the designated mix profile only."""
-import json,math,re,subprocess as sp,sys
+"""인코딩된 완성본을 음향 기준으로, 편집 음성을 속도·쉼 기준으로 검사한다.
+
+    python3 tools/longform/audio_audit.py 완성.mp4 --format shorts --voice 편집음성.wav --chars 155
+    python3 tools/longform/audio_audit.py 롱폼/L03_.../L03_ko-KR_v3.mp4 --voice .../L03_ko-KR_편집음성_v3.wav
+
+쉼은 음악이 깔린 완성본에서 재면 음악이 메워 버리므로 편집 음성에서 잰다(검수 보고서와 같은 방식).
+기준값은 tools/audio/profiles/{shorts,long}.json, 계산은 tools/audio/standard.py에 있다.
+"""
+import argparse, json, sys
 from pathlib import Path
 
-def check(media,profile):
- metrics=json.loads(sp.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type,channels,sample_rate,duration','-of','json',str(media)]))
- a=next(s for s in metrics['streams'] if s['codec_type']=='audio')
- v=next(s for s in metrics['streams'] if s['codec_type']=='video')
- out=sp.run(['ffmpeg','-nostats','-hide_banner','-i',str(media),'-vn','-af','ebur128=peak=true','-f','null','-'],stderr=sp.PIPE,text=True,check=True).stderr.split('Summary:')[-1]
- integrated=float(re.search(r'I:\s+([-0-9.inf]+) LUFS',out)[1])
- peak=float(re.search(r'Peak:\s+([-0-9.inf]+)',out)[1])
- passed=(math.isfinite(integrated) and math.isfinite(peak) and
-         abs(integrated-profile['target_lufs']) <= profile['tolerance_lu'] and
-         peak<=profile['true_peak_ceiling_dbtp'] and
-         int(a['sample_rate'])==profile['sample_rate_hz'] and
-         int(a['channels'])==profile['channels'] and
-         abs(float(v['duration'])-float(a['duration']))<=0.05)
- return dict(passed=passed,lufs=integrated,true_peak_dbtp=peak,channels=int(a['channels']),sample_rate_hz=int(a['sample_rate']))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'audio'))
+import standard
 
-if __name__=='__main__':
- m=json.loads(Path(__file__).with_name('longform_audio.json').read_text(encoding='utf-8'))
- assert m['format']=='long'
- r=check(sys.argv[1],m['mix']);print(r)
- sys.exit(0 if r['passed'] else 1)
+
+def audit(media, fmt='long', chars=None, voice=None, profile=None):
+    p = profile or standard.load(fmt)
+    det = p['pacing'].get('silence_detect', {})
+    m = standard.measure_file(media)
+    metrics = dict(lufs=m['lufs'], true_peak_dbtp=m['true_peak_dbtp'], lra=m['lra'],
+                   channels=m['channels'], sample_rate_hz=m['sample_rate_hz'], duration=m['duration'])
+    source = voice or media
+    s = standard.silences(source, det.get('noise_db', -30), det.get('min_sec', 0.2), voice is None)
+    if voice is not None:
+        metrics.update(silence_ratio=s['ratio'], silence_total=s['total'], gap_count=s['count'],
+                       gap_mean=s['mean'], gap_max=s['max'],
+                       voice_duration=round(standard.measure_file(voice)['duration'], 3))
+        if chars:
+            metrics.update(standard.speech_metrics(metrics['voice_duration'], s, chars))
+    if chars:
+        metrics['chars'] = chars
+    r = standard.check(metrics, p, chars)
+    return dict(format=p['format'], file=Path(media).name, pacing_source=Path(source).name, **metrics, **r)
+
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser()
+    cli.add_argument('media')
+    cli.add_argument('--format', default='long', choices=['shorts', 'long'])
+    cli.add_argument('--voice', help='편집 음성 파일(쉼·속도 측정용)')
+    cli.add_argument('--chars', type=int, help='낭독문 공백 제외 글자 수')
+    cli.add_argument('--json', action='store_true')
+    a = cli.parse_args()
+    r = audit(a.media, a.format, a.chars, a.voice)
+    print(json.dumps(r, ensure_ascii=False, indent=1) if a.json else r)
+    sys.exit(0 if r['passed'] else 1)
