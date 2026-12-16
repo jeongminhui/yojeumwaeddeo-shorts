@@ -1,0 +1,20 @@
+{
+ "id": "031",
+ "title": "운동을 빼먹고 돌아온 날, 왜 보너스를 줬을까?",
+ "seconds": 29.2,
+ "chapters": [
+  0
+ ],
+ "captions": 17,
+ "drawings_per_second": 15,
+ "encoded_fps": 30,
+ "streams": [
+  "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920, 1471 kb/s, 30 fps, 30 tbr, 90k tbn (default)",
+  "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 160 kb/s (default)"
+ ],
+ "black": [],
+ "LUFS": -14.53,
+ "peak_dBTP": -0.46,
+ "bytes": 5989875,
+ "sha256": "fc2c5e1bb6d3ac05ec6fc0744eea142e65055ad00c5a8f606a5374a75535a834"
+}
