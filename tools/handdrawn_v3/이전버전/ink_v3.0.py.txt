@@ -1,0 +1,463 @@
+"""026 v2 선, 채색, 자막, 표정. 좌표는 540×960. 한 프로세스에서 한 장씩 그린다."""
+
+import random
+from contextlib import contextmanager
+from math import sin, cos, pi
+import skia as sk
+from PIL import Image
+
+strokes = 0
+INK = "#271f1d"
+RED = "#f44726"
+PAPER = "#fff7e4"
+W = "#fffefa"
+Y = "#ffd648"
+DARK = "#253632"
+
+
+def setc(cl):
+    return 0xFF000000 + int(cl[1:], 16)
+
+
+def sat(v):
+    return min(1, max(0, v))
+
+
+def ease(v):
+    v = sat(v)
+    return v * v * (3 - 2 * v)
+
+
+def bump(v):
+    return sin(pi * sat(v))
+
+
+def spring(v):
+    v = sat(v)
+    return 1 - (1 - v) ** 3 * cos(v * 6)
+
+
+def blend(a, b, t):
+    return a + (b - a) * t
+
+
+@contextmanager
+def at(x=0, y=0, s=1, a=0, sy=None):
+    c.save()
+    c.translate(x, y)
+    c.rotate(a)
+    c.scale(s, sy if sy is not None else s)
+    try:
+        yield
+    finally:
+        c.restore()
+
+
+def paint(col, w=None):
+    p = sk.Paint(Color=setc(col), AntiAlias=True)
+    if w:
+        p.setStyle(sk.Paint.kStroke_Style)
+        p.setStrokeWidth(w)
+        p.setStrokeCap(sk.Paint.kRound_Cap)
+        p.setStrokeJoin(sk.Paint.kRound_Join)
+    return p
+
+
+def draw(path, col=None, w=4, ink=INK, rough=1.0, closed=False):
+    if col:
+        c.drawPath(path, paint(col))
+    if not w:
+        return
+    pm = sk.PathMeasure(path, False)
+    L = pm.getLength()
+    if L < 0.001:
+        return
+    # 펜 끝이 지나간 경로에만 선의 흔들림을 더한다.
+    global strokes
+    if rough > 0:
+        strokes += 1
+    offset = R.random() * 2 * pi
+    n = max(4, round(L / 6))
+    line = sk.Path()
+    for i in range(n + 1):
+        t = i / n
+        x, y = pm.getPosTan(t * L)[0]
+        l = t * L
+        u = sin(pi * t) ** 0.45
+        x += (
+            rough
+            * u
+            * (sin(l * 0.154 + offset) * 0.61 + 0.69 * sin(l * 0.051 + offset) + R.uniform(-0.42, 0.42))
+        )
+        y += (
+            rough
+            * u
+            * (cos(l * 0.12 + offset) * 0.63 + 0.76 * cos(l * 0.04 + offset) + R.uniform(-0.5, 0.5))
+        )
+        if i == 0:
+            line.moveTo(x, y)
+        else:
+            line.lineTo(x, y)
+    if closed:
+        line.close()
+    c.drawPath(line, paint(ink, w * R.uniform(0.91, 1.08)))
+
+
+def pts(A):
+    return list(zip(A[::2], A[1::2]))
+
+
+def shape(A, col=None, w=4, ink=INK, k=0.9, close=True, r=1):
+    A = pts(A)
+    p = sk.Path()
+    p.moveTo(*A[0])
+    n = len(A)
+    for i in range(n if close else n - 1):
+        b = A[i]
+        d = A[(i + 1) % n]
+        a = A[i - 1] if close or i > 0 else b
+        e = A[(i + 2) % n] if close or i + 2 < n else d
+        if k == 0:
+            p.lineTo(*d)
+        else:
+            p.cubicTo(
+                b[0] + (d[0] - a[0]) * k / 6,
+                b[1] + (d[1] - a[1]) * k / 6,
+                d[0] - (e[0] - b[0]) * k / 6,
+                d[1] - (e[1] - b[1]) * k / 6,
+                *d,
+            )
+    if close:
+        p.close()
+    draw(p, col, w, ink, r, close)
+
+
+def ln(*A, w=4, col=INK, k=0.8, r=1):
+    shape(A, None, w, col, k, False, r)
+
+
+def oval(x, y, rx, ry, col=W, w=4, ink=INK, r=1, a=0):
+    with at(x, y, 1, a):
+        p = sk.Path()
+        p.addOval(sk.Rect.MakeLTRB(-rx, -ry, rx, ry))
+        draw(p, col, w, ink, r, True)
+
+
+def dot(x, y, rad, cl=INK):
+    oval(x, y, rad, rad, cl, 0)
+
+
+def shine(x, y, s, a=0, cl=Y, ww=2.7):
+    with at(x, y, s, a):
+        shape([0, -26, 6, -7, 19, 0, 6, 6, -1, 28, -6, 7, -19, 1, -6, -6], cl, ww, INK, 0.38, r=0.4)
+
+
+def star(x, y, s, a=0, cl=Y):
+    with at(x, y, s, a):
+        shape(
+            [0, -23, 7, -7, 23, -6, 11, 6, 17, 21, 1, 13, -14, 22, -11, 5, -23, -5, -6, -7],
+            cl,
+            2.7,
+            INK,
+            0.24,
+            r=0.38,
+        )
+
+
+def bg(cl):
+    c.clear(setc(cl))
+
+
+def lines(x, y, ang, s=1, cl=INK):
+    with at(x, y, s, ang):
+        ln(0, -14, 15, -33, w=4, col=cl)
+        ln(7, -3, 36, -12, w=5, col=cl)
+        ln(9, 8, 29, 14, w=3.5, col=cl)
+
+
+def load_fonts(path):
+    global fonts
+    fonts = [
+        sk.Typeface.MakeFromFile(str(path / name)) for name in ("Gaegu-Bold.ttf", "Jua-Regular.ttf")
+    ]
+    if any(font is None for font in fonts):
+        raise ValueError("글꼴 두 개를 확인해주세요.")
+
+
+def txt(a, x, y, sz, col=INK, rot=0, font=0, border=0, bcl=PAPER, mw=455):
+    with at(x, y, 1, rot):
+        f = sk.Font(fonts[font], sz)
+        f.setSubpixel(True)
+        f.setEdging(sk.Font.Edging.kAntiAlias)
+        f.setLinearMetrics(True)
+        b = sk.Rect()
+        v = f.measureText(a, bounds=b)
+        if v > mw:
+            c.scale(mw / v, mw / v)
+        u = -b.centerX()
+        v = -b.centerY()
+        if border:
+            c.drawString(a, u, v, f, paint(bcl, border))
+        c.drawString(a, u, v, f, paint(col))
+
+
+def box(x, y, w, h, r, col, sw=3.8, ink=INK):
+    p = sk.Path()
+    p.addRoundRect(sk.Rect.MakeXYWH(x - w / 2, y - h / 2, w, h), r, r)
+    draw(p, col, sw, ink, 0.8, True)
+
+
+def heart(x, y, s=1, a=0, col="#ff544a"):
+    with at(x, y, s, a):
+        shape(
+            [0, 22, -22, 1, -24, -13, -14, -20, -3, -15, 0, -10, 9, -19, 20, -18, 23, -2],
+            col,
+            2.7,
+            k=1.13,
+        )
+        ln(-17, -8, -15, -13, -11, -14, col=W, w=3)
+
+
+def burst(t, cl="#ffe484", light="#fff3be", x=270, y=470):
+    bg(cl)
+    for j in range(16):
+        with at(x, y, 1, j * 22.5 + t * 5):
+            shape([0, 80, -83, 690, 67, 690], light, 0, k=0)
+
+
+def whitebits(t):
+    for i in range(7):
+        a = 2 * pi * i / 7 + t * 0.081
+        shine(
+            270 + 218 * sin(a),
+            440 + 272 * cos(a),
+            0.62 + 0.2 * sin(t * 11 + i * 1.71),
+            sin(i * 4 + t * 4) * 14,
+            W,
+            2.2,
+        )
+
+
+def buddy(x, y, s, rot, t, mode="hope", cat=False, p=0):
+    with at(x, y, s, rot):
+        col = "#ffc978" if cat else W
+        oval(0, 184, 119, 143, "#6eb6aa" if cat else "#fe7660")
+        if not cat:
+            for i in range(4):
+                ln(-97, 121 + 43 * i, 3, 122 + 43 * i, 103, 120 + 43 * i, col=PAPER, w=11)
+        if cat:
+            shape([-145, -31, -138, -155, -66, -104, 53, -109, 124, -158, 146, -27], col, 5, k=0.36)
+            shape([-128, -93, -124, -131, -86, -103], "#fa8b71", 0, k=0.15)
+            shape([87, -99, 116, -130, 123, -85], "#fa8b71", 0, k=0.18)
+        shape(
+            [
+                -149,
+                -9,
+                -125,
+                -78,
+                -65,
+                -111,
+                7,
+                -120,
+                95,
+                -101,
+                142,
+                -57,
+                152,
+                10,
+                157 + 32 * p,
+                58,
+                132 + 29 * p,
+                96,
+                50,
+                119,
+                -36,
+                119,
+                -126 - 34 * p,
+                98,
+                -158 - 32 * p,
+                68,
+            ],
+            col,
+            5.3,
+            k=1.04,
+            r=1.2,
+        )
+        if not cat:
+            for angle in [-39, 0, 52]:
+                with at(-17, -114, 1, angle):
+                    ln(0, 0, -3, -23, 3, -42, w=5.3)
+        else:
+            for j in range(3):
+                ln(-21 + j * 22, -108, -16 + j * 22, -81 + abs(1 - j) * 10, col="#de884d", w=8)
+        for j in (-1, 1):
+            oval(j * (103 + 23 * p), 47, 24, 13, "#ffab93" if not cat else "#fa9673", 0)
+            if cat:
+                for k in range(2):
+                    ln(j * 128, 41 + k * 12, j * 184, 36 + 24 * k, w=3.4)
+            if mode == "wow":
+                oval(j * 68, 4, 29, 34, INK, 2)
+                shine(j * 68 - 4, 0, 0.91, 9, W, 0)
+                dot(j * 68 + 15, 18, 4.4, W)
+            elif mode == "chomp":
+                ln(j * 79, -8, j * 53, 6, j * 76, 16, k=0.12, w=5.4)
+            elif mode == "yum":
+                ln(j * 88, 7, j * 67, -6, j * 47, 8, w=5)
+            elif mode == "hmm":
+                ln(j * 81, 8, j * 55, 7, w=5.8)
+            else:
+                oval(j * 67 + 4 * sin(t * 10), 4, 6.1, 8.9, INK, 0)
+        if mode == "chomp":
+            oval(0, 55, 62, 48, "#552525", 4.8)
+            oval(-4, 78, 36, 17, "#fb6b5a", 0)
+        elif p < 0.5 and mode in ["hope", "wow"]:
+            oval(0, 51, 10, 13, "#592e24", 4)
+        elif mode == "hmm":
+            ln(-14, 52, 15, 52, w=4)
+        else:
+            ln(-20, 47, -10, 55, 0, 49, 10, 56, 19, 44, w=4.5)
+
+
+def caption(ss):
+    if not ss:
+        return
+    f = sk.Font(fonts[1], 35)
+    f.setSubpixel(True)
+    f.setLinearMetrics(True)
+    f.setEdging(sk.Font.Edging.kAntiAlias)
+    x = 256
+    w = f.measureText(ss.replace("*", ""))
+    sc = min(1, 418 / w)
+    with at(x, 748, sc):
+        box(0, 0, w + 34, 58, 14, INK, 0)
+        l = -w / 2
+        for j, s in enumerate(ss.split("*")):
+            c.drawString(s, l, 12, f, paint(Y if j % 2 else W))
+            l += f.measureText(s)
+
+
+def closeup(t, *, puff=0, chew=0, smile=0, open_=0, eyes="look", look=(0, 0)):
+    """왜콩 얼굴. 볼의 부풀기, 턱 움직임, 웃음, 입 벌리기와 눈을 따로 연기한다."""
+    p = 48 * puff + chew * 6 - 13 * smile
+    q = 14 * chew
+    shape(
+        [
+            -163,
+            16,
+            -153,
+            -61,
+            -117,
+            -111,
+            -48,
+            -133,
+            28,
+            -130,
+            99,
+            -110,
+            145,
+            -66,
+            160,
+            -5,
+            159 + p * 0.85,
+            30,
+            161 + p,
+            75,
+            135 + p * 0.83,
+            108 + q * 0.23,
+            82,
+            123 + q * 0.4,
+            6,
+            132 + q,
+            -73,
+            126 + q * 0.3,
+            -131 - p * 0.72,
+            106,
+            -164 - p,
+            70 - q * 0.23,
+            -159 - p * 0.87,
+            31,
+        ],
+        W,
+        5.2,
+        k=1.02,
+        r=1.38,
+    )
+    ln(-29, -126, -44, -160, -67, -170, w=4.6)
+    ln(-22, -129, -21, -168, -11, -184, w=4.7)
+    ln(-16, -132, 6, -156, 24, -154, w=4.1)
+    for side in [-1, 1]:
+        with at(side * (109 + p * 0.83), 56 + side * 3 + chew * 4, 1, -side * 12):
+            oval(0, 0, 25 + 6 * smile, 12 + 5 * puff, "#ffb192", 0)
+            for m in [-11, 0, 11]:
+                ln(m - 3, 6, m + 3, -6, w=2, col="#ef7159")
+    for side in [-1, 1]:
+        ex = side * (67 + 12 * open_ + 10 * smile)
+        ey = 2 + side * 3 + 11 * (1 - puff) - 24 * open_
+        if eyes == "laugh":
+            with at(ex, ey, side, 0, 1):
+                ln(-22, 5, 0, -13, 23, 6, w=6)
+                oval(19, 17, 6, 7, "#90ddec", 2)
+        elif eyes == "stars":
+            with at(ex, ey - 5, 1 + 0.05 * sin(t * 13), side * 4):
+                oval(0, 0, 33, 40, INK, 3)
+                shine(-4, -6, 1.03, 0, W, 0)
+                dot(15, 18, 5, W)
+                shape(
+                    [-24, 28, -27, 37, -21, 47, -11, 47, 0, 38, 12, 37, 24, 28, 10, 31, -10, 28],
+                    "#96dced",
+                    1.8,
+                    k=0.68,
+                )
+        elif eyes == "squeeze":
+            with at(ex, ey, side, 0, 1):
+                ln(14, -12, -12, 1, 14, 9, w=5, k=0.18)
+        elif eyes == "blink":
+            ln(ex - 9, ey, ex + 8, ey - 1, w=4.2)
+        else:
+            oval(ex + look[0], ey + look[1], 5.6 + puff, 8.4 + puff, INK, 0)
+    if open_ > 0.065:
+        with at(0, 61, 1, 0):
+            oval(0, 0, 12 + 86 * open_, 3 + 67 * open_, "#4e1f1b", 4.6)
+            if open_ > 0.5:
+                oval(-2, 43 * open_, 52 * open_, 20 * open_, "#fb6e5a", 2.3)
+    elif puff < 0.33 and smile < 0.5:
+        ln(-10, 53, -1, 57, 12, 52, w=4.3)
+    elif smile < 0.5:
+        with at(0, 56 + q * 0.7, 1 + chew * 0.2, chew * 13):
+            ln(-9, -3, 0, 1, 8, -4, w=4.1)
+            ln(-4, 9, 3, 9, w=3)
+    else:
+        ln(-22, 44, -15, 55, -4, 56, 0, 49, 7, 57, 18, 54, 24, 43, w=4.5)
+
+
+def frame(i, scene, subtitle="", scale=2, *, clock=None):
+    """새 시드를 12Hz로 순환한다. 고정 반응 컷에는 같은 clock을 줄 수 있다."""
+    global c, R, strokes
+    t = i / 15
+    R = random.Random(330 + int((t if clock is None else clock) * 12) % 4)
+    surf = sk.Surface(int(540 * scale), int(960 * scale))
+    c = surf.getCanvas()
+    c.scale(scale, scale)
+    bg(PAPER)
+    strokes = 0
+    scene(t)
+    if not strokes:
+        raise ValueError(f"{i}번 그림에 026 손선이 없습니다")
+    caption(subtitle)
+    return Image.fromarray(
+        surf.makeImageSnapshot().toarray(colorType=sk.ColorType.kRGBA_8888_ColorType)[:, :, :3].copy()
+    )
+
+
+def torso(x, y, s=1, turn=0):
+    with at(x, y, s, turn):
+        oval(0, 190, 132, 182, "#ff7054", 4.6)
+        for j in range(5):
+            b = 105 + j * 40
+            span = 100 + min(20, j * 12)
+            ln(-span, b, -21, b + 6, span, b + 1, col="#fff4dd", w=12)
+
+
+def hand(x, y, angle=0, s=1):
+    with at(x, y, s, angle):
+        shape([-40, 18, -35, -11, -16, -30, 12, -31, 37, -13, 39, 16, 10, 33, -18, 32], W, 4.6, r=1.1)
