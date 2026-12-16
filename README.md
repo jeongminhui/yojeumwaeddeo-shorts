@@ -1,5 +1,7 @@
 # 요즘왜떠 · 유튜브 · 네이버 클립 · 틱톡
 
+> **손그림 쇼츠 v3 · 2026-12-16**　신규·수정 손그림 쇼츠는 [026 고추참치 기준](tools/handdrawn_v3/README.md)을 우선한다. 검수 미완료 또는 한 항목이라도 미달이면 비공개 업로드도 보류한다.
+
 > 사람들은 왜 열광하고, 왜 사고, 왜 줄을 설까?
 
 유튜브 [@요즘-왜떠](https://www.youtube.com/channel/UCj7OIquSSLtTcwTVxcYHyNw/shorts) · [틱톡 @mingming8418](https://www.tiktok.com/@mingming8418) · [네이버 클립 @yojeum-why](https://clip.naver.com/@yojeum-why) · [인포크](https://link.inpock.co.kr/yojeumwaeddeo) · [틱톡 운영](기획/틱톡운영.md) · 한국어 채널. 이 저장소는 비공개다.

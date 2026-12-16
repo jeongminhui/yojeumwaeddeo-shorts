@@ -1,0 +1,1 @@
+-r ../../쇼츠/026_카디비고추참치/언어/ko-KR/손그림/requirements.txt
