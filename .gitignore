@@ -1,0 +1,5 @@
+# New working media stays outside Git. Existing tracked media is not removed.
+*.[mM][pP]4
+*.[wW][aA][vV]
+/work/
+__pycache__/
