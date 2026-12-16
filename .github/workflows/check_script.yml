@@ -32,9 +32,8 @@ jobs:
             /tools/story_v1/
             /templates/golden_shorts.json
             /tools/narrate.py
-            /기획/연출성과_v1.py
             /기획/새쇼츠/make_timeline.py
-            /기획/대본검사*.py
+            /기획/*.py
             /episodes/**/story*.json
             /episodes/**/*연출표*.json
             /쇼츠/**/story*.json
