@@ -1,0 +1,32 @@
+{
+  "verified_date_kst": "2026-12-16",
+  "channel": "요즘왜떠",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "video_id": "SnoSQrWgKSM",
+  "url": "https://youtube.com/shorts/SnoSQrWgKSM",
+  "previous_video_id": "ypIh1cBbUO0",
+  "previous_video_modified": false,
+  "visibility": "private",
+  "scheduled": false,
+  "title": "운동을 빼먹고 돌아온 날, 왜 보너스를 줬을까?",
+  "description": "운동을 하루 빠졌을 때, 다음 출석에 별표를 쳐 주면 어떨까요?\n\n미국 헬스장 회원 61,293명이 참여한 4주 실험에서 방문 증가 폭이 가장 컸던 프로그램은 운동 계획과 알림, 기본 보상에 복귀 보너스를 더했어요. 한 번 빠졌다가 다음 예정일에 돌아오면 9센트 상당의 포인트를 추가로 줬습니다. 영상 속 달력은 예시입니다.\n\nMilkman 외, Nature (2021)\nhttps://www.nature.com/articles/s41586-021-04128-4\nhttps://penntoday.upenn.edu/news/wharton-study-best-ways-boost-workout-habits\n\n요즘왜떠 손그림 애니메이션과 AI 내레이션으로 제작했습니다.\n#운동습관 #헬스장 #새해목표 #요즘왜떠 #Shorts",
+  "tags": [
+    "운동습관",
+    "헬스장",
+    "새해목표",
+    "요즘왜떠",
+    "Shorts"
+  ],
+  "made_for_kids": false,
+  "language": "ko",
+  "ai_use": true,
+  "paid_promotion": false,
+  "video_file": "쇼츠/031_헬스장복귀보너스/언어/ko-KR/영상/031_복귀보너스_v2.mp4",
+  "video_sha256": "96fd91d8b2573289650bc1347f4f93aaaac03049af0e8630ee0891490796e09e",
+  "thumbnail": "쇼츠/031_헬스장복귀보너스/언어/ko-KR/미리보기/031_handdrawn_mobile_v3.jpg",
+  "thumbnail_sha256": "6ba19d6af9e5070bf7817ad9864f30ade022a09efd4158b3a712d3b8dbb3abf0",
+  "thumbnail_source": "기존 표지의 제목과 그림 배치를 모바일 목록에 맞게 생성형 AI로 재구성",
+  "before_crop_fix": "쇼츠/031_헬스장복귀보너스/언어/ko-KR/미리보기/031_handdrawn_cover_v2.jpg",
+  "verification": "YouTube Studio에서 새 영상 ID, 제목, 비공개 상태와 표지를 확인함. 업로드 검사에서 발견된 문제 없음.",
+  "mobile_preview": "236×393 중앙 맞춤에서 12% 추가 확대 모의 검사. 공개 모바일 목록은 미검증."
+}

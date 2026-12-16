@@ -1,0 +1,31 @@
+{
+  "verified_date_kst": "2026-12-16",
+  "channel": "요즘왜떠",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "video_id": "qtS_Untsxcw",
+  "url": "https://youtu.be/qtS_Untsxcw",
+  "previous_video_id": "vXJMpJvv6dE",
+  "previous_video_modified": false,
+  "visibility": "private",
+  "scheduled": false,
+  "title": "헬스장은 우리가 안 갈수록 돈을 벌까?",
+  "description": "헬스장에 안 가면 ‘기부했다’고 하잖아요. 그런데 운동을 쉬고 있으면 헬스장에선 왜 안부 문자를 보낼까요?\n\n퇴근길 러닝머신 한 자리부터 다음 해 재등록까지, 회원과 헬스장이 각자 계산기를 다시 켜는 순간을 따라가 봤습니다.\n\n0:00 회비도 다 냈는데 ‘위험 회원’\n0:31 퇴근 시간, 마지막 러닝머신\n1:14 회비를 무엇으로 나누세요?\n1:41 똑같이 24번인데 30만 원 차이\n3:13 마지막 운동인 줄 알았을까\n4:19 헬스장에서 훈제오리를 먹은 이유\n\n24회 출석한 두 달력은 예시입니다. 인덕원 비앤핏의 2026년 10월 27일 상시 요금을 적용했고, 할인·부가 상품·휴회·환불은 제외했습니다. 일정에 따라 일일권 24회 또는 3개월권을 연간권과 비교했습니다.\n\n자료\n더크 회원 관리 기능 https://deokk.com/insights/at-risk-members\n다짐 앱 회원권 구매자 수 https://blog.dagym-manager.com/new_year_effect\n비앤핏 요금표 https://bienfit.kr/pricing/\n미국 헬스장 세 곳의 자동 갱신 계약 연구 https://eml.berkeley.edu/~sdellavi/wp/gymempAER.pdf\nHFA 2026 회원 유지 보고서 https://hub.healthandfitness.org/2026-global-retention-report\n초기 출석 빈도별 중앙값 https://athletechnews.com/gyms-face-2-high-risk-windows-for-cancellations-hfa-retention-data/\n관악구 헬스장 모임 취재 https://www.newsis.com/view/NISX20261202_0003892135\n\n출석 빈도와 회원 유지 기간의 관계는 관찰 결과입니다. 화면 속 대화와 상황은 자료를 바탕으로 각색했습니다. 요즘왜떠 손그림 애니메이션과 AI 내레이션으로 제작했습니다.\n\n#헬스장 #새해운동 #소비심리 #요즘왜떠",
+  "tags": [
+    "헬스장",
+    "새해운동",
+    "소비심리",
+    "요즘왜떠"
+  ],
+  "made_for_kids": false,
+  "language": "ko",
+  "ai_use": true,
+  "paid_promotion": false,
+  "video_file": "롱폼/L06_헬스장/언어/ko-KR/영상/헬스장_롱폼_v2.mp4",
+  "video_sha256": "57b98c4edea642f070376be7f54eff9236eb72bc907c0644139d27fdae267918",
+  "thumbnail": "롱폼/L06_헬스장/언어/ko-KR/미리보기/L06_handdrawn_cover_v2.jpg",
+  "thumbnail_sha256": "56b714a77d1b02125c405345c02f884c83e6e38ad6f4026375f7cd8a011d63f6",
+  "thumbnail_source": "기존 손그림 검수본 v2",
+  "before_crop_fix": null,
+  "verification": "YouTube Studio에서 새 영상 ID, 제목, 비공개 상태와 표지를 확인함. 업로드 검사에서 발견된 문제 없음.",
+  "mobile_preview": "가로 표지"
+}

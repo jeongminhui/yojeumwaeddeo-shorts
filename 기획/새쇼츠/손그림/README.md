@@ -32,3 +32,7 @@ python tools/narrate.py 낭독문.txt 새녹음.wav --format shorts --style hand
 python 기획/새쇼츠/손그림/render.py art mix.wav 손그림.mp4
 python tools/test_handdrawn.py
 ~~~
+
+## 쇼츠와 롱폼 연출 v2 · 2026-12-16
+
+[편별 고추참치 기준 검수와 재현 방법](../../../tools/handdrawn_v2/README.md)을 적용한다. 새 녹음은 [형식별 Leda 연출](../../../tools/handdrawn_v2/narrate.py)을 통해 위 도구를 사용한다. 기존 녹음의 배속을 일괄 조정하지 않는다. 완성 MP4 음량과 소리·행동의 일치, 시리즈 축소 표지까지 확인한다.

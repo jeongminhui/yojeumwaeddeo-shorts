@@ -1,0 +1,32 @@
+{
+  "verified_date_kst": "2026-12-16",
+  "channel": "요즘왜떠",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "video_id": "b6VwrGg3PjU",
+  "url": "https://youtube.com/shorts/b6VwrGg3PjU",
+  "previous_video_id": "yB_JsDpeJgg",
+  "previous_video_modified": false,
+  "visibility": "private",
+  "scheduled": false,
+  "title": "헬스장에 2주 안 갔는데 ‘위험 회원’이라고요?",
+  "description": "헬스장이 뜸해진 회원에게 안부를 묻는 이유를 살펴봤어요.\n\n‘위험 회원’은 회원 관리 프로그램 더크의 분류 예시입니다. 14일 미출석이 조건 중 하나이고, 신규 회원은 첫 4주 동안 별도로 관리합니다.\nhttps://deokk.com/insights/at-risk-members\n\nHFA의 2026년 보고서에서 가입 첫 12주간 주 평균 방문이 0.8회 미만인 그룹의 결제 유지 기간 중앙값은 11.4개월, 2회 이상인 그룹은 21.9개월이었어요. 두 그룹을 관찰한 결과라서 방문 횟수가 차이의 원인이라고 단정할 수는 없습니다.\nhttps://hub.healthandfitness.org/2026-global-retention-report\nhttps://athletechnews.com/gyms-face-2-high-risk-windows-for-cancellations-hfa-retention-data/\n\n요즘왜떠 손그림 애니메이션과 AI 내레이션으로 제작했습니다.\n#헬스장 #회원권 #소비심리 #요즘왜떠 #Shorts",
+  "tags": [
+    "헬스장",
+    "회원권",
+    "소비심리",
+    "요즘왜떠",
+    "Shorts"
+  ],
+  "made_for_kids": false,
+  "language": "ko",
+  "ai_use": true,
+  "paid_promotion": false,
+  "video_file": "쇼츠/030_헬스장위험회원/언어/ko-KR/영상/030_위험회원_v2.mp4",
+  "video_sha256": "938dd8de348de3799f8a93a84f31fe28f629239e10aa764f2a1fa43e53ba8d3d",
+  "thumbnail": "쇼츠/030_헬스장위험회원/언어/ko-KR/미리보기/030_handdrawn_mobile_v3.jpg",
+  "thumbnail_sha256": "8e0e94915836e78e730a91e3a84acc33cd83246a633530af7d2a0b90ece4e9d9",
+  "thumbnail_source": "기존 표지의 제목과 그림 배치를 모바일 목록에 맞게 생성형 AI로 재구성",
+  "before_crop_fix": "쇼츠/030_헬스장위험회원/언어/ko-KR/미리보기/030_handdrawn_cover_v2.jpg",
+  "verification": "YouTube Studio에서 새 영상 ID, 제목, 비공개 상태와 표지를 확인함. 업로드 검사에서 발견된 문제 없음.",
+  "mobile_preview": "236×393 중앙 맞춤에서 12% 추가 확대 모의 검사. 공개 모바일 목록은 미검증."
+}

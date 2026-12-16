@@ -1,0 +1,186 @@
+{
+  "023": {
+    "file": "023_바나나라떼_v2.mp4",
+    "duration": 26.0,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 780,
+    "fps": 30,
+    "LUFS": -14.51,
+    "dBTP": -3.22,
+    "black": false,
+    "review_holds": [],
+    "subtitles": 18,
+    "sha256": "d59114f813ba4f1fbdf74c7737531d2bd2aa2df3b447e6bf2131578e8ff68330",
+    "cover": "쇼츠/023_북미바나나우유라떼/언어/ko-KR/미리보기/023_handdrawn_cover_v2.jpg",
+    "new_cover": false,
+    "status": "검수본 · 플랫폼 미반영",
+    "cover_sha256": "7e91ac076e19d528bf1a9b3585a1cf1d1dcdfa3707b33c39fb9f2e072b33d269"
+  },
+  "024": {
+    "file": "024_동묘패딩_v2.mp4",
+    "duration": 28.266667,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 848,
+    "fps": 30,
+    "LUFS": -14.51,
+    "dBTP": -3.91,
+    "black": false,
+    "review_holds": [],
+    "subtitles": 19,
+    "sha256": "4d967cf5f927bcf95143beea07b21334443a6920cbf1d743523a0ad5442a9aba",
+    "cover": "쇼츠/024_러시아동묘패딩/언어/ko-KR/미리보기/024_handdrawn_cover_v2.jpg",
+    "new_cover": false,
+    "status": "검수본 · 플랫폼 미반영",
+    "cover_sha256": "59938c8098ca1b133d8febc2522232feb40aeafdf86681f2523b382ec9cc85de"
+  },
+  "025": {
+    "file": "025_치즈플래터_v2.mp4",
+    "duration": 26.866667,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 806,
+    "fps": 30,
+    "LUFS": -14.52,
+    "dBTP": -2.81,
+    "black": false,
+    "review_holds": [],
+    "subtitles": 20,
+    "sha256": "45989f2b53ec9e570462a224bef65efbba1c0d63ccbf68e754fb387a95f122db",
+    "cover": "쇼츠/025_편의점연말플래터/언어/ko-KR/미리보기/025_handdrawn_cover_v2.jpg",
+    "new_cover": false,
+    "status": "검수본 · 플랫폼 미반영",
+    "cover_sha256": "277c5e794c9f35d1e833bb6d149261539a669cdea952c208001acf50ee46d39d"
+  },
+  "029": {
+    "file": "029_헬스장24회_v2.mp4",
+    "duration": 35.266667,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1058,
+    "fps": 30,
+    "LUFS": -14.52,
+    "dBTP": -4.02,
+    "black": false,
+    "review_holds": [],
+    "subtitles": 19,
+    "sha256": "a66374b55e7a21e0c5923054b874bfa464c713994152bb0e90e88901625f26ef",
+    "cover": "쇼츠/029_헬스장24번/언어/ko-KR/미리보기/029_handdrawn_cover_v2.jpg",
+    "new_cover": true,
+    "status": "검수본 · 플랫폼 미반영",
+    "cover_sha256": "af962f4668ef5d7e11f51476e3251ebaa668c1203b283a854bb717d41170f524"
+  },
+  "030": {
+    "file": "030_위험회원_v2.mp4",
+    "duration": 33.4,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1002,
+    "fps": 30,
+    "LUFS": -14.51,
+    "dBTP": -3.54,
+    "black": false,
+    "review_holds": [],
+    "subtitles": 19,
+    "sha256": "938dd8de348de3799f8a93a84f31fe28f629239e10aa764f2a1fa43e53ba8d3d",
+    "cover": "쇼츠/030_헬스장위험회원/언어/ko-KR/미리보기/030_handdrawn_cover_v2.jpg",
+    "new_cover": true,
+    "status": "검수본 · 플랫폼 미반영",
+    "cover_sha256": "8ef3b126eaaa19b17bfcf4f188b97e6cece1d2c1da839ad1e8f0b7ea2d88b7a9"
+  },
+  "031": {
+    "file": "031_복귀보너스_v2.mp4",
+    "duration": 29.866667,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 896,
+    "fps": 30,
+    "LUFS": -14.53,
+    "dBTP": -3.73,
+    "black": false,
+    "review_holds": [],
+    "subtitles": 17,
+    "sha256": "96fd91d8b2573289650bc1347f4f93aaaac03049af0e8630ee0891490796e09e",
+    "cover": "쇼츠/031_헬스장복귀보너스/언어/ko-KR/미리보기/031_handdrawn_cover_v2.jpg",
+    "new_cover": true,
+    "status": "검수본 · 플랫폼 미반영",
+    "cover_sha256": "bcdd2ee20460723d59b2fb0bc0bb4b5ce3a8481b7fb84cee1007d4ac7d2b8fd4"
+  },
+  "032": {
+    "file": "032_성인태권도_v3.mp4",
+    "duration": 32.266667,
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 968,
+    "fps": 30,
+    "LUFS": -14.52,
+    "dBTP": -3.35,
+    "black": false,
+    "review_holds": [],
+    "subtitles": 16,
+    "sha256": "929310e7e0b4a811a590d49d6979dff6b02dea715ecf7a067f81a3723b027b87",
+    "cover": "쇼츠/032_성인태권도/언어/ko-KR/미리보기/032_handdrawn_cover_v3.jpg",
+    "new_cover": true,
+    "status": "검수본 · 플랫폼 미반영",
+    "cover_sha256": "b63ba8e5bbb6aa06210aaddffc3753e3305acba3b6d3eee91ce656e161dd4406"
+  },
+  "gym": {
+    "file": "헬스장_롱폼_v2.mp4",
+    "duration": 338.733333,
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 10162,
+    "fps": 30,
+    "LUFS": -14.52,
+    "dBTP": -1.97,
+    "black": false,
+    "review_holds": [],
+    "subtitles": 129,
+    "sha256": "57b98c4edea642f070376be7f54eff9236eb72bc907c0644139d27fdae267918",
+    "cover": "롱폼/L06_헬스장/언어/ko-KR/미리보기/L06_handdrawn_cover_v2.jpg",
+    "new_cover": true,
+    "status": "검수본 · 플랫폼 미반영",
+    "cover_sha256": "56b714a77d1b02125c405345c02f884c83e6e38ad6f4026375f7cd8a011d63f6"
+  },
+  "winter": {
+    "file": "AI사주_롱폼_v2.mp4",
+    "duration": 353.333333,
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 8480,
+    "fps": 24,
+    "LUFS": -14.56,
+    "dBTP": -2.79,
+    "black": false,
+    "review_holds": [
+      "94.916667",
+      "106"
+    ],
+    "subtitles": 153,
+    "sha256": "f7b8fc90dc8121b176468be3058e34327008aeb2e9833c482e9241739650de62",
+    "cover": "롱폼/L06_AI사주/언어/ko-KR/미리보기/L06_handdrawn_cover_v2.jpg",
+    "new_cover": true,
+    "status": "검수본 · 플랫폼 미반영",
+    "manual_review": "1분 35초와 1분 46초의 실험 설명 화면에는 이동하는 포인터가 있음. 두 구간 모두 재생 확인.",
+    "cover_sha256": "94ecb0652b855c8480a01129601a7e43242143a072c22d24f9f9b05be8229517"
+  }
+}
