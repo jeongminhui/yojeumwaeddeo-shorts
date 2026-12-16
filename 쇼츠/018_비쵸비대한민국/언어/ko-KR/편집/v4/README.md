@@ -1,6 +1,6 @@
 # 018 비쵸비 v4 재현과 검수
 
-이 디렉터리에서 Python 3.12와 FFmpeg, ffprobe를 사용한다. [추천 영상 · 1.0배속](../../영상/Bichobi_ko-KR_v4_1x.mp4) · [1.1배속 영상](../../영상/Bichobi_ko-KR_v4.mp4) · [미리보기](../../미리보기/v4.jpg) · [자료 검토](검토.md)
+이 디렉터리에서 Python 3.12와 FFmpeg, ffprobe를 사용한다. [추천 영상 · 1.0배속](../../영상/Bichobi_ko-KR_v4_1x.mp4) · [1.1배속 영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [미리보기](../../미리보기/v4.jpg) · [자료 검토](검토.md)
 
 ```sh
 python -m pip install -r requirements.txt

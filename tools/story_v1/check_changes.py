@@ -28,7 +28,7 @@ def is_plan(path):
 
 def is_work_output(path):
     part = PurePosixPath(path)
-    return part.parts[0] == "work" or part.suffix.lower() in {".mp4", ".wav", ".m4a", ".ttf", ".otf", ".ttc"}
+    return part.parts[0] == "work" or part.suffix.lower() in {".mp4", ".wav", ".m4a", ".mp3", ".ttf", ".otf", ".ttc"}
 
 
 def check_plan(path):

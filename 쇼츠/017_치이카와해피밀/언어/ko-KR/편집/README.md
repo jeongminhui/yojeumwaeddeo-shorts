@@ -14,8 +14,8 @@
 
 | 항목 | 자료 |
 |---|---|
-| 내레이션 | [기존 Leda 원음](../../../렌더소스_B안/src/voice/narration_leda.wav) · Git 객체 `37ba618ba9f8ec15e89b6a5862603051a9c7e6e9` · 한국어 48 kHz 모노 |
-| 배경음악 | [기존 Mixkit 음원](../../../렌더소스_B안/src/mixkit/audio/m983.mp3) · Git 객체 `43ada4c221c9eb095efcaf84ce4fd3a4f7f7529e` · [Mixkit Stock Music Free License](https://mixkit.co/license/modal/musicFree/) · 원음 0.49초부터 25.20초 사용 |
+| 내레이션 | [기존 Leda 원음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · Git 객체 `37ba618ba9f8ec15e89b6a5862603051a9c7e6e9` · 한국어 48 kHz 모노 |
+| 배경음악 | [기존 Mixkit 음원](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · Git 객체 `43ada4c221c9eb095efcaf84ce4fd3a4f7f7529e` · [Mixkit Stock Music Free License](https://mixkit.co/license/modal/musicFree/) · 원음 0.49초부터 25.20초 사용 |
 | 화면과 효과음 | sets.py의 자체 제작 3D 모델, edit.cjs의 자막·비·도형·일정 그래픽, sound.py의 차임·빗소리·타격음. 외부 사진과 스톡 영상은 사용하지 않았다. |
 | 국내 출시와 세트 구성 | [프라임경제, 12월 11일](https://www.newsprime.co.kr/news/article/?no=758904) |
 | 새벽 대기와 품절 및 2차 출시 | [머니투데이, 12월 13일](https://www.mt.co.kr/living/2026/12/13/2026121113543556110) · [기존 자료 조사](../../../라이선스_출처.md) |
@@ -40,5 +40,5 @@ sound.py는 기본적으로 이 편의 렌더소스_B안에서 원음과 음악�
 
 - H.264 / 1080×1920 / 30 fps / BT.709 / 756프레임 / 25.2초. AAC 스테레오 48 kHz. 통합 음량 −14.0 LUFS, 피크 −3.4 dBFS.
 - 자막 19구간의 시작·종료·내용을 영상 타임라인과 대조했다. 마지막 자막은 25.200초에 끝난다.
-- [MP4](../영상/HappyMeal_ko-KR_v8.mp4) SHA-256 `793e1f1b1897714977f634a2f4e0e5feef6c23ae844f332b8d4fade0f2f92f09`
-- [내레이션](../내레이션/Leda_v8.wav) SHA-256 `8d0d52d8647561345b52ce2bbae277e9a1cc46856e189c5f5e97659ead505368`
+- [MP4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) SHA-256 `793e1f1b1897714977f634a2f4e0e5feef6c23ae844f332b8d4fade0f2f92f09`
+- [내레이션](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) SHA-256 `8d0d52d8647561345b52ce2bbae277e9a1cc46856e189c5f5e97659ead505368`

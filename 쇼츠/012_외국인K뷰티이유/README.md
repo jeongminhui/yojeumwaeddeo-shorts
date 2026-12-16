@@ -2,7 +2,7 @@
 
 ## 2026-12-15 · 한류와 제품력
 
-[선택본 21.8초](언어/ko-KR/영상/KBeauty_hallyu.mp4) · [장면 12컷](언어/ko-KR/미리보기/hallyu.jpg) · [대본](언어/ko-KR/대본/낭독문_hallyu.txt) · [원음](언어/ko-KR/내레이션/KBeauty_hallyu_Leda.wav) · [편집음](언어/ko-KR/내레이션/KBeauty_hallyu_edited.wav) · [자막](언어/ko-KR/자막/KBeauty_hallyu.srt) · [재현과 출처](언어/ko-KR/편집/hallyu/) · [게시 문안](언어/ko-KR/게시/hallyu.md)
+[선택본 21.8초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [장면 12컷](언어/ko-KR/미리보기/hallyu.jpg) · [대본](언어/ko-KR/대본/낭독문_hallyu.txt) · [원음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [편집음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [자막](언어/ko-KR/자막/KBeauty_hallyu.srt) · [재현과 출처](언어/ko-KR/편집/hallyu/) · [게시 문안](언어/ko-KR/게시/hallyu.md)
 
 > 한류가 한국 화장품을 궁금하게 만들었다면, 그 관심을 실력으로 붙잡은 게 K뷰티인 거죠.
 
@@ -10,7 +10,7 @@
 
 ## 이전 시안 보관 · 한 통을 다 쓰고 나면
 
-[내레이션 완성본 22.4초](언어/ko-KR/영상/KBeauty_refill.mp4) · [장면 12컷](언어/ko-KR/미리보기/refill.jpg) · [대본](언어/ko-KR/대본/낭독문_refill.txt) · [원음](언어/ko-KR/내레이션/KBeauty_refill_Leda.wav) · [편집음](언어/ko-KR/내레이션/KBeauty_refill_edited.wav) · [자막](언어/ko-KR/자막/KBeauty_refill.srt) · [편집 소스](언어/ko-KR/편집/refill/) · [게시 문안](언어/ko-KR/게시/refill.md)
+[내레이션 완성본 22.4초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [장면 12컷](언어/ko-KR/미리보기/refill.jpg) · [대본](언어/ko-KR/대본/낭독문_refill.txt) · [원음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [편집음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [자막](언어/ko-KR/자막/KBeauty_refill.srt) · [편집 소스](언어/ko-KR/편집/refill/) · [게시 문안](언어/ko-KR/게시/refill.md)
 
 [원본](https://youtube.com/shorts/0mhxJVpPFtc)의 세 가지 이유를 한국어로 풀고, 빈 크림 통 옆에 새 통이 나타나는 장면으로 끝낸다. 이 시안의 업로드 재시도는 중지했다.
 
@@ -20,8 +20,8 @@
 
 | 편집 | 완성 영상 | 낭독문 · 음성 | 자막 · 게시 문안 |
 |---|---|---|---|
-| 기본본 v2 | [24.2초](언어/ko-KR/영상/KBeauty_ko-KR_v2.mp4) · [12컷](언어/ko-KR/미리보기/v2.jpg) | [대본](언어/ko-KR/대본/낭독문_v2.txt) · [원음](언어/ko-KR/내레이션/KBeauty_v2_Leda.wav) · [편집음](언어/ko-KR/내레이션/KBeauty_v2_edited.wav) | [SRT](언어/ko-KR/자막/KBeauty_v2.srt) · [제목과 설명](언어/ko-KR/게시/v2_업로드가이드.md) |
-| 사례본 v3 | [26.9초](언어/ko-KR/영상/KBeauty_ko-KR_v3.mp4) · [16컷](언어/ko-KR/미리보기/v3.jpg) | [대본](언어/ko-KR/대본/낭독문_v3.txt) · [원음](언어/ko-KR/내레이션/KBeauty_v3_Leda.wav) · [편집음](언어/ko-KR/내레이션/KBeauty_v3_edited.wav) | [SRT](언어/ko-KR/자막/KBeauty_v3.srt) · [제목과 설명](언어/ko-KR/게시/v3_업로드가이드.md) |
+| 기본본 v2 | [24.2초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [12컷](언어/ko-KR/미리보기/v2.jpg) | [대본](언어/ko-KR/대본/낭독문_v2.txt) · [원음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [편집음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) | [SRT](언어/ko-KR/자막/KBeauty_v2.srt) · [제목과 설명](언어/ko-KR/게시/v2_업로드가이드.md) |
+| 사례본 v3 | [26.9초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [16컷](언어/ko-KR/미리보기/v3.jpg) | [대본](언어/ko-KR/대본/낭독문_v3.txt) · [원음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [편집음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) | [SRT](언어/ko-KR/자막/KBeauty_v3.srt) · [제목과 설명](언어/ko-KR/게시/v3_업로드가이드.md) |
 
 **상태**  두 편 모두 렌더·검수 완료. 유튜브 각각 비공개 업로드 대기.
 
@@ -53,4 +53,4 @@
 
 ## v1 보관
 
-[기존 자막·음악 영상](영상/외국인K뷰티이유_쇼츠_v1.mp4) · [렌더 소스](렌더소스/) · [기존 미리보기](이미지/미리보기/v1_프레임12장.jpg) · [최초 제작 기록](https://github.com/jeongminhui/yojeumwaeddeo-shorts/blob/9d7aff9c364e4d630a724b671f66585ec0202541/쇼츠/012_외국인K뷰티이유/README.md)
+[기존 자막·음악 영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [렌더 소스](렌더소스/) · [기존 미리보기](이미지/미리보기/v1_프레임12장.jpg) · [최초 제작 기록](https://github.com/jeongminhui/yojeumwaeddeo-shorts/blob/9d7aff9c364e4d630a724b671f66585ec0202541/쇼츠/012_외국인K뷰티이유/README.md)

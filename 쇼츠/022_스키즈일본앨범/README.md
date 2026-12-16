@@ -2,7 +2,7 @@
 
 해외 · 2026-12-14 · 25.6초 · 한국어 검토본 v1 · 미게시
 
-[영상](언어/ko-KR/영상/Suiatsu.mp4) · [콘티](언어/ko-KR/미리보기/grid.jpg) · [대본과 컷별 타이밍](언어/ko-KR/대본/대본_업로드세트.md) · [Leda 연출](언어/ko-KR/내레이션/Leda.json) · [출처](공통/자료기록.md)
+[영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [콘티](언어/ko-KR/미리보기/grid.jpg) · [대본과 컷별 타이밍](언어/ko-KR/대본/대본_업로드세트.md) · [Leda 연출](언어/ko-KR/내레이션/Leda.json) · [출처](공통/자료기록.md)
 
 일본에서 SUIATSU가 첫 두 주에 978,944장 팔렸습니다. 멤버별 표지와 구매자 이벤트를 통해 판매 장수와 구매 인원이 달라질 수 있는 이유를 살펴봤습니다.
 

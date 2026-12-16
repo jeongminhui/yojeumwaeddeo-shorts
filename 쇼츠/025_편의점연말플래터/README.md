@@ -8,7 +8,7 @@
 
 ## 손그림 v1 · 2026-12-16
 
-[영상](언어/ko-KR/손그림/025_ink_v1.mp4) · [표지](언어/ko-KR/손그림/025_cover.jpg) · [24장 검수표](언어/ko-KR/손그림/025_qa.jpg) · [검사값](언어/ko-KR/손그림/qa.json) · [유튜브 문안](언어/ko-KR/손그림/youtube.json) · [제작 코드](../../기획/새쇼츠/손그림/두번째묶음/README.md)
+[영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [표지](언어/ko-KR/손그림/025_cover.jpg) · [24장 검수표](언어/ko-KR/손그림/025_qa.jpg) · [검사값](언어/ko-KR/손그림/qa.json) · [유튜브 문안](언어/ko-KR/손그림/youtube.json) · [제작 코드](../../기획/새쇼츠/손그림/두번째묶음/README.md)
 
 친구 한 명 오는데 치즈 다섯 팩? CU 플래터 매출이 7.5배로 26.2초. 기존 한국어 v3의 Leda 음성과 자막을 사용했고, 장면과 반주, 동작 효과음을 새로 만들었다. [기존 취재 자료](공통/라이선스_출처_v3.md)의 사실 근거만 활용했다. 그림은 구성과 동작을 설명하는 예시다.
 
@@ -16,7 +16,7 @@
 
 치즈를 자르는 손과 남은 음식을 정리하는 장면을 연결했다. 매출 비교는 CU 플래터 전체 기준이다. Leda 원음의 음높이를 유지한 채 발화와 호흡을 다듬었다. 25.4초, 14컷, -14.6 LUFS.
 
-[영상](언어/ko-KR/영상/025_ko-KR_v3.mp4) · [편집 음성](언어/ko-KR/내레이션/025_ko-KR_편집음성_v3.wav) · [발화 대본](언어/ko-KR/대본/낭독문_v3.txt) · [자막](언어/ko-KR/자막/025_ko-KR_v3.srt) · [첫 7초](언어/ko-KR/미리보기/첫7초_v3.jpg) · [전체 장면](언어/ko-KR/미리보기/storyboard_v3.jpg) · [출처](공통/라이선스_출처_v3.md) · [게시 상태](언어/ko-KR/게시/youtube_v3.json)
+[영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [편집 음성](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [발화 대본](언어/ko-KR/대본/낭독문_v3.txt) · [자막](언어/ko-KR/자막/025_ko-KR_v3.srt) · [첫 7초](언어/ko-KR/미리보기/첫7초_v3.jpg) · [전체 장면](언어/ko-KR/미리보기/storyboard_v3.jpg) · [출처](공통/라이선스_출처_v3.md) · [게시 상태](언어/ko-KR/게시/youtube_v3.json)
 
 [재편집과 전체 검수](../../tools/cut7/README.md)
 
@@ -26,7 +26,7 @@
 
 한국어 v2 · 33.1초 · 30 fps · Leda 원속도 · 비공개 검수용
 
-[완성 영상](언어/ko-KR/영상/025_ko-KR_v2.mp4) · [첫 7초](언어/ko-KR/미리보기/첫7초_v2.jpg) · [장면](언어/ko-KR/미리보기/storyboard_v2.jpg) · [자막](언어/ko-KR/자막/025_ko-KR_v2.srt) · [검증](언어/ko-KR/편집/검증_v2.json) · [게시 기록](언어/ko-KR/게시/youtube_v2.json)
+[완성 영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [첫 7초](언어/ko-KR/미리보기/첫7초_v2.jpg) · [장면](언어/ko-KR/미리보기/storyboard_v2.jpg) · [자막](언어/ko-KR/자막/025_ko-KR_v2.srt) · [검증](언어/ko-KR/편집/검증_v2.json) · [게시 기록](언어/ko-KR/게시/youtube_v2.json)
 
 2026년 1~11월 CU 플래터 전체 매출의 전년 동기 대비 증가율 652.6%를 7.526배로 환산했다. 낭독은 일곱 배 반으로 한 번만 한다. [최종 대본](언어/ko-KR/대본/대본_업로드세트.md) · [영상 출처](공통/라이선스_출처_v2.md)
 
@@ -42,7 +42,7 @@
 
 한국어 ko-KR · 33.05초 · 1080×1920 · 30 fps · Leda 원음 1.0배 · 비공개 검수용
 
-[완성 MP4](언어/ko-KR/영상/025_ko-KR_v1.mp4) · [장면 검수](언어/ko-KR/미리보기/storyboard_v1.jpg) · [실제 녹음 대본](언어/ko-KR/대본/낭독문_v1.txt) · [원음과 설정](언어/ko-KR/내레이션) · [자막](언어/ko-KR/자막/025_ko-KR_v1.srt) · [컷과 자막 시점](언어/ko-KR/편집/timeline_v1.json) · [사실과 화면 출처](공통/라이선스_출처_v1.md) · [게시 정보](언어/ko-KR/게시/youtube_v1.json)
+[완성 MP4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [장면 검수](언어/ko-KR/미리보기/storyboard_v1.jpg) · [실제 녹음 대본](언어/ko-KR/대본/낭독문_v1.txt) · [원음과 설정](언어/ko-KR/내레이션) · [자막](언어/ko-KR/자막/025_ko-KR_v1.srt) · [컷과 자막 시점](언어/ko-KR/편집/timeline_v1.json) · [사실과 화면 출처](공통/라이선스_출처_v1.md) · [게시 정보](언어/ko-KR/게시/youtube_v1.json)
 
 편집은 저장소 루트에서 `python3 tools/dec15/render.py 025`로 재현합니다. [공통 소스와 환경](../../tools/dec15/README.md)을 참고하세요. 영상 상태는 게시 기록을 기준으로 확인합니다.
 

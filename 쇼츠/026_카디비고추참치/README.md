@@ -10,7 +10,7 @@
 
 실사 비중은 25.53초 중 **실사 11.97초(46.9%) · AI 재현 7.77초(30.4%) · 그래픽 5.80초(22.7%)**다. 실사 6컷은 Pexels 스톡이고 AI 재현은 `공통/장면재현_v1.png` 한 장을 네 번 잘라 썼다. 고추참치 제품이 화면에 나오는 시간은 아직 0초다. PR #25 Codex P1 지적 중 남은 부분으로, 필요한 컷 4개와 확보 방법은 [실사 보완 · 필요한 컷](공통/실사보완_필요컷.md)에 정리했다. 다른 제품 사진이나 새 AI 이미지로 채우지 않았다.
 
-[영상](언어/ko-KR/영상/026_ko-KR_v3.mp4) · [편집 음성](언어/ko-KR/내레이션/026_ko-KR_편집음성_v3.wav) · [발화 대본](언어/ko-KR/대본/낭독문_v3.txt) · [자막](언어/ko-KR/자막/026_ko-KR_v3.srt) · [첫 7초](언어/ko-KR/미리보기/첫7초_v3.jpg) · [전체 장면](언어/ko-KR/미리보기/storyboard_v3.jpg) · [출처](공통/라이선스_출처_v3.md) · [게시 상태](언어/ko-KR/게시/youtube_v3.json)
+[영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [편집 음성](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [발화 대본](언어/ko-KR/대본/낭독문_v3.txt) · [자막](언어/ko-KR/자막/026_ko-KR_v3.srt) · [첫 7초](언어/ko-KR/미리보기/첫7초_v3.jpg) · [전체 장면](언어/ko-KR/미리보기/storyboard_v3.jpg) · [출처](공통/라이선스_출처_v3.md) · [게시 상태](언어/ko-KR/게시/youtube_v3.json)
 
 [재편집과 전체 검수](../../tools/cut7/README.md)
 
@@ -20,7 +20,7 @@
 
 한국어 v2 · 30.4초 · 30 fps · Leda 원속도 · 비공개 검수용
 
-[완성 영상](언어/ko-KR/영상/026_ko-KR_v2.mp4) · [첫 7초](언어/ko-KR/미리보기/첫7초_v2.jpg) · [장면](언어/ko-KR/미리보기/storyboard_v2.jpg) · [자막](언어/ko-KR/자막/026_ko-KR_v2.srt) · [검증](언어/ko-KR/편집/검증_v2.json) · [게시 기록](언어/ko-KR/게시/youtube_v2.json)
+[완성 영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [첫 7초](언어/ko-KR/미리보기/첫7초_v2.jpg) · [장면](언어/ko-KR/미리보기/storyboard_v2.jpg) · [자막](언어/ko-KR/자막/026_ko-KR_v2.srt) · [검증](언어/ko-KR/편집/검증_v2.json) · [게시 기록](언어/ko-KR/게시/youtube_v2.json)
 
 미국 수출액 증가율 141.1%는 고추참치가 포함된 기타 참치캔 전체에 해당한다. 음성은 백사십일 퍼센트로 반올림했다. 카디비의 조리 순서는 재료마다 장면과 자막을 나눴다. [최종 대본](언어/ko-KR/대본/대본_업로드세트.md) · [영상 출처](공통/라이선스_출처_v2.md)
 
@@ -36,7 +36,7 @@
 
 한국어 ko-KR · 30.40초 · 1080×1920 · 30 fps · Leda 원음 1.0배 · 비공개 검수용
 
-[완성 MP4](언어/ko-KR/영상/026_ko-KR_v1.mp4) · [장면 검수](언어/ko-KR/미리보기/storyboard_v1.jpg) · [실제 녹음 대본](언어/ko-KR/대본/낭독문_v1.txt) · [원음과 설정](언어/ko-KR/내레이션) · [자막](언어/ko-KR/자막/026_ko-KR_v1.srt) · [컷과 자막 시점](언어/ko-KR/편집/timeline_v1.json) · [사실과 화면 출처](공통/라이선스_출처_v1.md) · [게시 정보](언어/ko-KR/게시/youtube_v1.json)
+[완성 MP4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [장면 검수](언어/ko-KR/미리보기/storyboard_v1.jpg) · [실제 녹음 대본](언어/ko-KR/대본/낭독문_v1.txt) · [원음과 설정](언어/ko-KR/내레이션) · [자막](언어/ko-KR/자막/026_ko-KR_v1.srt) · [컷과 자막 시점](언어/ko-KR/편집/timeline_v1.json) · [사실과 화면 출처](공통/라이선스_출처_v1.md) · [게시 정보](언어/ko-KR/게시/youtube_v1.json)
 
 편집은 저장소 루트에서 `python3 tools/dec15/render.py 026`로 재현합니다. [공통 소스와 환경](../../tools/dec15/README.md)을 참고하세요. 영상 상태는 게시 기록을 기준으로 확인합니다.
 

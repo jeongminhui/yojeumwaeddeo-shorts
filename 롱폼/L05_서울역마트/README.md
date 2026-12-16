@@ -3,7 +3,7 @@
 **해외(방한 소비) · 유튜브 롱폼 · 한국어 v1 · 4분 22초**
 2026년 12월 15일 제작. [롱폼 7가지 기준](../README.md#롱폼-7가지-기준)을 처음 적용한 편이다. 작업 중 main에 L03(K팝 실물앨범)·L04(다이소)가 먼저 들어와 편 번호를 L05로 정했다. 작업 중 main에 L03(K팝 실물앨범)·L04(다이소)가 먼저 들어와 편 번호를 L05로 정했다.
 
-[본편 MP4](언어/ko-KR/영상/L05_SeoulMart_ko-KR_v1.mp4) · [썸네일](언어/ko-KR/미리보기/L05_SeoulMart_cover.jpg) · [주요 장면](언어/ko-KR/미리보기/storyboard.jpg) · [낭독문](언어/ko-KR/대본/본편.txt) · [SRT](언어/ko-KR/자막/L05_ko-KR.srt) · [업로드 세트](언어/ko-KR/게시/유튜브.md)
+[본편 MP4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l05.zip) · [썸네일](언어/ko-KR/미리보기/L05_SeoulMart_cover.jpg) · [주요 장면](언어/ko-KR/미리보기/storyboard.jpg) · [낭독문](언어/ko-KR/대본/본편.txt) · [SRT](언어/ko-KR/자막/L05_ko-KR.srt) · [업로드 세트](언어/ko-KR/게시/유튜브.md)
 
 ## 이 편에서 남길 것
 

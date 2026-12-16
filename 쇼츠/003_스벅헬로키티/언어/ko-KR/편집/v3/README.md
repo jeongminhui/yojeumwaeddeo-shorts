@@ -23,7 +23,7 @@ python3 build.py . final build/Starbucks_ko-KR_v3.mp4
 
 ## 음성
 
-- [원음](../../내레이션/Starbucks_Leda_take01.wav)은 [요즘왜떠 Leda 003 실행](https://github.com/jeongminhui/leda-voice-automation/actions/runs/49229113952)에서 받았다. 원문과 연출은 [설정](../../내레이션/leda_v3.json)에 있다.
-- 속도는 원음 그대로다. 시작 100ms, 끝 610ms를 추가했다. [배경음 없는 편집본](../../내레이션/Starbucks_Leda_v3.wav)은 24kHz 단일 채널이다. 다른 테이크를 쓸 때는 sound.py의 끝 처리와 timeline.json을 다시 맞춘다.
+- [원음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-001-010.zip)은 [요즘왜떠 Leda 003 실행](https://github.com/jeongminhui/leda-voice-automation/actions/runs/49229113952)에서 받았다. 원문과 연출은 [설정](../../내레이션/leda_v3.json)에 있다.
+- 속도는 원음 그대로다. 시작 100ms, 끝 610ms를 추가했다. [배경음 없는 편집본](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-001-010.zip)은 24kHz 단일 채널이다. 다른 테이크를 쓸 때는 sound.py의 끝 처리와 timeline.json을 다시 맞춘다.
 - 자막, 화면 전환 및 효과음은 timeline.json 기준이다. 25초부터는 자막 대신 같은 문장을 엔딩에 표시한다. 30fps 기준 843프레임이며 별도 SRT도 있다.
 - 음악만 내레이션에 따라 감쇠한다. 음악과 효과음은 기존 원본을 다시 사용한다.

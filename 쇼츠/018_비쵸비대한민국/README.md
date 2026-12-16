@@ -2,7 +2,7 @@
 
 해외 · 한국어 쇼츠 · **v4 원속본과 v3 YouTube 비공개 등록 완료** · 34.27초 및 31.17초 · 2026-12-14
 
-[추천 MP4 · 원래 속도](언어/ko-KR/영상/Bichobi_ko-KR_v4_1x.mp4) · [1.1배속 MP4](언어/ko-KR/영상/Bichobi_ko-KR_v4.mp4) · [장면 미리보기](언어/ko-KR/미리보기/v4.jpg) · [대본](언어/ko-KR/대본/v4.txt) · [Leda 1.1배속](언어/ko-KR/내레이션/v4/voice.wav) · [원속 자막](언어/ko-KR/자막/v4_1x.srt) · [1.1배속 자막](언어/ko-KR/자막/v4.srt) · [편집 소스](언어/ko-KR/편집/v4/README.md) · [출처와 검토](언어/ko-KR/편집/v4/검토.md) · [게시 문안](언어/ko-KR/게시/v4_업로드가이드.md)
+[추천 MP4 · 원래 속도](언어/ko-KR/영상/Bichobi_ko-KR_v4_1x.mp4) · [1.1배속 MP4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [장면 미리보기](언어/ko-KR/미리보기/v4.jpg) · [대본](언어/ko-KR/대본/v4.txt) · [Leda 1.1배속](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [원속 자막](언어/ko-KR/자막/v4_1x.srt) · [1.1배속 자막](언어/ko-KR/자막/v4.srt) · [편집 소스](언어/ko-KR/편집/v4/README.md) · [출처와 검토](언어/ko-KR/편집/v4/검토.md) · [게시 문안](언어/ko-KR/게시/v4_업로드가이드.md)
 
 ## 영상 미리보기
 

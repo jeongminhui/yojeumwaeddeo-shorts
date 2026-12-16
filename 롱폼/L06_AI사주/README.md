@@ -7,7 +7,7 @@
 ## 한국어 손그림 v1
 
 - [승인 대본 v2 및 자료별 출처](대본_v2.md) · [낭독문](언어/ko-KR/손그림/v1/narration.txt) · [녹음에 맞춘 한국어 자막](언어/ko-KR/손그림/v1/L06_ko_v1.srt)
-- [영상](언어/ko-KR/손그림/v1/L06_saju_ink_v1.mp4) · [썸네일](언어/ko-KR/손그림/v1/sj_cover.jpg) · [제목·설명·챕터](언어/ko-KR/손그림/v1/제목과설명_v1.txt) · [장면 검수본](언어/ko-KR/손그림/v1/qa6.jpg)
+- [영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l06-saju.zip) · [썸네일](언어/ko-KR/손그림/v1/sj_cover.jpg) · [제목·설명·챕터](언어/ko-KR/손그림/v1/제목과설명_v1.txt) · [장면 검수본](언어/ko-KR/손그림/v1/qa6.jpg)
 - [요즘왜떠 비공개 업로드 확인](https://youtu.be/YzyLx8PIEbU) · [게시 기록](언어/ko-KR/손그림/v1/youtube_v1.json) · 2026-12-16
 - 원본은 353.33초이고 YouTube Studio에서는 5분 54초로 표시된다. 검사가 끝난 뒤 채널 콘텐츠 목록에서 맞춤 썸네일과 비공개 표시를 확인했다.
 

@@ -2,7 +2,7 @@
 
 2026-12-14. 저장소 원안(A안, `대본_업로드세트.md`)과 별개로, 2026-12-13 세션에서 Claude가 제안한 대본으로 만든 영상이다. 사용자 요청("너가 제안하려했던 치이카와 대본을 통한 영상 생성도 해줘")으로 제작.
 
-- 영상: [`영상/치이카와해피밀_쇼츠_B안_v7_Leda.mp4`](영상/치이카와해피밀_쇼츠_B안_v7_Leda.mp4) — 31.9초, 1080×1920, **AI 내레이션(Leda)**·자막·음악, -14.2 LUFS
+- 영상: [`영상/치이카와해피밀_쇼츠_B안_v7_Leda.mp4`](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) — 31.9초, 1080×1920, **AI 내레이션(Leda)**·자막·음악, -14.2 LUFS
 - 렌더 소스: [`렌더소스_B안/`](렌더소스_B안/) (`make_voice_leda.py` → `make_timeline.py`) · 미리보기 `이미지/미리보기/B안_v7_프레임12장.jpg` · 업로드 정보 [`유튜브업로드.json`](유튜브업로드.json)
 - 이력: v1(그래픽 중심) → v2(실사 최대, 23.4초) → v3(마지막 질문 컷 삭제, 20.5초) → v4(치이카와 사진 2.6·2.4초로 크게) → v5(사용자 결정으로 **v2 구성 복귀** — 마지막 질문 컷 살림, v4 사진 처리 유지) → v6(29.5초): AI 내레이션(edge-tts)을 만들어 컷·자막을 음성에 맞춤 → **v7(31.9초)**: 사용자 요청("구글 AI 스튜디오 … 그거 사용해")으로 내레이션을 저장된 **Leda** 설정으로 교체, 컷·자막을 새 음성에 다시 맞춤
 - 내레이션: Google Gemini 3.8 Flash TTS **Leda** — 채널 AI 기본 음성(`기획/새쇼츠/leda.json`의 `style`, 속도 보정 없음). 대본 9문장을 한 번에 생성(31.3초)하고, 쉼 구간에서 문장 경계를 찾아 `src/voice/cuts.json`에 적음. 생성은 키가 등록된 `leda-voice-automation` 저장소 Actions(`jobs/017_chiikawa_B.txt` → WAV)에서 함. 음성 인식(whisper small)으로 9문장·숫자 읽기 대조 완료. 원음 `src/voice/leda_raw.wav`. 이전 edge-tts 음성은 `narration_tts.wav`·`cuts_tts.json`으로 보관. 본인 녹음이 오면 같은 방식으로 교체 가능

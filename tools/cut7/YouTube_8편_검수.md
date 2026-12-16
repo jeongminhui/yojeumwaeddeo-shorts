@@ -6,7 +6,7 @@
 
 ## 023 · 한국 편의점에서 직접 만든 바나나 라떼, 왜 여행 코스가 됐을까?
 
-[023_ko-KR_v3.mp4](../../쇼츠/023_북미바나나우유라떼/언어/ko-KR/영상/023_ko-KR_v3.mp4) · 24.70초 · 비공개 · 0크레딧
+[023_ko-KR_v3.mp4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · 24.70초 · 비공개 · 0크레딧
 
 태그 바나나우유 · 편의점레시피 · 한국여행 · 요즘왜떠
 
@@ -32,7 +32,7 @@ CC0 1.0
 
 ## 024 · 동묘에서 2만 원대인 패딩, 모스크바에선 30만 원에 올라왔다고?
 
-[024_ko-KR_v3.mp4](../../쇼츠/024_러시아동묘패딩/언어/ko-KR/영상/024_ko-KR_v3.mp4) · 26.93초 · 비공개 · 0크레딧
+[024_ko-KR_v3.mp4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · 26.93초 · 비공개 · 0크레딧
 
 태그 동묘 · 블랙야크 · 빈티지 · 요즘왜떠
 
@@ -58,7 +58,7 @@ https://creativecommons.org/licenses/by-sa/4.0
 
 ## 025 · 친구 한 명 오는데 치즈 다섯 팩? CU 플래터 매출이 약 7.5배로
 
-[025_ko-KR_v3.mp4](../../쇼츠/025_편의점연말플래터/언어/ko-KR/영상/025_ko-KR_v3.mp4) · 25.40초 · 비공개 · 0크레딧
+[025_ko-KR_v3.mp4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · 25.40초 · 비공개 · 0크레딧
 
 태그 CU · 편의점 · 홈파티 · 요즘왜떠
 
@@ -84,7 +84,7 @@ https://creativecommons.org/licenses/by-sa/3.0
 
 ## 026 · 카디비가 김에 싸 먹은 고추참치, 우리 집에도 재료가 다 있네
 
-[026_ko-KR_v3.mp4](../../쇼츠/026_카디비고추참치/언어/ko-KR/영상/026_ko-KR_v3.mp4) · 25.53초 · 비공개 · 0크레딧
+[026_ko-KR_v3.mp4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · 25.53초 · 비공개 · 0크레딧
 
 태그 고추참치 · 카디비 · 참치마요 · 요즘왜떠
 
@@ -105,7 +105,7 @@ https://creativecommons.org/licenses/by-sa/3.0
 
 ## 027 · 대만에서 주문한 한국 화장품이 이미 바다를 건넌 이유
 
-[027_ko-KR_v2.mp4](../../쇼츠/027_쿠팡대만K뷰티/언어/ko-KR/영상/027_ko-KR_v2.mp4) · 26.03초 · 비공개 · 0크레딧
+[027_ko-KR_v2.mp4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · 26.03초 · 비공개 · 0크레딧
 
 태그 K뷰티 · 대만 · 쿠팡 · 요즘왜떠
 
@@ -132,7 +132,7 @@ CC0 1.0
 
 ## L03 · 앨범 98만 장이 팔리면 산 사람도 98만 명일까? 스트레이 키즈 일본 앨범 이야기
 
-[L03_ko-KR_v2.mp4](../../롱폼/L03_K팝실물앨범/언어/ko-KR/영상/L03_ko-KR_v2.mp4) · 195.50초 · 비공개 · 0크레딧
+[L03_ko-KR_v2.mp4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l03.zip) · 195.50초 · 비공개 · 0크레딧
 
 태그 스트레이키즈 · SUIATSU · K팝 · 실물앨범 · 요즘왜떠
 
@@ -173,7 +173,7 @@ https://creativecommons.org/licenses/by-sa/2.0
 
 ## L04 · 다이소엔 왜 1,100원짜리가 없을까? 유리컵 하나의 가격이 정해지는 과정
 
-[L04_ko-KR_v3.mp4](../../롱폼/L04_다이소가격/언어/ko-KR/영상/L04_ko-KR_v3.mp4) · 201.20초 · 비공개 · 0크레딧
+[L04_ko-KR_v3.mp4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l04.zip) · 201.20초 · 비공개 · 0크레딧
 
 태그 다이소 · 균일가 · 규모의경제 · 요즘왜떠
 
@@ -222,7 +222,7 @@ https://creativecommons.org/licenses/by/4.0/
 
 ## L02 · 1,500원 커피, 딱 20잔 더 팔았더니 이익이 세 배?
 
-[L02_Coffee_ko-KR_v4.mp4](../../롱폼/L02_저가커피/언어/ko-KR/영상/L02_Coffee_ko-KR_v4.mp4) · 254.50초 · 비공개 · 0크레딧
+[L02_Coffee_ko-KR_v4.mp4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l02.zip) · 254.50초 · 비공개 · 0크레딧
 
 태그 저가커피 · 아메리카노 · 요즘왜떠
 

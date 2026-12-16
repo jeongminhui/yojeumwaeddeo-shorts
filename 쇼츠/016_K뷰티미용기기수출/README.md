@@ -2,12 +2,12 @@
 
 ## 한국어 최신본 v2
 
-**[37.8초 완성본](언어/ko-KR/영상/KBeauty_ko-KR_v2.mp4)** · [12컷 미리보기](언어/ko-KR/미리보기/v2_review.jpg) · [설명란과 출처](언어/ko-KR/게시/유튜브_v2.md)
+**[37.8초 완성본](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip)** · [12컷 미리보기](언어/ko-KR/미리보기/v2_review.jpg) · [설명란과 출처](언어/ko-KR/게시/유튜브_v2.md)
 
-2026-12-14 제작 완료 · 비공개 업로드 대기. [원안](대본_업로드세트.md)의 문장과 두 줄 상단 제목을 유지했다. [두 번째 녹음](언어/ko-KR/내레이션/KBeauty_Leda_take02.wav)에서 문장 사이 일곱 곳의 여백만 줄이고, 실사 컷과 그래픽을 음성에 맞췄다. 아마존 2위의 해당 부문은 자막에서 명시했다.
+2026-12-14 제작 완료 · 비공개 업로드 대기. [원안](대본_업로드세트.md)의 문장과 두 줄 상단 제목을 유지했다. [두 번째 녹음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip)에서 문장 사이 일곱 곳의 여백만 줄이고, 실사 컷과 그래픽을 음성에 맞췄다. 아마존 2위의 해당 부문은 자막에서 명시했다.
 
-- [낭독문](언어/ko-KR/대본/take02.txt) · [Leda 설정](언어/ko-KR/내레이션/take02.json) · [배경음 없는 편집 음성](언어/ko-KR/내레이션/KBeauty_ko-KR_voice_v2.wav) · [자막](언어/ko-KR/자막/KBeauty_ko-KR_v2.srt)
-- [편집·재현과 검수](언어/ko-KR/편집/v2/README.md) · [첫 번째 녹음 보관](언어/ko-KR/보관/KBeauty_Leda_take01.wav)
+- [낭독문](언어/ko-KR/대본/take02.txt) · [Leda 설정](언어/ko-KR/내레이션/take02.json) · [배경음 없는 편집 음성](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [자막](언어/ko-KR/자막/KBeauty_ko-KR_v2.srt)
+- [편집·재현과 검수](언어/ko-KR/편집/v2/README.md) · [첫 번째 녹음 보관](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip)
 
 ## v1 제작 기록
 

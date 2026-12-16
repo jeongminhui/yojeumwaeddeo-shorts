@@ -2,7 +2,7 @@
 
 국내 · 2026-12-14 · 28.5초 · 한국어 검토본 v1 · 미게시
 
-[영상](언어/ko-KR/영상/Mega.mp4) · [콘티](언어/ko-KR/미리보기/grid.jpg) · [대본과 컷별 타이밍](언어/ko-KR/대본/대본_업로드세트.md) · [Leda 연출](언어/ko-KR/내레이션/Leda.json) · [출처](공통/자료기록.md)
+[영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) · [콘티](언어/ko-KR/미리보기/grid.jpg) · [대본과 컷별 타이밍](언어/ko-KR/대본/대본_업로드세트.md) · [Leda 연출](언어/ko-KR/내레이션/Leda.json) · [출처](공통/자료기록.md)
 
 메가커피 컵어묵탕은 전국 출시 일주일 만에 18만 개를 넘겼습니다. 커피와 함께 사는 경우를 가정해 한 번에 쓰는 돈이 얼마나 달라지는지 계산했습니다.
 

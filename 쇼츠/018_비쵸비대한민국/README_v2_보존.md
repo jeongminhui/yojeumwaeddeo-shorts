@@ -21,7 +21,7 @@
 
 | 경로 | 내용 |
 |---|---|
-| [Bichobi_ko-KR_v2.mp4](언어/ko-KR/영상/Bichobi_ko-KR_v2.mp4) | 실제 업로드한 최종 영상·음향 포함 MP4 |
+| [Bichobi_ko-KR_v2.mp4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip) | 실제 업로드한 최종 영상·음향 포함 MP4 |
 | [현재 업로드 안내](업로드가이드.md) | 최신 버전과 이전 버전의 안내 색인 |
 | [한국어 v2 게시·재현 가이드](언어/ko-KR/게시/v2_업로드가이드.md) | 게시 설정, 제목·설명, 음량, 재생성 명령 |
 | [게시 메타데이터](언어/ko-KR/게시/youtube_v2.json) | v2 제목·설명·태그·설정 기준 |
@@ -55,7 +55,7 @@
 v1 영상 ID는 `XNAncuFNiKc`다. v1 파일·원음·대본·소스는 이전 버전으로 보존했다.
 
 - [v1 YouTube Shorts](https://www.youtube.com/shorts/XNAncuFNiKc)
-- [v1 완성 MP4](언어/ko-KR/영상/Bichobi_ko-KR_v1.mp4)
+- [v1 완성 MP4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-011-020.zip)
 - [v1 게시·재현 가이드](언어/ko-KR/게시/v1_업로드가이드.md)
 - [v1 루트 업로드 가이드 원문](업로드가이드_v1_보존.md) — 기존 고정댓글·네이버 클립 원고 포함
 - [v1 제작 기록](언어/ko-KR/대본/v1_제작기록.md) · [최초 기획 원안](대본_업로드세트.md)
