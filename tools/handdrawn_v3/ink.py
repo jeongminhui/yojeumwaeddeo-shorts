@@ -6,6 +6,11 @@ from math import sin, cos, pi
 import skia as sk
 from PIL import Image
 
+if __package__:
+    from .glyphs_v1 import Fonts
+else:
+    from glyphs_v1 import Fonts
+
 strokes = 0
 INK = "#271f1d"
 RED = "#f44726"
@@ -177,28 +182,37 @@ def lines(x, y, ang, s=1, cl=INK):
 
 def load_fonts(path):
     global fonts
-    fonts = [
-        sk.Typeface.MakeFromFile(str(path / name)) for name in ("Gaegu-Bold.ttf", "Jua-Regular.ttf")
-    ]
-    if any(font is None for font in fonts):
-        raise ValueError("글꼴 두 개를 확인해주세요.")
+    fonts = Fonts(path)
 
 
-def txt(a, x, y, sz, col=INK, rot=0, font=0, border=0, bcl=PAPER, mw=455):
-    with at(x, y, 1, rot):
-        f = sk.Font(fonts[font], sz)
+def _layout(a, sz, font):
+    """측정과 그리기에 같은 글리프 묶음과 기준선을 사용한다."""
+    width, bounds, runs = 0, sk.Rect(), []
+    for face, part in fonts.runs(a, font):
+        f = sk.Font(face.typeface, sz)
         f.setSubpixel(True)
         f.setEdging(sk.Font.Edging.kAntiAlias)
         f.setLinearMetrics(True)
         b = sk.Rect()
-        v = f.measureText(a, bounds=b)
-        if v > mw:
-            c.scale(mw / v, mw / v)
-        u = -b.centerX()
-        v = -b.centerY()
+        advance = f.measureText(part, bounds=b)
+        b.offset(width, 0)
+        bounds.join(b)
+        runs.append((part, width, f))
+        width += advance
+    return width, bounds, runs
+
+
+def txt(a, x, y, sz, col=INK, rot=0, font=0, border=0, bcl=PAPER, mw=455):
+    width, bounds, runs = _layout(a, sz, font)
+    with at(x, y, 1, rot):
+        if width > mw:
+            c.scale(mw / width, mw / width)
+        u, v = -bounds.centerX(), -bounds.centerY()
         if border:
-            c.drawString(a, u, v, f, paint(bcl, border))
-        c.drawString(a, u, v, f, paint(col))
+            for part, offset, f in runs:
+                c.drawString(part, u + offset, v, f, paint(bcl, border))
+        for part, offset, f in runs:
+            c.drawString(part, u + offset, v, f, paint(col))
 
 
 def box(x, y, w, h, r, col, sw=3.8, ink=INK):
@@ -318,22 +332,26 @@ def buddy(x, y, s, rot, t, mode="hope", cat=False, p=0):
             ln(-20, 47, -10, 55, 0, 49, 10, 56, 19, 44, w=4.5)
 
 
+def caption_layout(ss):
+    width, runs = 0, []
+    for j, s in enumerate(ss.split("*")):
+        advance, _, parts = _layout(s, 35, 1)
+        for part, offset, f in parts:
+            runs.append((part, width + offset, f, Y if j % 2 else W))
+        width += advance
+    if not ss.replace("*", "").strip() or width <= 0 or ss.count("*") % 2:
+        raise ValueError(f"자막 내용과 강조 확인 {ss!r}")
+    return width, runs
+
+
 def caption(ss):
     if not ss:
         return
-    f = sk.Font(fonts[1], 35)
-    f.setSubpixel(True)
-    f.setLinearMetrics(True)
-    f.setEdging(sk.Font.Edging.kAntiAlias)
-    x = 256
-    w = f.measureText(ss.replace("*", ""))
-    sc = min(1, 418 / w)
-    with at(x, 748, sc):
+    w, runs = caption_layout(ss)
+    with at(256, 748, min(1, 418 / w)):
         box(0, 0, w + 34, 58, 14, INK, 0)
-        l = -w / 2
-        for j, s in enumerate(ss.split("*")):
-            c.drawString(s, l, 12, f, paint(Y if j % 2 else W))
-            l += f.measureText(s)
+        for part, offset, f, color in runs:
+            c.drawString(part, offset - w / 2, 12, f, paint(color))
 
 
 def closeup(t, *, puff=0, chew=0, smile=0, open_=0, eyes="look", look=(0, 0)):

@@ -46,3 +46,7 @@ python finish6.py
 - 스테레오 AAC 48 kHz, 통합 음량 −14.5 LUFS, 최대 트루피크 −1.1 dBTP. 앞부분과 엔딩을 따로 들어 메시지 알림과 마지막 발신음을 확인했다.
 - FFmpeg 정지 감지에서 1.5초 이상 유지되는 구간은 실험 그림과 비교 그래픽, 조사표에 모여 있다. 최장 3.08초다. 숫자와 문장을 읽을 때 화면을 유지한다.
 - [파일 무결성 검사 기록](https://github.com/jeongminhui/yojeumwaeddeo-shorts/actions/runs/49729813508) · 44,229,342바이트 · SHA-256 `9d576571198c7aef718f46ab254792b2cc32d2622e33a4e081ca2584c0752d40`
+
+## 화면 글자 수정 · 2026-12-16
+
+[그림 도구 v2](언어/ko-KR/손그림/v2/ink6.py)는 가운뎃점, 따옴표, 말줄임표 등을 [공통 보조 글꼴](../../tools/handdrawn_v3/화면글자_v1.md)로 그린다. 새 작업에는 `prepare_pillow_v2.py ink6`를 쓴다. v1 입력과 게시본은 그대로다.

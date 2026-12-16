@@ -5,6 +5,15 @@ from functools import lru_cache
 from contextlib import contextmanager
 from pathlib import Path
 import os
+import sys
+
+# 작업 폴더에는 prepare_pillow_v2.py가 glyphs_v1을 함께 복사한다.
+if not (Path(__file__).parent / "glyphs_v1").is_dir():
+    for _parent in Path(__file__).resolve().parents:
+        if (_parent / "tools/handdrawn_v3/glyphs_v1").is_dir():
+            sys.path.append(str(_parent / "tools/handdrawn_v3"))
+            break
+from glyphs_v1.pillow import LineFont as font, draw_centered
 
 I='#2c201e'; W='#fffdf5'; P='#fff6e2'; R='#ed4728'; Y='#ffd84a'
 B='#4797cc'; C='#6acdb4'; O='#ffa555'; G='#19756d'; F='#ff7461'
@@ -59,13 +68,11 @@ def box(x,y,w,h,fill,r=9,b=3.6,ink=I):
     else:
         r=min(r,w/2,h/2)
         poly([(cx+r*cos((k+j/5)*pi/2),cy+r*sin((k+j/5)*pi/2)) for k,(cx,cy) in enumerate([(x+w-r,y+h-r),(x+r,y+h-r),(x+r,y+r),(x+w-r,y+r)]) for j in range(6)],fill,b,ink)
-@lru_cache(100)
-def font(sz,hand):return ImageFont.truetype(str(Path(os.getenv('INK_FONTS','.'))/('Gaegu-Bold.ttf' if hand else 'Jua-Regular.ttf')),max(5,sz))
 def txt(x,y,s,sz=32,col=I,mw=450,hand=False,outline=0,edge=W):
-    s=str(s);f=font(round(sz*scale()),hand);tw=f.getlength(s)
-    if tw>mw*scale():f=font(int(f.size*mw*scale()/tw),hand)
-    u,v=xy(x,y);l,t,r,b=f.getbbox(s)
-    d.text((u-(l+r)*.5,v-(t+b)*.5),s,font=f,fill=col,stroke_width=round(scale()*outline),stroke_fill=edge)
+    draw_centered(d, xy(x, y), s, round(sz * scale()), col, mw * scale(),
+                  hand, round(scale() * outline), edge)
+
+
 def rays(t,c1='#fff3bf',c2='#ffe697',x=270,y=510,n=15):
     d.rectangle((0,0,img.width,img.height),fill=c1)
     for i in range(n):

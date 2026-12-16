@@ -14,9 +14,6 @@ def render(
     dest, fonts, frames, scene, captions, voice, score, foley, reactions, contacts, *, beats, sample=True
 ):
     dest = Path(dest)
-    dest.mkdir(parents=True, exist_ok=False)
-    art = dest / "art"
-    art.mkdir()
     ink.load_fonts(Path(fonts))
     if len(voice) != frames * 3200:
         raise ValueError("음성과 그림 길이가 다릅니다")
@@ -24,12 +21,22 @@ def render(
     for a, b, line in captions:
         if not prev <= a < b <= frames or not line.strip() or line.count("*") % 2:
             raise ValueError(f"자막 확인 {a} {line}")
+        try:
+            ink.caption_layout(line)
+        except ValueError as error:
+            raise ValueError(f"{a}번 그림부터 나오는 자막 / {error}") from error
         prev = b
+    dest.mkdir(parents=True, exist_ok=False)
+    art = dest / "art"
+    art.mkdir()
     sound.mix(dest, voice, score, foley, reactions)
     counts = []
     for i in range(frames):
         line = next((s for a, b, s in captions if a <= i < b), "")
-        image = ink.frame(i, scene, line)
+        try:
+            image = ink.frame(i, scene, line)
+        except ValueError as error:
+            raise ValueError(f"{i}번 그림 / {error}") from error
         image.save(art / f"{i:04}.png", compress_level=1)
         counts.append(ink.strokes)
     script = sound.ROOT / "기획/새쇼츠/손그림/render.py"
@@ -46,6 +53,7 @@ def render(
         contacts=contacts,
         beats=beats,
         captions=captions,
+        glyphs=ink.fonts.report(),
         stems={k: sha(dest / (k + ".wav")) for k in ("voice", "music", "cast", "foley", "mix")},
     )
     (dest / "take.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")
