@@ -11,7 +11,7 @@ from gate import digest as sha
 
 
 def render(
-    dest, fonts, frames, scene, captions, voice, score, foley, reactions, contacts, *, beats, sample=True
+    dest, fonts, frames, scene, captions, voice, score, foley, reactions, contacts, *, beats, sample=True, story=None
 ):
     dest = Path(dest)
     ink.load_fonts(Path(fonts))
@@ -26,6 +26,20 @@ def render(
         except ValueError as error:
             raise ValueError(f"{a}번 그림부터 나오는 자막 / {error}") from error
         prev = b
+    if story is not None or not sample:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from story_v1 import bind, read, track
+        if story is None:
+            raise ValueError("새 완성본에는 story=연출표 경로를 지정하세요.")
+        story = read(story)
+        if story["style"] != "손그림":
+            raise ValueError("손그림 연출표가 필요합니다.")
+        if reactions is None:
+            reactions = track(story)
+        bind(story, frames, beats, reactions)
+        for i, name, _ in reactions:
+            if i > frames - 3 or (voice[i*3200:(i+3)*3200] ** 2).mean() >= .004**2:
+                raise ValueError(f"{i}번 {name}의 반응음과 해설이 겹치거나 잘립니다.")
     dest.mkdir(parents=True, exist_ok=False)
     art = dest / "art"
     art.mkdir()
@@ -56,4 +70,6 @@ def render(
         glyphs=ink.fonts.report(),
         stems={k: sha(dest / (k + ".wav")) for k in ("voice", "music", "cast", "foley", "mix")},
     )
+    if story is not None:
+        report["story"] = story
     (dest / "take.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")

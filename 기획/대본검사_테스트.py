@@ -29,10 +29,14 @@ class ScriptChecks(unittest.TestCase):
         self.assertIn("목소리 질문형", result)
         self.assertNotIn("[주의]", result)
 
-    def test_length_bounds(self):
-        self.assertIn("[주의] 공백 제외", report("짧아요."))
-        self.assertIn("[주의] 공백 제외", report(CLEAN + "하나 더."))
-        self.assertNotIn("[주의]", report("짧아요.", fmt="long"))
+    def test_length_depends_on_material(self):
+        self.assertIn("유행 20~30", report("짧아요."))
+        self.assertNotIn("[주의]", report(CLEAN + "하나 더.", topic="서사", duration=47))
+        self.assertIn("길이 근거 확인", report(CLEAN, topic="유행", duration=47))
+        self.assertIn("별도 판단", report("짧아요.", fmt="long", topic="전략",
+                                      duration=450, reason="원문 비교 한 장면 추가"))
+        self.assertRaises(ValueError, report, "짧아요.", fmt="long", topic="서사")
+        self.assertRaises(ValueError, report, CLEAN, topic="유행", duration=float("nan"))
 
     def test_long_form_checks(self):
         fiction = "지금부터 볼 건 계산을 위해 만든 작은 가게예요.\n한번 상상해 본 장면인데요."
@@ -54,6 +58,7 @@ class ScriptChecks(unittest.TestCase):
     def test_korean_numbers_take_particles_but_not_words(self):
         amount, _ = numbers("도시락을 한 사람이 아흔 개나 샀대요. 천천히 세 배우가 백화점에 갔죠.")
         self.assertEqual(amount, ["아흔 개"])
+        self.assertEqual(numbers("이천삼백사십여 명한테")[0], ["이천삼백사십여 명"])
         amount, _ = numbers("구십팔만 장이 팔렸고, 구십팔만이라는 숫자는요.")
         self.assertEqual(amount, ["구십팔만 장"])
         self.assertIn("[청취] ‘아흔’", report("도시락을 한 사람이 아흔 개나 샀다고요?"))
