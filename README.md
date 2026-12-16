@@ -2,7 +2,7 @@
 
 제작·검수 지침은 [AGENTS.md](AGENTS.md) 한 곳에서 관리합니다.
 
-유튜브 [@요즘-왜떠](https://www.youtube.com/channel/UCj7OIquSSLtTcwTVxcYHyNw/shorts) · [틱톡 @mingming8418](https://www.tiktok.com/@mingming8418) · [네이버 클립 @yojeum-why](https://clip.naver.com/@yojeum-why) · [인포크](https://link.inpock.co.kr/yojeumwaeddeo) · [틱톡 운영](기획/틱톡운영.md) · 한국어 채널. 이 저장소는 비공개다.
+유튜브 [@요즘-왜떠](https://www.youtube.com/channel/UCj7OIquSSLtTcwTVxcYHyNw/shorts) · [틱톡 @mingming8418](https://www.tiktok.com/@mingming8418) · [네이버 클립 @yojeum-why](https://clip.naver.com/@yojeum-why) · [인포크](https://link.inpock.co.kr/yojeumwaeddeo) · [틱톡 운영](기획/틱톡운영.md) · 한국어 채널. 이 소스 저장소는 공개입니다. 신규 영상 파일은 [비공개 Releases](기획/제작자동화_운영_v1.md)에 별도로 보관합니다.
 
 소비 트렌드와 그 뒤의 경제·문화 이야기. [쇼츠·롱폼 편 목록](#편-목록) · [롱폼 기록](롱폼/README.md) · [프로필과 제보함](채널세팅/유튜브프로필/README.md)
 
