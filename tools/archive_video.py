@@ -21,11 +21,14 @@ def assert_private():
         raise ValueError("소유자 또는 비공개 여부가 일치하지 않아 보관하지 않습니다.")
 
 
+def paginated(endpoint):
+    pages = json.loads(gh("api", "--paginate", "--slurp", endpoint + "?per_page=100"))
+    return (item for page in pages for item in page)
+
+
 def releases(tag):
-    # List tags first: an API/auth failure is not treated as a missing release.
-    result = gh("api", "--paginate", f"repos/{REPO}/releases?per_page=100",
-                "--jq", f'.[] | select(.tag_name == "{tag}") | .id')
-    return result.splitlines()
+    # Query failure is not treated as a missing release.
+    return [row["id"] for row in paginated(f"repos/{REPO}/releases") if row["tag_name"] == tag]
 
 
 def verify(asset, size, sha):
@@ -54,9 +57,7 @@ def archive(tag, path):
         raise ValueError("릴리스 태그를 하나로 확인할 수 없습니다.")
     endpoint = f"repos/{REPO}/releases/{ids[0]}/assets"
     def lookup():
-        raw = gh("api", "--paginate", endpoint + "?per_page=100",
-                 "--jq", f'.[] | select(.name == "{path.name}")')
-        return json.loads(raw) if raw else None
+        return next((asset for asset in paginated(endpoint) if asset["name"] == path.name), None)
 
     asset = lookup()
     if asset is None:
