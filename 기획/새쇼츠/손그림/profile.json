@@ -1,0 +1,41 @@
+{
+  "profile": "요즘왜떠 손그림 애니메이션",
+  "version": "1.0",
+  "voice": "Leda",
+  "locale": "ko-KR",
+  "direction": "손그림 코미디의 목소리. 옆에서 휴대폰으로 재밌는 걸 발견한 친구처럼 말한다. 첫 질문에서 호기심이 먼저 들리게 한다. 동작이 빨라지면 말의 리듬도 가볍게 붙인다. 결정적인 동작을 말한 직후에는 효과음과 캐릭터의 반응이 들리도록 잠깐 비운다. 깨닫는 부분은 혼잣말처럼 작게 시작해 핵심어 하나만 또렷하게 살린다. 숫자 앞은 발음을 고르고 단위까지 붙여 읽는다. 마지막은 웃음 섞인 짧은 내림으로 끝낸다. 억지로 귀여운 목소리를 만들거나 모든 문장 끝을 올리지 않는다. 대본에 있는 말만 읽는다. 음악이나 효과음을 목소리로 흉내 내지 않는다.",
+  "mix": {
+    "sample_rate": 48000,
+    "narration_db": -0.35,
+    "score_db": -0.6,
+    "effects_db": 0.9,
+    "voice_duck_db": 3.7,
+    "peak_limit_dbtp": -1.1,
+    "target_lufs": -14.5,
+    "breath_gain_db": -10.5,
+    "ceiling_dbfs": -1.95,
+    "music": "짧은 발현악기와 가벼운 퍼커션. 반응과 수치 직전에는 반주를 비운다.",
+    "foley": "실제 동작에 맞춘 소리, 짧은 무언 감탄, 마지막 한 마디 뒤의 종지음"
+  },
+  "timing": {
+    "impact_lead_ms": 12,
+    "outro_ms": 1200,
+    "reaction_ms": 333.33
+  },
+  "kind": "handdrawn",
+  "format": "shorts",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "drawing_fps": 15,
+    "output_fps": 30,
+    "line": "#271f1d",
+    "paper": "#fff7e4",
+    "accent": "#ffd648",
+    "motion": "손의 준비 동작 → 행동 → 표정의 변화",
+    "fonts": [
+      "Gaegu Bold",
+      "Jua Regular"
+    ]
+  }
+}

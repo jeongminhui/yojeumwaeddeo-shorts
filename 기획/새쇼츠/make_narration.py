@@ -33,7 +33,12 @@ def wav_duration(audio):
         raise ValueError("Gemini 응답을 WAV로 읽을 수 없습니다.") from error
 
 
-def style_for(preset, video_format, direction=""):
+def style_for(preset, video_format, direction="", *, style=None):
+    if style is not None:
+        if style != "handdrawn" or video_format != "shorts":
+            raise ValueError("손그림 스타일은 shorts에서만 선택할 수 있습니다.")
+        handdrawn = json.loads((PRESET_PATH.parent / "손그림" / "profile.json").read_text(encoding="utf-8"))
+        direction = (handdrawn["direction"] + "\n" + direction.strip()).strip()
     if video_format not in ("shorts", "tiktok", "long"):
         raise ValueError("영상 형식은 shorts, tiktok 또는 long을 사용하세요.")
     profile = preset["long"] if video_format == "long" else preset
@@ -45,14 +50,14 @@ def style_for(preset, video_format, direction=""):
     return style
 
 
-def synthesize(text, *, video_format="shorts", direction=""):
+def synthesize(text, *, video_format="shorts", direction="", style=None):
     text = narration_text(text)
     key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
     if not key:
         raise ValueError("실행 환경에 GEMINI_API_KEY를 설정하세요.")
 
     preset = json.loads(PRESET_PATH.read_text(encoding="utf-8"))
-    style = style_for(preset, video_format, direction)
+    style = style_for(preset, video_format, direction, style=style)
     payload = {
         "model": preset["model"],
         "store": False,
@@ -106,6 +111,7 @@ def main():
     parser.add_argument("script", type=Path, help="실제로 읽을 UTF-8 텍스트 대본")
     parser.add_argument("output", type=Path, help="저장할 새 WAV 파일")
     parser.add_argument("--format", choices=("shorts", "tiktok", "long"), default="shorts")
+    parser.add_argument("--style", choices=("handdrawn",), help="쇼츠 선택 스타일 · 손그림")
     parser.add_argument("--direction", default="", help="이번 편 추가 연출")
     args = parser.parse_args()
     try:
@@ -114,7 +120,7 @@ def main():
         if args.output.exists():
             raise FileExistsError(f"출력 파일이 이미 있습니다: {args.output}")
         audio, duration = synthesize(args.script.read_text(encoding="utf-8-sig"),
-                                     video_format=args.format, direction=args.direction)
+                                     video_format=args.format, direction=args.direction, style=args.style)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("xb") as target:
             target.write(audio)

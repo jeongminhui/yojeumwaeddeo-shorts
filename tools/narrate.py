@@ -48,7 +48,12 @@ def report_pace(script, duration):
     print(f"쉼 포함 약 {count / duration:.2f}음절/초 (측정값; 속도는 참고 영상·정보량·미리듣기로 결정)")
 
 
-def run(script, direction, preview, output, *, video_format="shorts"):
+def run(script, direction, preview, output, *, video_format="shorts", style=None):
+    if style is not None:
+        if style != "handdrawn" or video_format != "shorts":
+            raise ValueError("손그림 스타일은 shorts에서만 선택할 수 있습니다.")
+        profile = json.loads((PRESET_PATH.parent / "손그림" / "profile.json").read_text(encoding="utf-8"))
+        direction = (profile["direction"] + "\n" + direction.strip()).strip()
     # 원격 워크플로의 형식은 shorts와 long이다. 틱톡은 쇼츠의 목소리에 틱톡 전용 연출을 더한다.
     remote_format = video_format
     if video_format == "tiktok":
@@ -91,6 +96,7 @@ def main():
     parser.add_argument("output", type=Path, nargs="?")
     parser.add_argument("--format", choices=("shorts", "tiktok", "long"), default="shorts",
                         help="쇼츠(기본), 틱톡 1분 이상 해설형 또는 롱폼")
+    parser.add_argument("--style", choices=("handdrawn",), help="쇼츠 선택 스타일 · 손그림")
     parser.add_argument("--direction", default="", help="이번 편 추가 연출")
     parser.add_argument("--preview", action="store_true", help="GitHub에서 설정만 확인 (합성 생략)")
     args = parser.parse_args()
@@ -105,7 +111,7 @@ def main():
             if args.output.exists():
                 parser.error(f"파일이 이미 있습니다: {args.output}")
             args.output.parent.mkdir(parents=True, exist_ok=True)
-        run(text, args.direction, args.preview, args.output, video_format=args.format)
+        run(text, args.direction, args.preview, args.output, video_format=args.format, style=args.style)
     except (ValueError, OSError, wave.Error, subprocess.CalledProcessError) as error:
         parser.error(str(error))
 
