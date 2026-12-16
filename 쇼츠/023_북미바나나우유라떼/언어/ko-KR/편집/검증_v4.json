@@ -1,6 +1,6 @@
 {
  "file": "023_ko-KR_v4.mp4",
- "sha256": "06ddee28682e3b14a1c9ec245ce101c99cb6b4127e316dc63854c8c97c7ae2bc",
+ "sha256": "26188e95e5be09bb1fbb9cea96ecf9b81646843b793617c7392542dedfcf468a",
  "resolution": [
   1080,
   1920
@@ -32,5 +32,5 @@
  "standard": "tools/audio/profiles/shorts.json",
  "audit": null,
  "scan": [],
- "bytes": 15535288
+ "bytes": 16204321
 }
