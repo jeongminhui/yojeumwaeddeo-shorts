@@ -9,7 +9,11 @@
 import argparse, json, sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'audio'))
+HERE = Path(__file__).resolve().parent
+for cand in (HERE / 'audio', HERE.parent / 'audio', HERE.parent.parent / 'audio'):
+    if (cand / 'standard.py').is_file():
+        sys.path.insert(0, str(cand))
+        break
 import standard
 
 
