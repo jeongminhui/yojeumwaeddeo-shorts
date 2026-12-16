@@ -1,0 +1,29 @@
+{
+  "verified_on": "2026-12-16",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "video_id": "9lvcuGvi68k",
+  "video_url": "https://youtube.com/shorts/9lvcuGvi68k",
+  "video_version": "handdrawn_v1",
+  "video_sha256": "fab2e357704f1b2946bbabc3c5e7f8c598619e0a12139de7b7efdab8b1270cb9",
+  "video_metadata": "../손그림/youtube.json",
+  "locale": "ko-KR",
+  "cover_version": 2,
+  "cover": "../미리보기/027_handdrawn_cover_v2.jpg",
+  "sha256": "e786ae85396cb63aa5f223b2110833e4d1bee248342aba1bc9af36cf478c41d2",
+  "previous_cover": "../손그림/027_cover.jpg",
+  "previous_cover_sha256": "894c5ae7d2b6212e4439f28022a910cd4adc7a15487c9cb37c469eac4e9f7189",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "headline": [
+    "주문도 안 했는데",
+    "벌써 대만에?"
+  ],
+  "source": "요즘왜떠 왜콩 캐릭터와 026 손그림 표지를 참고해 AI로 개별 제작",
+  "note": "스마트폰과 한국 크림, 대만의 위치를 한 화면에 담았다. 일부 상품을 주문 전에 현지에 비축하는 사례다.",
+  "visibility_before": "private",
+  "visibility_after": "private",
+  "cover_verified": true,
+  "verification": "YouTube Studio에서 기존 ID의 썸네일만 변경했다. 저장 완료 후 Shorts 목록을 새로고침해 그림과 공개 상태를 대조했다."
+}
