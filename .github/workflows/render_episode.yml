@@ -32,7 +32,7 @@ jobs:
       - name: Install existing render dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -y ffmpeg libgl1 libfontconfig1
+          sudo apt-get install --no-install-recommends -y ffmpeg libgl1 libegl1 libgles2 libfontconfig1
           cd tools/handdrawn_v3
           python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Render the 023 smoke preview without API calls
