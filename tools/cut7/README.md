@@ -37,6 +37,19 @@ python3 tools/cut7/audit_eight.py --repo
 4. 실사에서 동작이 시작하는 지점, 음악이 내려가는 구간, 결말의 강조를 완성 오디오로 확인한다. 효과음 진입은 편집 폴더의 cue 파일에, 컷과 자막은 timeline 파일에 있다. 쇼츠는 첫 7초의 0·1·2·3·5·6.9초도 확인한다.
 5. 인코딩된 MP4 전체를 디코딩한다. 이번 검수에서 15,759프레임을 확인했다. 검은 화면과 중간 무음 경고는 없었다. L04의 저동작 경고 8개는 전기로 스위치와 가열 도식 구간이다. 실제 프레임 변화량을 [상세 검증 결과](decoded.json)에 기록했다. 축소한 영상에서 같은 프레임이 연속으로 나온 최대 길이는 두 프레임이다.
 
+## 음향·속도 기준과 재편집
+
+음압·트루피크·말속도·쉼·BGM·덕킹·전환음은 [쇼츠·롱폼 음향·속도 기준](../../기획/음향_속도_기준.md)을 따르고, 값은 `tools/audio/profiles/{shorts,long}.json`에 있다. `tempo.py`는 편당 단일 배속과 쉼 밴드를, `mixdown.py`는 음악 레벨(-19dB)·덕킹(-7/-5dB)·전환음 간격(2~3컷, -22dB 이하)·리미터 천장(-1.5dBTP)을 그 파일에서 읽는다.
+
+이미 뽑아 둔 편을 새 기준으로 다시 뽑을 때는 완성본·편집 음성·타임라인만 있으면 된다.
+
+```sh
+python3 tools/audio/conform.py --media 편집본.mp4 --voice 내레이션/편집음성.wav \
+  --timeline 편집/timeline.json --format shorts --chars 153 --out 작업폴더
+python3 tools/longform/audio_audit.py 작업폴더/편집본.mp4 --format shorts --voice 작업폴더/voice.wav --chars 153
+python3 tools/audio/test_standard.py
+```
+
 ## 재현과 검증
 
 Linux에서 Python 3.12, NumPy, SciPy, Pillow, Noto Sans CJK KR, DejaVu Sans, FFmpeg, ffprobe, libx264, Rubber Band 3(`librubberband.so.2`), FluidSynth 3, TimGM6mb 음색 파일을 사용했다. 실행 경로는 저장소 루트다.

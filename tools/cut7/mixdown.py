@@ -9,6 +9,7 @@ os.chdir(root)
 def db(g):return 10**(g/20)
 def rms(x):return np.sqrt((x*x).mean()+1e-12)
 def compose(e):
+ pace=PACE[e]  # 쇼츠·롱폼 음향·속도 기준(tools/audio/profiles)
  p=Path('out')/e;a=json.loads((p/'timeline.json').read_text())
  D=a['duration'];N=round(D*R);idx=episodes.index(e)
  score.N=N;score.D=D
@@ -64,7 +65,9 @@ def compose(e):
      if i in [1,4,7] and not (q==0 and part==0):
       note(st,11 if quiet else [8,6,11,1,4,11][idx],chord[1+(q+i+part)%4]+12,.54*beat,44 if i!=1 else 50)
     t+=beat*4;part+=1
-  bed=score.Synth().run(ev);bed*=db(-27.4 if idx<5 else -27.8)/rms(bed)
+  bed=score.Synth().run(ev)
+  # 음악은 음성 RMS에서 기준만큼 아래로 내린다(쇼츠 -19dB, 롱폼 같음). 덕킹은 아래 env가 맡는다.
+  bed*=db(20*np.log10(rms(vo))+sum(pace['mix']['music_rel_db'])/2)/max(1e-9,rms(bed))
   def put(t,k,g=-19,d=.24,f=840,pan=0):
    t=max(t,0);m=min(N-round(t*R),round(d*R))
    if m<=0:return
@@ -102,15 +105,23 @@ def compose(e):
    [(0,'open',.025),(1,'foil',.015),(2,'lift',-.18),(4,'tap',.08),(5,'pop',.02,232),(6,'pop',.02,311),(7,'paper',.01),(8,'lift',-.15),(10,'open',.15),(12,'sea',.02),(14,'lift',-.24),(15,'pop',0,120),(16,'tap',0),(18,'bell',.07,664)],
    [(0,'tap',.08),(1,'pop',0,244),(3,'tap',.05),(5,'lift',-.14),(6,'bell',.02,940),(7,'sea',0),(8,'foil',.04),(9,'tap',.01),(10,'lift',-.17),(12,'tap',0),(13,'pop',0,122),(14,'paper',.01),(17,'tap',0),(18,'bell',.05,788)],
    [(0,'tap',0),(1,'foil',0),(2,'paper',.1),(4,'pop',0,263),(6,'lift',-.21),(7,'tap',0),(10,'lift',-.23),(12,'bell',0,988),(13,'tap',0),(14,'tap',0),(15,'pop',.02,128),(16,'lift',-.2),(18,'bell',.08,788),(20,'paper',.02),(22,'lift',-.18),(23,'tap',0),(26,'paper',0),(28,'pop',0,231),(30,'tap',0),(32,'lift',-.14),(33,'paper',.14),(34,'camera',.45),(35,'lift',-.23),(36,'paper',0),(37,'tap',.09),(38,'bell',0,660),(40,'tap',1.35),(41,'lift',-.15),(42,'pop',.03,121),(44,'tap',0),(45,'paper',0),(47,'bell',.02,988),(49,'foil',0),(51,'lift',-.2),(54,'tap',0),(55,'paper',0),(56,'paper',0),(57,'pop',0,163),(59,'tap',0),(62,'lift',-.16),(63,'bell',.05,775),(65,'tap',.04),(67,'paper',0),(68,'tap',0),(70,'tap',0),(71,'camera',.16),(72,'glass',.08,700)]]
+  # 전환음은 2~3컷에 한 번만, -22dB 이하로. 컷마다 넣지 않는다(음향_속도_기준.md 4절).
+  step=pace['mix']['transition_sfx_every_cuts'][0];kept=[];last=-99
+  for z in sorted(arrangements[idx],key=lambda u:u[0]):
+   if kept and z[0]-last<step:continue
+   kept.append(z);last=z[0]
+  arrangements[idx]=kept
+  sfx_max=pace['mix']['transition_sfx_max_db']
   for ix,z in enumerate(arrangements[idx]):
    i,k,b,*ps=z
-   put(sec(i)+b,k,dict(ice=-18,bell=-22,glass=-20,lift=-18,open=-17,tap=-19,zip=-20,sea=-29,foil=-19,pop=-15,pour=-21).get(k,-19),dict(ice=.42,bell=.63,glass=.69,zip=.38,pour=.86,sea=1.42,foil=.41,lift=.29,paper=.41).get(k,.23),ps[0] if ps else 412,.2*(2*(ix%2)-1))
+   put(sec(i)+b,k,min(sfx_max,dict(ice=-18,bell=-22,glass=-20,lift=-18,open=-17,tap=-19,zip=-20,sea=-29,foil=-19,pop=-15,pour=-21).get(k,-19)),dict(ice=.42,bell=.63,glass=.69,zip=.38,pour=.86,sea=1.42,foil=.41,lift=.29,paper=.41).get(k,.23),ps[0] if ps else 412,.2*(2*(ix%2)-1))
   for ci in [[13],[2,17],[12,18],[15],[13],[15,28,42,51,57,65,72]][idx]:
    s=sec(ci);marks+=[s];l=max(0,round((s-.30)*R));r=min(N,round((s+.17)*R))
    bed[l:r]*=(1-.78*np.sin(np.linspace(0,np.pi,r-l))**1.3)[:,None]
   block=960;det=np.sqrt(np.mean(np.pad(vo,(0,(-len(vo))%block)).reshape(-1,block)**2,axis=1))
   att=ndimage.gaussian_filter1d(ndimage.maximum_filter1d(np.minimum(1,det/.117),7),4.5)
-  env=np.interp(np.arange(N)/block,np.arange(len(att)),db(-3.25*att)).astype('f')
+  duck=-sum(pace['mix']['duck_db'])/2  # 쇼츠 -7dB, 롱폼 -5dB
+  env=np.interp(np.arange(N)/block,np.arange(len(att)),db(duck*att)).astype('f')
   bed*=env[:,None]
  bed[-round(R*.29):]*=np.linspace(1.,0,round(R*.29))[:,None]
  mx=vo[:,None]+bed+fx

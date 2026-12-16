@@ -38,7 +38,7 @@ def mux(e,filename=None):
  version=3 if e in ['023','024','025','026','L04'] else 2
  f=dst/(filename or f'{e}_ko-KR_v{version}.mp4')
  cs=a['captions'];f.with_suffix('.srt').write_text('\n'.join(f"{k+1}\n{tc(c['at'])} --> {tc(c['end'])}\n{c['text']}\n" for k,c in enumerate(cs)))
- i,tp,_=inspect(dst/'master.wav');gain=min(-14.55-i,-1.8-tp)
+ i,tp,_=inspect(dst/'master.wav');gain=min(-14.0-i,-1.7-tp)  # 음향_속도_기준: -14.0 LUFS, -1.5dBTP
  read(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(cat),'-i',str(dst/'master.wav'),'-map','0:v','-map','1:a','-c:v','copy','-af',f'volume={gain:.2f}dB','-c:a','aac','-b:a','192k','-ar','48000','-metadata:s:a:0','language=kor','-movflags','+faststart',str(f)])
  m=probe(f);v,b=m['streams'];assert int(v['nb_frames'])==nf and v['avg_frame_rate']=='30/1' and abs(float(b['duration'])-d)<.04, (v['nb_frames'],nf,v['avg_frame_rate'],b['duration'])
  i,tp,problems=inspect(f,True)

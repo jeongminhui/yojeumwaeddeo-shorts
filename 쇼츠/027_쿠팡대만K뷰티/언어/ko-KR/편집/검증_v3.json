@@ -1,0 +1,36 @@
+{
+ "file": "027_ko-KR_v3.mp4",
+ "sha256": "c5b0a0a3d6aa3585d77c2b05582f675b453f2205bd058b8429e239de8d8b8361",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "frames": 813,
+ "duration": 27.11,
+ "seconds": {
+  "footage": 17.81,
+  "stills": 5.2,
+  "graphics": 3.66
+ },
+ "shots": 14,
+ "audio_rate": 48000,
+ "channels": 2,
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -2.7,
+ "lra": 1.8,
+ "pacing": {
+  "silence_ratio": 0.0866,
+  "gap_mean": 0.261,
+  "gap_max": 0.313,
+  "speech_chars_per_sec": 6.26,
+  "total_chars_per_sec": 5.72,
+  "chars": 155,
+  "factor": 0.9817,
+  "music_gain_db": -3.47
+ },
+ "standard": "tools/audio/profiles/shorts.json",
+ "audit": null,
+ "scan": [],
+ "bytes": 15631921
+}

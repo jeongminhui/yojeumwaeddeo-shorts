@@ -10,6 +10,11 @@ def run(*xs):
 def bootstrap(work):
  for name in ('longform_audio.json','audio_audit.py','video_audit.py'):
   shutil.copy(HERE.parent/'longform'/name,work/name)
+ # 음향·속도 기준 도구도 같은 폴더 구조로 복사한다(audio_audit.py가 여기서 standard를 찾는다)
+ (work/'audio/profiles').mkdir(parents=True,exist_ok=True)
+ shutil.copy(HERE.parent/'audio'/'standard.py',work/'audio/standard.py')
+ for name in ('shorts.json','long.json'):
+  shutil.copy(HERE.parent/'audio'/'profiles'/name,work/'audio/profiles'/name)
  for name in ('plan.py','film.py','prep.py','score.py','mix.py','finish.sh','check.py'):
   shutil.copy(HERE/name,work/name)
  for i in range(4):shutil.copy(LANG/'내레이션'/f'L04-{i+1}.wav',work)
