@@ -1,0 +1,29 @@
+{
+  "verified_on": "2026-12-16",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "video_id": "RJ1qs0ucC4o",
+  "video_url": "https://youtube.com/shorts/RJ1qs0ucC4o",
+  "video_version": "handdrawn_v1",
+  "video_sha256": "aa1f3b626d8090f8d608c7cf0b22068b493e971f3bf82ee757ec1a99389b322e",
+  "video_metadata": "../손그림/youtube.json",
+  "locale": "ko-KR",
+  "cover_version": 2,
+  "cover": "../미리보기/024_handdrawn_cover_v2.jpg",
+  "sha256": "59938c8098ca1b133d8febc2522232feb40aeafdf86681f2523b382ec9cc85de",
+  "previous_cover": "../손그림/024_cover.jpg",
+  "previous_cover_sha256": "0c1852255a6ced77921e8f6ffdf1ff72c0ed17f9e315de5dade5022788721c20",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "headline": [
+    "동묘 2만 원대",
+    "러시아선 30만 원?"
+  ],
+  "source": "요즘왜떠 왜콩 캐릭터와 026 손그림 표지를 참고해 AI로 개별 제작",
+  "note": "큰 후드에 파묻힌 왜콩과 가격표로 두 지역의 판매 게시가 차이를 보여준다. 러시아 가격은 약 26만~32만 원의 사례이며 거래 차익을 의미하지 않는다.",
+  "visibility_before": "public",
+  "visibility_after": "public",
+  "cover_verified": true,
+  "verification": "YouTube Studio에서 기존 ID의 썸네일만 변경했다. 저장 완료 후 Shorts 목록을 새로고침해 그림과 공개 상태를 대조했다."
+}

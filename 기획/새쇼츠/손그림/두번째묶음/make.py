@@ -45,7 +45,7 @@ def render(n):
     with subprocess.Popen([F,'-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','15','-i','-','-i',f'{n}mix.wav','-vf','fps=30,setsar=1','-threads','3','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart',out],stdin=subprocess.PIPE) as p:
         for j in range(frames):
             im=frame(j/15,2)
-            if j==4:im.save(f'0{n}_cover.jpg',quality=97,subsampling=0)
+            # v2에서는 영상만 렌더한다. 별도 제작한 표지는 verify.py에서 검사한다.
             p.stdin.write(im.tobytes())
         p.stdin.close();assert p.wait()==0
     print(out,Path(out).stat().st_size,hashlib.sha256(Path(out).read_bytes()).hexdigest(),flush=True)

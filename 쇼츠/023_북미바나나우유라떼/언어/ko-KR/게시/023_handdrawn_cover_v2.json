@@ -1,0 +1,29 @@
+{
+  "verified_on": "2026-12-16",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "video_id": "jE-_pk5AZZg",
+  "video_url": "https://youtube.com/shorts/jE-_pk5AZZg",
+  "video_version": "handdrawn_v1",
+  "video_sha256": "22e04d2568b7bc04c532476c31940ef7b3b3b29ad963993c8b9fa85125f7855a",
+  "video_metadata": "../손그림/youtube.json",
+  "locale": "ko-KR",
+  "cover_version": 2,
+  "cover": "../미리보기/023_handdrawn_cover_v2.jpg",
+  "sha256": "7e91ac076e19d528bf1a9b3585a1cf1d1dcdfa3707b33c39fb9f2e072b33d269",
+  "previous_cover": "../손그림/023_cover.jpg",
+  "previous_cover_sha256": "d576a0e794b5ede4c5ac09c6cd1e439333543e7aafdb2c2c38ee782507dbb5f9",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "headline": [
+    "바나나우유에",
+    "커피를 부어?"
+  ],
+  "source": "요즘왜떠 왜콩 캐릭터와 026 손그림 표지를 참고해 AI로 개별 제작",
+  "note": "투명한 얼음컵에서 커피와 우유가 섞이는 순간을 크게 그렸다.",
+  "visibility_before": "public",
+  "visibility_after": "public",
+  "cover_verified": true,
+  "verification": "YouTube Studio에서 기존 ID의 썸네일만 변경했다. 저장 완료 후 Shorts 목록을 새로고침해 그림과 공개 상태를 대조했다."
+}

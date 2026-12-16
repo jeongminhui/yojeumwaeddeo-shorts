@@ -1,0 +1,29 @@
+{
+  "verified_on": "2026-12-16",
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "video_id": "BnOlcxKBaHw",
+  "video_url": "https://youtube.com/shorts/BnOlcxKBaHw",
+  "video_version": "handdrawn_v1",
+  "video_sha256": "7ce6e7c990fd73a4e7d13941c5700092a33621d3a93f0de8650c71f8b40ba465",
+  "video_metadata": "../손그림/youtube.json",
+  "locale": "ko-KR",
+  "cover_version": 2,
+  "cover": "../미리보기/025_handdrawn_cover_v2.jpg",
+  "sha256": "277c5e794c9f35d1e833bb6d149261539a669cdea952c208001acf50ee46d39d",
+  "previous_cover": "../손그림/025_cover.jpg",
+  "previous_cover_sha256": "bdd07d23ccd6493bebf49d69d16e74d1edd1b51ac4791a1ddc256687e719c50f",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "headline": [
+    "CU 플래터 매출",
+    "왜 7.5배나?"
+  ],
+  "source": "요즘왜떠 왜콩 캐릭터와 026 손그림 표지를 참고해 AI로 개별 제작",
+  "note": "두 사람이 나눠 먹을 한 접시를 크게 그렸다. 7.5배는 CU 플래터 전체의 2026년 1~11월 전년 동기 대비 매출 비율이다. 음식 구성은 예시다.",
+  "visibility_before": "public",
+  "visibility_after": "public",
+  "cover_verified": true,
+  "verification": "YouTube Studio에서 기존 ID의 썸네일만 변경했다. 저장 완료 후 Shorts 목록을 새로고침해 그림과 공개 상태를 대조했다."
+}
