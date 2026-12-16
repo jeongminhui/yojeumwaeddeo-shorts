@@ -34,6 +34,7 @@ jobs:
             /tools/narrate.py
             /기획/새쇼츠/make_timeline.py
             /기획/*.py
+            /기획/*.csv
             /episodes/**/story*.json
             /episodes/**/*연출표*.json
             /쇼츠/**/story*.json
