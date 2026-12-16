@@ -1,0 +1,13 @@
+{
+  "sha256": "7ce6e7c990fd73a4e7d13941c5700092a33621d3a93f0de8650c71f8b40ba465",
+  "seconds": 26.2,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 786,
+  "lufs": -14.52,
+  "dBTP": -2.96,
+  "captions": 20,
+  "voice_sha256": "1c82902a7eef914768147eac1def6688ed1d300f60ad4fc76a7194d8578465b8",
+  "cover_sha256": "bdd07d23ccd6493bebf49d69d16e74d1edd1b51ac4791a1ddc256687e719c50f"
+}

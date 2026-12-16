@@ -6,12 +6,16 @@
 
 | 손그림 버전 | 2026-12-16 확인 | 비고 |
 |---|---|---|
-| [v2 수정본](https://youtube.com/shorts/zhOybMTSmnU) | 비공개 | [Studio](https://studio.youtube.com/video/zhOybMTSmnU/edit)에서 저장 후 확인 |
+| [v2 수정본](https://youtube.com/shorts/zhOybMTSmnU) | 공개 | [Studio](https://studio.youtube.com/video/zhOybMTSmnU/edit)에서 저장 후 확인 |
 | [v1 초판](https://youtube.com/shorts/yN-edpbXuX8) | 비공개 | 비교용으로 보존 |
 
 v1에서 그림 번호 40의 시각인 40/15초가 반올림한 경계 2.6667초보다 작아, 다음 장면이 두 프레임 먼저 끼어들었다. v2는 0부터 세는 그림 번호 40~44를 모두 반응 구간으로 처리했다. 휴대폰과 “미국 래퍼 카디비가” 자막은 3.000초에 함께 등장해 4.267초에 끝난다. [한글 자막](026_ko_handdrawn_v2.srt)도 이 구간에 맞췄다.
 
 초판과 비교해 그림 408장 중 0040.png만 바뀌었다. 완성본에 초판의 AAC 트랙을 그대로 복사했다. 업로드한 v2 MP4의 SHA-256은 `ccacd8a9f8370f6b565c75b9012c558bf49e4b7ed3312f26cefac1e81c4c905b`이다.
+
+## 2026-12-16 표지
+
+[카디비가 먹은 고추참치 김쌈](026_tuna.jpg) · 1080×1920. 기존 왜콩 표지를 바탕으로 김과 고추참치, 밥, 마요네즈를 크게 그린 AI 편집 이미지다. 인물 모습은 넣지 않았다. 공개한 v2 영상과 오디오는 그대로 유지한다.
 
 ## 재현 방법
 

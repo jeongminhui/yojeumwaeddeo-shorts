@@ -2,7 +2,7 @@
 
 ## 손그림 쇼츠 · 2026-12-16
 
-[손그림 렌더 소스와 게시 기록](언어/ko-KR/손그림/README.md) · [수정본 비공개](https://youtube.com/shorts/zhOybMTSmnU) · 27.2초. 실사판과 버전을 따로 관리합니다.
+[손그림 렌더 소스와 게시 기록](언어/ko-KR/손그림/README.md) · [수정본 공개](https://youtube.com/shorts/zhOybMTSmnU) · 27.2초. [고추참치 김쌈 표지](언어/ko-KR/손그림/026_tuna.jpg) · 실사판과 버전을 따로 관리합니다.
 
 ## 한국어 v3 · 2026-12-15
 
@@ -70,4 +70,3 @@ python tools/narrate.py "$p/낭독문.txt" "$p/Leda.wav" --direction "$(cat "$p/
 ```
 
 [내레이션 생성 경로](../../기획/내레이션_목소리.md) · [재렌더링 참고](../../tools/dec14/README.md)
-
