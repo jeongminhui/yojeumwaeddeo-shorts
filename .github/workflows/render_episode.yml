@@ -1,0 +1,52 @@
+name: Render a review preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/handdrawn_v3/
+            /기획/새쇼츠/손그림/profile.json
+            /기획/새쇼츠/손그림/render.py
+            /쇼츠/026_카디비고추참치/언어/ko-KR/손그림/requirements.txt
+            /쇼츠/023_북미바나나우유라떼/언어/ko-KR/내레이션/023_ko-KR_편집음성_v3.wav
+            /롱폼/L06_AI사주/언어/ko-KR/손그림/v1/*.ttf
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y ffmpeg libgl1 libfontconfig1
+          cd tools/handdrawn_v3
+          python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Render the 023 smoke preview without API calls
+        run: |
+          python -B tools/handdrawn_v3/latte.py \
+            "쇼츠/023_북미바나나우유라떼/언어/ko-KR/내레이션/023_ko-KR_편집음성_v3.wav" \
+            "롱폼/L06_AI사주/언어/ko-KR/손그림/v1" work/preview
+          ffmpeg -v error -xerror -i work/preview/sample.mp4 -f null -
+          python -c 'import json; from pathlib import Path; from tools.handdrawn_v3.gate import digest; p=Path("work/preview"); m=json.loads((p/"take.json").read_text(encoding="utf8")); assert m["sample"] is True and m["video"] == digest(p/"sample.mp4") and len(m["strokes"]) == 105'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 023-review-only
+          path: |
+            work/preview/sample.mp4
+            work/preview/take.json
+          if-no-files-found: error
+          retention-days: 3

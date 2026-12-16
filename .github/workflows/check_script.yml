@@ -1,0 +1,64 @@
+name: Check production scripts
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: Repository-relative path of a committed story or storyboard JSON
+        required: true
+        type: string
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/story_v1/
+            /templates/golden_shorts.json
+            /tools/narrate.py
+            /기획/새쇼츠/make_timeline.py
+            /기획/*.py
+            /기획/*.csv
+            /episodes/**/story*.json
+            /episodes/**/*연출표*.json
+            /쇼츠/**/story*.json
+            /쇼츠/**/*연출표*.json
+            /롱폼/**/story*.json
+            /롱폼/**/*연출표*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing checks and fixtures
+        run: |
+          python -B 기획/대본검사_테스트.py
+          python -B -m unittest tools.story_v1.test_story tools.story_v1.test_check_changes
+          for plan in tools/story_v1/{shorts,long}.json; do
+            python -B -m tools.story_v1 "$plan"
+            python -B 기획/대본검사.py "$plan" --strict
+          done
+      - name: Check the selected plan
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          STORY_PATH: ${{ inputs.plan }}
+        run: python -B -m tools.story_v1.check_changes --plan "$STORY_PATH"
+      - name: Changed plans and new media
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python -B -m tools.story_v1.check_changes "$BASE" "$GITHUB_SHA"
