@@ -4,8 +4,10 @@ import io
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from 대본검사 import inspect_script, main, numbers
+import narrate
 
 # 분량·숫자 감지용 고정 예문. 최종 원고는 편별 검수에서 확인한다.
 CLEAN = """미국 래퍼 카디비가, 한인마트 고추참치를 라이브로 먹었습니다.
@@ -100,6 +102,59 @@ class ScriptChecks(unittest.TestCase):
 
     def test_ending_type(self):
         self.assertIn("여운형", report(CLEAN.replace(" 여러분은 고추참치 뭐랑 비벼 드세요?", "")))
+
+    def test_shorts_density_budget_by_material(self):
+        text = ("설명이 두 줄을 넘겨도 이 문장 하나는 길지 않아요.\n" * 11).strip()
+        self.assertIn("상한은 230자", report(text, topic="유행"))
+        self.assertIn("상한은 9문장", report(text, topic="유행"))
+        self.assertNotIn("[주의]", report(text, topic="반전", duration=40))
+        self.assertNotIn("[주의]", report(text, fmt="long"))
+
+    def test_hook_sentence_and_connector_limits(self):
+        self.assertIn("첫 훅은", report("가" * 33))
+        self.assertIn("한글 38자", report("뭐예요? " + "가" * 39 + "."))
+        self.assertIn("설명 접속어가 4회", report("사실 익숙해요. 그런데 달라요. 그래서 봐요. 결국 사요."))
+        self.assertNotIn("설명 접속어", report("실제로 만든 사실상 즉석 제품이에요."))
+        self.assertNotIn("첫 훅은", report("가" * 32))
+
+    def test_golden_passes_strict(self):
+        path = Path(__file__).resolve().parents[1] / "templates" / "golden_shorts.json"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main([str(path), "--strict"]), 0)
+
+    def test_pronunciation_changes_only_explicit_spoken_forms(self):
+        display = "9센트, 19센트, 1.9센트, 9센트럴. 중화권과 나란히. 한국갤럽이 조사했어요."
+        spoken = "구 센트, 19센트, 1.9센트, 9센트럴. 중화권과, 나란히. 한국 갤럽이 조사했어요."
+        self.assertEqual(narrate.spoken_script(display), spoken)
+        self.assertEqual(narrate.spoken_script(spoken), spoken)
+
+    def test_narrate_json_stops_before_dispatch_on_strict_failure(self):
+        import json
+        path = Path(__file__).resolve().parents[1] / "templates" / "golden_shorts.json"
+        with tempfile.TemporaryDirectory() as folder:
+            draft = json.loads(path.read_text(encoding="utf-8"))
+            draft["cues"][0]["say"] = "가" * 39 + "?"
+            bad = Path(folder) / "bad.json"
+            bad.write_text(json.dumps(draft, ensure_ascii=False), encoding="utf-8")
+            with patch("sys.argv", ["narrate.py", str(bad), "--preview"]), \
+                    patch.object(narrate, "run") as dispatch, contextlib.redirect_stderr(io.StringIO()), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(SystemExit) as stopped:
+                    narrate.main()
+                self.assertEqual(stopped.exception.code, 2)
+                dispatch.assert_not_called()
+
+    def test_only_tts_payload_is_normalized(self):
+        from types import SimpleNamespace
+        with patch.object(narrate.subprocess, "run") as call:
+            call.side_effect = [SimpleNamespace(stdout=b'{"html_url":"test","workflow_run_id":"1"}'),
+                                RuntimeError("test stops before watch")]
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(RuntimeError):
+                narrate.run("9센트입니다.", "화면에는 9센트", True, None)
+        import json
+        inputs = json.loads(call.call_args_list[0].kwargs["input"])["inputs"]
+        self.assertEqual(inputs["script"], "구 센트입니다.")
+        self.assertEqual(inputs["direction"], "화면에는 9센트")
 
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as folder:
