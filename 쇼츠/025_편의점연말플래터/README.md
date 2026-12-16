@@ -74,3 +74,9 @@ python tools/narrate.py "$p/낭독문.txt" "$p/Leda.wav" --direction "$(cat "$p/
 ```
 
 [내레이션 생성 경로](../../기획/내레이션_목소리.md) · [재렌더링 참고](../../tools/dec14/README.md)
+
+## 한국어 손그림 검수본 v2 · 2026-12-16
+
+[영상](언어/ko-KR/영상/025_치즈플래터_v2.mp4) · [자막](언어/ko-KR/자막/025_치즈플래터_v2.srt) · [유지한 전용 표지](언어/ko-KR/미리보기/025_handdrawn_cover_v2.jpg) · [편집 음성 폴더](언어/ko-KR/내레이션/) · [검수 수치](../../tools/handdrawn_v2/검수기록.json)
+
+기존 대본과 Leda 녹음에 [장면별 연출과 음향](../../tools/handdrawn_v2/README.md)을 적용했다. 26.87초, -14.52 LUFS, -2.81 dBTP. 이 버전의 영상과 표지는 채널에 적용하지 않았다.

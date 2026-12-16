@@ -1,0 +1,198 @@
+{
+  "23.wav": {
+    "path": "쇼츠/023_북미바나나우유라떼/언어/ko-KR/내레이션/023_ko-KR_편집음성_v3.wav",
+    "sha256": "09fa2b74ae94c162243c7ccf8233723630cd73891c62e15c0595bb1c3f298200"
+  },
+  "23.srt": {
+    "path": "쇼츠/023_북미바나나우유라떼/언어/ko-KR/자막/023_ko-KR_v3.srt",
+    "sha256": "9ff5b9cd453e8615dbe6405e3bed5e8b97a9829c0eccf6bf674a5a623ac8d4f2"
+  },
+  "24.wav": {
+    "path": "쇼츠/024_러시아동묘패딩/언어/ko-KR/내레이션/024_ko-KR_편집음성_v3.wav",
+    "sha256": "eea26276c7d7d1965a73d94d3573640adbe705adb7a4cfdb944868474abbcd21"
+  },
+  "24.srt": {
+    "path": "쇼츠/024_러시아동묘패딩/언어/ko-KR/자막/024_ko-KR_v3.srt",
+    "sha256": "487de42da138810e6a978e06c53e256022790aef89c0e4be3604e8ea1bb6bfd4"
+  },
+  "25.wav": {
+    "path": "쇼츠/025_편의점연말플래터/언어/ko-KR/내레이션/025_ko-KR_편집음성_v3.wav",
+    "sha256": "1c82902a7eef914768147eac1def6688ed1d300f60ad4fc76a7194d8578465b8"
+  },
+  "25.srt": {
+    "path": "쇼츠/025_편의점연말플래터/언어/ko-KR/자막/025_ko-KR_v3.srt",
+    "sha256": "831d76f027f4b5d53d20ea16e3889881265889b0d35209036c607f8e55220dbb"
+  },
+  "gym1.wav": {
+    "path": "롱폼/L06_헬스장/언어/ko-KR/내레이션/1_take01.wav",
+    "sha256": "74b4b42b4d9a37e5b6be193a73848618cd5234e1a70d7cadf04607fef16aeab4"
+  },
+  "gym2.wav": {
+    "path": "롱폼/L06_헬스장/언어/ko-KR/내레이션/2_take01.wav",
+    "sha256": "d67294a94887e7d8a1ab811cc3f9689f1c9c39f49bbc5a5d339b4a38a2d478bb"
+  },
+  "gym3.wav": {
+    "path": "롱폼/L06_헬스장/언어/ko-KR/내레이션/3_take01.wav",
+    "sha256": "89a70d35f05408949337aec1a80392984b06ccb527aa55b8d4a8c46f38e9b4c8"
+  },
+  "gym4.wav": {
+    "path": "롱폼/L06_헬스장/언어/ko-KR/내레이션/4_take01.wav",
+    "sha256": "b661196412a98f959f8519ed67fcce8641990163f8e3415230525053140201d9"
+  },
+  "gym5.wav": {
+    "path": "롱폼/L06_헬스장/언어/ko-KR/내레이션/5_take01.wav",
+    "sha256": "2198f421f773629214fc5603373ca07815a85c7a6dcddb39e4cbe68f6e094b48"
+  },
+  "gym6.wav": {
+    "path": "롱폼/L06_헬스장/언어/ko-KR/내레이션/6_take01.wav",
+    "sha256": "bbb62b9c8772d0f9d403a9ee69644e6714530cf8dfca4496fd3b44a77397810f"
+  },
+  "gym7.wav": {
+    "path": "쇼츠/029_헬스장24번/언어/ko-KR/내레이션/7_take01.wav",
+    "sha256": "9a3c615d4a94aff875343fad1763dda0b40251b747728f877d277a41dc9da4e3"
+  },
+  "gym8.wav": {
+    "path": "쇼츠/030_헬스장위험회원/언어/ko-KR/내레이션/8_take01.wav",
+    "sha256": "69caf6690dcf9aacf1bac2f326cbd2f06cdad9b41de27971c7b79fb293e40ba2"
+  },
+  "gym9.wav": {
+    "path": "쇼츠/031_헬스장복귀보너스/언어/ko-KR/내레이션/9_take01.wav",
+    "sha256": "0705112b30105eb3b60b167b09033a8325d60b3403c8a459b7c0b815f5156f90"
+  },
+  "sources/gift/cheese.py": {
+    "path": "기획/새쇼츠/손그림/두번째묶음/cheese.py",
+    "sha256": "f52568406c59fa2585b300950b0a7ce17833a80a9264e33e8d03c135342a3e9b"
+  },
+  "sources/gift/ink.py": {
+    "path": "기획/새쇼츠/손그림/두번째묶음/ink.py",
+    "sha256": "0686f375ff6a33286910d1d3e92673f2c5be558b9ab905c0f57b6d548739bd73"
+  },
+  "sources/gift/latte.py": {
+    "path": "기획/새쇼츠/손그림/두번째묶음/latte.py",
+    "sha256": "5e87f9503e15e390c43d47d507212db83eea359f518a95c4c3542cdadedaaad3"
+  },
+  "sources/gift/parka.py": {
+    "path": "기획/새쇼츠/손그림/두번째묶음/parka.py",
+    "sha256": "f6428e1790c650d4a32caccd81f751c8cbac7ff61e54c59de7be6e32f538dfaa"
+  },
+  "sources/gym/art.py": {
+    "path": "tools/gym_yearend/v1/art.py",
+    "sha256": "e84bbc02289508c76ec47d8a318272dceb61eea2111c41c60efe90f76e4b101b"
+  },
+  "sources/gym/ink.py": {
+    "path": "tools/gym_yearend/v1/ink.py",
+    "sha256": "f9177cc7127318ee3167ff06800a7a0c1cc3c5a3ba0748da5baaff0f92f5b02e"
+  },
+  "sources/gym/plan1.json": {
+    "path": "tools/gym_yearend/v1/plan1.json",
+    "sha256": "ec8aad9733d67c96870f7d99e6daeaf82381c114041ecbab8a501f3714884efb"
+  },
+  "sources/gym/plan2.json": {
+    "path": "tools/gym_yearend/v1/plan2.json",
+    "sha256": "4b913903d58afe5fcfc10697450622d9bf378dcb9477d28e95a881944964ee92"
+  },
+  "sources/gym/plan3.json": {
+    "path": "tools/gym_yearend/v1/plan3.json",
+    "sha256": "c73670b2d72f46a082b70a35deb0b9e963e9f0051f986ec939f9e03ecd8ab080"
+  },
+  "sources/gym/plan4.json": {
+    "path": "tools/gym_yearend/v1/plan4.json",
+    "sha256": "b253fe48239f9c767cef81b1b37ed7fa46316a9ac1d7222522d8f9af284f926d"
+  },
+  "sources/gym/plan5.json": {
+    "path": "tools/gym_yearend/v1/plan5.json",
+    "sha256": "0607ee927e85e2cc3c876cbe91ad5a22d5521d91a6630876060cebb6027802b0"
+  },
+  "sources/gym/plan6.json": {
+    "path": "tools/gym_yearend/v1/plan6.json",
+    "sha256": "9e914635284189000a95ef65f53eb0d6ee366abc016fee75dd6f3ed7f1ce63a6"
+  },
+  "sources/gym/plan7.json": {
+    "path": "tools/gym_yearend/v1/plan7.json",
+    "sha256": "1d5bf8eb4e2ebc350ba3c694ccbaea5f0ffe4a228d897f71be4dade19d996f8e"
+  },
+  "sources/gym/plan8.json": {
+    "path": "tools/gym_yearend/v1/plan8.json",
+    "sha256": "fadd1e5d5452323500a382ff3864c688eb5c176f610629a00d138f2c5dd89acc"
+  },
+  "sources/gym/plan9.json": {
+    "path": "tools/gym_yearend/v1/plan9.json",
+    "sha256": "40607984d05333169341fa9dac591f71619fb87d52fbb2ec87e1b607f054baad"
+  },
+  "sources/fortune/Gaegu-Bold.ttf": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/Gaegu-Bold.ttf",
+    "sha256": "cc38a4af9506a45254d1ce07c589ec473d9e5f0be319e5a77b17c214903f8c1c"
+  },
+  "sources/fortune/Jua-Regular.ttf": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/Jua-Regular.ttf",
+    "sha256": "769677aef240bfc3b9965f2b50748075bff885e6c6992fc591a3fb268279f898"
+  },
+  "sources/fortune/act1.wav": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/act1.wav",
+    "sha256": "763c3a4923146b2080a60ea99b81d2bd3a9a403c39a4046a16336d788a7b8f18"
+  },
+  "sources/fortune/act2.wav": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/act2.wav",
+    "sha256": "f89b82c0821dad9ce5afc756079d141e28c05a1e6c5bbdfa8aec8cfa1a719efc"
+  },
+  "sources/fortune/act3.wav": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/act3.wav",
+    "sha256": "601c6a70ec6156ea5f86d4a49f8a22af066eb6e59904924bfc71767bc8ab9b3b"
+  },
+  "sources/fortune/act4.wav": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/act4.wav",
+    "sha256": "b28d2ae7d2eb5ea13cdb5c4c9335c7164f744221f07d0b8bca8db6b515b5eb71"
+  },
+  "sources/fortune/act5.wav": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/act5.wav",
+    "sha256": "6cf3915440b875cf089909fb9a657d8d583e7fc71d6537201da340b5fdf33634"
+  },
+  "sources/fortune/act6.wav": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/act6.wav",
+    "sha256": "97e1501e3000c948ce75e6d9a328264208b0595f4c2c1aa58110c03c6ff4dfb8"
+  },
+  "sources/fortune/cue.txt": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/cue.txt",
+    "sha256": "691493536a5931969034fe1efffbf22004696acadf5b8326ae1139da2d2a9f30"
+  },
+  "sources/fortune/ink6.py": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/ink6.py",
+    "sha256": "a35eae9c41b0d17ed2472dd95f89f8dbcec21d2bd893887a8f3a9d92d504f767"
+  },
+  "sources/fortune/movie6.py": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/movie6.py",
+    "sha256": "8ab2888897c147ac032c9e8b74189b9109576cdf8bc156d4693051e2ff3a9fae"
+  },
+  "sources/fortune/narration.txt": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/narration.txt",
+    "sha256": "60f72f9befebd964c871b57a7abac24d62ec803bc3dfafbb83399eb2eaf57cbf"
+  },
+  "sources/fortune/sound6.py": {
+    "path": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/sound6.py",
+    "sha256": "85caf036c7e0100909f5ac030d93030e7d96db82144aaae0ae4fd5e55b907b88"
+  },
+  "32.wav": {
+    "path": "쇼츠/032_성인태권도/언어/ko-KR/내레이션/032_voice_v2.wav",
+    "sha256": "1e5fb17463987b29a851373c18e7a51d3ea74c8b299fbae5f26d04e2d09cabec"
+  },
+  "32.srt": {
+    "path": "쇼츠/032_성인태권도/언어/ko-KR/자막/032_ko_v2.srt",
+    "sha256": "3d2387bbdc550ba0cf8e884d709b41ba957fb69b998ffc08e45c96260f2be085"
+  },
+  "draw_v2.py": {
+    "path": "쇼츠/032_성인태권도/언어/ko-KR/편집/draw_v2.py",
+    "sha256": "860336ffdf264e281219c1b87e2db0bdc5cc46b1e26ca3c05c627880648ee12c"
+  },
+  "music_v2.py": {
+    "path": "쇼츠/032_성인태권도/언어/ko-KR/편집/music_v2.py",
+    "sha256": "95087b3af08ec3eed97e455410eb63bb1e4e7148dacd1d5dfb63ad598311a0b2"
+  },
+  "timing_v2.json": {
+    "path": "쇼츠/032_성인태권도/언어/ko-KR/편집/timing_v2.json",
+    "sha256": "32d3f33a11e76b0748da70ca2ff22ddd4ec359852ce623961a6a707d1f31b9a1"
+  },
+  "voice_v2.py": {
+    "path": "쇼츠/032_성인태권도/언어/ko-KR/편집/voice_v2.py",
+    "sha256": "be36323786fab34654216480fb316a71f370b7567ecc8dce225f9e62952b8d8b"
+  }
+}

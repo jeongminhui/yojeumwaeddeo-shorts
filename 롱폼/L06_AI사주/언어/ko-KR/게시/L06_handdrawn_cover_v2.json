@@ -1,0 +1,18 @@
+{
+  "language": "ko-KR",
+  "video": "롱폼/L06_AI사주/언어/ko-KR/영상/AI사주_롱폼_v2.mp4",
+  "video_sha256": "f7b8fc90dc8121b176468be3058e34327008aeb2e9833c482e9241739650de62",
+  "cover": "롱폼/L06_AI사주/언어/ko-KR/미리보기/L06_handdrawn_cover_v2.jpg",
+  "cover_sha256": "94ecb0652b855c8480a01129601a7e43242143a072c22d24f9f9b05be8229517",
+  "version": 2,
+  "previous_cover": "롱폼/L06_AI사주/언어/ko-KR/손그림/v1/sj_cover.jpg",
+  "source": "요즘왜떠 전용 손그림 표지 · AI 이미지 생성 후 JPG로 제작",
+  "size": [
+    1920,
+    1080
+  ],
+  "review_width": 240,
+  "review": "한국어 문구와 수치·표정·소품·형제 편 구도 비교",
+  "publication": "검수용 · 미업로드 · 이전 공개 상태 유지",
+  "thumbnail_applied": false
+}
