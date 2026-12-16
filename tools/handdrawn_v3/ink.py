@@ -2,7 +2,7 @@
 
 import random
 from contextlib import contextmanager
-from math import sin, cos, pi
+from math import ceil, sin, cos, pi
 import skia as sk
 from PIL import Image
 
@@ -77,27 +77,32 @@ def draw(path, col=None, w=4, ink=INK, rough=1.0, closed=False):
     L = pm.getLength()
     if L < 0.001:
         return
-    # 펜 끝이 지나간 경로에만 선의 흔들림을 더한다.
+    # 획의 구조로 결을 고정한다. 시각, 위치, 길이, 앞서 그린 소품 수는 키에 넣지 않는다.
+    # 같은 모양을 옮기거나 손을 더 그려도 주변 사물의 굴곡과 굵기가 유지된다.
     global strokes
     if rough > 0:
         strokes += 1
-    offset = R.random() * 2 * pi
-    n = max(4, round(L / 6))
+    pen = random.Random(330 + 97 * path.countVerbs() + 31 * path.countPoints())
+    offset = pen.random() * 2 * pi
+    width = w * pen.uniform(0.91, 1.08)
+    step = min(6.0, L / 4)
+    n = max(4, ceil(L / step))
     line = sk.Path()
     for i in range(n + 1):
-        t = i / n
-        x, y = pm.getPosTan(t * L)[0]
-        l = t * L
+        # 끝점이 늘어날 때 기존 표본을 다시 등분하면 선 전체가 미끄러진다.
+        l = L if i == n else i * step
+        t = l / L
+        x, y = pm.getPosTan(l)[0]
         u = sin(pi * t) ** 0.45
         x += (
             rough
             * u
-            * (sin(l * 0.154 + offset) * 0.61 + 0.69 * sin(l * 0.051 + offset) + R.uniform(-0.42, 0.42))
+            * (sin(l * 0.154 + offset) * 0.61 + 0.69 * sin(l * 0.051 + offset) + pen.uniform(-0.42, 0.42))
         )
         y += (
             rough
             * u
-            * (cos(l * 0.12 + offset) * 0.63 + 0.76 * cos(l * 0.04 + offset) + R.uniform(-0.5, 0.5))
+            * (cos(l * 0.12 + offset) * 0.63 + 0.76 * cos(l * 0.04 + offset) + pen.uniform(-0.5, 0.5))
         )
         if i == 0:
             line.moveTo(x, y)
@@ -105,7 +110,7 @@ def draw(path, col=None, w=4, ink=INK, rough=1.0, closed=False):
             line.lineTo(x, y)
     if closed:
         line.close()
-    c.drawPath(line, paint(ink, w * R.uniform(0.91, 1.08)))
+    c.drawPath(line, paint(ink, width))
 
 
 def pts(A):
@@ -344,11 +349,11 @@ def caption_layout(ss):
     return width, runs
 
 
-def caption(ss):
+def caption(ss, *, x=256, y=748, max_width=418):
     if not ss:
         return
     w, runs = caption_layout(ss)
-    with at(256, 748, min(1, 418 / w)):
+    with at(x, y, min(1, max_width / w)):
         box(0, 0, w + 34, 58, 14, INK, 0)
         for part, offset, f, color in runs:
             c.drawString(part, offset - w / 2, 12, f, paint(color))
@@ -449,11 +454,21 @@ def closeup(t, *, puff=0, chew=0, smile=0, open_=0, eyes="look", look=(0, 0)):
 
 
 def frame(i, scene, subtitle="", scale=2, *, clock=None):
-    """새 시드를 12Hz로 순환한다. 고정 반응 컷에는 같은 clock을 줄 수 있다."""
+    """장면의 연기 시간만 진행한다. 이전 호출의 clock은 호환용으로 받는다."""
+    return _frame(i / 15, scene, subtitle, scale, 540, 960, i)
+
+
+def landscape_frame(i, scene, subtitle="", scale=2, *, fps=12):
+    """가로 손그림 한 장. 원화 번호로 호출하고 인코딩할 때만 프레임을 복제한다."""
+    if fps <= 0:
+        raise ValueError("원화 fps는 양수여야 합니다")
+    return _frame(i / fps, scene, subtitle, scale, 960, 540, i)
+
+
+def _frame(t, scene, subtitle, scale, width, height, i):
     global c, R, strokes
-    t = i / 15
-    R = random.Random(330 + int((t if clock is None else clock) * 12) % 4)
-    surf = sk.Surface(int(540 * scale), int(960 * scale))
+    R = random.Random(330)  # 기존 장면의 소품용 난수. 손선은 draw 안에서 따로 정한다.
+    surf = sk.Surface(int(width * scale), int(height * scale))
     c = surf.getCanvas()
     c.scale(scale, scale)
     bg(PAPER)
@@ -461,7 +476,10 @@ def frame(i, scene, subtitle="", scale=2, *, clock=None):
     scene(t)
     if not strokes:
         raise ValueError(f"{i}번 그림에 026 손선이 없습니다")
-    caption(subtitle)
+    if width > height:
+        caption(subtitle, x=480, y=491, max_width=852)
+    else:
+        caption(subtitle)
     return Image.fromarray(
         surf.makeImageSnapshot().toarray(colorType=sk.ColorType.kRGBA_8888_ColorType)[:, :, :3].copy()
     )

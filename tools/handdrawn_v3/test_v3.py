@@ -4,7 +4,6 @@ import ast
 import hashlib
 import json
 from math import pi
-import random
 import runpy
 import sys
 import tempfile
@@ -36,20 +35,72 @@ class Quality(unittest.TestCase):
             k.buddy(390, 455, 0.74, 7, t, "chomp", True, 0.35)
             k.ln(1, 600, 258, 599, 540, 602)
 
+        # 026의 원래 얼굴·손·몸 경로와 새 경로를 같은 고정 펜으로 그려 픽셀 대조한다.
+        # 이 포즈는 눈과 볼도 고정이다. 시각이 달라도 결과는 한 장이어야 한다.
         pics = set()
-        for i in (0, 2, 3, 4):
-            t = i / 15
-            old.R = random.Random(330 + int(t * 12) % 4)
-            surface = old.sk.Surface(540, 960)
-            old.c = surface.getCanvas()
-            scene(old, t)
-            expected = surface.makeImageSnapshot().toarray(
-                colorType=old.sk.ColorType.kRGBA_8888_ColorType
-            )[:, :, :3]
-            actual = np.asarray(ink.frame(i, lambda t: scene(ink, t), scale=1))
-            np.testing.assert_array_equal(actual, expected)
+        for i in (0, 2, 3, 4, 15, 49):
+            def original_pose(t):
+                old.c = ink.c
+                with patch.object(old, "draw", ink.draw):
+                    scene(old, t)
+
+            expected = ink.frame(i, original_pose, scale=1)
+            actual = ink.frame(i, lambda t: scene(ink, t), scale=1)
+            np.testing.assert_array_equal(np.asarray(actual), np.asarray(expected))
             pics.add(hashlib.sha256(actual.tobytes()).digest())
-        self.assertEqual(len(pics), 4)
+        self.assertEqual(len(pics), 1)
+
+    def test_moving_hand_does_not_reink_shelf(self):
+        def scene(t):
+            if t > 0:
+                ink.hand(70 + t * 175, 180, 15)
+            ink.ln(50, 215, 60 + 260 * t, 215)
+            ink.box(255, 530, 310, 155, 15, ink.Y)
+            ink.buddy(250, 590, 0.6, 7, t, "wow", True)
+
+        first = np.asarray(ink.frame(0, scene, scale=1))
+        for i in (2, 5, 8, 15):
+            moved = np.asarray(ink.frame(i, scene, scale=1, clock=i / 12))
+            self.assertFalse(np.array_equal(first[:300], moved[:300]))
+            np.testing.assert_array_equal(first[300:], moved[300:])
+
+    def test_rough_line_survives_translation(self):
+        def scene(t):
+            with ink.at(0, 20 * t):
+                ink.ln(30, 120, 510, 120, w=4, r=1.2)
+
+        base = np.asarray(ink.frame(0, scene, scale=1))
+        shifted = np.asarray(ink.frame(15, scene, scale=1))
+        np.testing.assert_array_equal(base[90:150], shifted[110:170])
+        # 선 가운데까지 자로 그은 직선이 되지 않게 실제 잉크의 중심 높이를 잰다.
+        rows, cols = np.where(base[:, 60:480, 0] < 160)
+        means = np.bincount(cols, weights=rows) / np.bincount(cols)
+        self.assertGreater(np.ptp(means), 1.0)
+
+    def test_landscape_still_and_action(self):
+        def hold(t):
+            ink.box(680, 252, 335, 122, 18, ink.Y)
+            ink.hand(146 + 112 * t, 220)
+
+        first = ink.landscape_frame(0, hold)
+        last = ink.landscape_frame(12, hold)
+        self.assertEqual(first.size, (1920, 1080))
+        a, b = np.asarray(first), np.asarray(last)
+        np.testing.assert_array_equal(a[:, 960:], b[:, 960:])
+        np.testing.assert_array_equal(a[350:530, 190:390], b[350:530, 414:614])
+        self.assertFalse(np.array_equal(a, b))
+        with self.assertRaises(ValueError):
+            ink.landscape_frame(1, hold, fps=0)
+
+    def test_motion_audit(self):
+        from motion_audit_v1 import measure
+        a = np.zeros((270, 480), np.uint8)
+        b = a.copy()
+        b[:27] = b[224:] = 255
+        b[27:224] = 22
+        self.assertEqual(measure(a, b), (0, 0))
+        b[:, :40] = 255
+        self.assertEqual(measure(a, b), (1 / 12, 1 / 12))
 
     def test_original_instruments(self):
         # 합성 함수 정의만 추출한다. 원본의 파일 출력·내레이션 단계는 실행하지 않는다.
