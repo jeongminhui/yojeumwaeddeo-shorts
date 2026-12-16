@@ -1,0 +1,39 @@
+name: Assemble L06 private review master
+on:
+  push:
+    branches: [production/pack-l06-saju-ink-v1]
+    paths: [".github/workflows/assemble-l06-ink.yml", "L06-chunks/**"]
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: L06-chunks
+          sparse-checkout-cone-mode: false
+      - name: Verify exact master and append it to the production branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C.UTF-8
+          file="$RUNNER_TEMP/L06_saju_ink_v1.mp4"
+          cat L06-chunks/*.part > "$file"
+          echo "9d576571198c7aef718f46ab254792b2cc32d2622e33a4e081ca2584c0752d40  $file" | sha256sum -c -
+          blob="$(git hash-object -w "$file")"
+          test "$blob" = "e008cd76d7c918bc05bdb7a7783acd63cccfdcf5"
+          branch='production/ai-saju-ink-l06-v1'
+          parent='212bd564ac15b77ea5b7e8083b05c2c09f37af77'
+          git fetch --depth=1 --no-tags --filter=blob:none origin "refs/heads/$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$parent"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/l06-index"
+          git read-tree "$parent"
+          git update-index --add --cacheinfo "100644,$blob,롱폼/L06_AI사주/언어/ko-KR/손그림/v1/L06_saju_ink_v1.mp4"
+          tree="$(git write-tree)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit="$(git commit-tree "$tree" -p "$parent" -m 'L06 | 검수 완료한 1080p 손그림 마스터 추가')"
+          git diff-tree --no-commit-id --name-only -r "$commit"
+          git push origin "$commit:refs/heads/$branch"
