@@ -2,7 +2,7 @@
 
 ## 손그림 연기 시연 v3 · 2026-12-16
 
-[한국어 도입 7초](언어/ko-KR/미리보기/023_고추참치스타일_도입시연_v3.mp4) · [편별 작화·자막·악보](../../tools/handdrawn_v3/latte.py) · [기존 Leda 원음](언어/ko-KR/내레이션/023_ko-KR_편집음성_v3.wav) · [재현 방법과 검수 기준](../../tools/handdrawn_v3/README.md)
+[한국어 도입 7초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [편별 작화·자막·악보](../../tools/handdrawn_v3/latte.py) · [기존 Leda 원음](언어/ko-KR/내레이션/023_ko-KR_편집음성_v3.wav) · [재현 방법과 검수 기준](../../tools/handdrawn_v3/README.md)
 
 공통 도구를 시험한 부분 시연본이다. 공개 영상·제목·썸네일은 유지했다. 본편 승인과 업로드에서 제외한다. 왜콩이 한 모금 마시고 덥석이 먼저 우유를 꺼내는 다섯 장면을 새로 그렸다. 영상 안의 반주, 반응, 효과음은 코드로 합성했다. 해설은 기존 원음을 편집했다. MP4 SHA-256은 `668340bf2e2e9db723bb45d0c305a31e7d9c6e11d73b499966c40c2b0ea67bc5`다.
 
@@ -14,7 +14,7 @@
 
 ## 손그림 v1 · 2026-12-16
 
-[영상](언어/ko-KR/손그림/023_ink_v1.mp4) · [표지](언어/ko-KR/손그림/023_cover.jpg) · [24장 검수표](언어/ko-KR/손그림/023_qa.jpg) · [검사값](언어/ko-KR/손그림/qa.json) · [유튜브 문안](언어/ko-KR/손그림/youtube.json) · [제작 코드](../../기획/새쇼츠/손그림/두번째묶음/README.md)
+[영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [표지](언어/ko-KR/손그림/023_cover.jpg) · [24장 검수표](언어/ko-KR/손그림/023_qa.jpg) · [검사값](언어/ko-KR/손그림/qa.json) · [유튜브 문안](언어/ko-KR/손그림/youtube.json) · [제작 코드](../../기획/새쇼츠/손그림/두번째묶음/README.md)
 
 이 바나나 라떼, 카페가 아니라 한국 편의점에서 직접 만든다고? 25.533초. 기존 한국어 v3의 Leda 음성과 자막을 사용했고, 장면과 반주, 동작 효과음을 새로 만들었다. [기존 취재 자료](공통/라이선스_출처_v3.md)의 사실 근거만 활용했다. 그림은 구성과 동작을 설명하는 예시다.
 
@@ -22,7 +22,7 @@
 
 얼음이 떨어지고 우유와 커피가 섞이는 순서로 편집했다. GS25 외국인 매출은 별도 비교로 분리했다. Leda 원음의 음높이를 유지한 채 발화와 호흡을 다듬었다. 24.7초, 13컷, -14.5 LUFS.
 
-[영상](언어/ko-KR/영상/023_ko-KR_v3.mp4) · [편집 음성](언어/ko-KR/내레이션/023_ko-KR_편집음성_v3.wav) · [발화 대본](언어/ko-KR/대본/낭독문_v3.txt) · [자막](언어/ko-KR/자막/023_ko-KR_v3.srt) · [첫 7초](언어/ko-KR/미리보기/첫7초_v3.jpg) · [전체 장면](언어/ko-KR/미리보기/storyboard_v3.jpg) · [출처](공통/라이선스_출처_v3.md) · [게시 상태](언어/ko-KR/게시/youtube_v3.json)
+[영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [편집 음성](언어/ko-KR/내레이션/023_ko-KR_편집음성_v3.wav) · [발화 대본](언어/ko-KR/대본/낭독문_v3.txt) · [자막](언어/ko-KR/자막/023_ko-KR_v3.srt) · [첫 7초](언어/ko-KR/미리보기/첫7초_v3.jpg) · [전체 장면](언어/ko-KR/미리보기/storyboard_v3.jpg) · [출처](공통/라이선스_출처_v3.md) · [게시 상태](언어/ko-KR/게시/youtube_v3.json)
 
 [재편집과 전체 검수](../../tools/cut7/README.md)
 
@@ -32,7 +32,7 @@
 
 한국어 v2 · 31.3초 · 30 fps · Leda 원속도 · 비공개 검수용
 
-[완성 영상](언어/ko-KR/영상/023_ko-KR_v2.mp4) · [첫 7초](언어/ko-KR/미리보기/첫7초_v2.jpg) · [장면](언어/ko-KR/미리보기/storyboard_v2.jpg) · [자막](언어/ko-KR/자막/023_ko-KR_v2.srt) · [검증](언어/ko-KR/편집/검증_v2.json) · [게시 기록](언어/ko-KR/게시/youtube_v2.json)
+[완성 영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [첫 7초](언어/ko-KR/미리보기/첫7초_v2.jpg) · [장면](언어/ko-KR/미리보기/storyboard_v2.jpg) · [자막](언어/ko-KR/자막/023_ko-KR_v2.srt) · [검증](언어/ko-KR/편집/검증_v2.json) · [게시 기록](언어/ko-KR/게시/youtube_v2.json)
 
 북미와 중화권 35%는 2026년 11월 GS25 외국인 매출의 권역별 비중이다. 편의점 레시피가 이 수치를 만들었다고 단정하지 않는다. 긴 통계 문장은 매출 범위, 북미, 중화권, 비율 순으로 자막을 나눴다. [최종 대본](언어/ko-KR/대본/대본_업로드세트.md) · [영상 출처](공통/라이선스_출처_v2.md)
 
@@ -48,7 +48,7 @@
 
 한국어 ko-KR · 31.23초 · 1080×1920 · 30 fps · Leda 원음 1.0배 · 비공개 검수용
 
-[완성 MP4](언어/ko-KR/영상/023_ko-KR_v1.mp4) · [장면 검수](언어/ko-KR/미리보기/storyboard_v1.jpg) · [실제 녹음 대본](언어/ko-KR/대본/낭독문_v1.txt) · [원음과 설정](언어/ko-KR/내레이션) · [자막](언어/ko-KR/자막/023_ko-KR_v1.srt) · [컷과 자막 시점](언어/ko-KR/편집/timeline_v1.json) · [사실과 화면 출처](공통/라이선스_출처_v1.md) · [게시 정보](언어/ko-KR/게시/youtube_v1.json)
+[완성 MP4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [장면 검수](언어/ko-KR/미리보기/storyboard_v1.jpg) · [실제 녹음 대본](언어/ko-KR/대본/낭독문_v1.txt) · [원음과 설정](언어/ko-KR/내레이션) · [자막](언어/ko-KR/자막/023_ko-KR_v1.srt) · [컷과 자막 시점](언어/ko-KR/편집/timeline_v1.json) · [사실과 화면 출처](공통/라이선스_출처_v1.md) · [게시 정보](언어/ko-KR/게시/youtube_v1.json)
 
 편집은 저장소 루트에서 `python3 tools/dec15/render.py 023`로 재현합니다. [공통 소스와 환경](../../tools/dec15/README.md)을 참고하세요. 영상 상태는 게시 기록을 기준으로 확인합니다.
 

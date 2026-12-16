@@ -32,7 +32,7 @@ python 기획/새쇼츠/손그림/render.py work/art work/audio/04_mix.wav work/
 
 [장면과 그림](draw.py) · [전환과 자막](timing.py) · [목소리와 리듬](cues.json) · [반주와 효과음 합성](remix.py)
 
-[기존 Leda 녹음](../내레이션/026_ko-KR_편집음성_v3.wav)에서 음정과 강조를 편집하고 두 번의 반응을 넣었다. 01은 내레이션, 02는 음악, 03은 효과음, 04는 완성 믹스다. 다시 렌더하면 WAV에서 AAC를 새로 인코딩하므로 업로드 파일과 해시가 다를 수 있다.
+[기존 Leda 녹음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip)에서 음정과 강조를 편집하고 두 번의 반응을 넣었다. 01은 내레이션, 02는 음악, 03은 효과음, 04는 완성 믹스다. 다시 렌더하면 WAV에서 AAC를 새로 인코딩하므로 업로드 파일과 해시가 다를 수 있다.
 
 ## 취재 근거
 

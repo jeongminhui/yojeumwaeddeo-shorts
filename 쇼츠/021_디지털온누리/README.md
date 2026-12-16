@@ -2,7 +2,7 @@
 
 국내 · 2026-12-14 · 26.4초 · 한국어 검토본 v1 · 미게시
 
-[영상](언어/ko-KR/영상/Onnuri.mp4) · [콘티](언어/ko-KR/미리보기/grid.jpg) · [대본과 컷별 타이밍](언어/ko-KR/대본/대본_업로드세트.md) · [Leda 연출](언어/ko-KR/내레이션/Leda.json) · [출처](공통/자료기록.md)
+[영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) · [콘티](언어/ko-KR/미리보기/grid.jpg) · [대본과 컷별 타이밍](언어/ko-KR/대본/대본_업로드세트.md) · [Leda 연출](언어/ko-KR/내레이션/Leda.json) · [출처](공통/자료기록.md)
 
 디지털 온누리상품권 12월 특별 할인은 12월 31일 23시 30분까지이며 예산 소진 시 조기 종료됩니다. 앱에서 가맹점과 특별 할인 잔여 한도를 먼저 확인하세요.
 

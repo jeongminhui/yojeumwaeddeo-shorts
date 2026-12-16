@@ -2,7 +2,7 @@
 
 ## 한국어 v4 · 4분 14.5초
 
-[본편](언어/ko-KR/영상/L02_Coffee_ko-KR_v4.mp4) · [첫 7초](언어/ko-KR/미리보기/첫7초_v4.jpg) · [49컷](언어/ko-KR/미리보기/storyboard_v4.jpg) · [대본](언어/ko-KR/대본/본편_v4.md) · [편집 음성](언어/ko-KR/내레이션/L02_ko-KR_편집음성_v4.wav) · [한국어 자막](언어/ko-KR/자막/L02_Coffee_ko-KR_v4.srt) · [자료 출처](공통/라이선스_출처_v4.md) · [게시 상태](언어/ko-KR/게시/youtube_v4.json)
+[본편](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l02.zip) · [첫 7초](언어/ko-KR/미리보기/첫7초_v4.jpg) · [49컷](언어/ko-KR/미리보기/storyboard_v4.jpg) · [대본](언어/ko-KR/대본/본편_v4.md) · [편집 음성](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l02.zip) · [한국어 자막](언어/ko-KR/자막/L02_Coffee_ko-KR_v4.srt) · [자료 출처](공통/라이선스_출처_v4.md) · [게시 상태](언어/ko-KR/게시/youtube_v4.json)
 
 실사 36컷과 설명 그래픽 13장면으로 구성했다. 어제와 오늘의 판매량을 다른 추출 장면으로 열고 201번째 손님이 오면 첫 이익을 표시한다. 총매출과 상품 매출을 구분해 보여 준다. 대본의 단골 엔딩을 유지했다. 여섯 장의 녹음 속도는 구간별 1.061~1.116배이며 끝으로 갈수록 호흡을 살렸다.
 
@@ -12,7 +12,7 @@
 
 한국어 v3 · 277.1초 · 30 fps · Leda 원속도 · 비공개 검수용
 
-[완성 영상](언어/ko-KR/영상/L02_Coffee_ko-KR_v3.mp4) · [첫 7초](언어/ko-KR/미리보기/첫7초_v3.jpg) · [장면](언어/ko-KR/미리보기/storyboard_v3.jpg) · [자막](언어/ko-KR/자막/L02_ko-KR_v3.srt) · [검증](언어/ko-KR/편집/검증_v3.json) · [게시 기록](언어/ko-KR/게시/youtube_v3.json)
+[완성 영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l02.zip) · [첫 7초](언어/ko-KR/미리보기/첫7초_v3.jpg) · [장면](언어/ko-KR/미리보기/storyboard_v3.jpg) · [자막](언어/ko-KR/자막/L02_ko-KR_v3.srt) · [검증](언어/ko-KR/편집/검증_v3.json) · [게시 기록](언어/ko-KR/게시/youtube_v3.json)
 
 가상 매장의 210잔과 230잔으로 시작한다. 고정비를 채우는 200잔과 201번째 손님, 점심 인건비, 원두 거래를 장부로 보여 준다. 기존 v2의 음성과 단골 엔딩은 유지했다. [편집본 대본](언어/ko-KR/대본/본편_v3.md)
 
@@ -25,7 +25,7 @@
 **국내 소비 트렌드 · 유튜브 롱폼 · 한국어 v2 · 4분 50초**  
 2026년 12월 15일 검수본. [v2 YouTube 비공개](https://youtu.be/qPlNXlPZ-Fc)
 
-[본편 MP4](언어/ko-KR/영상/L02_Coffee_ko-KR_v2.mp4) · [썸네일](언어/ko-KR/미리보기/L02_Coffee_cover.jpg) · [주요 장면](언어/ko-KR/미리보기/storyboard.jpg) · [한국어 대본](언어/ko-KR/대본/본편.md) · [SRT](언어/ko-KR/자막/L02_ko-KR.srt) · [게시 문구](언어/ko-KR/게시/유튜브.md)
+[본편 MP4](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l02.zip) · [썸네일](언어/ko-KR/미리보기/L02_Coffee_cover.jpg) · [주요 장면](언어/ko-KR/미리보기/storyboard.jpg) · [한국어 대본](언어/ko-KR/대본/본편.md) · [SRT](언어/ko-KR/자막/L02_ko-KR.srt) · [게시 문구](언어/ko-KR/게시/유튜브.md)
 
 ## 이 편에서 남길 것
 
@@ -42,7 +42,7 @@
 | 항목 | 내용 |
 |---|---|
 | 본편 v2 | [Leda 6장](언어/ko-KR/내레이션/녹음.md) · long 원음 1.0배 · 1920×1080, H.264 30fps, AAC 48kHz 스테레오 |
-| 음성 검토본 v1 | [Supertonic F2 3분 51초](언어/ko-KR/보관/F2_v1/L02_Coffee_ko-KR_v1.mp4) · 720p 보관용 · 초벌 1·6장도 F2_take01에 별도 보관 |
+| 음성 검토본 v1 | [Supertonic F2 3분 51초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l02.zip) · 720p 보관용 · 초벌 1·6장도 F2_take01에 별도 보관 |
 | 숫자와 근거 | [매장 계산과 보도 출처](공통/라이선스_출처.md) · [실사 38개와 사용 구간](공통/컷별자료.md) |
 | 편집 | [재현 방법](공통/편집.md) · [장면과 자막](언어/ko-KR/편집/story.txt) · [시간표](언어/ko-KR/편집/timeline.json) · [낭독 입력문](언어/ko-KR/대본/chapters.json) |
 | 검수 | 전체 디코딩과 그림·음성 표본 확인. 8,693프레임, 289.767초, 자막 90개. 통합 음량 −14.2 LUFS, 최대 트루 피크 −1.2 dBTP. |

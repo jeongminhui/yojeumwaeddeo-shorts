@@ -88,11 +88,11 @@
 
 ## [L02 · 저가 커피는 1,500원에 팔아서 어떻게 돈을 벌까?](L02_저가커피/README.md)
 
-[한국어 v4 · 4분 14.5초](L02_저가커피/언어/ko-KR/영상/L02_Coffee_ko-KR_v4.mp4) · [49컷](L02_저가커피/언어/ko-KR/미리보기/storyboard_v4.jpg) · [게시 상태](L02_저가커피/언어/ko-KR/게시/youtube_v4.json)
+[한국어 v4 · 4분 14.5초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l02.zip) · [49컷](L02_저가커피/언어/ko-KR/미리보기/storyboard_v4.jpg) · [게시 상태](L02_저가커피/언어/ko-KR/게시/youtube_v4.json)
 
-[한국어 본편 v3](L02_저가커피/언어/ko-KR/영상/L02_Coffee_ko-KR_v3.mp4) · [장면](L02_저가커피/언어/ko-KR/미리보기/storyboard_v3.jpg) · [게시 기록](L02_저가커피/언어/ko-KR/게시/youtube_v3.json)
+[한국어 본편 v3](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l02.zip) · [장면](L02_저가커피/언어/ko-KR/미리보기/storyboard_v3.jpg) · [게시 기록](L02_저가커피/언어/ko-KR/게시/youtube_v3.json)
 
-[한국어 본편 v2](L02_저가커피/언어/ko-KR/영상/L02_Coffee_ko-KR_v2.mp4) · 4분 50초 · Leda 원음 · [YouTube 비공개](https://youtu.be/qPlNXlPZ-Fc)
+[한국어 본편 v2](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l02.zip) · 4분 50초 · Leda 원음 · [YouTube 비공개](https://youtu.be/qPlNXlPZ-Fc)
 
 어제 210잔, 오늘 230잔. 가상 카페의 장부를 열어 이익이 세 배로 달라지는 조건을 알아본다. 실제 점주의 사례와 본사의 원두 거래를 따라가고, 마지막에는 그 스무 잔을 채우는 단골의 자리로 돌아온다.
 
@@ -100,14 +100,14 @@
 
 | 편 | 주제 | 파일 | 상태 |
 |---|---|---|---|
-| [L03](L03_K팝실물앨범/README.md) | 스트레이 키즈 앨범 98만 장, 산 사람도 98만 명일까? 일본 음반이 팔리는 이유 | [한국어 v1 · 3분 43초](L03_K팝실물앨범/언어/ko-KR/영상/L03_ko-KR_v1.mp4) | [YouTube 비공개](https://youtu.be/qcOiQPNJNQw) |
-| [L04](L04_다이소가격/README.md) | 다이소엔 왜 1,100원짜리가 없을까? 유리컵 하나의 가격이 정해지는 과정 | [한국어 v1 · 3분 37초](L04_다이소가격/언어/ko-KR/영상/L04_ko-KR_v1.mp4) | [YouTube 비공개](https://youtu.be/oGPv_pVQzFg) |
-| [L04 v2](L04_다이소가격/README.md) | 다이소 유리컵 · 실사와 음향 재편집 | [한국어 v2 · 3분 39.5초](L04_다이소가격/언어/ko-KR/영상/L04_ko-KR_v2.mp4) | 비공개 업로드 초안 · 미등록 |
-| [L03 v2](L03_K팝실물앨범/README.md) | 앨범 98만 장이 팔리면 산 사람도 98만 명일까? 스트레이 키즈 일본 앨범 이야기 | [한국어 v2 · 195.5초](L03_K팝실물앨범/언어/ko-KR/영상/L03_ko-KR_v2.mp4) | [게시 상태](L03_K팝실물앨범/언어/ko-KR/게시/youtube_v2.json) |
-| [L04 v3](L04_다이소가격/README.md) | 다이소엔 왜 1,100원짜리가 없을까? 유리컵 하나의 가격이 정해지는 과정 | [한국어 v3 · 201.2초](L04_다이소가격/언어/ko-KR/영상/L04_ko-KR_v3.mp4) | [게시 상태](L04_다이소가격/언어/ko-KR/게시/youtube_v3.json) |
+| [L03](L03_K팝실물앨범/README.md) | 스트레이 키즈 앨범 98만 장, 산 사람도 98만 명일까? 일본 음반이 팔리는 이유 | [한국어 v1 · 3분 43초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l03.zip) | [YouTube 비공개](https://youtu.be/qcOiQPNJNQw) |
+| [L04](L04_다이소가격/README.md) | 다이소엔 왜 1,100원짜리가 없을까? 유리컵 하나의 가격이 정해지는 과정 | [한국어 v1 · 3분 37초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l04.zip) | [YouTube 비공개](https://youtu.be/oGPv_pVQzFg) |
+| [L04 v2](L04_다이소가격/README.md) | 다이소 유리컵 · 실사와 음향 재편집 | [한국어 v2 · 3분 39.5초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l04.zip) | 비공개 업로드 초안 · 미등록 |
+| [L03 v2](L03_K팝실물앨범/README.md) | 앨범 98만 장이 팔리면 산 사람도 98만 명일까? 스트레이 키즈 일본 앨범 이야기 | [한국어 v2 · 195.5초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l03.zip) | [게시 상태](L03_K팝실물앨범/언어/ko-KR/게시/youtube_v2.json) |
+| [L04 v3](L04_다이소가격/README.md) | 다이소엔 왜 1,100원짜리가 없을까? 유리컵 하나의 가격이 정해지는 과정 | [한국어 v3 · 201.2초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l04.zip) | [게시 상태](L04_다이소가격/언어/ko-KR/게시/youtube_v3.json) |
 | [L04 v4 첨부본](L04_다이소가격/README.md) | 다이소엔 왜 1,100원짜리가 없을까? 유리컵 하나로 보는 균일가의 비밀 | [손그림 · 203.42초 · 게시 기록](L04_다이소가격/언어/ko-KR/게시/업로드기록_v4_ad904fc8.json) | [YouTube 비공개](https://youtu.be/kaJaNBAqQUc) |
-| [L05](L05_서울역마트/README.md) | 외국인 관광객은 왜 면세점 대신 서울역 마트에서 캐리어를 채울까? | [한국어 v1 · 4분 22초](L05_서울역마트/언어/ko-KR/영상/L05_SeoulMart_ko-KR_v1.mp4) | 비공개 업로드 준비 |
-| [L06](L06_AI사주/README.md) | 사주는 안 믿는다면서, 왜 돈까지 내고 볼까? | [한국어 손그림 v1 · 5분 53초](L06_AI사주/언어/ko-KR/손그림/v1/L06_saju_ink_v1.mp4) | [제작·검수 이력](L06_AI사주/README.md) |
+| [L05](L05_서울역마트/README.md) | 외국인 관광객은 왜 면세점 대신 서울역 마트에서 캐리어를 채울까? | [한국어 v1 · 4분 22초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l05.zip) | 비공개 업로드 준비 |
+| [L06](L06_AI사주/README.md) | 사주는 안 믿는다면서, 왜 돈까지 내고 볼까? | [한국어 손그림 v1 · 5분 53초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l06-saju.zip) | [제작·검수 이력](L06_AI사주/README.md) |
 
 L03은 쇼츠 022의 앨범 판매량을 구매자 수와 연결해 살펴본다. L04는 실제 유리컵 사례와 설명용 가상 공장 계산을 분리했다.
 

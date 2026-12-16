@@ -4,7 +4,7 @@
 
 [YouTube 비공개 검수본](https://youtu.be/vXJMpJvv6dE) · [Studio에서 확인](https://studio.youtube.com/video/vXJMpJvv6dE/edit)
 
-- [영상](언어/ko-KR/영상/L06_ko-KR_v1.mp4) · [전용 표지](언어/ko-KR/미리보기/L06_handdrawn_cover_v1.jpg) · [자막](언어/ko-KR/자막/L06_ko-KR_v1.srt)
+- [영상](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l06-gym.zip) · [전용 표지](언어/ko-KR/미리보기/L06_handdrawn_cover_v1.jpg) · [자막](언어/ko-KR/자막/L06_ko-KR_v1.srt)
 - [녹음 원본과 낭독문](언어/ko-KR/내레이션/) · [제목 및 설명](언어/ko-KR/게시/L06_YouTube_v1.txt) · [등록 이력](언어/ko-KR/게시/L06_handdrawn_cover_v1.json)
 - [승인 대본 및 출처](../../롱폼/L06_헬스장/대본/연말연초_헬스장_v1.md) · [편집 코드와 음성 설정](../../tools/gym_yearend/v1/README.md) · [파일 검사](언어/ko-KR/편집/L06_qa_v1.json)
 

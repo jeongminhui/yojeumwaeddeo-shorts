@@ -1,9 +1,9 @@
 # 005 케이크에 순금까지? 올해 연말 케이크 대란
 
-- **[한국어 최신 영상 v2](언어/ko-KR/영상/Cake_ko-KR_v2.mp4)** · Leda · 29.50초 · 2026-12-14 제작 완료 · [YouTube 비공개](https://youtube.com/shorts/a-5ut4mTB7c) · 처리 완료 · 저작권 검사에서 발견된 문제 없음
+- **[한국어 최신 영상 v2](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-001-010.zip)** · Leda · 29.50초 · 2026-12-14 제작 완료 · [YouTube 비공개](https://youtube.com/shorts/a-5ut4mTB7c) · 처리 완료 · 저작권 검사에서 발견된 문제 없음
 - [18장 미리보기](언어/ko-KR/미리보기/Cake_v2_18cuts.jpg) · [유튜브 게시 문안](언어/ko-KR/게시/업로드가이드_v2.md) · [출처와 사용 구간](공통/v2_라이선스_출처.md)
 - [녹음 입력](언어/ko-KR/대본/녹음입력_v2.txt) · [최종 낭독문](언어/ko-KR/대본/최종낭독문_v2.txt) · [자막](언어/ko-KR/자막/Cake_ko-KR_v2.srt) · [편집 방법](언어/ko-KR/편집/v2/README.md)
-- [원음](언어/ko-KR/내레이션/Cake_Leda_take01.wav) · [편집 음성](언어/ko-KR/내레이션/Cake_ko-KR_v2_voice.wav) · [목소리 설정](언어/ko-KR/내레이션/leda.json) · [녹음 실행](https://github.com/jeongminhui/leda-voice-automation/actions/runs/49227967728)
+- [원음](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-001-010.zip) · [편집 음성](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-001-010.zip) · [목소리 설정](언어/ko-KR/내레이션/leda.json) · [녹음 실행](https://github.com/jeongminhui/leda-voice-automation/actions/runs/49227967728)
 
 v2는 첫 문장과 제품 세 가지, 순금 명함과 한지 갓을 비교하는 구성을 유지했다. 제품별 소개와 마지막 질문을 간추리고 명함이 떨어지는 순간, 50개 한정 표시, 무드등이 켜지는 순간을 낭독에 맞췄다. 원본과 같은 일러스트와 자료화면을 썼다.
 

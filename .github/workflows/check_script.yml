@@ -32,6 +32,8 @@ jobs:
             /tools/story_v1/
             /templates/golden_shorts.json
             /tools/narrate.py
+            /tools/restore_legacy_media.py
+            /tools/test_restore_legacy_media.py
             /기획/새쇼츠/make_timeline.py
             /기획/*.py
             /기획/*.csv
@@ -47,7 +49,7 @@ jobs:
       - name: Existing checks and fixtures
         run: |
           python -B 기획/대본검사_테스트.py
-          python -B -m unittest tools.story_v1.test_story tools.story_v1.test_check_changes
+          python -B -m unittest tools.story_v1.test_story tools.story_v1.test_check_changes tools.test_restore_legacy_media
           for plan in tools/story_v1/{shorts,long}.json; do
             python -B -m tools.story_v1 "$plan"
             python -B 기획/대본검사.py "$plan" --strict

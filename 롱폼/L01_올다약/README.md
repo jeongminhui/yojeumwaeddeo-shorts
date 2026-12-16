@@ -7,7 +7,7 @@
 | v1 · 2026-12-13 | 5분 17초 검토본. 원본 MP4, 썸네일, 자막 세 언어, 장별 음성은 당시 게시 자료에 보관. |
 | v2 · 2026-12-15 | 5분 23초 검토본. 4분 56초부터 도입의 여행자로 돌아가, 약국 간판이 그 여행자에게 어떤 의미였는지를 보여 준다. 영상·한국어 추가 녹음·자막 세 언어·엔딩 렌더 소스를 이 폴더에서 관리한다. |
 
-[본편 v2](언어/ko-KR/영상/L01_ko-KR_v2.mp4) · [업로드 가이드](업로드가이드.md) · [마지막 네 문장](언어/ko-KR/대본/ending.json) · [수정 엔딩 음성](언어/ko-KR/내레이션/ending.wav)
+[본편 v2](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l01.zip) · [업로드 가이드](업로드가이드.md) · [마지막 네 문장](언어/ko-KR/대본/ending.json) · [수정 엔딩 음성](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l01.zip)
 
 ## 마지막 장면
 

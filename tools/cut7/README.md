@@ -17,13 +17,13 @@ python3 tools/cut7/audit_eight.py --repo
 
 | 편 | 완성본 | 컷 | 촬영 영상(초) | 사진·재현(초) | 설명 그래픽(초) | LUFS |
 |---|---|---:|---:|---:|---:|---:|
-| [023 v3](../../쇼츠/023_북미바나나우유라떼/README.md) | [24.7초](../../쇼츠/023_북미바나나우유라떼/언어/ko-KR/영상/023_ko-KR_v3.mp4) | 13 | 13.23 | 6.47 | 5 | [-14.5](../../쇼츠/023_북미바나나우유라떼/언어/ko-KR/편집/검증_v3.json) |
-| [024 v3](../../쇼츠/024_러시아동묘패딩/README.md) | [26.9초](../../쇼츠/024_러시아동묘패딩/언어/ko-KR/영상/024_ko-KR_v3.mp4) | 12 | 15.27 | 11.67 | 0 | [-14.6](../../쇼츠/024_러시아동묘패딩/언어/ko-KR/편집/검증_v3.json) |
-| [025 v3](../../쇼츠/025_편의점연말플래터/README.md) | [25.4초](../../쇼츠/025_편의점연말플래터/언어/ko-KR/영상/025_ko-KR_v3.mp4) | 14 | 13.73 | 7.5 | 4.17 | [-14.6](../../쇼츠/025_편의점연말플래터/언어/ko-KR/편집/검증_v3.json) |
-| [026 v3](../../쇼츠/026_카디비고추참치/README.md) | [25.5초](../../쇼츠/026_카디비고추참치/언어/ko-KR/영상/026_ko-KR_v3.mp4) | 12 | 11.97 | 7.77 | 5.8 | [-14.6](../../쇼츠/026_카디비고추참치/언어/ko-KR/편집/검증_v3.json) |
-| [027 v2](../../쇼츠/027_쿠팡대만K뷰티/README.md) | [26.0초](../../쇼츠/027_쿠팡대만K뷰티/언어/ko-KR/영상/027_ko-KR_v2.mp4) | 14 | 17.4 | 4.97 | 3.67 | [-14.6](../../쇼츠/027_쿠팡대만K뷰티/언어/ko-KR/편집/검증_v2.json) |
-| [L03 v2](../../롱폼/L03_K팝실물앨범/README.md) | [195.5초](../../롱폼/L03_K팝실물앨범/언어/ko-KR/영상/L03_ko-KR_v2.mp4) | 66 | 91 | 17.1 | 87.4 | [-14.6](../../롱폼/L03_K팝실물앨범/언어/ko-KR/편집/검증_v2.json) |
-| [L04 v3](../../롱폼/L04_다이소가격/README.md) | [201.2초](../../롱폼/L04_다이소가격/언어/ko-KR/영상/L04_ko-KR_v3.mp4) | 54 | 125.87 | 6.77 | 68.57 | [-14.6](../../롱폼/L04_다이소가격/언어/ko-KR/편집/검증_v3.json) |
+| [023 v3](../../쇼츠/023_북미바나나우유라떼/README.md) | [24.7초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) | 13 | 13.23 | 6.47 | 5 | [-14.5](../../쇼츠/023_북미바나나우유라떼/언어/ko-KR/편집/검증_v3.json) |
+| [024 v3](../../쇼츠/024_러시아동묘패딩/README.md) | [26.9초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) | 12 | 15.27 | 11.67 | 0 | [-14.6](../../쇼츠/024_러시아동묘패딩/언어/ko-KR/편집/검증_v3.json) |
+| [025 v3](../../쇼츠/025_편의점연말플래터/README.md) | [25.4초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) | 14 | 13.73 | 7.5 | 4.17 | [-14.6](../../쇼츠/025_편의점연말플래터/언어/ko-KR/편집/검증_v3.json) |
+| [026 v3](../../쇼츠/026_카디비고추참치/README.md) | [25.5초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) | 12 | 11.97 | 7.77 | 5.8 | [-14.6](../../쇼츠/026_카디비고추참치/언어/ko-KR/편집/검증_v3.json) |
+| [027 v2](../../쇼츠/027_쿠팡대만K뷰티/README.md) | [26.0초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/shorts-021-030.zip) | 14 | 17.4 | 4.97 | 3.67 | [-14.6](../../쇼츠/027_쿠팡대만K뷰티/언어/ko-KR/편집/검증_v2.json) |
+| [L03 v2](../../롱폼/L03_K팝실물앨범/README.md) | [195.5초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l03.zip) | 66 | 91 | 17.1 | 87.4 | [-14.6](../../롱폼/L03_K팝실물앨범/언어/ko-KR/편집/검증_v2.json) |
+| [L04 v3](../../롱폼/L04_다이소가격/README.md) | [201.2초](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/download/legacy-media-20261217/l04.zip) | 54 | 125.87 | 6.77 | 68.57 | [-14.6](../../롱폼/L04_다이소가격/언어/ko-KR/편집/검증_v3.json) |
 
 촬영 영상에 숫자나 자막을 얹은 경우에는 촬영 시간에만 포함했다. 사진에는 매장 자료와 재현 이미지가 포함된다. K팝 앨범 편은 포토카드 조합과 응모, 구매 인원에 따른 차이를 보여 주느라 설명 그래픽이 약 45%다. 화면이 현장 취재로 오인되지 않게 자료 화면과 재현을 표시했다.
 
