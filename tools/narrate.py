@@ -94,14 +94,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path)
     parser.add_argument("output", type=Path, nargs="?")
-    parser.add_argument("--format", choices=("shorts", "tiktok", "long"), default="shorts",
+    parser.add_argument("--format", choices=("shorts", "tiktok", "long"), default=None,
                         help="쇼츠(기본), 틱톡 1분 이상 해설형 또는 롱폼")
     parser.add_argument("--style", choices=("handdrawn",), help="쇼츠 선택 스타일 · 손그림")
+    parser.add_argument("--act", type=int, help="롱폼 연출표에서 녹음할 막 번호")
     parser.add_argument("--direction", default="", help="이번 편 추가 연출")
     parser.add_argument("--preview", action="store_true", help="GitHub에서 설정만 확인 (합성 생략)")
     args = parser.parse_args()
     try:
-        text = read_script(args.script)
+        if args.script.suffix.lower() == ".json":
+            if __package__:
+                from . import story_v1 as story
+            else:
+                import story_v1 as story
+            plan = story.read(args.script)
+            if args.format and args.format != plan["format"]:
+                parser.error("형식이 연출표와 다릅니다.")
+            args.format = plan["format"]
+            if args.act is not None and args.format != "long":
+                parser.error("막 단위 낭독은 롱폼에만 씁니다.")
+            if args.format == "shorts" and plan["style"] == "손그림":
+                args.style = "handdrawn"
+            elif args.style:
+                parser.error("손그림 쇼츠 연출표를 지정하세요.")
+            text, direction = story.voice(plan, args.act)
+            args.direction = (direction + " " + args.direction).strip()
+        else:
+            if args.act is not None:
+                parser.error("--act에는 롱폼 연출표가 필요합니다.")
+            args.format = args.format or "shorts"
+            text = read_script(args.script)
         if args.preview:
             if args.output:
                 parser.error("미리보기에서는 WAV 경로를 생략하세요.")

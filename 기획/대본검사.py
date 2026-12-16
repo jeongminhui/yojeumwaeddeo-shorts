@@ -13,7 +13,8 @@ from pathlib import Path
 import re
 import sys
 
-SHORTS_CHARS = (160, 200)  # 공백 제외 글자 수, 프로젝트지침 '쇼츠'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import story_v1 as story
 NUMBER_CAP = 2  # 소리로 읽는 대비 숫자, 프로젝트지침 '숫자 상한'
 LONG_NUMBER_CAP = 12  # 롱폼 전체에서 소리로 읽는 대비 숫자, 롱폼/README '롱폼 7가지 기준'
 
@@ -24,7 +25,7 @@ AMOUNT_UNITS = ("퍼센트", "프로", "달러", "위안", "유로", "군데", "
 UNIT = "|".join(sorted(TIME_UNITS + AMOUNT_UNITS, key=len, reverse=True))
 NATIVE = "두|세|네|다섯|여섯|일곱|여덟|아홉|열|스물|서른|마흔|쉰|예순|일흔|여든|아흔"
 # 단위 뒤에는 조사만 허용한다(“아흔 개나”, “오천 원짜리”는 세고 “천천히”, “세 배우”는 세지 않는다).
-AFTER = (r"(?:(?![가-힣])|(?=대(?:에|로|부|가|는|였|인|$|\s)|짜리|째|씩|가량|쯤|정도|이상|이하|까지|부터|이나|으로|입니다|에서|이에요|예요|이죠|이었|였"
+AFTER = (r"(?:(?![가-힣])|(?=대(?:에|로|부|가|는|였|인|$|\s)|짜리|째|씩|가량|쯤|정도|이상|이하|까지|부터|이나|한테|으로|입니다|에서|이에요|예요|이죠|이었|였"
          r"|이|가|은|는|을|를|에|의|도|나|로|과|와|죠|요|만))")
 DIGITS = "영공일이삼사오육칠팔구"
 SINO = rf"[{DIGITS}]*[십백천만억][{DIGITS}십백천만억]*(?:[ \t]+[{DIGITS}십백천만억]+)*"
@@ -35,7 +36,7 @@ BAD_PRICE = re.compile(rf"(?<![가-힣])({COUNT_WORD})\s?(천|만|억)\s?원")
 CAUSE = re.compile(r"(?:때문에|하나로|덕분에|효과로|터지면서).{0,65}(?:매출|수출|증가|판매|급등|폭증|배)")
 NUMBER = re.compile(
     rf"(?<![A-Za-z\d])\d[\d,]*(?:\.\d+)?(?:\s?(?:천|만|억)(?=\s?(?:원|달러|명|개|장|회)))?(?:\s?(?:{UNIT}))?"
-    rf"|(?<![가-힣]){KOREAN}\s?(?:{UNIT}){AFTER}"
+    rf"|(?<![가-힣]){KOREAN}여?\s?(?:{UNIT}){AFTER}"
     rf"|(?<![가-힣]){COUNT_WORD}\s?(?:[천만억]\s?원|퍼센트|프로|배(?:\s반)?|개|명|잔|곳|장|달|살|시간|군데|번째|종){AFTER}")
 NUMERAL_UNITS = ("만", "억", "천")  # 같은 수를 단위 유무로 두 번 세지 않도록 남겨 두는 단위
 MISHEAR = re.compile(r"(?<![가-힣])(?:쉰|예순|일흔|여든|아흔)")
@@ -85,7 +86,7 @@ def numbers(text):
     return amount, time
 
 
-def inspect_script(text, fmt="shorts", title=None):
+def inspect_script(text, fmt="shorts", title=None, *, topic=None, duration=None, reason=""):
     if fmt not in ("shorts", "long"):
         raise ValueError("--format은 shorts 또는 long입니다.")
     text = text.strip()
@@ -93,9 +94,19 @@ def inspect_script(text, fmt="shorts", title=None):
         raise ValueError("낭독문이 비어 있습니다.")
     lines, warn = [], []
     chars = len(re.sub(r"\s", "", text))
-    lines.append(f"분량: 공백 제외 {chars}자" + (" (쇼츠 기준 160~200자)" if fmt == "shorts" else ""))
-    if fmt == "shorts" and not SHORTS_CHARS[0] <= chars <= SHORTS_CHARS[1]:
-        warn.append(f"공백 제외 {chars}자로 쇼츠 기준 {SHORTS_CHARS[0]}~{SHORTS_CHARS[1]}자를 벗어납니다.")
+    lines.append(f"분량: 공백 제외 {chars}자 · 편집 시간은 원음과 무언 반응을 포함해 결정")
+    if topic is None:
+        if duration is not None:
+            raise ValueError("--seconds에는 --topic을 함께 지정하세요.")
+        lines.append("소재별 참고(초) " + " / ".join(
+            f"{name} {a}~{b}" for name, (a, b) in story.BANDS[fmt].items()))
+    elif topic not in story.BANDS[fmt]:
+        raise ValueError("형식과 소재를 확인하세요.")
+    elif duration is None:
+        lo, hi = story.BANDS[fmt][topic]
+        lines.append(f"{topic} 권장 {lo}~{hi}초 · 아직 실측 전")
+    else:
+        lines.append(story.timing(fmt, topic, duration, reason))
 
     amount, time = numbers(text)
     lines.append(f"읽는 대비 숫자 {len(amount)}개: " + (", ".join(amount) or "없음")
@@ -161,14 +172,25 @@ def read_text(path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("script", type=Path, help="낭독문 .txt 또는 업로드세트 .md")
-    parser.add_argument("--format", choices=("shorts", "long"), default="shorts",
-                        help="long은 쇼츠 글자 수·숫자 상한 대신 롱폼 기준(가상 설정·조사 과정·숫자 개수)을 본다")
+    parser.add_argument("script", type=Path, help="낭독문 .txt, 업로드세트 .md 또는 연출표 .json")
+    parser.add_argument("--format", choices=tuple(story.BANDS))
+    parser.add_argument("--topic", choices=[t for group in story.BANDS.values() for t in group])
+    parser.add_argument("--seconds", type=float, help="무언 연기를 포함한 편집 시간(초)")
     parser.add_argument("--title", help="유튜브 제목 후보(목록형 여부 확인)")
     parser.add_argument("--strict", action="store_true", help="경고가 있으면 종료 코드 1")
     args = parser.parse_args(argv)
     try:
-        report = inspect_script(read_text(args.script), args.format, args.title)
+        if args.script.suffix.lower() == ".json":
+            if any(v is not None for v in (args.format, args.topic, args.seconds)):
+                parser.error("형식·소재·시간은 연출표에서 읽습니다.")
+            plan = story.read(args.script)
+            script, _ = story.voice(plan)
+            report = inspect_script(script, plan["format"], args.title or plan["title"],
+                                    topic=plan["topic"], duration=plan["seconds"],
+                                    reason=plan.get("exception", ""))
+        else:
+            report = inspect_script(read_text(args.script), args.format or "shorts", args.title,
+                                    topic=args.topic, duration=args.seconds)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print("\n".join(report))

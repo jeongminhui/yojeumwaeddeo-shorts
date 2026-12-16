@@ -82,6 +82,10 @@ def build(spec):
         # 원고에 적힌 초의 합이 아니라 프레임으로 환산한 실제 편집 길이를 쓴다.
         check_tiktok_duration(timeline["duration"])
         timeline["format"] = "tiktok"
+    elif "duration_topic" in spec:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+        from story_v1 import timing
+        print(timing("shorts", line(spec["duration_topic"], "소재 유형"), timeline["duration"]), file=sys.stderr)
     return timeline
 
 
