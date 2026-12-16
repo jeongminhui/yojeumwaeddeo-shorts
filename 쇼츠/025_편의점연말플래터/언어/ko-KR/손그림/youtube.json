@@ -1,0 +1,30 @@
+{
+  "title": "친구 한 명 오는데 치즈 다섯 팩? CU 플래터 매출이 7.5배로",
+  "description": "조금씩 여러 종류를 맛보고 싶은 날, 다섯 팩 대신 한 접시를 고르는 이유를 짚어봤습니다.\n2026년 1~11월 CU 플래터 매출은 전년 동기 대비 652.6% 증가해 약 7.5배가 됐습니다. 플래터 전체 기준이며 화면의 음식은 구성 예시입니다.\n\n#CU #편의점 #홈파티 #요즘왜떠\n\n참고 자료\n연합뉴스 2026.12.14 · CU 플래터 매출 https://www.yna.co.kr/view/AKR20261214022400030\n\n요즘왜떠 손그림 애니메이션 · 한국어 AI 내레이션\n그림과 음악, 효과음은 이 영상을 위해 만들었습니다.",
+  "tags": [
+    "CU",
+    "편의점",
+    "홈파티",
+    "요즘왜떠"
+  ],
+  "target": "private",
+  "privacy": "private",
+  "locale": "ko-KR",
+  "language": "ko",
+  "synthetic": true,
+  "syntheticMedia": true,
+  "madeForKids": false,
+  "channel_id": "UCj7OIquSSLtTcwTVxcYHyNw",
+  "status": "비공개 검수용 제작 완료",
+  "version": "handdrawn_v1",
+  "file": "025_ink_v1.mp4",
+  "sha256": "7ce6e7c990fd73a4e7d13941c5700092a33621d3a93f0de8650c71f8b40ba465",
+  "duration": 26.2,
+  "video_id": null,
+  "video_url": null,
+  "visibility": null,
+  "comment": "두 사람 몫을 준비할 때 꼭 남게 되는 재료가 있으세요?",
+  "cover": "025_cover.jpg",
+  "voice_source": "../내레이션/025_ko-KR_편집음성_v3.wav",
+  "subtitle_source": "../자막/025_ko-KR_v3.srt"
+}
