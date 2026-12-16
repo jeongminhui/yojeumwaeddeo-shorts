@@ -1,5 +1,9 @@
 # New working media stays outside Git. Existing tracked media is not removed.
 *.[mM][pP]4
 *.[wW][aA][vV]
+*.[mM]4[aA]
+*.[tT][tT][fF]
+*.[oO][tT][fF]
+*.[tT][tT][cC]
 /work/
 __pycache__/
