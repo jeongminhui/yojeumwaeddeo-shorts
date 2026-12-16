@@ -1,0 +1,20 @@
+{
+ "id": "030",
+ "title": "헬스장에 2주 안 갔는데 ‘위험 회원’이라고요?",
+ "seconds": 29.2,
+ "chapters": [
+  0
+ ],
+ "captions": 19,
+ "drawings_per_second": 15,
+ "encoded_fps": 30,
+ "streams": [
+  "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1080x1920, 1309 kb/s, 30 fps, 30 tbr, 90k tbn (default)",
+  "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 160 kb/s (default)"
+ ],
+ "black": [],
+ "LUFS": -14.52,
+ "peak_dBTP": -3.53,
+ "bytes": 5399193,
+ "sha256": "16333ab58964d15199e1bdb5c5f00e1a93aaae5f720cb8626054b4b074445bb5"
+}
