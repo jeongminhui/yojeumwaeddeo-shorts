@@ -1,6 +1,6 @@
 # 033 · 1.5배 비싼 라면이 왜 5분 만에 동났을까?
 
-> 2026-12-17 · 손그림 v1 (630장 · 42.00초) · **[비공개 보관본](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v1)** · 게시 전 사람 검수 미완료
+> 2026-12-17 · 손그림 v2 (630장 · 42.00초) · **v2는 4.3~7초 손 포즈만 고친 판** · **[비공개 보관본 v2](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v2)** · 게시 전 사람 검수 미완료
 
 **한 줄 답과 한계** — AI가 무엇이든 복제하는 시대일수록 사람은 검증된 원재료와 공법에 지금 기술을 얹은 '진짜'에 돈을 낸다. 다만 이 편은 《트렌드 코리아 2026》의 해석과 보도된 판매·복각 사례의 범위이고, 모든 소비자가 이 이유로 사는 것도, 판매량의 원인이 이것이라는 것도 입증하지 않는다.
 
@@ -8,8 +8,17 @@
 - **소재 유형**: 반전 · 손그림 · 국내
 - **낭독문**: 공백 제외 199자 · 8문장 · 읽는 대비 숫자 2개(1.5배, 700만 개)
 - **화면**: 15장/초 손그림 630장, 1080×1920 H.264 30fps, 48kHz 스테레오 AAC
-- **음향**: 통합 −14.51 LUFS · 최대 −4.82 dBTP (공통 감쇠 −3.08dB, 배속 없음)
+- **음향**: 통합 −14.51 LUFS · 최대 −4.82 dBTP (공통 감쇠 −3.08dB, 배속 없음) — v1과 같은 믹스
 - **엔딩**: "오늘 집에 가면, 묵혀 둔 그 물건부터 꺼내 보시겠어요?"
+
+## v2에서 고친 것 — 4.3~7초 '우지 혼합유에 튀긴 면' 손 포즈
+
+- **v1의 문제**: 면이 기름에 닿는 5.07초 직후 1.2초 동안 손이 위로 200(화면 400px) 솟아 화면 오른쪽 위로 빠져나갔다. 면은 기름에 남아 있어 손과 면이 끊겨 보였고, 남은 손은 붕 뜬 흰 덩어리처럼 보였다.
+- **v2**: 손이 면의 오른쪽 가장자리를 계속 쥔 채 면과 함께 가라앉고, 기름에 닿은 뒤 면이 3.4초에 걸쳐 9도 천천히 뒤집히는 만큼 손목만 따라간다. 손 위치는 면 그림의 같은 점(112, 4)을 면의 이동·회전으로 옮겨 계산하므로 매 장면 손이 면에서 떨어지지 않는다. 물러나는 동작은 없앴다.
+- **건드리지 않은 것**: 대사·음성·음악·효과음·자막·다른 7개 장면. `render_v2.py`가 `render_v1.py`를 그대로 불러 장면 하나(`SCENES[1]`)만 바꿔 끼우고, v1 코드는 손대지 않았다.
+- **확인한 증거**: 원화 630장 중 97장(0062~0158, 이 장면)만 다르고 533장은 v1과 바이트까지 같다. `mix.wav`·`foley.wav`도 v1과 SHA-256이 같다.
+- **스틸컷**(렌더 결과에서 추출): `work/033_stills_v2/033_v2_005.0s.jpg`·`033_v2_006.0s.jpg`·`033_v2_005.3s.jpg`·`033_v2_006.5s.jpg`·`033_v2_007.0s.jpg`·`033_v2_009.5s.jpg` — 5.0·6.0·7.0초 모두 손이 면 오른쪽 가장자리에 붙어 있고, 손만 따로 떠오르지 않는다.
+- 남은 것: 연출표 3번째 행동 문구는 "기름이 끓는 솥에 면을 넣고 집게로 뒤집는다"인데, 화면은 v1부터 집게를 따로 그리지 않고 손이 면을 쥔 그림이다. 이번 수정은 손 포즈만 다뤄 문구는 그대로 두었다.
 
 ## 산출물
 
@@ -17,11 +26,15 @@
 |---|---|
 | [story_v1.json](story_v1.json) | 1단계 확정 팩트로 짠 계획 연출표(35.0초 가정) |
 | [story_v2.json](story_v2.json) | 실제 Leda 원음 41.37초에 맞춘 확정 연출표(42.00초·630장) |
-| [render_v1.py](render_v1.py) | 8장면 손그림·소리·9:16 표지 제작 코드 (026 공통 엔진 사용) |
-| [게시정보.json](게시정보.json) | 표지·영상 경로, 제목·설명란·고정댓글·출처 후보 |
-| [검수표_v1.json](검수표_v1.json) | **미승인** 기술 검수표(사람 검수 항목은 비어 있음) |
-| [기술검수_v1.json](기술검수_v1.json) | 연출표 ↔ 완성본 대조 기록 |
-| [원본 영상·표지(비공개)](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v1) | `033_geunbonism_ko-KR_v1.mp4` 12,246,010바이트 · SHA-256 `042170df76442a131e9072520f78f4cc82bc33beda16c2999cc58628defc190b` |
+| [render_v1.py](render_v1.py) | v1: 8장면 손그림·소리·9:16 표지 제작 코드 (026 공통 엔진 사용) |
+| [render_v2.py](render_v2.py) | v2: v1을 불러 `SCENES[1]`만 다듬은 손 포즈로 교체 |
+| [게시정보.json](게시정보.json) | 표지·영상 경로, 제목·설명란·고정댓글·출처 후보, v1/v2 보관 이력 |
+| [검수표_v1.json](검수표_v1.json) | **미승인** v1 기술 검수표(사람 검수 항목은 비어 있음) |
+| [검수표_v2.json](검수표_v2.json) | **미승인** v2 기술 검수표(사람 검수 항목은 비어 있음) |
+| [기술검수_v1.json](기술검수_v1.json) | v1 연출표 ↔ 완성본 대조 기록 |
+| [기술검수_v2.json](기술검수_v2.json) | v2 연출표 ↔ 완성본 대조 기록 |
+| [v2 원본 영상·표지(비공개)](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v2) | `033_geunbonism_ko-KR_v2.mp4` 12,230,134바이트 · SHA-256 `24a0cb33b070dec9662747606eb13ea13bd1aa16eb63538c542b932ed758ea6f` |
+| [v1 원본 영상·표지(비공개)](https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v1) | `033_geunbonism_ko-KR_v1.mp4` 12,246,010바이트 · SHA-256 `042170df76442a131e9072520f78f4cc82bc33beda16c2999cc58628defc190b` (보존) |
 
 ## 사실과 사용권
 
@@ -43,10 +56,13 @@ python3 -B -m tools.story_v1 쇼츠/033_근본이즘/story_v1.json          → 
 python3 -B 기획/대본검사.py .../story_v1.json --strict                → 경고 0건, 종료코드 0
 python3 -B -m tools.story_v1 쇼츠/033_근본이즘/story_v2.json          → 반전 42.00초 · 권장 안
 python3 -B 기획/대본검사.py .../story_v2.json --strict                → 공백 제외 199자 · 숫자 2개 · 경고 0건
-python3 -B -m tools.story_v1 .../story_v2.json --media film.mp4 --out 기술검수_v1.json → 기술 대조 완료
+python3 -B -m tools.story_v1 .../story_v2.json --media work/033_근본이즘_ko-KR_v1_review/film.mp4 --out 기술검수_v1.json  → 기술 대조 완료
+python3 -B -m tools.story_v1 .../story_v2.json --media work/033_근본이즘_ko-KR_v2_review/film.mp4 --out 기술검수_v2.json  → 반전 42.00초 · cast_track_checked true
 python3 -B tools/handdrawn_v3/gate.py 쇼츠/033_근본이즘/게시정보.json  → 기술 검사 통과(630장·42.00초·−14.51 LUFS·−4.82 dBTP)
                                                                       → 업로드 보류: 전체 시청·청취·026 대조·검수자 승인 누락
 ```
+
+`--media`는 `take.json`이 같이 있는 렌더 폴더의 `film.mp4`를 가리켜야 한다(`tools/story_v1/review.py`가 `media` 옆에서 `take.json`을 읽는다). 보관한 `work/033_geunbonism_ko-KR_v2.mp4`는 이 `film.mp4`를 그대로 복사한 파일로 SHA-256이 같다(`24a0cb33…ea6f`).
 
 `gate.py`는 공통 기술 검사(화면 규격·동작·연속성·독립 표지·반응음 2곳과 접촉음 8개·원화·음향 정합)를 모두 통과했고, 마지막 사람 검수 항목에서 멈춘다. 승인은 검수자가 채운다.
 
@@ -58,11 +74,12 @@ Python 3.12와 FFmpeg를 준비하고, [026 손그림 안내](../026_카디비�
 python -B -m tools.story_v1 쇼츠/033_근본이즘/story_v2.json
 python -B 기획/대본검사.py 쇼츠/033_근본이즘/story_v2.json --strict
 python -B tools/narrate.py 쇼츠/033_근본이즘/story_v1.json work/033_take01.wav
-python -B 쇼츠/033_근본이즘/render_v1.py work/033_take01.wav work/fonts work/033_근본이즘_ko-KR_v1 쇼츠/033_근본이즘/story_v2.json
-python -B 쇼츠/028_이순채알바대회/normalize_v4.py work/033_근본이즘_ko-KR_v1 work/033_근본이즘_ko-KR_v1_review
+python -B 쇼츠/033_근본이즘/render_v2.py work/033_take01.wav work/fonts work/033_근본이즘_ko-KR_v2 쇼츠/033_근본이즘/story_v2.json
+python -B 쇼츠/028_이순채알바대회/normalize_v4.py work/033_근본이즘_ko-KR_v2 work/033_근본이즘_ko-KR_v2_review
+python -B tools/handdrawn_v3/gate.py 쇼츠/033_근본이즘/게시정보.json
 ~~~
 
-MP4·WAV·원화는 저장소에 넣지 않는다. 검수 뒤 비공개 Release에 보관하고 SHA-256을 기록한다.
+v1을 그대로 다시 뽑으려면 `render_v2.py` 대신 `render_v1.py`를 쓴다. MP4·WAV·원화는 저장소에 넣지 않는다. 검수 뒤 비공개 Release에 보관하고 SHA-256을 기록한다.
 
 ## 게시 문구
 

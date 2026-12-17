@@ -1,14 +1,14 @@
 {
   "style": "handdrawn",
-  "file": "../../work/033_근본이즘_ko-KR_v1_review/film.mp4",
-  "cover": "../../work/033_근본이즘_ko-KR_v1_review/cover.png",
+  "file": "../../work/033_근본이즘_ko-KR_v2_review/film.mp4",
+  "cover": "../../work/033_근본이즘_ko-KR_v2_review/cover.png",
   "title": "1.5배 비싼 라면이 왜 5분 만에 동났지?",
-  "review": "검수표_v1.json",
+  "review": "검수표_v2.json",
   "episode": "033_근본이즘",
   "story": "story_v2.json",
   "channel": "요즘왜떠",
   "language": "ko-KR",
-  "note": "MP4·표지는 저장소에 넣지 않고 work/에서 검사한 뒤 비공개 Release에 보관한다.",
+  "note": "MP4·표지는 저장소에 넣지 않고 work/에서 검사한 뒤 비공개 Release에 보관한다. 지금 값은 4.3~7초 손 포즈를 다듬은 v2다.",
   "title_candidates": [
     "1.5배 비싼 라면이 왜 5분 만에 동났을까?",
     "AI 시대에 옛 라면이 더 잘 팔린 이유",
@@ -24,15 +24,39 @@
   "ai_voice": true,
   "ai_used": true,
   "privacy_status": "not_uploaded",
-  "release": "https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v1",
-  "asset": "033_geunbonism_ko-KR_v1.mp4",
-  "bytes": 12246010,
-  "sha256": "042170df76442a131e9072520f78f4cc82bc33beda16c2999cc58628defc190b",
+  "release": "https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v2",
+  "asset": "033_geunbonism_ko-KR_v2.mp4",
+  "bytes": 12230134,
+  "sha256": "24a0cb33b070dec9662747606eb13ea13bd1aa16eb63538c542b932ed758ea6f",
   "duration_seconds": 42.0,
   "drawings": 630,
   "loudness": {
     "lufs": -14.51,
     "dbtp": -4.82
   },
-  "review_status": "기술 검사 통과 · 사람 검수(전체 시청·청취·026 v2 대조·승인) 미완료로 게시 보류"
+  "review_status": "기술 검사 통과 · 사람 검수(전체 시청·청취·026 v2 대조·승인) 미완료로 게시 보류",
+  "versions": [
+    {
+      "version": "v1",
+      "render": "render_v1.py",
+      "release": "https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v1",
+      "asset": "033_geunbonism_ko-KR_v1.mp4",
+      "bytes": 12246010,
+      "sha256": "042170df76442a131e9072520f78f4cc82bc33beda16c2999cc58628defc190b",
+      "technical_check": "기술검수_v1.json",
+      "review": "검수표_v1.json",
+      "note": "5.07초에 면이 기름에 닿은 뒤 손이 1.2초 만에 200만큼 솟아 면과 끊겨 보였다(사람 지적)."
+    },
+    {
+      "version": "v2",
+      "render": "render_v2.py",
+      "release": "https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v2",
+      "asset": "033_geunbonism_ko-KR_v2.mp4",
+      "bytes": 12230134,
+      "sha256": "24a0cb33b070dec9662747606eb13ea13bd1aa16eb63538c542b932ed758ea6f",
+      "technical_check": "기술검수_v2.json",
+      "review": "검수표_v2.json",
+      "note": "손이 면의 오른쪽 가장자리를 계속 쥔 채 함께 가라앉고, 면이 기름에서 천천히 뒤집히는 만큼 손목만 따라간다. 대사·음성·다른 장면은 v1과 같다."
+    }
+  ]
 }
