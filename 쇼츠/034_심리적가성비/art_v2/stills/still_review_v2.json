@@ -1,0 +1,27 @@
+{
+  "mode": "B",
+  "reviewer": "채널 운영자",
+  "approved": false,
+  "stills_confirmed": true,
+  "scope": "원화 4장 확정. 레이어·장면표 검수 및 음성 대조 전. 본 렌더 미승인.",
+  "story_sha256": "8973c4407079912be6c7aeafe26478d72cb2e04087a24c8c4f745830d61105ee",
+  "voice_pcm_sha256": "",
+  "stills": {
+    "hook": {
+      "file": "01_hook.png",
+      "sha256": "d4c8b01eeefa2d8780d92fe6f9802647db664760d33520b9646e9e44c13b8e25"
+    },
+    "evidence": {
+      "file": "02_evidence.png",
+      "sha256": "b31d5b151ae2ec449ae19e52c36acae6bec31e6a2c048bc2cce177a528698dd4"
+    },
+    "reaction": {
+      "file": "03_reaction.png",
+      "sha256": "b8ce3189323c9487e4ca6a7a90f4d9eca4de65ee448f653362623febfa089ef8"
+    },
+    "ending": {
+      "file": "04_ending.png",
+      "sha256": "2108b0d9bc88d057d9f79e2991ab7a46f4e967df1351434454be112d6967192d"
+    }
+  }
+}
