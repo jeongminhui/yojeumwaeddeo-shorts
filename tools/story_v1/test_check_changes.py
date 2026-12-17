@@ -1,5 +1,10 @@
+from pathlib import Path
+import sys
 import unittest
 from unittest.mock import patch
+
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tools.story_v1 import check_changes as gate
 
@@ -22,3 +27,7 @@ class Changes(unittest.TestCase):
             self.assertEqual(len(gate.changed("a" * 40, "b" * 40, "AMT")), 2)
             self.assertIn("--no-renames", run.call_args.args[0])
             self.assertIn("--diff-filter=AMT", run.call_args.args[0])
+
+
+if __name__ == "__main__":
+    unittest.main()
