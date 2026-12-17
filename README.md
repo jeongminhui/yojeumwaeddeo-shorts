@@ -1,6 +1,6 @@
 # 요즘왜떠 · 유튜브 · 네이버 클립 · 틱톡
 
-제작·검수 지침은 [AGENTS.md](AGENTS.md) 한 곳에서 관리합니다.
+제작·검수 지침은 [AGENTS.md](AGENTS.md) 한 곳에서 관리합니다. 영상(4A·4B 작화·렌더)과 음성(3단계 Leda 내레이션·효과음·음향 믹스) 생성 실행 모델은 `Codex (GPT-6.3 Astra Extra High)`입니다(2026-12-18).
 
 유튜브 [@요즘-왜떠](https://www.youtube.com/channel/UCj7OIquSSLtTcwTVxcYHyNw/shorts) · [틱톡 @mingming8418](https://www.tiktok.com/@mingming8418) · [네이버 클립 @yojeum-why](https://clip.naver.com/@yojeum-why) · [인포크](https://link.inpock.co.kr/yojeumwaeddeo) · [틱톡 운영](기획/틱톡운영.md) · 한국어 채널. 이 소스 저장소는 공개입니다. 신규 영상 파일은 [비공개 Releases](기획/제작자동화_운영_v1.md)에 별도로 보관합니다.
 
