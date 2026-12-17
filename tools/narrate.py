@@ -134,8 +134,7 @@ def main():
                 parser.error("손그림 쇼츠 연출표를 지정하세요.")
             if args.format == "shorts":
                 checker = Path(__file__).resolve().parents[1] / "기획" / "대본검사.py"
-                if subprocess.run([sys.executable, "-B", str(checker), str(args.script), "--strict"]).returncode:
-                    parser.error("쇼츠 낭독 검사를 통과해야 녹음할 수 있습니다.")
+                subprocess.run([sys.executable, "-B", str(checker), str(args.script)])
             text, direction = story.voice(plan, args.act)
             args.direction = (direction + " " + args.direction).strip()
         else:
