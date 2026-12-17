@@ -88,10 +88,29 @@ class GlyphTests(unittest.TestCase):
     def test_bad_caption_stops_before_mix(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(build.sound, "mix") as mix:
             dest = Path(tmp) / "take"
-            for char in ["□", "�", "🫠", "\u200b", "\n"]:
+            for char in ["□", "�", "🫠", "\u200b", "\t", "\r"]:
                 with self.assertRaisesRegex(ValueError, f"U\\+{ord(char):04X}"):
                     build.render(dest, DIRECTORY, 1, None, [(0, 1, "한"+char+"글")],
                                  bytes(3200), None, None, [], [], beats=[])
+            mix.assert_not_called()
+            self.assertFalse(dest.exists())
+
+    def test_caption_wrap_keeps_emphasis_on_both_lines(self):
+        ink.load_fonts(DIRECTORY)
+        rows, scale = ink.caption_blocks("*바나나우유에\n커피를* 부어?")
+        words = ["".join(run[0] for run in line) for _, line in rows]
+        self.assertEqual(words, ["바나나우유에", "커피를 부어?"])
+        self.assertEqual(rows[0][1][0][-1], ink.Y)
+        self.assertEqual(rows[1][1][0][-1], ink.Y)
+        self.assertEqual(rows[1][1][-1][-1], ink.W)
+        self.assertEqual(scale, 1)
+
+    def test_too_long_caption_stops_before_mix(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build.sound, "mix") as mix:
+            dest = Path(tmp) / "take"
+            with self.assertRaisesRegex(ValueError, "의미 단위"):
+                build.render(dest, DIRECTORY, 1, None, [(0, 1, "한" * 80)],
+                             bytes(3200), None, None, [], [], beats=[])
             mix.assert_not_called()
             self.assertFalse(dest.exists())
 

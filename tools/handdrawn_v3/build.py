@@ -22,7 +22,7 @@ def render(
         if not prev <= a < b <= frames or not line.strip() or line.count("*") % 2:
             raise ValueError(f"자막 확인 {a} {line}")
         try:
-            ink.caption_layout(line)
+            ink.caption_blocks(line)
         except ValueError as error:
             raise ValueError(f"{a}번 그림부터 나오는 자막 / {error}") from error
         prev = b
