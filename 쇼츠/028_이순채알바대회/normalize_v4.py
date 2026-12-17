@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 
 import numpy as np
 from scipy.io import wavfile
@@ -47,8 +46,11 @@ def normalize(source, out):
         wavfile.write(out / name, rate, derived)
         take["stems"][kind] = sha(out / name)
     shutil.copy2(source / "cover.png", out / "cover.png")
-    renderer = Path(__file__).resolve().parents[2] / "기획/새쇼츠/손그림/render.py"
-    subprocess.run([sys.executable, "-B", str(renderer), str(source/"art"), str(out/"film.mp4")], check=True)
+    # Keep the rendered pixels unchanged; only the lossless-stem-derived AAC is replaced.
+    subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-n", "-i", str(source/"film.mp4"),
+                    "-i", str(out/"mix.wav"), "-map", "0:v:0", "-map", "1:a:0",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart",
+                    str(out/"film.mp4")], check=True)
     take["video"] = sha(out/"film.mp4")
     after = level(out/"film.mp4")
     take["loudness"] = {"gain_db": round(gain_db, 2), "lufs": float(after["input_i"]), "dbtp": float(after["input_tp"])}
