@@ -34,11 +34,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgles2 libfontconfig1
       - name: Install pinned rendering dependencies
-        run: python -m pip install 'numpy==2.3.5' 'skia-python==144.1' 'Pillow>=11'
+        run: python -m pip install 'numpy==2.3.5' 'skia-python==144.1' 'Pillow==13.0.0'
       - name: Theme and approval regressions
         run: |
           python -B tools/handdrawn_v3/test_theme_v1.py -v
-          python -B tools/handdrawn_v3/test_still_review.py
+          python -B -m unittest discover -s tools/handdrawn_v3 -p test_still_review.py
           python -B tools/handdrawn_v3/test_linebreak.py
       - name: Same-pose samples (not for publication)
         run: python -B tools/handdrawn_v3/theme_stills_v1.py work/theme-v1-review
