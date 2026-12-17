@@ -128,21 +128,32 @@ class ScriptChecks(unittest.TestCase):
         self.assertEqual(narrate.spoken_script(display), spoken)
         self.assertEqual(narrate.spoken_script(spoken), spoken)
 
-    def test_narrate_json_stops_before_dispatch_on_strict_failure(self):
+    def test_narrate_json_reports_warning_and_dispatches(self):
         import json
+        import subprocess
+
         path = Path(__file__).resolve().parents[1] / "templates" / "golden_shorts.json"
         with tempfile.TemporaryDirectory() as folder:
             draft = json.loads(path.read_text(encoding="utf-8"))
             draft["cues"][0]["say"] = "가" * 39 + "?"
             bad = Path(folder) / "bad.json"
             bad.write_text(json.dumps(draft, ensure_ascii=False), encoding="utf-8")
+            real_run = subprocess.run
+
+            def check_script(command):
+                self.assertNotIn("--strict", command)
+                result = real_run(command, capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("[주의] 첫 훅은", result.stdout)
+                return result
+
             with patch("sys.argv", ["narrate.py", str(bad), "--preview"]), \
-                    patch.object(narrate, "run") as dispatch, contextlib.redirect_stderr(io.StringIO()), \
-                    contextlib.redirect_stdout(io.StringIO()):
-                with self.assertRaises(SystemExit) as stopped:
-                    narrate.main()
-                self.assertEqual(stopped.exception.code, 2)
-                dispatch.assert_not_called()
+                    patch.object(narrate.subprocess, "run", side_effect=check_script) as checker, \
+                    patch.object(narrate, "run") as dispatch:
+                narrate.main()
+                checker.assert_called_once()
+                dispatch.assert_called_once()
+                self.assertIn("가" * 39, dispatch.call_args.args[0])
 
     def test_only_tts_payload_is_normalized(self):
         from types import SimpleNamespace
