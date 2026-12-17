@@ -21,7 +21,7 @@ FIELDS = PREVIOUS_FIELDS + FUNNEL + WEEK_FUNNEL
 METRICS += FUNNEL
 WEEK += WEEK_FUNNEL
 GROUPS = {"실용정보": ("있음", "없음"), "행동유도": ("없음", "댓글", "구독", "관련동영상")}
-SERIES, ENDINGS = ("국내", "해외"), ("결론형", "경험질문형", "선택형", "후속예고형")
+SERIES, ENDINGS = ("국내", "해외", "글로벌"), ("결론형", "경험질문형", "선택형", "후속예고형")
 # 2026-12-14 2축 개편 전 기록은 지우지 않고 그대로 읽는다. 생활경제는 현행 서식에도, 꿀팁은 이전 48시간 서식에만 남아 있다.
 LEGACY_SERIES = ("생활경제",)
 OLD_SERIES = ("꿀팁",)

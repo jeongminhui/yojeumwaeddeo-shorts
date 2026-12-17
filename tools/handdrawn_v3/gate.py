@@ -355,7 +355,17 @@ def prepare(meta, base, reference):
     print("미승인 검수표와 모바일 축소·중앙 잘림 예시 생성", path)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--contact-sheet" in __import__("sys").argv[1:]:
+    p = argparse.ArgumentParser(description="16장 검수 시트 (승인 기능 없음)")
+    p.add_argument("--contact-sheet", type=Path, required=True, metavar="VIDEO")
+    p.add_argument("--out", type=Path, required=True)
+    a = p.parse_args()
+    try:
+        from contact_sheet import make_sheet
+        print(make_sheet(a.contact_sheet, a.out))
+    except (ValueError, OSError, KeyError, IndexError, subprocess.SubprocessError) as e:
+        p.error(str(e))
+elif __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("meta", type=Path)
     p.add_argument("--prepare", type=Path, metavar="고추참치_v2.mp4")
