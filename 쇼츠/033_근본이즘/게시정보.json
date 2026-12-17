@@ -1,0 +1,38 @@
+{
+  "style": "handdrawn",
+  "file": "../../work/033_근본이즘_ko-KR_v1_review/film.mp4",
+  "cover": "../../work/033_근본이즘_ko-KR_v1_review/cover.png",
+  "title": "1.5배 비싼 라면이 왜 5분 만에 동났지?",
+  "review": "검수표_v1.json",
+  "episode": "033_근본이즘",
+  "story": "story_v2.json",
+  "channel": "요즘왜떠",
+  "language": "ko-KR",
+  "note": "MP4·표지는 저장소에 넣지 않고 work/에서 검사한 뒤 비공개 Release에 보관한다.",
+  "title_candidates": [
+    "1.5배 비싼 라면이 왜 5분 만에 동났을까?",
+    "AI 시대에 옛 라면이 더 잘 팔린 이유",
+    "레트로가 아니라 근본, 삼양1963이 팔린 이유"
+  ],
+  "description_file": "README.md",
+  "tags": [
+    "삼양1963",
+    "근본이즘",
+    "트렌드코리아2026"
+  ],
+  "pinned_comment": "집에 몇 년째 안 쓰고 묵혀 둔 물건, 하나씩 꺼내 보시면 재밌겠네요. 저는 아직도 CD 플레이어를 못 버렸습니다.",
+  "ai_voice": true,
+  "ai_used": true,
+  "privacy_status": "not_uploaded",
+  "release": "https://github.com/jeongminhui/yojeumwaeddeo-media/releases/tag/033-geunbonism-ko-kr-v1",
+  "asset": "033_geunbonism_ko-KR_v1.mp4",
+  "bytes": 12246010,
+  "sha256": "042170df76442a131e9072520f78f4cc82bc33beda16c2999cc58628defc190b",
+  "duration_seconds": 42.0,
+  "drawings": 630,
+  "loudness": {
+    "lufs": -14.51,
+    "dbtp": -4.82
+  },
+  "review_status": "기술 검사 통과 · 사람 검수(전체 시청·청취·026 v2 대조·승인) 미완료로 게시 보류"
+}
