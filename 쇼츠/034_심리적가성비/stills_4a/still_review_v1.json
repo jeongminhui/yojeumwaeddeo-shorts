@@ -2,24 +2,24 @@
   "mode": "B",
   "reviewer": "",
   "approved": false,
-  "story_sha256": "8973c4407079912be6c7aeafe26478d72cb2e04087a24c8c4f745830d61105ee",
-  "voice_pcm_sha256": "",
+  "story_sha256": "3ef9dee1519a264c9cf294ce50f6d0d188796830d35a65ca894a8f57dc6c22be",
+  "voice_pcm_sha256": "d06ca4966f0e090e464246cad9a83ac189621b8f3bf6224b2fde70aef1264a99",
   "stills": {
     "hook": {
       "file": "01_hook.png",
-      "sha256": "90105cdef57c8cd9dadf69b4d1bb5d331af70fd30b283019831c04e9d86c06c3"
+      "sha256": "241f031fabab070019fe66bf20ef24845ad3f3abf001a0b9badc602216d53f1f"
     },
     "evidence": {
       "file": "02_evidence.png",
-      "sha256": "ac3054bb36d9c8ae14e741bda4b05eeb2935dd09a1505384604cbcab647de056"
+      "sha256": "6861fd42570b4466fcb14fbd5c4ff61ed1e64273afff6fd9afbba019d6ed38c0"
     },
     "reaction": {
       "file": "03_reaction.png",
-      "sha256": "a0b15b98fd0ab20336584d69664eaab939bbff8e9dc2f1e059a4262f4af2fc47"
+      "sha256": "7800dfd817193fc994775d009eb337cba71975cda3cfdd894ec0e6b9ea824e89"
     },
     "ending": {
       "file": "04_ending.png",
-      "sha256": "4dc04bdbd0f6909202408416353cdc04f8c56e44c92c95780daae3d71efcb5f0"
+      "sha256": "f5c8b5d60d970a4204ffb0491342598efb8f123d0142f2a13022a3e9887ab0d1"
     }
   }
 }
