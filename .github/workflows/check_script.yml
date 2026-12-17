@@ -31,6 +31,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/story_v1/
+            /tools/handdrawn_v3/linebreak.py
+            /tools/handdrawn_v3/test_linebreak.py
             /templates/golden_shorts.json
             /tools/narrate.py
             /tools/restore_legacy_media.py
@@ -50,6 +52,7 @@ jobs:
       - name: Existing checks and fixtures
         run: |
           python -B 기획/대본검사_테스트.py
+          python -B tools/handdrawn_v3/test_linebreak.py
           python -B -m unittest tools.story_v1.test_story tools.story_v1.test_check_changes tools.test_restore_legacy_media
           for plan in tools/story_v1/{shorts,long}.json templates/golden_shorts.json; do
             python -B -m tools.story_v1 "$plan"

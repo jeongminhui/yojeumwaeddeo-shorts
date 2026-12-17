@@ -8,8 +8,10 @@ from PIL import Image
 
 if __package__:
     from .glyphs_v1 import Fonts
+    from .linebreak import CAPTION_WIDTH, LANDSCAPE_CAPTION_WIDTH, MIN_SCALE, fit_lines
 else:
     from glyphs_v1 import Fonts
+    from linebreak import CAPTION_WIDTH, LANDSCAPE_CAPTION_WIDTH, MIN_SCALE, fit_lines
 
 strokes = 0
 INK = "#271f1d"
@@ -220,6 +222,15 @@ def txt(a, x, y, sz, col=INK, rot=0, font=0, border=0, bcl=PAPER, mw=455):
             c.drawString(part, u + offset, v, f, paint(col))
 
 
+def txt_block(a, x, y, sz, col=INK, *, font=0, mw=455, border=0, bcl=PAPER):
+    """Multi-line heading with one font size; leaves single labels unchanged."""
+    rows, scale = fit_lines(a, lambda row: _layout(row, sz, font)[0], mw)
+    with at(x, y, scale):
+        for i, row in enumerate(rows):
+            txt(row, 0, (i - (len(rows) - 1) / 2) * sz * 1.22,
+                sz, col, font=font, border=border, bcl=bcl, mw=float("inf"))
+
+
 def box(x, y, w, h, r, col, sw=3.8, ink=INK):
     p = sk.Path()
     p.addRoundRect(sk.Rect.MakeXYWH(x - w / 2, y - h / 2, w, h), r, r)
@@ -349,14 +360,45 @@ def caption_layout(ss):
     return width, runs
 
 
-def caption(ss, *, x=256, y=748, max_width=418):
+def caption_blocks(ss, max_width=CAPTION_WIDTH):
+    """Measure two lines before drawing; carry emphasis across the break."""
+    if ss.count("*") % 2:
+        raise ValueError(f"자막 강조 확인 {ss!r}")
+    spans = ss.split("*")
+    plain = "".join(spans)
+    flags = [i % 2 for i, span in enumerate(spans) for _ in span]
+    rows, scale = fit_lines(plain, lambda row: _layout(row, 35, 1)[0], max_width)
+    layouts, cursor = [], 0
+    for row in rows:
+        start = plain.index(row, cursor)
+        cursor = start + len(row)
+        hot, tokens = 0, []
+        for char, flag in zip(row, flags[start:cursor]):
+            if hot != flag:
+                tokens.append("*")
+                hot = flag
+            tokens.append(char)
+        if hot:
+            tokens.append("*")
+        layouts.append(caption_layout("".join(tokens)))
+    scale = min(scale, max_width / max(w for w, _ in layouts))
+    if scale < MIN_SCALE:
+        raise ValueError("강조 자막이 너무 깁니다. 의미 단위로 나누세요.")
+    return layouts, scale
+
+
+def caption(ss, *, x=256, y=748, max_width=CAPTION_WIDTH):
     if not ss:
         return
-    w, runs = caption_layout(ss)
-    with at(x, y, min(1, max_width / w)):
-        box(0, 0, w + 34, 58, 14, INK, 0)
-        for part, offset, f, color in runs:
-            c.drawString(part, offset - w / 2, 12, f, paint(color))
+    layouts, scale = caption_blocks(ss, max_width)
+    # Keep the bottom baseline fixed; a second row grows upward.
+    w = max(w for w, _ in layouts)
+    dy = 42 * (len(layouts) - 1)
+    with at(x, y, scale):
+        box(0, -dy / 2, w + 34, 58 + dy, 14, INK, 0)
+        for i, (width, runs) in enumerate(layouts):
+            for part, offset, f, color in runs:
+                c.drawString(part, offset - width / 2, 12 - dy + 42 * i, f, paint(color))
 
 
 def closeup(t, *, puff=0, chew=0, smile=0, open_=0, eyes="look", look=(0, 0)):
@@ -477,7 +519,7 @@ def _frame(t, scene, subtitle, scale, width, height, i):
     if not strokes:
         raise ValueError(f"{i}번 그림에 026 손선이 없습니다")
     if width > height:
-        caption(subtitle, x=480, y=491, max_width=852)
+        caption(subtitle, x=480, y=491, max_width=LANDSCAPE_CAPTION_WIDTH)
     else:
         caption(subtitle)
     return Image.fromarray(
