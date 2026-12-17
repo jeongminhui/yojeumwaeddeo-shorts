@@ -1,7 +1,7 @@
 {
   "mode": "B",
-  "reviewer": "",
-  "approved": false,
+  "reviewer": "채널 운영자",
+  "approved": true,
   "story_sha256": "3ef9dee1519a264c9cf294ce50f6d0d188796830d35a65ca894a8f57dc6c22be",
   "voice_pcm_sha256": "d06ca4966f0e090e464246cad9a83ac189621b8f3bf6224b2fde70aef1264a99",
   "stills": {

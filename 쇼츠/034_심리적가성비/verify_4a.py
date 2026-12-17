@@ -23,7 +23,12 @@ def verify(folder):
     assert scenes["speed"] == 1 and scenes["seconds"] == read(STORY)["seconds"] == 44.1
     assert review["story_sha256"] == still_review.digest(STORY)
     assert review["voice_pcm_sha256"] == hashlib.sha256(voice_pcm().tobytes()).hexdigest()
-    assert review["approved"] is False and review["reviewer"] == ""
+    if review["approved"] is True:
+        still_review.verify(stills / "still_review_v1.json", STORY, voice_pcm().tobytes())
+        status = "승인 확인"
+    else:
+        assert review["approved"] is False and review["reviewer"] == ""
+        status = "승인 대기"
     assert set(review["stills"]) == set(still_review.ROLES)
     files = set()
     time = 0
@@ -59,7 +64,7 @@ def verify(folder):
                     assert not ImageChops.difference(img, frame).getbbox(), path
     assert time == scenes["seconds"]
     assert files == set(layers.glob("*.png"))
-    print(f"{time:.2f}초 · {len(files)}개 레이어 · 16컷과 스틸 4장 RGB 일치 · 승인 대기")
+    print(f"{time:.2f}초 · {len(files)}개 레이어 · 16컷과 스틸 4장 RGB 일치 · {status}")
 
 
 if __name__ == "__main__":
