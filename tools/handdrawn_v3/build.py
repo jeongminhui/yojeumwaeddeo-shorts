@@ -11,7 +11,7 @@ from gate import digest as sha
 
 
 def render(
-    dest, fonts, frames, scene, captions, voice, score, foley, reactions, contacts, *, beats, sample=True, story=None
+    dest, fonts, frames, scene, captions, voice, score, foley, reactions, contacts, *, beats, sample=True, story=None, still_review=None
 ):
     dest = Path(dest)
     ink.load_fonts(Path(fonts))
@@ -31,6 +31,7 @@ def render(
         from story_v1 import bind, read, track
         if story is None:
             raise ValueError("새 완성본에는 story=연출표 경로를 지정하세요.")
+        story_path = story
         story = read(story)
         if story["style"] != "손그림":
             raise ValueError("손그림 연출표가 필요합니다.")
@@ -40,6 +41,12 @@ def render(
         for i, name, _ in reactions:
             if i > frames - 3 or (voice[i*3200:(i+3)*3200] ** 2).mean() >= .004**2:
                 raise ValueError(f"{i}번 {name}의 반응음과 해설이 겹치거나 잘립니다.")
+    approval = None
+    if not sample:
+        from still_review import verify
+        if still_review is None:
+            raise ValueError("본 렌더 전에 4A 스틸 4장 승인 기록을 지정하세요.")
+        approval = verify(still_review, story_path, voice.tobytes())
     dest.mkdir(parents=True, exist_ok=False)
     art = dest / "art"
     art.mkdir()
@@ -72,4 +79,6 @@ def render(
     )
     if story is not None:
         report["story"] = story
+    if approval is not None:
+        report["still_review"] = approval
     (dest / "take.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")

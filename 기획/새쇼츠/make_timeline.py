@@ -7,7 +7,7 @@ import shutil
 import sys
 
 FPS = 30
-SERIES = ("국내", "해외")
+SERIES = ("국내", "해외", "글로벌")
 # 2026-12-14 2축 확정 전 실험 슬롯(생활경제)은 그대로 렌더한다.
 LEGACY_SERIES = ("생활경제",)
 
@@ -40,7 +40,7 @@ def check_tiktok_duration(seconds):
 
 def build(spec):
     if not isinstance(spec, dict) or spec.get("series") not in SERIES + LEGACY_SERIES:
-        raise ValueError("series에는 국내(국내 소비) 또는 해외(해외 판매·역수출)를 지정하세요. 2축 개편 전 슬롯은 생활경제도 읽습니다.")
+        raise ValueError("series에는 국내·해외·글로벌 중 하나를 지정하세요. 2축 개편 전 슬롯은 생활경제도 읽습니다.")
     cuts = spec.get("cuts")
     if not isinstance(cuts, list) or not cuts:
         raise ValueError("cuts에 영상 컷을 하나 이상 입력하세요.")
