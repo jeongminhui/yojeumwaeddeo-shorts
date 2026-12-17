@@ -1,0 +1,46 @@
+name: Handdrawn brand theme regression
+on:
+  push:
+    branches: [codex/handdrawn-brand-v1-20261217]
+  pull_request:
+    paths:
+      - 'tools/handdrawn_v3/**'
+      - '기획/새쇼츠/손그림/profile.json'
+      - '채널세팅/캐릭터시트_v1.png'
+      - '.github/workflows/handdrawn-theme-v1.yml'
+permissions:
+  contents: read
+jobs:
+  theme:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/handdrawn_v3/*.py
+            /tools/handdrawn_v3/glyphs_v1/
+            /기획/새쇼츠/손그림/profile.json
+            /채널세팅/캐릭터시트_v1.png
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned rendering dependencies
+        run: python -m pip install 'numpy==2.3.5' 'skia-python==144.1' 'Pillow>=11'
+      - name: Theme and approval regressions
+        run: |
+          python -B tools/handdrawn_v3/test_theme_v1.py -v
+          python -B tools/handdrawn_v3/test_still_review.py
+          python -B tools/handdrawn_v3/test_linebreak.py
+      - name: Same-pose samples (not for publication)
+        run: python -B tools/handdrawn_v3/theme_stills_v1.py work/theme-v1-review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handdrawn-theme-v1-stills
+          path: work/theme-v1-review/
+          retention-days: 7
+          if-no-files-found: error
