@@ -29,13 +29,31 @@
     "height": 1920,
     "drawing_fps": 15,
     "output_fps": 30,
-    "line": "#271f1d",
-    "paper": "#fff7e4",
-    "accent": "#ffd648",
+    "line": "#231F20",
+    "paper": "#FBF4E6",
+    "accent": "#E86A42",
     "motion": "손의 준비 동작 → 행동 → 표정의 변화",
     "fonts": [
       "Gaegu Bold",
       "Jua Regular"
-    ]
+    ],
+    "palette": {
+      "bg_60": [
+        "#FBF4E6",
+        "#F4EAD5"
+      ],
+      "main_30": [
+        "#D97B48",
+        "#E5B24C",
+        "#4F6D8A"
+      ],
+      "accent_10": [
+        "#E86A42",
+        "#2F7CF6"
+      ]
+    },
+    "safe_zone": "모바일 9:16 우측 버튼·하단 자막 회피, 핵심 표정·숫자는 중앙 상~중단 60% 배치",
+    "layers": "배경 고정 레이어 + 캐릭터 몸통/팔/표정 투명 레이어 + 소품/효과음 기호 레이어 최소 3분리 (평면 크롭 이동 금지)",
+    "character_sheet": "채널세팅/캐릭터시트_v1.png"
   }
 }
