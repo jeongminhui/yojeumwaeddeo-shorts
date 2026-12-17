@@ -8,9 +8,11 @@ from PIL import Image
 
 if __package__:
     from .glyphs_v1 import Fonts
+    from .theme_v1 import resolve_color, token, use_theme
     from .linebreak import CAPTION_WIDTH, LANDSCAPE_CAPTION_WIDTH, MIN_SCALE, fit_lines
 else:
     from glyphs_v1 import Fonts
+    from theme_v1 import resolve_color, token, use_theme
     from linebreak import CAPTION_WIDTH, LANDSCAPE_CAPTION_WIDTH, MIN_SCALE, fit_lines
 
 strokes = 0
@@ -23,7 +25,7 @@ DARK = "#253632"
 
 
 def setc(cl):
-    return 0xFF000000 + int(cl[1:], 16)
+    return 0xFF000000 + int(resolve_color(cl)[1:], 16)
 
 
 def sat(v):
@@ -495,16 +497,18 @@ def closeup(t, *, puff=0, chew=0, smile=0, open_=0, eyes="look", look=(0, 0)):
         ln(-22, 44, -15, 55, -4, 56, 0, 49, 7, 57, 18, 54, 24, 43, w=4.5)
 
 
-def frame(i, scene, subtitle="", scale=2, *, clock=None):
-    """장면의 연기 시간만 진행한다. 이전 호출의 clock은 호환용으로 받는다."""
-    return _frame(i / 15, scene, subtitle, scale, 540, 960, i)
+def frame(i, scene, subtitle="", scale=2, *, clock=None, theme=None):
+    """장면의 연기 시간만 진행한다. 기존 호출은 legacy, 신규는 theme=load_brand()."""
+    with use_theme(theme):
+        return _frame(i / 15, scene, subtitle, scale, 540, 960, i)
 
 
-def landscape_frame(i, scene, subtitle="", scale=2, *, fps=12):
+def landscape_frame(i, scene, subtitle="", scale=2, *, fps=12, theme=None):
     """가로 손그림 한 장. 원화 번호로 호출하고 인코딩할 때만 프레임을 복제한다."""
     if fps <= 0:
         raise ValueError("원화 fps는 양수여야 합니다")
-    return _frame(i / fps, scene, subtitle, scale, 960, 540, i)
+    with use_theme(theme):
+        return _frame(i / fps, scene, subtitle, scale, 960, 540, i)
 
 
 def _frame(t, scene, subtitle, scale, width, height, i):

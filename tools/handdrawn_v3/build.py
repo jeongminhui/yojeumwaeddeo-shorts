@@ -11,9 +11,15 @@ from gate import digest as sha
 
 
 def render(
-    dest, fonts, frames, scene, captions, voice, score, foley, reactions, contacts, *, beats, sample=True, story=None, still_review=None
+    dest, fonts, frames, scene, captions, voice, score, foley, reactions, contacts, *, beats, sample=True, story=None, still_review=None, theme=None
 ):
     dest = Path(dest)
+    if theme is not None:
+        from theme_v1 import Theme
+        if not isinstance(theme, Theme):
+            raise TypeError('theme must be a load_brand() result')
+        theme.reference_bytes()  # Fail before creating any output.
+    theme_manifest = None if theme is None else theme.manifest()
     ink.load_fonts(Path(fonts))
     if len(voice) != frames * 3200:
         raise ValueError("음성과 그림 길이가 다릅니다")
@@ -46,7 +52,7 @@ def render(
         from still_review import verify
         if still_review is None:
             raise ValueError("본 렌더 전에 4A 스틸 4장 승인 기록을 지정하세요.")
-        approval = verify(still_review, story_path, voice.tobytes())
+        approval = verify(still_review, story_path, voice.tobytes(), theme=theme_manifest)
     dest.mkdir(parents=True, exist_ok=False)
     art = dest / "art"
     art.mkdir()
@@ -55,7 +61,8 @@ def render(
     for i in range(frames):
         line = next((s for a, b, s in captions if a <= i < b), "")
         try:
-            image = ink.frame(i, scene, line)
+            image = (ink.frame(i, scene, line) if theme is None
+                     else ink.frame(i, scene, line, theme=theme))
         except ValueError as error:
             raise ValueError(f"{i}번 그림 / {error}") from error
         image.save(art / f"{i:04}.png", compress_level=1)
@@ -77,6 +84,8 @@ def render(
         glyphs=ink.fonts.report(),
         stems={k: sha(dest / (k + ".wav")) for k in ("voice", "music", "cast", "foley", "mix")},
     )
+    if theme_manifest is not None:
+        report["theme"] = theme_manifest
     if story is not None:
         report["story"] = story
     if approval is not None:

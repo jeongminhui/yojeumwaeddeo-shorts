@@ -15,7 +15,7 @@ def digest(path):
     return h.hexdigest()
 
 
-def verify(path, story, voice_pcm):
+def verify(path, story, voice_pcm, *, theme=None):
     from PIL import Image
 
     path = Path(path)
@@ -23,6 +23,8 @@ def verify(path, story, voice_pcm):
     if (review.get("approved") is not True or review.get("mode") not in MODES
             or not isinstance(review.get("reviewer"), str) or not review["reviewer"].strip()):
         raise ValueError("4A 검수자, 작화 모드, 명시적 승인 필요")
+    if review.get("theme") != theme:
+        raise ValueError("4A 승인 이후 작화 테마/캐릭터 시트 변경")
     if review.get("story_sha256") != digest(story):
         raise ValueError("4A 승인 이후 연출표 변경")
     if review.get("voice_pcm_sha256") != hashlib.sha256(voice_pcm).hexdigest():
