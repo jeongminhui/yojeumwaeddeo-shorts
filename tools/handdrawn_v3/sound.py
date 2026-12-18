@@ -1,6 +1,7 @@
 """026 v2 악기, 접촉음, 모음 합성기와 48 kHz 스테레오 믹스."""
 
 import json
+import os
 from math import pi
 from pathlib import Path
 import numpy as np
@@ -9,8 +10,11 @@ from scipy.ndimage import uniform_filter1d, maximum_filter1d
 from scipy.signal import butter, sosfilt
 
 ROOT = Path(__file__).resolve().parents[2]
-cfg = json.loads((ROOT / "기획/새쇼츠/손그림/profile.json").read_text(encoding="utf8"))
-settings = cfg["mix"]
+if os.environ.get("YOJEUM_STYLE_LOCK"):
+    from tools.style_profile import runtime_config
+    settings = runtime_config("handdrawn_v3")["audio"]
+else:
+    settings = json.loads((ROOT / "기획/새쇼츠/손그림/profile.json").read_text(encoding="utf8"))["mix"]
 sr = settings["sample_rate"]
 
 

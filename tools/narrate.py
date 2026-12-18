@@ -135,7 +135,7 @@ def main():
             if profile is not None:
                 if args.style is not None:
                     parser.error("스타일 잠금과 기존 --style 옵션을 함께 쓸 수 없습니다.")
-                if profile["id"].startswith("character-ink@") and args.format == "shorts":
+                if profile["id"] == "character-ink@1" and args.format == "shorts":
                     args.style = "handdrawn"
             elif args.format == "shorts" and plan["style"] == "손그림":
                 args.style = "handdrawn"
@@ -145,7 +145,11 @@ def main():
                 checker = Path(__file__).resolve().parents[1] / "기획" / "대본검사.py"
                 subprocess.run([sys.executable, "-B", str(checker), str(args.script)])
             text, direction = story.voice(plan, args.act)
-            if profile is not None and "voice_direction" in profile:
+            if profile is not None and "production" in profile:
+                preset = profile["production"]["voice"][args.format]
+                # Only character profiles keep the optional cast-specific delivery notes.
+                direction = (preset + " " + direction).strip() if profile["id"].startswith("character-ink@") else preset
+            elif profile is not None and "voice_direction" in profile:
                 direction = profile["voice_direction"]
             args.direction = (direction + " " + args.direction).strip()
         else:

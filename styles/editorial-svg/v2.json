@@ -1,0 +1,68 @@
+{
+  "id": "editorial-svg@2",
+  "name": "손선·색면 모션",
+  "formats": [
+    "shorts"
+  ],
+  "story_style": "손그림",
+  "reference": "https://github.com/jeongminhui/yojeumwaeddeo-shorts/tree/cb95135d0e2de5bcb9720d192660bef5b1bb4616/쇼츠/037_당근스탠드",
+  "render_guide": "styles/editorial-svg/README.md",
+  "visual": "흔들리는 화면 대신 필압이 보이는 불균일한 손선, 절제된 색면, 여백. 점·선·면은 읽는 순서와 대비에 기여할 때만.",
+  "motion": "SVG 경로·도형의 변화와 리듬이 사건을 전달한다. 변형·이징·매치컷은 의미가 있을 때 한 동작에 집중한다.",
+  "sound": "덤덤하고 따뜻한 낭독. 종이·스위치처럼 장면에 난 소리를 작게 얹고 쉼을 살린다. 캐릭터 보이스·기본 도장 종지음을 가져오지 않는다.",
+  "review": "037을 기준으로 4A 독립 레이어와 형태 변화가 읽히는지 확인한다. 4B에서 폰 크기 재생·전 구간 청취·자막·포스터를 확인한다.",
+  "production": {
+    "art": {
+      "palette": {
+        "ink": "#302522",
+        "paper": "#F7EBD7",
+        "white": "#FFF3DC",
+        "blue": "#2B468B",
+        "navy": "#243975",
+        "gold": "#FFD15B",
+        "red": "#DF704E",
+        "pink": "#E7A393",
+        "plum": "#614450",
+        "cool": "#AAC0CD"
+      },
+      "fonts": [
+        "Gaegu Bold",
+        "Noto Sans CJK Bold"
+      ],
+      "layers": [
+        "고정 배경",
+        "독립 색면·손선",
+        "독립 소품·기호·문자"
+      ],
+      "character_sheet": null
+    },
+    "motion": {
+      "art_fps": 15,
+      "direction": "손선은 고정하고 핵심 변형만 SVG 경로와 물리 이징으로 움직인다. 점·선·면, 리듬·대비·보이는 순서는 필요한 곳에만."
+    },
+    "audio": {
+      "sample_rate": 48000,
+      "channels": 2,
+      "target_lufs": -15,
+      "peak_limit_dbtp": -1.4,
+      "foley": "필요할 때 종이·스위치 같은 접촉음. 음성 1배속, 정적을 살리고 026 캐릭터 반응·도장 종지음은 사용하지 않는다."
+    },
+    "render": {
+      "engine": "episode-svg-librsvg-cairo-ffmpeg",
+      "shorts": [
+        1080,
+        1920
+      ],
+      "output_fps": 30,
+      "guide": "styles/editorial-svg/README.md"
+    },
+    "review": {
+      "reference": "037",
+      "stills": "핵심 스틸 4장, 4×4 장면표, 코드·투명 레이어 분리와 변화 읽힘",
+      "shorts": "tools.story_v1 --media; 전체 시청·청취·자막·표지 확인"
+    },
+    "voice": {
+      "shorts": "뉴스처럼 읽거나 감정을 과장하지 않는다. 덤덤하고 따뜻한 한 화자. 짧은 문장은 담백하게, 발견이 있는 단어만 살리고 마지막 한 줄을 억지로 감싸지 않는다. 캐릭터 흉내나 귀여운 애드리브 없이 주어진 대사만 읽는다."
+    }
+  }
+}

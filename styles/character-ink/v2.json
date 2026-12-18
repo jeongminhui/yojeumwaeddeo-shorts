@@ -1,0 +1,84 @@
+{
+  "id": "character-ink@2",
+  "name": "캐릭터 손그림",
+  "formats": [
+    "shorts",
+    "long"
+  ],
+  "story_style": "손그림",
+  "reference": "쇼츠/026_카디비고추참치/언어/ko-KR/손그림/README.md",
+  "render_guide": "tools/handdrawn_v3/빠른시작.md",
+  "visual": "표정·몸짓·소품 접촉이 사건을 전달한다. 왜콩·덥석·딱지를 쓴다면 기존 시트와 팔·소매 비율을 지킨다.",
+  "motion": "배경 고정. 몸통·팔과 표정·소품을 독립시킨다. 동작 전 준비와 접촉 후 반응을 그린다.",
+  "sound": "캐릭터별 반응과 구체적 접촉음을 행동에 붙인다. 승인된 내레이션은 1배속으로 보존한다.",
+  "review": "026 v2와 휴대폰 크기로 비교한다. 손그림 쇼츠 기존 4A 승인 및 handdrawn_v3 gate를 유지한다. A/B는 이 스타일 안의 옵션이다.",
+  "production": {
+    "art": {
+      "palette": {
+        "bg_60": [
+          "#FBF4E6",
+          "#F4EAD5"
+        ],
+        "main_30": [
+          "#D97B48",
+          "#E5B24C",
+          "#4F6D8A"
+        ],
+        "accent_10": [
+          "#E86A42",
+          "#2F7CF6"
+        ]
+      },
+      "paper": "#FBF4E6",
+      "line": "#231F20",
+      "accent": "#E86A42",
+      "sheet": "채널세팅/캐릭터시트_v1.png",
+      "fonts": [
+        "Gaegu Bold",
+        "Jua Regular"
+      ],
+      "layers": "배경 고정 레이어 + 캐릭터 몸통/팔/표정 투명 레이어 + 소품/효과음 기호 레이어 최소 3분리 (평면 크롭 이동 금지)"
+    },
+    "motion": {
+      "art_fps": 15,
+      "direction": "손의 준비 동작 → 행동 → 표정의 변화",
+      "timing": {
+        "impact_lead_ms": 12,
+        "outro_ms": 1200,
+        "reaction_ms": 333.33
+      }
+    },
+    "audio": {
+      "sample_rate": 48000,
+      "narration_db": -0.35,
+      "score_db": -0.6,
+      "effects_db": 0.9,
+      "voice_duck_db": 3.7,
+      "peak_limit_dbtp": -1.1,
+      "target_lufs": -14.5,
+      "breath_gain_db": -10.5,
+      "ceiling_dbfs": -1.95,
+      "music": "3막 강약 설계: 1막 가벼운 퍼커션(brush/tick)+밝은 pluck → 반전 직전 0.2초 완전 무음 브레이크(효과음·캐릭터 반응음만) → 3막 bell 포인트 추가로 에너지 업 → 엔딩 도감 도장 순간 thud+ping 종지음.",
+      "foley": "실제 동작에 맞춘 소리, 짧은 무언 감탄, 마지막 한 마디 뒤의 종지음"
+    },
+    "render": {
+      "engine": "handdrawn_v3",
+      "shorts": [
+        1080,
+        1920
+      ],
+      "output_fps": 30,
+      "guide": "tools/handdrawn_v3/빠른시작.md"
+    },
+    "review": {
+      "shorts": "tools/handdrawn_v3/gate.py",
+      "stills": "tools/handdrawn_v3/시각검수_v1.md",
+      "long": "가로 렌더·전체 재생과 청취",
+      "reference": "026 v2"
+    },
+    "voice": {
+      "shorts": "손그림 코미디의 빠릿한 목소리. 옆에서 휴대폰으로 재밌는 걸 발견한 친구처럼 평소 대화보다 한 박자 빠르게 말한다. 첫 문장에서 호기심이 바로 들리게 하고, 말끝을 길게 끌거나 문장 사이를 느리게 비우지 않는다(일반 문장 쉼 0.3초 이내). 반전 직전에만 짧게 호흡을 끊고 핵심어 하나를 또렷하게 살린다. 숫자 앞은 단위까지 붙여 선명하게 읽는다. 마지막은 웃음 섞인 짧은 내림으로 경쾌하게 닫는다. 억지로 귀여운 목소리를 만들거나 모든 문장 끝을 올리지 않는다. 대본에 있는 말만 읽는다. 음악이나 효과음을 목소리로 흉내 내지 않는다.",
+      "long": "대화체로 자연스럽게, 막마다 다른 사람이 읽는 것처럼 음색을 바꾸지 않는다. 사람마다 호흡·강세를 달리할 수 있으나 대사 외 말은 넣지 않는다."
+    }
+  }
+}

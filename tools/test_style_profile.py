@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -7,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from tools import narrate
-from tools.style_profile import check, resolve
+from tools.style_profile import check, resolve, runtime_config, start
 from tools.story_v1 import read
 from tools.story_v1.review import inspect_media
 
@@ -95,6 +96,43 @@ class StyleProfileTest(unittest.TestCase):
         self.assertIsNone(outputs[1].kwargs["style"])
         self.assertIn("덤덤하고 따뜻한 한 화자", outputs[1].args[1])
         self.assertEqual(outputs[0].args[0], outputs[1].args[0])
+
+    def test_start_requires_choice_and_writes_only_one_lock(self):
+        with patch("tools.style_profile.ROOT", self.root):
+            a, b = Path("쇼츠/038_주제"), Path("롱폼/L10_주제")
+            with self.assertRaisesRegex(ValueError, "선택"):
+                start(a)
+            self.assertFalse((self.root / a).exists())
+            with self.assertRaisesRegex(ValueError, "검증되지"):
+                start(b, "editorial-svg@2")
+            self.assertFalse((self.root / b).exists())
+            self.assertEqual(start(a, "editorial-svg@2")["id"], "editorial-svg@2")
+            path = self.root / a / "style-lock.json"
+            self.assertEqual(check(path)["id"], "editorial-svg@2")
+            with self.assertRaises(FileExistsError):
+                start(a, "character-ink@2")
+            self.assertEqual(check(path)["id"], "editorial-svg@2")
+
+    def test_v2_presets_and_render_engine_are_isolated(self):
+        profiles = {key: resolve(key + "@2")[1]["production"] for key in (
+            "character-ink", "editorial-svg", "live-action")}
+        self.assertEqual(len({p["render"]["engine"] for p in profiles.values()}), 3)
+        for key, bundle in profiles.items():
+            episode = self.episode(key, key + "@2")
+            lock = episode.with_name("style-lock.json")
+            with patch.dict(os.environ, {"YOJEUM_STYLE_LOCK": str(lock)}):
+                self.assertEqual(runtime_config(bundle["render"]["engine"]), bundle)
+                with self.assertRaisesRegex(ValueError, "cannot run"):
+                    runtime_config("wrong-engine")
+        for key in ("character-ink", "editorial-svg"):
+            path = self.root / key / "story_v1.json"
+            with patch.object(sys, "argv", ["narrate", str(path), "--preview"]), \
+                 patch.object(narrate, "run") as run, patch.object(narrate.subprocess, "run"):
+                narrate.main()
+                self.assertIsNone(run.call_args.kwargs["style"])
+                self.assertIn(profiles[key]["voice"]["shorts"], run.call_args.args[1])
+                if key == "editorial-svg":
+                    self.assertNotIn(profiles["character-ink"]["voice"]["shorts"], run.call_args.args[1])
 
     def test_svg_review_is_not_character_gate(self):
         _, svg = resolve("editorial-svg@1")
