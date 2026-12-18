@@ -1,5 +1,6 @@
 """026 v2 선, 채색, 자막, 표정. 좌표는 540×960. 한 프로세스에서 한 장씩 그린다."""
 
+import os
 import random
 from contextlib import contextmanager
 from math import ceil, sin, cos, pi
@@ -20,6 +21,12 @@ PAPER = "#fff7e4"
 W = "#fffefa"
 Y = "#ffd648"
 DARK = "#253632"
+
+if os.environ.get("YOJEUM_STYLE_LOCK"):
+    from tools.style_profile import runtime_config
+    art = runtime_config("handdrawn_v3")["art"]
+    INK, PAPER, RED = art["line"], art["paper"], art["accent"]
+
 
 
 def setc(cl):

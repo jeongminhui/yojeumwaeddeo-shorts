@@ -1,0 +1,30 @@
+{
+  "id": "editorial-svg@1",
+  "name": "손선·색면 모션",
+  "formats": ["shorts"],
+  "story_style": "손그림",
+  "reference": "https://github.com/jeongminhui/yojeumwaeddeo-shorts/tree/cb95135d0e2de5bcb9720d192660bef5b1bb4616/쇼츠/037_당근스탠드",
+  "render_guide": "styles/editorial-svg/README.md",
+  "design": {
+    "canvas": [1080, 1920],
+    "art_fps": 15,
+    "output_fps": 30,
+    "palette": {
+      "ink": "#302522",
+      "paper": "#F7EBD7",
+      "white": "#FFF3DC",
+      "blue": "#2B468B",
+      "navy": "#243975",
+      "gold": "#FFD15B",
+      "red": "#DF704E",
+      "pink": "#E7A393",
+      "plum": "#614450",
+      "cool": "#AAC0CD"
+    }
+  },
+  "visual": "흔들리는 화면 대신 필압이 보이는 불균일한 손선, 절제된 색면, 여백. 점·선·면은 읽는 순서와 대비에 기여할 때만.",
+  "motion": "SVG 경로·도형의 변화와 리듬이 사건을 전달한다. 변형·이징·매치컷은 의미가 있을 때 한 동작에 집중한다.",
+  "voice_direction": "뉴스처럼 읽거나 감정을 과장하지 않는다. 덤덤하고 따뜻한 한 화자. 짧은 문장은 담백하게, 발견이 있는 단어만 살리고 마지막 한 줄을 억지로 감싸지 않는다. 캐릭터 흉내나 귀여운 애드리브 없이 주어진 대사만 읽는다.",
+  "sound": "덤덤하고 따뜻한 낭독. 종이·스위치처럼 장면에 난 소리를 작게 얹고 쉼을 살린다. 캐릭터 보이스·기본 도장 종지음을 가져오지 않는다.",
+  "review": "037을 기준으로 4A 독립 레이어와 형태 변화가 읽히는지 확인한다. 4B에서 폰 크기 재생·전 구간 청취·자막·포스터를 확인한다."
+}

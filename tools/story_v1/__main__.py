@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 
 from . import read, sheet
+from ..style_profile import for_story
 from .review import inspect_media, moments
 
 
@@ -12,15 +13,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("--media", type=Path)
+    parser.add_argument("--style-lock", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if args.out and not args.media:
         parser.error("검수 기록에는 완성본이 필요합니다.")
     try:
         plan = read(args.plan)
+        profile = for_story(plan, args.plan, args.style_lock)
         print(sheet(plan))
+        if profile:
+            print("제작 스타일", profile["id"])
         if args.media:
-            report = inspect_media(plan, args.media)
+            report = inspect_media(plan, args.media, profile=profile)
             print("실측", report["timing"])
             for t, name, note in moments(plan):
                 print(f"{t:.2f}초 {name} · 화면과 소리로 확인할 변화 · {note}")

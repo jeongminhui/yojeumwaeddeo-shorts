@@ -111,7 +111,8 @@ def main():
     parser.add_argument("output", type=Path, nargs="?")
     parser.add_argument("--format", choices=("shorts", "tiktok", "long"), default=None,
                         help="쇼츠(기본), 틱톡 1분 이상 해설형 또는 롱폼")
-    parser.add_argument("--style", choices=("handdrawn",), help="쇼츠 선택 스타일 · 손그림")
+    parser.add_argument("--style", choices=("handdrawn",), help="기존 쇼츠 선택 스타일 · 손그림")
+    parser.add_argument("--style-lock", type=Path, help="새 편의 고정 스타일 JSON")
     parser.add_argument("--act", type=int, help="롱폼 연출표에서 녹음할 막 번호")
     parser.add_argument("--direction", default="", help="이번 편 추가 연출")
     parser.add_argument("--preview", action="store_true", help="GitHub에서 설정만 확인 (합성 생략)")
@@ -120,15 +121,23 @@ def main():
         if args.script.suffix.lower() == ".json":
             if __package__:
                 from . import story_v1 as story
+                from .style_profile import for_story
             else:
                 import story_v1 as story
+                from style_profile import for_story
             plan = story.read(args.script)
             if args.format and args.format != plan["format"]:
                 parser.error("형식이 연출표와 다릅니다.")
             args.format = plan["format"]
             if args.act is not None and args.format != "long":
                 parser.error("막 단위 낭독은 롱폼에만 씁니다.")
-            if args.format == "shorts" and plan["style"] == "손그림":
+            profile = for_story(plan, args.script, args.style_lock)
+            if profile is not None:
+                if args.style is not None:
+                    parser.error("스타일 잠금과 기존 --style 옵션을 함께 쓸 수 없습니다.")
+                if profile["id"] == "character-ink@1" and args.format == "shorts":
+                    args.style = "handdrawn"
+            elif args.format == "shorts" and plan["style"] == "손그림":
                 args.style = "handdrawn"
             elif args.style:
                 parser.error("손그림 쇼츠 연출표를 지정하세요.")
@@ -136,8 +145,21 @@ def main():
                 checker = Path(__file__).resolve().parents[1] / "기획" / "대본검사.py"
                 subprocess.run([sys.executable, "-B", str(checker), str(args.script)])
             text, direction = story.voice(plan, args.act)
+            if profile is not None and "production" in profile:
+                preset = profile["production"]["voice"][args.format]
+                # Only character profiles keep the optional cast-specific delivery notes.
+                direction = (preset + " " + direction).strip() if profile["id"].startswith("character-ink@") else preset
+            elif profile is not None and "voice_direction" in profile:
+                direction = profile["voice_direction"]
             args.direction = (direction + " " + args.direction).strip()
         else:
+            if __package__:
+                from .style_profile import requires_lock
+            else:
+                from style_profile import requires_lock
+            if (args.style_lock is not None or args.script.with_name("style-lock.json").exists()
+                    or requires_lock(args.script)):
+                parser.error("편별 스타일 잠금은 연출표 JSON과 함께 사용하세요.")
             if args.act is not None:
                 parser.error("--act에는 롱폼 연출표가 필요합니다.")
             args.format = args.format or "shorts"
