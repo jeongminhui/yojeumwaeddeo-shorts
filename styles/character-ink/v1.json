@@ -1,0 +1,13 @@
+{
+  "id": "character-ink@1",
+  "name": "캐릭터 손그림",
+  "formats": ["shorts", "long"],
+  "story_style": "손그림",
+  "reference": "쇼츠/026_카디비고추참치/언어/ko-KR/손그림/README.md",
+  "render_guide": "tools/handdrawn_v3/빠른시작.md",
+  "settings": "기획/새쇼츠/손그림/profile.json",
+  "visual": "표정·몸짓·소품 접촉이 사건을 전달한다. 왜콩·덥석·딱지를 쓴다면 기존 시트와 팔·소매 비율을 지킨다.",
+  "motion": "배경 고정. 몸통·팔과 표정·소품을 독립시킨다. 동작 전 준비와 접촉 후 반응을 그린다.",
+  "sound": "캐릭터별 반응과 구체적 접촉음을 행동에 붙인다. 승인된 내레이션은 1배속으로 보존한다.",
+  "review": "026 v2와 휴대폰 크기로 비교한다. 손그림 쇼츠 기존 4A 승인 및 handdrawn_v3 gate를 유지한다. A/B는 이 스타일 안의 옵션이다."
+}

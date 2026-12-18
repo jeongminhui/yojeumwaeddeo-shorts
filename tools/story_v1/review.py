@@ -12,7 +12,7 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def inspect_media(plan, media):
+def inspect_media(plan, media, *, profile=None):
     validate(plan)
     media = Path(media)
     info = json.loads(subprocess.check_output([
@@ -34,7 +34,10 @@ def inspect_media(plan, media):
     fingerprint = digest(media)
     take_path = media.with_name("take.json")
     checked = False
-    if short and (plan["style"] == "손그림" or take_path.exists()):
+    svg = profile is not None and profile.get("id", "").startswith("editorial-svg@")
+    if svg:
+        require(not take_path.exists(), "SVG 완성본은 캐릭터 렌더의 take.json과 같은 폴더에 둘 수 없습니다.")
+    elif short and (plan["style"] == "손그림" or take_path.exists()):
         take = json.loads(take_path.read_text(encoding="utf8"))
         require(take["video"] == fingerprint and take["sample"] is False and take.get("story") == plan,
                 "손그림 완성본과 렌더 당시 연출표를 대조하세요.")
@@ -42,7 +45,7 @@ def inspect_media(plan, media):
         checked = True
     return dict(schema="story-v1", video=fingerprint, plan=plan, seconds=actual,
                 timing=timing(plan["format"], plan["topic"], actual, plan.get("exception", "")),
-                cast_track_checked=checked)
+                cast_track_checked=checked, **({"style_profile": profile["id"]} if profile else {}))
 
 
 def moments(plan):

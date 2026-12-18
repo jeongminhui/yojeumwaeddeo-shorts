@@ -31,6 +31,12 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/story_v1/
+            /tools/style_profile.py
+            /tools/test_style_profile.py
+            /styles/
+            /쇼츠/**/style-lock*.json
+            /롱폼/**/style-lock*.json
+            /episodes/**/style-lock*.json
             /tools/handdrawn_v3/linebreak.py
             /tools/handdrawn_v3/test_linebreak.py
             /tools/handdrawn_v3/still_review.py
@@ -57,7 +63,7 @@ jobs:
         run: |
           python -m pip install 'Pillow>=11,<14'
           python -B -m unittest discover -s tools/handdrawn_v3 -p test_still_review.py
-          python -B -m unittest tools.test_daily_topics
+          python -B -m unittest tools.test_daily_topics tools.test_style_profile
       - name: Existing checks and fixtures
         run: |
           python -B 기획/대본검사_테스트.py
