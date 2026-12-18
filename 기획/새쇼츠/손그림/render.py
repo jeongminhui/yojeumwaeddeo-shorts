@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import os
+import sys
 import struct
 import subprocess
 import wave
@@ -34,6 +36,26 @@ def check_inputs(art, mix, video):
     return len(frames)
 
 
+def video_settings():
+    if not os.environ.get("YOJEUM_STYLE_LOCK"):
+        return json.loads(PROFILE.read_text(encoding="utf-8"))["video"]
+
+    # Direct script launches must resolve the same locked profile as the mixer.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    try:
+        from tools.style_profile import runtime_config
+    finally:
+        sys.path.pop(0)
+    settings = runtime_config("handdrawn_v3")
+    width, height = settings["render"]["shorts"]
+    return {
+        "width": width,
+        "height": height,
+        "drawing_fps": settings["motion"]["art_fps"],
+        "output_fps": settings["render"]["output_fps"],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("art", type=Path)
@@ -42,8 +64,8 @@ def main():
     args = parser.parse_args()
     if args.output.suffix.lower() != ".mp4" or args.output.exists():
         parser.error("새 MP4 경로가 필요합니다.")
-    video = json.loads(PROFILE.read_text(encoding="utf-8"))["video"]
     try:
+        video = video_settings()
         count = check_inputs(args.art, args.mix, video)
     except (ValueError, OSError, wave.Error, EOFError) as exc:
         parser.error(str(exc))
