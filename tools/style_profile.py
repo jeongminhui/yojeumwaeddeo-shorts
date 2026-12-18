@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 STYLES = ROOT / "styles"
 EPISODE_FORMATS = {"쇼츠": "shorts", "롱폼": "long"}
+PRODUCTION_ROOTS = {*EPISODE_FORMATS, "episodes"}
 SECTIONS = {"art", "motion", "voice", "audio", "render", "review"}
 
 
@@ -55,13 +56,27 @@ def check(path, *, format=None, story_style=None):
     return profile
 
 
+def requires_lock(input_path):
+    """Only production directories present when styles were introduced can opt out."""
+    path = Path(input_path).resolve()
+    if not path.is_relative_to(ROOT):
+        return False  # standalone tooling and test fixtures are not episode folders
+    parts = path.relative_to(ROOT).parts
+    if len(parts) < 3 or parts[0] not in PRODUCTION_ROOTS:
+        return False
+    existing = (STYLES / "legacy-episodes.txt").read_text(encoding="utf-8").splitlines()
+    return "/".join(parts[:2]) not in existing
+
+
 def for_story(plan, story_path, lock_path=None):
     path = lock_path if lock_path is not None else Path(story_path).with_name("style-lock.json")
     if lock_path is not None or path.exists():
         if path.resolve().parent != Path(story_path).resolve().parent:
             raise ValueError("연출표와 같은 편 폴더의 스타일 잠금만 사용할 수 있습니다.")
         return check(path, format=plan["format"], story_style=plan["style"])
-    return None  # Existing episodes keep their original behavior.
+    if requires_lock(story_path):
+        raise ValueError("새 편에 style-lock.json이 없습니다. 제작 스타일을 먼저 선택하세요.")
+    return None  # Existing episodes and standalone fixtures keep their original behavior.
 
 
 def catalog(format):

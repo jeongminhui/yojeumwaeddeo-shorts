@@ -10,7 +10,7 @@
 
 1. 주제 승인 때 스타일도 묻고 사용자가 하나를 고른 뒤에만 새 편을 시작한다. 공유 마스터 허브의 **9_요즘왜떠_스타일선택**에서 편별 드롭다운을 사용하거나, 저장소 루트에서 `python -B -m tools.style_profile start "쇼츠/038_주제"`로 메뉴를 연다. 시트에서 고른 경우 같은 키를 `--style editorial-svg@2`로 넘긴다. 이 명령은 편 폴더와 잠금 파일만 만든다. 스타일 미선택 상태로는 대본·녹음·작화에 들어가지 않는다.
 2. 4A·4B는 바로 그 파일을 검사한다. `python -B -m tools.style_profile check "쇼츠/NNN_주제/style-lock.json" --format shorts`가 한 스타일의 설정만 출력한다. 다른 편·다른 스타일의 폴더를 기본 지침으로 읽지 않는다.
-3. 연출표는 종전 호환용 `style` 값(손그림/실사)을 유지한다. 새 세부 구분은 잠금 파일에만 둔다. `python -B -m tools.story_v1 "쇼츠/NNN_주제/story_v1.json" --style-lock "쇼츠/NNN_주제/style-lock.json"`로 일치를 확인한다. 기존 편은 소급 변경하지 않는다.
+3. 연출표는 종전 호환용 `style` 값(손그림/실사)을 유지한다. 새 세부 구분은 잠금 파일에만 둔다. `python -B -m tools.story_v1 "쇼츠/NNN_주제/story_v1.json" --style-lock "쇼츠/NNN_주제/style-lock.json"`로 일치를 확인한다. 기존 main 편은 소급 변경하지 않는다. 목록에 없는 신규 제작 폴더는 잠금 없이는 연출표 검사·녹음이 중단된다. `legacy-episodes.txt`는 기존 main 기준의 역사 목록으로, 새 편을 추가해 검사에서 제외하지 않는다.
    같은 편 폴더의 기본 `style-lock.json`은 연출표 검사와 `tools/narrate.py`가 자동으로 읽는다. 새 버전을 쓰면 두 명령에 같은 `--style-lock` 경로를 명시한다.
 4. 잠금 파일에는 스타일 키와 설정 파일 해시가 들어간다. 이미 고정한 파일은 덮어쓰지 않는다. 스타일이나 프로필을 바꿀 경우 신규 버전·새 잠금 파일(`style-lock_v2.json` 등)을 만들고, 이미 확인한 작화·모션은 새 기준으로 검수한다. 프로필 개정은 `v2.json`과 `@2`를 새로 추가한다.
 

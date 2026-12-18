@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from tools import narrate
-from tools.style_profile import check, resolve, runtime_config, start
+from tools.style_profile import check, for_story, resolve, runtime_config, start
 from tools.story_v1 import read
 from tools.story_v1.review import inspect_media
 
@@ -112,6 +112,26 @@ class StyleProfileTest(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 start(a, "character-ink@2")
             self.assertEqual(check(path)["id"], "editorial-svg@2")
+
+    def test_new_production_story_stops_before_narration_without_lock(self):
+        with patch("tools.style_profile.ROOT", self.root):
+            new = self.root / "쇼츠/999_신규편/story_v1.json"
+            legacy = self.root / "쇼츠/026_카디비고추참치/story_v1.json"
+            for path in (new, legacy):
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps(self.plan), encoding="utf-8")
+            self.assertIsNone(for_story(self.plan, legacy))
+            with self.assertRaisesRegex(ValueError, "새 편에 style-lock"):
+                for_story(self.plan, new)
+            for path in (new, new.with_suffix(".txt")):
+                with patch.object(sys, "argv", ["narrate", str(path), "--preview"]), \
+                     patch.object(narrate, "run") as run, patch("sys.stderr"):
+                    with self.assertRaises(SystemExit) as stop:
+                        narrate.main()
+                    self.assertEqual(stop.exception.code, 2)
+                    run.assert_not_called()
+            self.lock("editorial-svg@2", new.with_name("style-lock.json"))
+            self.assertEqual(for_story(self.plan, new)["id"], "editorial-svg@2")
 
     def test_v2_presets_and_render_engine_are_isolated(self):
         profiles = {key: resolve(key + "@2")[1]["production"] for key in (

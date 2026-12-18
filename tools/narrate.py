@@ -153,7 +153,12 @@ def main():
                 direction = profile["voice_direction"]
             args.direction = (direction + " " + args.direction).strip()
         else:
-            if args.style_lock is not None or args.script.with_name("style-lock.json").exists():
+            if __package__:
+                from .style_profile import requires_lock
+            else:
+                from style_profile import requires_lock
+            if (args.style_lock is not None or args.script.with_name("style-lock.json").exists()
+                    or requires_lock(args.script)):
                 parser.error("편별 스타일 잠금은 연출표 JSON과 함께 사용하세요.")
             if args.act is not None:
                 parser.error("--act에는 롱폼 연출표가 필요합니다.")
