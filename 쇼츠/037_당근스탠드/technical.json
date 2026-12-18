@@ -1,0 +1,27 @@
+{
+  "frame_width": 1080,
+  "frame_height": 1920,
+  "fps": 30,
+  "art_fps": 15,
+  "frames": 860,
+  "duration_seconds": 28.666667,
+  "video_sha256": "360c6f7f83495d145c169f4f54c568e7db824b352586ee0180267ab5b0e2b367",
+  "voice_source_sha256": "202c8697c71940e2ae0cbe92a6cae1ffb73f7d00213be1f8c90ccbf996bde539",
+  "voice_duration_seconds": 28.27,
+  "voice_speed": 1.0,
+  "audio_tracks": {
+    "format": "AAC",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "integrated_lufs": -15.49,
+    "true_peak_dbtp": -4.47
+  },
+  "validation": [
+    "decoded video and audio without FFmpeg errors",
+    "checked 16 frame storyboard at delivery size",
+    "checked subtitle bounds and Korean font",
+    "verified four groups of independent graphical layers"
+  ],
+  "human_heard_full_unrecorded": true,
+  "visibility_requested": "private"
+}
