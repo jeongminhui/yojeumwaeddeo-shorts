@@ -42,11 +42,16 @@ def render(
             if i > frames - 3 or (voice[i*3200:(i+3)*3200] ** 2).mean() >= .004**2:
                 raise ValueError(f"{i}번 {name}의 반응음과 해설이 겹치거나 잘립니다.")
     approval = None
+    expected = {}
     if not sample:
         from still_review import verify
         if still_review is None:
             raise ValueError("본 렌더 전에 4A 스틸 4장 승인 기록을 지정하세요.")
         approval = verify(still_review, story_path, voice.tobytes())
+        from proof026 import active, approved_frames, check_frame
+        if active(story_path):
+            expected = approved_frames(still_review, frames)
+            approval.update(style="character-ink@3", frames=sorted(expected))
     dest.mkdir(parents=True, exist_ok=False)
     art = dest / "art"
     art.mkdir()
@@ -58,6 +63,8 @@ def render(
             image = ink.frame(i, scene, line)
         except ValueError as error:
             raise ValueError(f"{i}번 그림 / {error}") from error
+        if expected:
+            check_frame(expected, i, image)
         image.save(art / f"{i:04}.png", compress_level=1)
         counts.append(ink.strokes)
     script = sound.ROOT / "기획/새쇼츠/손그림/render.py"

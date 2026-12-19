@@ -85,9 +85,14 @@ def catalog(format):
         m = re.fullmatch(r"v([1-9][0-9]*)", path.stem)
         if m:
             slug = path.parent.name
-            latest[slug] = max(latest.get(slug, 0), int(m[1]))
-    profiles = [resolve(f"{slug}@{version}")[1] for slug, version in latest.items()]
-    return [p for p in profiles if format in p["formats"]]
+            # The latest shorts preset may not support long-form. Resolve per format.
+            version = int(m[1])
+            if slug in latest and latest[slug][0] >= version:
+                continue
+            profile = resolve(f"{slug}@{version}")[1]
+            if format in profile["formats"]:
+                latest[slug] = (version, profile)
+    return [profile for _, profile in latest.values()]
 
 
 def runtime_config(engine):
