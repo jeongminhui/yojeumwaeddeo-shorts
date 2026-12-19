@@ -11,6 +11,8 @@ import wave
 REPO = "jeongminhui/leda-voice-automation"
 CHANNEL = "요즘왜떠"
 PRESET_PATH = Path(__file__).resolve().parents[1] / "기획" / "새쇼츠" / "leda.json"
+# leda-voice-automation 워크플로의 voice 선택지와 같은 순서·표기다.
+VOICES = ("Leda", "Zephyr", "Aoede", "Autonoe", "Kore", "Puck", "Fenrir", "Orus", "Charon")
 
 
 # 숫자 전체 또는 지정한 단어만 바꾼다. 원고·자막에는 적용하지 않는다.
@@ -63,7 +65,7 @@ def report_pace(script, duration):
     print(f"쉼 포함 약 {count / duration:.2f}음절/초 (측정값; 속도는 참고 영상·정보량·미리듣기로 결정)")
 
 
-def run(script, direction, preview, output, *, video_format="shorts", style=None):
+def run(script, direction, preview, output, *, video_format="shorts", style=None, voice=None):
     if style is not None:
         if style != "handdrawn" or video_format != "shorts":
             raise ValueError("손그림 스타일은 shorts에서만 선택할 수 있습니다.")
@@ -77,6 +79,12 @@ def run(script, direction, preview, output, *, video_format="shorts", style=None
         direction = (preset["tiktok_direction"] + "\n" + direction.strip()).strip()
     inputs = dict(channel=CHANNEL, format=remote_format, script=spoken_script(script),
                   direction=direction, preview=preview)
+    if voice is not None and str(voice).strip():
+        name = str(voice).strip()
+        matched = next((candidate for candidate in VOICES if candidate.lower() == name.lower()), None)
+        if matched is None:
+            raise ValueError(f"지원하지 않는 목소리입니다: {name} (사용 가능: {', '.join(VOICES)})")
+        inputs["voice"] = matched
     result = subprocess.run(
         ["gh", "api", f"repos/{REPO}/actions/workflows/channel-narration.yml/dispatches",
          "-H", "X-GitHub-Api-Version: 2026-03-10", "--input", "-"],
@@ -115,6 +123,7 @@ def main():
     parser.add_argument("--style-lock", type=Path, help="새 편의 고정 스타일 JSON")
     parser.add_argument("--act", type=int, help="롱폼 연출표에서 녹음할 막 번호")
     parser.add_argument("--direction", default="", help="이번 편 추가 연출")
+    parser.add_argument("--voice", choices=VOICES, help="Gemini TTS 목소리 (미지정 시 기본 Leda)")
     parser.add_argument("--preview", action="store_true", help="GitHub에서 설정만 확인 (합성 생략)")
     args = parser.parse_args()
     try:
@@ -173,7 +182,8 @@ def main():
             if args.output.exists():
                 parser.error(f"파일이 이미 있습니다: {args.output}")
             args.output.parent.mkdir(parents=True, exist_ok=True)
-        run(text, args.direction, args.preview, args.output, video_format=args.format, style=args.style)
+        run(text, args.direction, args.preview, args.output, video_format=args.format, style=args.style,
+            voice=args.voice)
     except (ValueError, OSError, wave.Error, subprocess.CalledProcessError) as error:
         parser.error(str(error))
 

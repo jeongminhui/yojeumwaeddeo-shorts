@@ -40,6 +40,24 @@ class NarrationTest(unittest.TestCase):
         self.assertEqual(json.loads(gh.call_args.kwargs["input"])["inputs"],
                          dict(channel="요즘왜떠", format="long", script="첫 줄", direction="", preview=False))
 
+    @patch.object(narrate.subprocess, "run", side_effect=OSError)
+    def test_voice_dispatch(self, gh):
+        with self.assertRaises(OSError):
+            narrate.run("첫 줄", "", True, None, voice="zephyr")
+        self.assertEqual(json.loads(gh.call_args.kwargs["input"])["inputs"]["voice"], "Zephyr")
+        with self.assertRaises(OSError):
+            narrate.run("첫 줄", "", True, None, video_format="tiktok", voice="Kore")
+        inputs = json.loads(gh.call_args.kwargs["input"])["inputs"]
+        self.assertEqual((inputs["format"], inputs["voice"]), ("shorts", "Kore"))
+        # 비우거나 생략하면 기존 요청과 같은 입력을 보낸다.
+        for blank in (None, "", "  "):
+            with self.assertRaises(OSError):
+                narrate.run("첫 줄", "", True, None, voice=blank)
+            self.assertNotIn("voice", json.loads(gh.call_args.kwargs["input"])["inputs"])
+        with self.assertRaisesRegex(ValueError, "지원하지 않는 목소리"):
+            narrate.run("첫 줄", "", True, None, voice="Unknown")
+        self.assertEqual(gh.call_count, 5)
+
     def test_local_styles(self):
         source = Path(__file__).resolve().parents[1] / "기획" / "새쇼츠" / "make_narration.py"
         spec = importlib.util.spec_from_file_location("local_leda", source)
