@@ -40,6 +40,26 @@ class StyleProfileTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
 
+    def test_character_profile_per_format(self):
+        from tools.style_profile import catalog
+        for fmt, version in (("long", 2), ("shorts", 3)):
+            ids = [p["id"] for p in catalog(fmt)]
+            self.assertEqual([k for k in ids if k.startswith("character-ink@")],
+                             [f"character-ink@{version}"])
+            self.assertIn("live-action@2", ids)
+            self.assertEqual("editorial-svg@2" in ids, fmt == "shorts")
+        path = self.root / "style-lock.json"
+        self.lock("character-ink@3", path)
+        with self.assertRaisesRegex(ValueError, "검증되지"):
+            check(path, format="long")
+        with patch.dict(os.environ, YOJEUM_STYLE_LOCK=str(path)):
+            config = runtime_config("handdrawn_v3")
+            art = config["art"]
+            self.assertEqual((art["paper"], art["line"], art["accent"]),
+                             ("#fff7e4", "#271f1d", "#f44726"))
+            self.assertEqual((config["motion"]["art_fps"], config["render"]["output_fps"]), (15, 30))
+        self.assertEqual(resolve("character-ink@2")[1]["production"]["art"]["line"], "#231F20")
+
     def test_cli_switch_a_b_a(self):
         a = self.episode("a", "character-ink@1")
         b = self.episode("b", "editorial-svg@1")
