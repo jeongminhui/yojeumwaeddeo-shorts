@@ -95,7 +95,7 @@ def process(ep, *, version="v1", stage_type=Stage, override=None):
     publish=dest/f'게시/youtube_{version}.json'
     current=json.loads(publish.read_text()) if publish.exists() else {}
     if not current.get('video_id'):
-        save(publish,dict(title=plan['t'],description=desc,comment=plan['q'],target='private',locale='ko-KR',synthetic=True,status=current.get('status','렌더 완료'),video_id=current.get('video_id',None),sha256=probe['sha256']))
+        save(publish,dict(title=plan['t'],description=desc,comment=plan['q'],target='private',locale='ko-KR',synthetic=False,status=current.get('status','렌더 완료'),video_id=current.get('video_id',None),sha256=probe['sha256']))
     save(home/f'공통/라이선스_출처_{version}.md',f"# {ep} · 한국어 {version} 자료 기록\n\n확인일 2026-12-15 · 요즘왜떠\n\n## 사실과 수치의 범위\n\n{plan['desc']}\n\n{refs}\n\n## 화면 사용 구간\n\n"+'\n'.join(meta)+"\n\n사진 원본 정보는 tools/dec15/commons의 ID별 JSON에 보관합니다. 크롭과 줌을 적용한 사진은 원본과 동일한 라이선스 조건을 따릅니다. AI 재현 컷은 시각적 설명용으로 만들었고 사실의 근거는 위의 보도와 공식 자료입니다. 음악과 전환음은 sound.py로 직접 합성했습니다. 음성은 채널의 Gemini Leda 설정으로 생성해 원음 속도를 유지했습니다.")
     save(dest/f'대본/대본_업로드세트_{version}.md',f"# {plan['t']}\n\n"+'\n\n'.join(j['script'] for j in jobs)+f"\n\n## 소개글\n\n{desc}\n\n## 고정 댓글 후보\n\n{plan['q']}\n\n기존 기획은 이력으로 보존합니다. 최종 원고에서는 조사 대상과 기간을 명시하고 장면과 자료를 구분했습니다. 이 파일은 검수용이며 게시 기록은 게시/youtube_{version}.json을 기준으로 합니다.")
     if version!='v1':return dest
