@@ -1,0 +1,119 @@
+{
+  "file": "039_bag_charm_beauty_ko-KR_v1.mp4",
+  "bytes": 20288637,
+  "video": "be5aed5db9ba1644268d4e1146e924ee1bb08e354672e4397b93d3f5389a9f6d",
+  "cover": "3e66ee2377542000bb73190ce7f006adfee342f5b8f97d415173670e4da23560",
+  "take": "e15b12959804bf252060f0cdb1c1b239b7d295d1c5891e93ef8035d1517870f3",
+  "reference": "ccacd8a9f8370f6b565c75b9012c558bf49e4b7ed3312f26cefac1e81c4c905b",
+  "title": "가방에 선크림 달고 다니는 진짜 이유",
+  "drawings": 533,
+  "video_stream": {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "avg_frame_rate": "30/1",
+    "nb_frames": "1066",
+    "duration": "35.533333"
+  },
+  "audio_stream": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "35.533333"
+  },
+  "lufs": -14.12,
+  "true_peak_dbtp": -1.71,
+  "master_gain_db": 0.9,
+  "input_seconds": 35.47,
+  "input_speed": 1.0,
+  "source_sha256": "820a6589dcf6b3888731d682637a2764e338736f082a5f5aafe8476107f35bd6",
+  "story_sha256": "f4ef338c501a93af86d0d9e3abcf0781ea8ac974fdb0acf5b18819d84bf274ac",
+  "approval_4a": {
+    "mode": "B",
+    "manifest_sha256": "301efb10664ed54855b06eb95ecbc887443424dafa9347ff2ab1efff9afe21e9"
+  },
+  "layers": 178,
+  "layer_type": "코드 레이어 · 컷별 대표 포즈 기준 합계",
+  "cuts": 12,
+  "beats": 12,
+  "captions": 27,
+  "contacts": 13,
+  "reactions": [
+    [
+      93,
+      "딱지",
+      "놀람"
+    ],
+    [
+      231,
+      "덥석",
+      "만족"
+    ]
+  ],
+  "reaction_windows": [
+    {
+      "frame": 93,
+      "who": "딱지",
+      "tone": "놀람",
+      "voice_rms": 0.000442
+    },
+    {
+      "frame": 231,
+      "who": "덥석",
+      "tone": "만족",
+      "voice_rms": 0.000281
+    }
+  ],
+  "pace": {
+    "chars": 236,
+    "full_cps": 6.654,
+    "speech_cps": 6.82,
+    "silence_rule": "ffmpeg -42 dBFS, 0.25초 이상",
+    "pauses": [
+      0.328583,
+      0.273375,
+      0.263875
+    ]
+  },
+  "mix": {
+    "compressor_ratio": 2,
+    "threshold_dbfs": -17,
+    "bgm_relative_db": -19,
+    "voice_duck_db": 7,
+    "pitch": [],
+    "emphasis": [],
+    "breaths": [],
+    "breaks": []
+  },
+  "cast_track_checked": true,
+  "technical_gate": "gate.check passed",
+  "upload_approved": false,
+  "motion": {
+    "file": "039_bag_charm_beauty_ko-KR_v1.mp4",
+    "pairs": 354,
+    "median_changed_pixels_pct": 3.25,
+    "median_active_tiles_pct": 27.08,
+    "review_1s": [
+      {
+        "start_s": 6,
+        "median_active_tiles_pct": 41.67
+      },
+      {
+        "start_s": 30,
+        "median_active_tiles_pct": 40.1
+      },
+      {
+        "start_s": 34,
+        "median_active_tiles_pct": 38.54
+      },
+      {
+        "start_s": 0,
+        "median_active_tiles_pct": 37.5
+      },
+      {
+        "start_s": 5,
+        "median_active_tiles_pct": 36.46
+      }
+    ]
+  }
+}
