@@ -306,7 +306,7 @@ def narration(path, frames, breaks, *, until=None, pitch=(), emphasis=(), breath
     return y
 
 
-def mix(folder, voice, score, foley, reactions):
+def mix(folder, voice, score, foley, reactions, *, optional_reactions=False):
     """반주와 효과는 완성본 시간을 사용한다."""
     music = np.zeros((len(voice), 2))
     effects = np.zeros_like(music)
@@ -329,6 +329,7 @@ def mix(folder, voice, score, foley, reactions):
     reduction = np.minimum(1, linear(settings["ceiling_dbfs"]) / np.maximum(1e-7, pk))
     full *= uniform_filter1d(reduction, int(sr * 0.014))[:, None]
     for key, y in zip(("voice", "music", "foley", "cast", "mix"), (voice, music, effects, cast, full)):
-        if not np.all(np.isfinite(y)) or np.max(abs(y)) < 0.005:
+        silent_cast = optional_reactions and key == "cast" and len(reactions) == 0
+        if not np.all(np.isfinite(y)) or (not silent_cast and np.max(abs(y)) < 0.005):
             raise ValueError(f"{key} 트랙이 비었습니다")
         wavfile.write(folder / (key + ".wav"), sr, np.int16(np.clip(y * 32767, -32767, 32767)))

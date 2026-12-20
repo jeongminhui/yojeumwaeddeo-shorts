@@ -26,6 +26,7 @@ def render(
         except ValueError as error:
             raise ValueError(f"{a}번 그림부터 나오는 자막 / {error}") from error
         prev = b
+    optional_reactions = False
     if story is not None or not sample:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from story_v1 import bind, read, track
@@ -37,7 +38,9 @@ def render(
             raise ValueError("손그림 연출표가 필요합니다.")
         if reactions is None:
             reactions = track(story)
-        bind(story, frames, beats, reactions)
+        from proof026 import active
+        optional_reactions = active(story_path)
+        bind(story, frames, beats, reactions, optional_reactions=optional_reactions)
         for i, name, _ in reactions:
             if i > frames - 3 or (voice[i*3200:(i+3)*3200] ** 2).mean() >= .004**2:
                 raise ValueError(f"{i}번 {name}의 반응음과 해설이 겹치거나 잘립니다.")
@@ -48,14 +51,14 @@ def render(
         if still_review is None:
             raise ValueError("본 렌더 전에 4A 스틸 4장 승인 기록을 지정하세요.")
         approval = verify(still_review, story_path, voice.tobytes())
-        from proof026 import active, approved_frames, check_frame
-        if active(story_path):
+        from proof026 import approved_frames, check_frame
+        if optional_reactions:
             expected = approved_frames(still_review, frames)
             approval.update(style="character-ink@3", frames=sorted(expected))
     dest.mkdir(parents=True, exist_ok=False)
     art = dest / "art"
     art.mkdir()
-    sound.mix(dest, voice, score, foley, reactions)
+    sound.mix(dest, voice, score, foley, reactions, optional_reactions=optional_reactions)
     counts = []
     for i in range(frames):
         line = next((s for a, b, s in captions if a <= i < b), "")

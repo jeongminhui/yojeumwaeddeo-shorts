@@ -159,7 +159,7 @@ def track(plan, fps=15):
     return [(round(c["react"] * fps), c["who"], c["tone"]) for c in plan["cues"] if "tone" in c]
 
 
-def bind(plan, frames, beats, reactions):
+def bind(plan, frames, beats, reactions, *, optional_reactions=False):
     """완성 쇼츠에서 연출표의 핵심 행동과 실제 그린 구간, 반응음을 대조한다."""
     validate(plan)
     require(plan["format"] == "shorts", "세로 렌더러에는 쇼츠 연출표를 지정하세요.")
@@ -167,7 +167,8 @@ def bind(plan, frames, beats, reactions):
     expected = track(plan)
     require(all(a[0] + 3 <= b[0] for a, b in zip(expected, expected[1:]))
             and all(i <= frames - 3 for i, *_ in expected), "반응음이 겹치거나 잘립니다.")
-    require(len(expected) >= 2 and expected == list(map(tuple, reactions)), "배역별 반응음과 시점 불일치")
+    require((optional_reactions or len(expected) >= 2) and expected == list(map(tuple, reactions)),
+            "배역별 반응음과 시점 불일치")
     for cue in plan["cues"]:
         if "who" not in cue:
             continue

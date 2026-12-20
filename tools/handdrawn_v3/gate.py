@@ -66,6 +66,15 @@ def needs_review(meta, path):
     return False
 
 
+def optional_cast_reactions(take):
+    """The locked @3 render marks its verified 4A record; older takes keep the minimum."""
+    proof = take.get("still_review") or {}
+    story = take.get("story") or {}
+    return (take.get("sample") is False and story.get("format") == "shorts"
+            and story.get("style") == "손그림" and proof.get("style") == "character-ink@3"
+            and len(proof.get("frames", ())) == 4)
+
+
 def sound_check(video, take, n):
     import numpy as np
     from scipy.io.wavfile import read as wav
@@ -74,13 +83,17 @@ def sound_check(video, take, n):
     def rms(x):
         return np.sqrt(np.mean((x.astype(float) / 32768) ** 2))
 
+    optional = optional_cast_reactions(take)
+
     def track(kind):
         path = video.parent / (kind + ".wav")
         require(digest(path) == take["stems"][kind], f"{kind} 파일 변경")
         sr, s = wav(path, mmap=True)
         shape = (n * 3200,) if kind == "voice" else (n * 3200, 2)
+        silent_cast = optional and kind == "cast" and not take["reactions"]
         require(
-            sr == 48000 and s.dtype == np.int16 and s.shape == shape and rms(s) > 0.0005,
+            sr == 48000 and s.dtype == np.int16 and s.shape == shape
+            and (not np.any(s) if silent_cast else rms(s) > 0.0005),
             f"{kind}의 길이·음량·형식",
         )
         return s
@@ -93,7 +106,8 @@ def sound_check(video, take, n):
     last = -1
     for i, name, tone in take["reactions"]:
         require(
-            type(i) is int and last < i <= n - 3 and name in CAST and tone in ("의심", "놀람", "만족"),
+            type(i) is int and last < i <= n - 3 and name in CAST and tone in ("의심", "놀람", "만족")
+            and (not optional or last < 0 or last + 3 <= i),
             "반응 시점·배역·억양",
         )
         section = slice(i * 3200, (i + 3) * 3200)
@@ -102,7 +116,7 @@ def sound_check(video, take, n):
             f"{i}번 반응음 누락 또는 해설이 겹침",
         )
         last = i
-    require(len(take["reactions"]) >= 2, "두 차례 이상의 실제 무언 반응 확인 필요")
+    require(optional or len(take["reactions"]) >= 2, "두 차례 이상의 실제 무언 반응 확인 필요")
     last = -1
     for i, action in take["contacts"]:
         require(type(i) is int and last < i < n and action.strip(), "접촉음 순서")

@@ -41,7 +41,12 @@ def inspect_media(plan, media, *, profile=None):
         take = json.loads(take_path.read_text(encoding="utf8"))
         require(take["video"] == fingerprint and take["sample"] is False and take.get("story") == plan,
                 "손그림 완성본과 렌더 당시 연출표를 대조하세요.")
-        bind(plan, len(take["strokes"]), take["beats"], take["reactions"])
+        optional = profile is not None and profile.get("id") == "character-ink@3"
+        if optional:
+            proof = take.get("still_review") or {}
+            require(proof.get("style") == profile["id"] and len(proof.get("frames", ())) == 4,
+                    "캐릭터 손그림 @3 원화 검수 기록 불일치")
+        bind(plan, len(take["strokes"]), take["beats"], take["reactions"], optional_reactions=optional)
         checked = True
     return dict(schema="story-v1", video=fingerprint, plan=plan, seconds=actual,
                 timing=timing(plan["format"], plan["topic"], actual, plan.get("exception", "")),
