@@ -77,5 +77,9 @@ YOJEUM_STYLE_LOCK="$PWD/$E/style-lock.json" python -B "$E/verify_4b.py" work/039
 
 ## 유튜브 업로드 (@요즘-왜떠)
 
-- v1 예약본 `lr2HjFByh1w`(36초, 2026-12-21 06:35 예약)는 수정안 반영본으로 교체하며 삭제한다.
-- v2 업로드 정보는 업로드 뒤 이 절에 기록한다.
+- **v2 본편(수정안 반영본)**: https://www.youtube.com/shorts/Pai7B6RaEGI (ID `Pai7B6RaEGI`) · 스튜디오: https://studio.youtube.com/video/Pai7B6RaEGI/edit · 길이 0:30
+- 제목: `가방에 선크림 달고 다니는 진짜 이유` · 공개 상태: `2026-12-21 06:35` KST 예약 공개 · 재생목록: `요즘 왜 줄 서?` · 아동용 아님 · AI 사용 `아니요, AI를 사용하지 않았습니다.` · 카테고리 교육 · 댓글 켜짐 · 파일명 `039_bag_charm_beauty_v2_final.mp4`
+- 설명란: 수정 대본 요약 + 엔딩 질문 `립밤파, 선크림파?` + `출처: 파이낸셜뉴스(뉴스1) https://www.fnnews.com/news/202612200641031004` + 해시태그 `#요즘왜떠 #쇼츠 #백꾸 #폰꾸 #K뷰티 #화장품트렌드 #소비심리 #직장인`
+- 고정댓글(일부 공개 상태에서 `@요즘-왜떠`로 작성·고정): `립밤파, 선크림파? 구독해 두시면 다음 트렌드도 바로 짚어드릴게요` / `영상에 나온 ‘백꾸’는 가방 꾸미기, ‘폰꾸’는 스마트폰 꾸미기의 줄임말이에요. 출처: 뉴스1·파이낸셜뉴스 2026-12-20 https://www.fnnews.com/news/202612200641031004` — 예약 전환 뒤에는 예약 영상에서 댓글이 숨겨지므로 공개 직후 확인은 `scheduled-actions/💬-039-고정댓글-확인`(`2026-12-21 06:37`)이 맡는다.
+- 증거 스크린샷: `downloads/039_v2_pinned_comment.png`(고정 확인), `downloads/039_v2_scheduled_final.png`(스튜디오 예약 목록), `downloads/039_v2_schedule_dialog_0635.png`(예약 날짜·시간 대화상자)
+- v1 예약본 `lr2HjFByh1w`(36초)는 삭제했다.
