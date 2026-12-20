@@ -1,0 +1,29 @@
+{
+  "mode": "B",
+  "reviewer": "",
+  "approved": false,
+  "story_sha256": "9b1286e7756632c871b2f23a52c76efcaed3498e9e2564b7a87dcbc24967c844",
+  "voice_pcm_sha256": "d8e5481ca5f79de03d3a615f054623de450a1fa43e6a4857910bf7c1e511863c",
+  "stills": {
+    "hook": {
+      "file": "01_hook.png",
+      "sha256": "7ae836925f3857ce915961c8a2064b5d65304b514b69f7d9d13757a9e2244d6a",
+      "frame": 81
+    },
+    "evidence": {
+      "file": "02_evidence.png",
+      "sha256": "d3fafa8611d238b8b542981f712b63aa5c8ccd5e42ad3ac4eabe478cd8c43ef6",
+      "frame": 176
+    },
+    "reaction": {
+      "file": "03_reaction.png",
+      "sha256": "61b07425d9d83d401773f52413a2b146b7c794a8fd7cc4aa6f06b0af8c8a104e",
+      "frame": 332
+    },
+    "ending": {
+      "file": "04_ending.png",
+      "sha256": "67f3b905407687d46c3f120bcf179be60c21d164d07832d8db04662946f7c002",
+      "frame": 454
+    }
+  }
+}
