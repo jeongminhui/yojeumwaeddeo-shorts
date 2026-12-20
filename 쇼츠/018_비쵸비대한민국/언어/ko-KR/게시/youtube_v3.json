@@ -20,7 +20,7 @@
   "language": "ko",
   "categoryId": 27,
   "selfDeclaredMadeForKids": false,
-  "containsSyntheticMedia": true,
+  "containsSyntheticMedia": false,
   "paidPromotion": false,
   "requestedAction": "비공개 업로드",
   "status": "uploaded_private",
