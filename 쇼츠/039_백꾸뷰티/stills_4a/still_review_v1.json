@@ -1,0 +1,35 @@
+{
+  "mode": "B",
+  "reviewer": "Pickle · 039 수정안(v2) 자동 검수(대표 스틸 4장·11컷 장면표 육안 대조)",
+  "approved": true,
+  "story_sha256": "a611c1787b05e54114edc9cc8529cfd230f5a581a30b7d3647d7c2d8f42ff89b",
+  "voice_pcm_sha256": "f0b0e2cfba318ae3fe0b2f605ddc359684ea6b91f08be6d040abb90dabead985",
+  "stills": {
+    "hook": {
+      "file": "01_hook.png",
+      "sha256": "d0b8408b662efc7d49f3ebc1f195084bcfe1b5fb54cac5dcbae766ceeac545b2",
+      "frame": 67
+    },
+    "evidence": {
+      "file": "02_evidence.png",
+      "sha256": "aa409e7aeaf11836b9796f9ac2dc627f499ceb38521effa21bf90e4ba0f040eb",
+      "frame": 202
+    },
+    "reaction": {
+      "file": "03_reaction.png",
+      "sha256": "5cc2d820c6e5e0323e9b0e68e7c4e098c4ebc87eca6512ab5ee243d9270f9f11",
+      "frame": 386
+    },
+    "ending": {
+      "file": "04_ending.png",
+      "sha256": "a94ed58c9950fe0605dfeeb106f7831674534946eca3f69f16803c8317a0a4c0",
+      "frame": 435
+    }
+  },
+  "notes": [
+    "딱지가 스마트폰 뒷면에 붙은 립밤을 보고 놀란 표정과 함께 시선이 립밤에 고정된다.",
+    "세포라 쇼핑백 앞에서 10㎖ 선크림 두 개가 키링에 나란히 매달려 있고 덥석이 웃는다.",
+    "보석 트레이 위에서 화장품 키링이 목걸이·반지 옆에 나란히 놓여 반짝인다.",
+    "첫 가방으로 돌아와 왜콩이 웃으며 가방을 보여 주고 질문 아래 도감 도장이 찍힌다."
+  ]
+}
