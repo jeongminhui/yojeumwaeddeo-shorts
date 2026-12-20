@@ -1,4 +1,4 @@
-"""038 / 026 v2의 손선으로 그린 고정 방사광과 세 친구. 좌표는 540×960, 출력은 두 배."""
+"""038 / 026 v2의 손선으로 그린 세 친구와 장면용 공통 도구. 좌표는 540×960, 출력은 두 배."""
 
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -98,28 +98,6 @@ def burst(base="#ffe783", ray="#fff2b4", centre=(237, 449), turn=0, n=18):
         for j in range(n):
             with at(*centre, 1, turn + j * 360 / n):
                 shape([-1, 56, -75, 700, 66, 700], ray, 0, k=0)
-
-
-def wood():
-    """026의 아주 낮은 나무 띠. 소품은 이 선을 경계로 앞뒤가 바뀐다."""
-    with layer("counter"):
-        shape([-8, 830, 130, 831, 551, 825, 548, 970, -9, 970], "#edbf87", 5, k=0.04)
-        for x, y, length in [
-            (22, 851, 84),
-            (90, 878, 104),
-            (24, 932, 43),
-            (258, 855, 130),
-            (335, 865, 87),
-            (471, 847, 60),
-            (303, 892, 75),
-            (467, 907, 112),
-            (220, 941, 172),
-            (165, 910, 101),
-            (401, 920, 55),
-            (37, 914, 123),
-        ]:
-            ln(x, y, x + length * 0.6, y - 2, x + length, y - 1, w=2.1, col="#d99a60")
-            ln(x + 9, y + 3, x + length * 0.79, y + 2, w=1.8, col="#fbd199")
 
 
 def _letters(text, y, size, max_width, *, lead=False, red_until=0):
@@ -273,9 +251,8 @@ def _bean():
         k=1.06,
         r=1.28,
     )
-    # 말린 세 가닥과 한 톨처럼 붙은 볼 하이라이트
+    # 말린 두 가닥과 한 톨처럼 붙은 볼 하이라이트
     ln(-8, -134, -25, -153, -31, -172, w=5.5)
-    ln(-6, -134, -6, -161, 1, -178, w=5.9)
     ln(-4, -135, 12, -153, 35, -159, w=5.5)
 
 
@@ -443,93 +420,44 @@ def _roll():
     ln(-157, -83, -98, -94, 32, -101, 105, -103, w=4, col="#ffe7ac")
 
 
-def _torso(who, guest):
-    if who == "roll":
-        edge = [v for j in range(15) for v in (181 - j * 25, 442 - 15 * (j % 2))]
-        paper = [158, 88, 156, 160, 170, 316, *edge, -149, 188, -157, 88]
-        shape(paper + [1, 94], W, 0, k=0.16)
-        ln(*paper, w=5.8, k=0.16)
-        for y in (153, 176, 199):
-            ln(-92, y, 82, y - 4, w=4, col="#886954")
-        return
-    if who == "cat":
-        shape(
-            [
-                83,
-                315,
-                162,
-                273,
-                199,
-                220,
-                189,
-                142,
-                209,
-                117,
-                236,
-                119,
-                255,
-                147,
-                246,
-                244,
-                196,
-                305,
-                110,
-                353,
-            ],
-            FUR,
-            5.7,
-            k=1,
-        )
-        for j in range(3):
-            ln(198 + 6 * j, 152 + 25 * j, 225, 148 + 25 * j, 251 - 2 * j, 146 + 27 * j, w=10, col=TABBY)
-    if guest:
-        shape([-91, 80, 89, 84, 130, 280, 111, 335, -97, 339, -127, 296], MINT, 7, k=0.47)
-        return
-    shape(
-        [-103, 83, -143, 167, -147, 292, -132, 548, 1, 651, 127, 548, 148, 288, 132, 144, 95, 85],
-        MINT if who == "cat" else CORAL,
-        5.8,
-        k=0.78,
-    )
-    if who == "bean":
-        for j, span in enumerate([126, 137, 141, 141, 138, 134, 131, 127, 124, 120, 112]):
-            y = 146 + j * 43
-            ln(-span, y, -30, y + 6, span, y + 3, col="#fff6dc", w=13)
-    else:
-        ln(-120, 361, -64, 369, 12, 371, 123, 366, w=6, col="#22a994")
-
-
 def _eyes(mood, gaze):
     for side in (-1, 1):
         x = 72 * side
         with at(x, 0, 1, side * 4):
-            if mood in ("stars", "joy") and not (mood == "joy" and side == 1):
+            if mood in ("stars", "joy", "wow") and not (mood == "joy" and side == 1):
                 oval(0, 0, 34, 39, "#2d1b13", 2.2, r=0.94)
                 shine(-4, -5, 1.05, 9, W, 0)
                 dot(15, 17, 5.3, W)
             elif mood in ("smile", "nod", "joy"):
                 ln(-27, 4, 0, 14 if mood == "nod" else -13, 27, 5, w=7.5, k=1.33)
-            elif mood in ("shock", "lens", "peek"):
-                if mood == "lens" and side == -1:
-                    ln(-29, -11, 5, -7, 26, -13, w=6)
-                    oval(8, 0, 9, 14, I, 0)
-                else:
-                    oval(0, 0, 37, 40, W, 5.1)
-                    oval(gaze, 9, 17, 21, I, 0)
-                    dot(gaze - 5, 1, 5, W)
-                    ln(-21, -49, -2, -58, 19, -55, w=5.4)
-            elif mood == "rush":
-                ln(18 * side, -20, -14 * side, 0, 19 * side, 14, k=0.2, w=8)
+            elif mood in ("shock", "peek"):
+                oval(0, 0, 37, 40, W, 5.1)
+                oval(gaze, 9, 17, 21, I, 0)
+                dot(gaze - 5, 1, 5, W)
+                ln(-21, -49, -2, -58, 19, -55, w=5.4)
+            elif mood == "focus":
+                oval(-7, 8, 13, 18, I, 0)
+                dot(-10, 1, 3.7, W)
+                y = -39 if side > 0 else -10
+                ln(-30, y, -8, y - 7, 27, y - 3, w=7)
+            elif mood in ("worried", "pout"):
+                oval(gaze, 5, 12, 17, I, 0)
+                ln(-25 * side, -45, 0, -35, 28 * side, -28, w=6)
             else:
                 oval(gaze, 6, 10, 15, I, 0)
-                if mood in ("hmm", "focus"):
-                    f = side if mood == "hmm" else 1
-                    ln(-29 * side, -21 + f * 10, 0, -23, 26 * side, -22 - f * 12, w=6.1)
 
 
 def _mouth(mood):
-    if mood in ("stars", "joy", "smile", "rush"):
-        s = 0.75 if mood == "smile" else 1
+    if mood == "focus":
+        ln(-21, 48, 22, 48, w=6)
+    elif mood == "pout":
+        ln(-13, 28, 13, 31, 19, 41, 4, 48, 18, 56, 14, 66, -10, 68, w=6.2, k=1.2)
+    elif mood == "wow":
+        with at(0, 65, 1.18):
+            oval(0, 0, 43, 36, "#5b211b", 4.7)
+            oval(1, 16, 28, 14, "#ff8471", 2.5)
+    elif mood in ("stars", "joy", "smile"):
+        s = 0.75 if mood == "smile" else 1.07
         with at(0, 49, s):
             shape(
                 [-31, -21, -16, -15, 1, -22, 16, -14, 31, -20, 28, 11, 16, 32, 0, 38, -18, 32, -29, 11],
@@ -538,10 +466,8 @@ def _mouth(mood):
                 k=1.02,
             )
             shape([-25, 12, -8, 3, 11, 4, 25, 13, 14, 30, 0, 35, -15, 29], "#ff9a88", 0)
-            if mood == "rush":
-                shape([-24, -13, -6, -15, 2, -19, 19, -10, 24, -13, 17, -1, -6, 0, -20, -3], W, 0)
-    elif mood in ("shock", "peek", "look"):
-        with at(0, 48, 1 if mood == "shock" else 0.66, -8):
+    elif mood in ("shock", "peek", "worried"):
+        with at(0, 48, 1.4 if mood == "shock" else 0.75, -8):
             oval(0, 0, 24, 30, "#712218", 5.8)
             shape([-19, 12, -6, 4, 11, 6, 19, 14, 10, 24, -9, 24], "#ff8775", 0)
     elif mood == "nod":
@@ -550,16 +476,51 @@ def _mouth(mood):
         ln(-18, 47, -5, 41, 15, 44, w=5.4)
 
 
-def actor(who, pose, mood, gaze=0, sweat=False):
-    with layer(who + "_torso", pose if who == "roll" else Pose(pose.x, pose.y, pose.s)):
-        _torso(who, mood == "nod")
+def torso(who, pose):
+    with layer(who + "_torso", pose):
+        if who == "roll":
+            edge = [v for j in range(15) for v in (166 - j * 24, 324 - 17 * (j % 2))]
+            shape([158, 87, 156, 160, *edge, -149, 188, -157, 88], W, 6.5, k=0.16)
+            for y in (151, 177, 203):
+                ln(-92, y, 82, y - 4, w=5, col="#886954")
+            for j in range(14):
+                ln(-50 + j * 8, 242, -50 + j * 8, 279, w=4 + j % 3)
+        else:
+            shape(
+                [-102, 77, -146, 199, -151, 300, 0, 331, 152, 301, 142, 198, 92, 78],
+                MINT if who == "cat" else CORAL,
+                7,
+                k=0.63,
+            )
+            if who == "bean":
+                for j, span in enumerate([125, 137, 141, 144]):
+                    y = 144 + j * 44
+                    ln(-span, y, -30, y + 6, span, y + 3, col="#fff6dc", w=15)
+            else:
+                ln(-136, 282, -34, 296, 136, 283, w=9, col="#23af97")
+
+
+def tail(pose):
+    with layer("cat_tail", pose):
+        for w, col in ((43, I), (35, FUR)):
+            ln(0, 0, 45, -9, 83, -50, 84, -103, 69, -118, w=w, col=col, k=1.2)
+        for x, y, a in ((52, -16, -34), (76, -40, -57), (86, -72, -88), (82, -100, -108)):
+            with at(x, y, 1, a):
+                ln(-1, -15, 2, 0, -2, 15, w=7, col=TABBY)
+
+
+def blush(x, y, d, cat=False):
+    with at(x, y, 1, -d * 9):
+        oval(0, 0, 27, 14, "#ff855d" if cat else "#ff9373", 0)
+        for j in (-1, 0, 1):
+            ln(j * 10 - 3, 5, j * 10 + 3, -6, w=2.2, col="#f56448", r=0.33)
+
+
+def face(who, pose, mood, gaze=0, sweat=0):
     with layer(who + "_head", pose):
         {"cat": _cat, "bean": _bean, "roll": _roll}[who]()
         for d in (-1, 1):
-            with at(118 * d, 45, 1, -d * 9):
-                oval(0, 0, 27, 14, "#ff9373" if who != "cat" else "#ff855d", 0)
-                for j in (-1, 0, 1):
-                    ln(j * 10 - 3, 5, j * 10 + 3, -6, w=2.2, col="#f56448", r=0.33)
+            blush(118 * d, 45, d, who == "cat")
         if who == "bean":
             oval(139, 39, 13, 9, W, 2.8, a=38)
     with layer(who + "_eyes", pose):
@@ -569,44 +530,52 @@ def actor(who, pose, mood, gaze=0, sweat=False):
     if sweat:
         with layer(who + "_sweat", pose):
             drop(-137, -22, 0.95, -12)
+            if sweat == 2:
+                drop(134, -34, 0.8, 14)
 
 
-def sleeve(who, side, start, hand, elbow):
-    dx, dy = hand[0] - start[0], hand[1] - start[1]
-    length = hypot(dx, dy)
-    with layer(f"{who}_sleeve_{side}"):
-        if who == "roll":
-            # 딱지의 가는 팔은 명세서의 바깥으로 둥글게 휘어 장갑으로 이어진다.
-            if side == "L" and dy < 0:
-                edge = start[0] - 27
-                ln(*start, edge, start[1] - 14, edge + 5, hand[1] + 11, *hand, w=6.2, k=1.07)
-            else:
-                elbow_x = max(start[0], hand[0]) + 27 if side == "R" else max(13, min(start[0], hand[0]) - 27)
-                ln(*start, elbow_x, (start[1] + hand[1]) * 0.5 + 13, *hand, w=6.2, k=0.91)
-            return
-        if elbow:
-            # 소품 뒤로 팔꿈치를 빼고 손목은 소품 양옆에 남긴다.
-            points = [*start, *elbow, *hand]
-            for colour, width in ((I, 64), (MINT if who == "cat" else CORAL, 53)):
-                ln(*points, w=width, col=colour, k=0.74)
-            with at(*elbow, 1, degrees(atan2(hand[1] - elbow[1], hand[0] - elbow[0]))):
-                ln(4, -25, 8, 0, 4, 25, w=9, col="#15ab93" if who == "cat" else P)
-            return
-        _cuff(who, start, dx, dy, length)
-
-
-def _cuff(who, start, dx, dy, length):
-    with at(*start, 1, degrees(atan2(dy, dx))):
-        mint = who == "cat"
-        cuff = length * 0.68
-        shape([cuff - 13, -21, length, -22, length + 9, 0, length, 23, cuff - 9, 22], W, 5, k=0.47)
+def profile(pose):
+    """그래프 앞에서 왼쪽을 보는 왜콩. 볼 윤곽과 눈 하나만 앞으로 나온다."""
+    with layer("bean_head", pose):
         shape(
-            [-17, -24, 6, -33, cuff, -30, cuff + 4, -5, cuff, 28, 0, 32, -24, 20, -31, 0],
-            MINT if mint else CORAL,
-            5.5,
-            k=0.67,
+            [
+                -118,
+                -11,
+                -100,
+                -82,
+                -33,
+                -133,
+                56,
+                -120,
+                128,
+                -48,
+                132,
+                58,
+                95,
+                115,
+                4,
+                136,
+                -103,
+                119,
+                -151,
+                77,
+                -144,
+                36,
+            ],
+            W,
+            6.7,
+            k=1.06,
         )
-        ln(cuff - 21, -26, cuff - 17, 1, cuff - 21, 27, w=7 if mint else 12, col="#1bad99" if mint else P)
+        ln(-15, -127, -23, -156, -39, -172, w=6)
+        ln(-12, -127, 4, -159, 22, -165, w=6)
+        blush(0, 46, 1)
+        oval(18, 45, 13, 9, W, 3, a=25)
+    with layer("bean_eyes", pose):
+        oval(-61, -8, 35, 42, I, 2)
+        shine(-66, -14, 1.03, 6, W, 0)
+        dot(-46, 9, 6, W)
+    with layer("bean_mouth", pose):
+        ln(-122, 50, -101, 61, -81, 47, w=7)
 
 
 def mitten(who, side, point, scale, tilt):
@@ -635,12 +604,23 @@ class Grip:
         return self.prop.point(self.u, self.v)
 
 
-def sleeves(who, pose, left, right, elbows=(None, None)):
-    for side, sign, grip, elbow in zip("LR", (-1, 1), (left, right), elbows, strict=True):
-        shoulder = (
-            pose.point(sign * 155, 187) if who == "roll" else (pose.x + sign * 102, pose.y + pose.s * 155)
-        )
-        sleeve(who, side, shoulder, grip.point, elbow)
+def sleeves(who, grips, starts, elbows=(None, None)):
+    # 앵글마다 어깨가 들어오는 지점은 다르지만 손목은 항상 소품에 묶인다.
+    for side, start, grip, elbow in zip("LR", starts, grips, elbows, strict=True):
+        hand = grip.point
+        size = grip.size
+        x, y = start
+        ex, ey = elbow or start
+        path = [x, y, *([ex, ey] if elbow else []), *hand]
+        cat = who == "cat"
+        with layer(f"{who}_sleeve_{side}"):
+            for colour, width in ((I, 61), (MINT if cat else CORAL, 50)):
+                ln(*path, w=width * size, col=colour, k=0.83, r=0.66)
+            dx, dy = hand[0] - ex, hand[1] - ey
+            with at(*hand, size, degrees(atan2(dy, dx))):
+                if hypot(dx, dy) > 46 * size:
+                    ln(-50, -21, -44, 0, -50, 21, w=10, col="#11a58d" if cat else P)
+                ln(-35, -22, -30, 0, -35, 22, w=4.4)
 
 
 def hands(who, left, right):

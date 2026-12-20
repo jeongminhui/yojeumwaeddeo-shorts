@@ -1,26 +1,29 @@
 """038의 소품 원화. 숫자, 펜 자국, 앞뒤로 겹치는 물건도 각기 다른 판에 그린다."""
 
-from math import cos, sin, pi
+from math import cos, pi, sin
 from random import Random
 
 from drawing import (
     BLUE,
+    CORAL,
     GOLD,
-    I,
     MINT,
-    P,
     RED,
     TEAL,
+    I,
+    P,
     W,
     layer,
     tag,
 )
+from timeline import ink
+
 from tools.handdrawn_v3.ink import at, box, dot, ln, oval, shape, shine, txt
 
 SCARLET = "#ea2b12"
 
 
-def lens(p):
+def lens(p, enlarge=False):
     with layer("magnifier", p):
         ln(0, 58, 0, 129, w=30)
         ln(0, 58, 0, 127, w=20, col="#ad4b25")
@@ -28,9 +31,13 @@ def lens(p):
         box(0, 68, 28, 16, 4, GOLD, 4)
         oval(0, 0, 60, 60, None, 20)
         oval(0, 0, 60, 60, None, 10, "#94dff5")
+        if enlarge:
+            oval(0, 0, 51, 51, "#fffceb", 0)
         ln(-43, -8, -32, -28, -14, -40, w=6, col="#a3e5f9")
         ln(25, 34, 35, 26, 41, 15, w=4, col="#ace7f8")
         ln(-49, -34, -34, -49, -7, -59, w=5, col=W, r=0.5)
+        if enlarge:
+            tag("마라탕", 0, 0, 38, I, 94, 6 - p.a)
 
 
 def pen(p):
@@ -142,14 +149,14 @@ def _chat():
     shine(13, -9, 0.22, 2, GOLD, 1)
 
 
-def statement(p, circles=2):
+def statement(p, circles=2, under_lens=False):
     with layer("card_statement", p):
         edge = [v for i in range(15) for v in (147 - i * 21, 108 - 9 * (i % 2))]
         shape([-147, -104, -51, -108, 115, -106, 147, -77, *edge, -146, -14], W, 4.7, k=0.12)
         shape([114, -105, 114, -77, 146, -77], "#ffd972", 3.6, k=0.08)
         ln(-139, -95, -139, 0, -140, 94, w=5, col="#ffe9b5")
-        tag("카드 명세서", 0, -82, 27, "#534039")
-        ln(-121, -61, -4, -60, 124, -62, w=2.6)
+        tag("카드 명세서", -61 if under_lens else 0, -82, 25 if under_lens else 27, "#534039")
+        ln(-121, -61, -51, -60, 10 if under_lens else 124, -62, w=2.6)
         for y in (-1, 65):
             for j in range(20):
                 x = -125 + j * 13
@@ -166,36 +173,32 @@ def statement(p, circles=2):
             ln(10, -4, 32, -27, w=3.4)
         with at(-106, 32, 0.73):
             _chat()
-        tag("마라탕", 24, -31, 35, I, 153)
-        tag("챗GPT 구독료", 23, 32, 34, I, 193)
+        if under_lens:
+            tag("마라탕", 70 if circles else 53, -61 if circles else -51, 33 if circles else 25, I, 73)
+        else:
+            tag("마라탕", 24, -31, 35, I, 153)
+        tag("챗GPT 구독료", 23, 32, 34, I, 186)
     for j in range(circles):
+        if under_lens and j == 0:
+            with layer("mala_ring", p.child(70, -61, 1, -3)):
+                oval(0, 0, 46, 26, None, 5, SCARLET)
+            continue
         with layer(
             ("mala_ring", "subscription_ring")[j], p.child(23, -31 if j == 0 else 32, 1, -3 if j == 0 else -1)
         ):
-            r = (73, 109)[j]
+            r = (73, 114)[j]
             oval(0, 0, r, 27, None, 5.8, SCARLET, r=1.28)
             ln(-r + 5, -6, -r * 0.61, -25, -5, -29, r * 0.69, -21, r - 2, -5, col=RED, w=2.2, k=1.15)
             ln(r * 0.57, 23, r * 0.92, 14, r + 5, 0, col=SCARLET, w=3)
 
 
-def cart_back(p, handle=False):
+def cart_back(p):
     with layer("basket_back", p):
         shape([-143, -20, -124, -63, 112, -66, 140, -24, 128, 28, -118, 21], "#ff9e19", 4.9, k=0.39)
         shape([-133, -15, -110, -52, 103, -51, 131, -14, 115, 31, -120, 29], "#b54b10", 3, "#843817", k=0.29)
-        for x in (-81, 81):
-            ln(x, 76, x, 104, w=17)
-            oval(x, 111, 20, 20, I, 3.4)
-            dot(x, 111, 10, W)
-            dot(x, 111, 5, "#ff9c14")
-    if handle:
-        with layer("basket_handle", p):
-            for c, w in ((I, 23), ("#49c2ff", 12)):
-                ln(-111, -30, -88, -125, -67, -143, 65, -143, 90, -124, 113, -26, w=w, col=c)
-            box(0, -143, 111, 27, 12, BLUE, 4.8)
-            ln(-43, -149, 25, -150, w=4, col="#94ebff")
 
 
-def cart_front(p, sign="tall"):
+def cart_front(p):
     with layer("basket_front", p):
         shape([-138, -23, 140, -24, 118, 69, 104, 84, -104, 86, -121, 69], GOLD, 5.6, k=0.33)
         shape([-134, -10, 133, -10, 128, 6, -130, 8], "#ff981a", 0, k=0.22)
@@ -209,16 +212,6 @@ def cart_front(p, sign="tall"):
         for x in (-121, 121):
             oval(x, -24, 9, 9, BLUE, 3.3)
             dot(x - 2, -27, 2.6, W)
-    if sign:
-        if sign == "short":
-            with layer("basket_sign", p.child(0, 15)):
-                box(0, 0, 235, 43, 9, BLUE, 4.5)
-                tag("소비자물가 바구니", 0, 0, 28, W, 219)
-        else:
-            with layer("basket_sign", p.child(0, 31, 1, -1)):
-                box(0, 0, 214, 76, 11, BLUE, 4.5)
-                tag("소비자물가", 0, -15, 34, W, 191)
-                tag("바구니", 0, 17, 34, "#fff78d", 167)
 
 
 def _icon(name):
@@ -239,13 +232,13 @@ def _icon(name):
     elif name == "bracken":
         for x, a in ((0, -24), (-12, 12), (6, 23)):
             with at(x, 0, 0.92, a):
-                for w, col in ((10, I), (5, "#ba6a29")):
+                for w, col in ((10, I), (5, "#72bd24")):
                     ln(-3, 23, -5, -10, 0, -23, 10, -21, 12, -11, 6, -9, w=w, col=col, k=1.23)
     elif name == "butane":
         box(0, -22, 11, 12, 3, BLUE, 2)
-        box(0, 0, 28, 44, 6, W, 3.4)
-        box(0, 1, 29, 23, 1, RED, 2)
-        shape([-7, 6, 3, -9, 9, 5], GOLD, 0, k=0.45)
+        box(0, 0, 28, 44, 6, RED, 3.4)
+        box(0, 1, 29, 23, 1, W, 2)
+        shape([-7, 6, 3, -9, 9, 5], RED, 0, k=0.45)
     else:
         raise ValueError(name)
 
@@ -257,17 +250,6 @@ def placard(p, name, label, width=237, out=False):
         with at(-width / 2 + 30, -2, 0.69):
             _icon(name)
         tag(label, 23, -1, 31, I, width - 76)
-
-
-def subscription(p):
-    with layer("subscription_slip", p):
-        shape([-76, -69, 70, -68, 76, -47, 78, 71, -60, 69, -77, 52], W, 4.7, k=0.15)
-        shape([-78, -64, -69, -80, 66, -78, 75, -63, 72, -52, -76, -52], "#b9efda", 3.4, k=0.5)
-        tag("자동결제", 0, -31, 25, TEAL)
-        tag("구독료", 0, 3, 36)
-        ln(-56, 25, 0, 22, 55, 23, w=6, col=RED)
-        for y in (38, 51):
-            ln(-55, y, 40, y, w=3, col="#c18954")
 
 
 def phone(p):
@@ -287,20 +269,14 @@ def phone(p):
 
 def rent(p):
     with layer("rent_notice", p):
-        shape([-69, -78, 48, -78, 69, -56, 69, 73, -68, 74], "#ffeb9d", 4.6, k=0.2)
+        shape([-69, -78, 48, -78, 69, -56, 69, 73, -68, 74], "#ff5742", 4.6, k=0.2)
         shape([46, -77, 47, -56, 68, -55], W, 2.9, k=0.17)
         box(0, -36, 43, 37, 3, W, 3.6)
-        shape([-33, -43, 0, -69, 33, -43, 26, -36, 0, -54, -26, -36], RED, 3.4, k=0.21)
+        shape([-33, -43, 0, -69, 33, -43, 26, -36, 0, -54, -26, -36], GOLD, 3.4, k=0.21)
         box(1, -27, 11, 15, 1, BLUE, 2)
-        tag("월세 고지서", 0, 7, 27, I, 124)
+        tag("월세", 0, 9, 41, W, 120)
         for j in (0, 1):
-            ln(-48, 31 + j * 13, 39, 31 + j * 13, w=3, col="#b77a41")
-
-
-def bills(p):
-    subscription(p.child(-103, -88, 1, -8))
-    rent(p.child(121, -86, 1, 7))
-    phone(p.child(3, -95, 0.94, 3))
+            ln(-48, 31 + j * 13, 39, 31 + j * 13, w=3, col="#ffbd99")
 
 
 def contents(p):
@@ -312,53 +288,12 @@ def contents(p):
     with layer("rent_notice", p.child(105, -65, 1, 8)):
         box(0, 0, 103, 77, 6, "#ffea93", 3.8)
         shape([-33, -21, 0, -45, 34, -21, 27, -15, 0, -33, -27, -15], RED, 3, k=0.2)
-        tag("월세", 0, 1, 29)
+        tag("월세", -5, -3, 29)
     with layer("delivery_app", p.child(0, -51, 1, 3)):
         box(0, 0, 103, 106, 14, "#39241b", 4.5)
         box(0, 0, 90, 92, 10, "#8beed9", 2.5)
         ln(-14, -40, 14, -40, w=7)
         tag("배달", 0, -15, 32)
-
-
-def rent_bar(p):
-    with layer("rent_guide", p):
-        box(0, 23, 145, 202, 18, W, 5)
-        for j in range(6):
-            ln(-59, -53 + j * 24, -41, -53 + j * 24, w=3.5)
-        tag("비중", 4, 96, 27)
-    with layer("rent_weight", p):
-        shape([-46, 71, -45, -59, -79, -60, -1, -151, 78, -61, 44, -62, 44, 71], RED, 5, k=0.13)
-        ln(-49, -74, -3, -127, 23, -99, w=5, col="#ffba78")
-        box(-5, 8, 123, 48, 8, GOLD, 3.8)
-        tag("전월세", -5, 7, 32)
-
-
-def board(p, after):
-    with layer("november_board", p):
-        box(0, 8, 403, 182, 17, "#f58528", 5.7)
-        box(0, 0, 402, 179, 14, W, 5.2)
-        for x in (-137, -115, 115, 137):
-            dot(x, -73, 8)
-            box(x, -87, 13, 34, 6, "#8fdced", 3.5)
-        ln(-182, -20, 0, -22, 182, -20, w=3)
-    with layer("board_title", p):
-        tag("11월 소비자물가 상승률", 0, -49, 33, I, 338)
-    with layer("rate_before", p.child(-95, 0)):
-        box(0, 69, 125, 15, 5, "#4f91d9", 3)
-        tag("2.7%", 0, 26, 59, "#1665b4", 134)
-    if after:
-        with layer("rate_after", p.child(97, 0)):
-            box(0, 62, 144, 29, 6, "#ff6a34", 3.3)
-            txt("2.8%", 0, 13, 75, SCARLET, font=1, border=1.4, bcl=SCARLET, mw=156)
-            ln(80, -3, 90, -15, w=4, col=SCARLET)
-            ln(84, 8, 95, 3, w=4, col=SCARLET)
-        with layer("rate_arrow", p.child(-5, 22, 0.94, -19)):
-            shape([-24, -7, 1, -7, 1, -20, 27, 0, 1, 20, 1, 7, -24, 7], GOLD, 3.9, k=0.13)
-    else:
-        with layer("turned_page", p.child(91, 29, 1, 4)):
-            shape([-77, -47, 87, -51, 84, 20, 59, 49, -78, 49], "#ffe872", 3.6, k=0.22)
-            shape([84, 19, 57, 22, 59, 48], W, 3, k=0.17)
-            tag("?", 0, -1, 73, RED)
 
 
 def resting_lens(p):
@@ -393,3 +328,545 @@ def tent(p, music):
             box(0, -16, 75, 53, 13, "#ff503b", 3.9)
             shape([-8, -32, -8, 0, 16, -16], W, 0, k=0.22)
         tag("구독료", -4, 35, 28, I, 88)
+        box(-4, 63, 116, 9, 4, "#ffae26", 3.2)
+
+
+def top_bowl(p):
+    """첫 식탁의 국물. 탑뷰에서 면과 건더기를 겹치고 참깨를 마지막에 올린다."""
+    with layer("mala_top", p):
+        oval(6, 12, 108, 107, "#c58045", 0)
+        oval(0, 0, 107, 106, W, 5.4)
+        oval(0, 0, 98, 97, "#8edce6", 3)
+        oval(0, 0, 90, 89, W, 2.6)
+        oval(0, 0, 84, 83, "#eb3919", 2.7, "#9b2c1a")
+        rng = Random(3801)
+        for _ in range(74):
+            a, r = rng.random() * 2 * pi, 77 * rng.random() ** 0.5
+            oval(
+                r * cos(a),
+                r * sin(a),
+                rng.uniform(3, 9),
+                4,
+                rng.choice(("#ff8922", "#ffad26", "#b82719")),
+                0,
+                a=a * 57,
+            )
+        for x, y, a in ((-35, 28, 18), (17, -45, -20), (28, 40, 156)):
+            with at(x, y, 0.9, a):
+                for j in range(4):
+                    with at(0, j * 7):
+                        for w, c in ((9, "#b33411"), (5.8, "#fff4bd")):
+                            ln(-36, 0, -17, -13, 8, 1, 28, 0, 42, -18, w=w, col=c, k=1.35, r=0.35)
+        for x, y, a in ((-46, -25, -33), (40, 6, 39)):
+            with at(x, y, 1.12, a):
+                _greens()
+        for x, y, a in ((-15, -7, -18), (12, 13, 28), (-36, -50, 13)):
+            with at(x, y, 1, a):
+                box(0, 0, 26, 25, 4, "#fff2bd", 2.6, "#973a0e")
+                ln(-9, 8, 8, 8, 9, -5, col="#ffc449", w=5)
+        for x, y, a in ((17, -24, -8), (-42, 17, 55)):
+            with at(x, y, 1, a):
+                _chili()
+        for x, y, a in (
+            (-8, 44, 12),
+            (-3, -30, 44),
+            (49, -34, -35),
+            (-59, 4, 33),
+            (25, 54, 18),
+            (35, 19, -6),
+        ):
+            oval(x, y, 12, 8, "#88c124", 2.6, "#335415", a=a)
+            oval(x, y, 6, 3, "#38580c", 0, a=a)
+        for _ in range(31):
+            a, r = rng.random() * 2 * pi, rng.uniform(12, 77)
+            oval(r * cos(a), r * sin(a), 3.7, 1.8, "#fff8bd", 0, a=rng.randint(1, 180))
+    with layer("steam", p):
+        for x in (-49, -10, 24):
+            ln(x, -66, x - 5, -85, x + 5, -102, x, -122, w=6, col=W, k=1.52)
+
+
+def utensils(p):
+    with layer("utensils", p):
+        for y in (0, 17):
+            shape([-91, y - 3, 86, y - 6, 87, y + 6, -91, y + 3], "#ae4829", 3.1, k=0.14)
+            ln(49, y, 74, y, w=6, col=RED)
+            ln(64, y - 4, 64, y + 4, w=4, col=GOLD)
+        with at(0, 52, 1, -3):
+            for col, w in ((I, 18), ("#b9dfea", 11)):
+                ln(-47, 3, 91, 0, col=col, w=w)
+            oval(-57, 3, 32, 21, "#b9dfea", 3.6)
+            ln(-80, 2, -65, -10, -45, -9, w=5, col=W)
+
+
+def close_bill(p):
+    """종이 아래쪽은 프레임 밖으로 나간다. 마지막 원호의 끝이 펜촉 원점이다."""
+    with layer("card_statement", p):
+        shape([-245, -149, 309, -149, 321, 575, -244, 571], P, 5, k=0.03)
+        ln(-232, -138, -231, 42, -229, 492, w=7, col="#ffdd9b")
+        tag("카드 명세서", -14, -119, 39)
+        ln(-206, -90, 213, -92, w=4.5)
+        for y in (27, 145):
+            for j in range(22):
+                x = -204 + j * 20
+                ln(x, y, x + 9, y, w=2.5, col="#cc9254")
+        tag("마라탕", -20, -32, 56)
+        tag("챗GPT 구독료", -11, 84, 53, I, 315)
+        with at(-170, -35, 0.92):
+            shape([-26, 0, 26, 0, 18, 17, -18, 17], RED, 3.5, k=0.45)
+            oval(0, 0, 26, 8, "#ff9331", 3.5)
+            ln(6, 0, 32, -24, w=3.7)
+        for j in range(26):
+            x = -54 + 9 * j
+            ln(x, 173, x, 220, w=(7, 4, 3, 5)[j % 4], r=0.2)
+    with layer("mala_ring", p):
+        oval(-18, -34, 112, 47, None, 7.7, SCARLET, a=-3)
+        ln(-126, -44, -48, -78, 55, -81, 103, -50, col=RED, w=4, k=1.19)
+    with layer("subscription_ring", p):
+        arc = [
+            v
+            for j in range(25)
+            for v in (-10 + 184 * cos((j - 24) * pi / 16), 84 + 51 * sin((j - 24) * pi / 16))
+        ]
+        ln(*arc, w=8.7, col=SCARLET)
+    with layer("ink_drops", p):
+        dot(174, 84, 8, SCARLET)
+        for x, y, r in [(184, 99, 4), (199, 87, 3), (191, 106, 2.6)]:
+            dot(x, y, r, RED)
+    return p.point(174, 84)
+
+
+def trolley(p, pull=False):
+    """같은 철망 카트. 마트에서는 손잡이가 있는 쪽을 화면 오른쪽으로 돌린다."""
+    with layer("axle", p):
+        for col, w in ((I, 16), ("#94cde0", 9)):
+            ln(-119, 3, -92, 80, 107, 80, 121, 13, w=w, col=col, k=0.13)
+    for x, name in ((-94, "wheel_left"), (94, "wheel_right")):
+        with layer(name, p.child(x, 99)):
+            oval(0, 0, 24, 24, RED, 5)
+            oval(0, 0, 11, 11, P, 3.5)
+            dot(0, 0, 4)
+            ln(-16, -5, -9, -13, -3, -15, w=3, col=W)
+    with layer("basket_handle", p), at(0, 0, -1 if pull else 1, 0, 1):
+        for c, w in ((I, 18), ("#8fcce7", 10)):
+            ln(-110, 34, -143, -79, -165, -99, -279 if pull else -188, -99, w=w, col=c, k=0.3)
+        box(-217 if pull else -174, -99, 144 if pull else 53, 26, 11, CORAL, 5)
+    with layer("basket_front", p):
+        shape([-143, -54, 145, -54, 121, 56, -118, 55], "#ffcc18", 5.5, k=0.11)
+        for j in range(10):
+            with at((j - 4.5) * 25, 1, 1, (j - 4.5) * 2.2):
+                for y in (-29, 2, 32):
+                    box(0, y, 16, 21, 3, "#e77c20", 2.8, "#a45213")
+        for y, w in ((-54, 302), (53, 252)):
+            box(0, y, w, 17, 7, GOLD, 5)
+            ln(-w / 2 + 9, y - 3, w * 0.37, y - 4, w=4, col="#fff9a7")
+    with layer("basket_sign", p):
+        box(0, 1, 190, 81, 12, "#155eb1", 5)
+        box(0, -3, 186, 77, 10, BLUE, 2.5)
+        tag("소비자물가", 0, -18, 36, W, 174)
+        tag("바구니", 0, 18, 37, "#fff582", 164)
+
+
+def dust(p):
+    with layer("dust", p):
+        for x, y, s in [(-141, 96, 1), (-188, 83, 0.65), (-219, 103, 0.44)]:
+            with at(x, y, s):
+                shape(
+                    [24, 4, 15, -7, 1, -8, -12, -21, -27, -16, -30, -3, -39, 10, -24, 19, 3, 15],
+                    W,
+                    3.4,
+                    k=1.05,
+                )
+        for x, y, l in ((-142, -34, 96), (-146, -10, 72), (-135, 34, 110), (-139, 59, 68)):
+            ln(x, y, x - l, y - 6, w=4)
+
+
+def item_card(p, name, lines, *, stand=False):
+    """부채꼴로 들었던 품목을 같은 색의 받침에 세운다."""
+    colour = {"meal_kit": MINT, "ev_charge": "#6bbffc", "chat_subscription": GOLD}[name]
+    with layer(name, p):
+        if stand:
+            oval(3, 96, 47, 9, "#cb7f40", 0)
+            box(0, 72, 14, 38, 3, "#df9554", 4)
+            box(0, 89, 72, 15, 5, colour, 4)
+        else:
+            box(0, 98, 21, 96, 6, "#ffba5a", 4)
+        box(0, 5, 104, 146, 13, colour, 4.7)
+        box(0, 0, 104, 141, 13, W, 4.2)
+        oval(0, -31, 32, 29, colour, 0)
+        with at(0, -30, 0.84):
+            _icon(name)
+        for j, t in enumerate(lines):
+            tag(t, 0, 34 if len(lines) == 1 else 19 + j * 29, 28, I, 96)
+
+
+def market():
+    with layer("background"):
+        ink.bg("#aee6f2")
+        for x, y, s in ((34, 199, 0.81), (488, 115, 1.08), (362, 193, 0.56)):
+            with at(x, y, s):
+                shape(
+                    [
+                        -74,
+                        14,
+                        -79,
+                        -7,
+                        -53,
+                        -22,
+                        -35,
+                        -20,
+                        -11,
+                        -53,
+                        19,
+                        -51,
+                        32,
+                        -32,
+                        63,
+                        -25,
+                        79,
+                        4,
+                        56,
+                        15,
+                        -24,
+                        18,
+                    ],
+                    W,
+                    2.9,
+                    k=1.24,
+                )
+        shape([38, 260, 483, 255, 512, 624, 14, 624], "#fff1c9", 4.5, k=0.04)
+        for x in (106, 255, 404):
+            box(x, 485, 135, 264, 4, "#87d2d7", 4.5)
+            ln(x - 47, 483, x + 54, 393, w=12, col="#c7f6f0")
+            ln(x - 43, 522, x + 52, 433, w=5, col="#c7f6f0")
+            ln(x - 55, 583, x + 54, 582, w=4, col="#479ea7")
+            box(x + 46, 508, 11, 60, 4, W, 3)
+        for x in (10, 470):
+            box(x, 576, 103, 84, 4, "#eca65b", 4)
+            ln(x - 40, 559, x + 40, 558, w=3, col="#aa6034")
+            for j in range(3):
+                oval(x + 26 * j - 25, 537, 16, 16, RED if j % 2 else GOLD, 2.5)
+                ln(x + 26 * j - 25, 521, x + 26 * j - 20, 513, w=5, col=TEAL)
+            box(x, 557, 107, 24, 3, "#ffca75", 3.5)
+        box(270, 793, 670, 355, 0, "#f4d5a1", 4.5)
+        for y in (719, 889):
+            ln(-5, y, 548, y - 6, w=3, col="#e0b67a")
+        for x in (-21, 173, 422, 616):
+            ln(x, 620, x + (x - 240) * 0.56, 960, w=3, col="#e0b67a")
+        oval(225, 692, 217, 17, "#dfac71", 0)
+    with layer("store_sign"):
+        box(242, 266, 405, 85, 13, W, 5)
+        tag("물가 바구니", 240, 264, 58, I, 347)
+    with layer("awning"):
+        for j in range(9):
+            with at(54 + j * 52, 308):
+                c = RED if j % 2 == 0 else W
+                dx = (j - 4) * 3
+                shape(
+                    [-26, 0, 26, 0, 28 + dx, 54, 24 + dx, 71, dx, 80, -23 + dx, 74, -28 + dx, 53],
+                    c,
+                    3.8,
+                    k=0.21,
+                )
+                ln(-24 + dx, 53, 22 + dx, 54, w=3, col="#c73b23" if j % 2 == 0 else "#e9c9ad")
+
+
+def basket_interior():
+    """바닥 가까이에서 둥글게 휜 격자와 입구를 본다."""
+    with layer("background"):
+        ink.bg("#ffa925")
+        for i in range(30):
+            a = 2 * pi * i / 30
+            x, y = 257 + 496 * cos(a), 422 + 677 * sin(a)
+            ln(257, 422, x, y, w=39)
+            ln(257, 422, x, y, w=30, col="#ffdd44")
+        for r in (377, 331, 286, 238):
+            for w, c in ((26, I), (18, GOLD)):
+                oval(257, 422, r, r * 1.31, None, w, c)
+        oval(257, 422, 228, 295, "#cff8e6", 7)
+        ln(72, 241, 174, 165, 269, 144, 418, 219, col="#fff190", w=8)
+    with layer("ribbon"), at(450, 309, 1, 29):
+        for d in (-1, 1):
+            with at(0, 0, d, 0, 1):
+                shape([0, 1, 6, 53, 21, 44, 35, 54, 29, 10], CORAL, 3, k=0.1)
+                shape([0, 3, 29, -26, 42, -19, 36, 8, 4, 13], RED, 3, k=0.72)
+        box(0, 0, 23, 24, 7, GOLD, 3)
+    with layer("basket_floor"):
+        shape([-11, 650, 75, 731, 257, 763, 456, 718, 556, 653, 560, 975, -16, 970], "#e69d43", 6, k=0.55)
+        for y in (796, 877, 938):
+            ln(-8, y - 26, 260, y, 548, y - 32, w=4, col="#ae691d")
+
+
+def display_wall():
+    with layer("background"):
+        ink.bg("#b6f0dd")
+        for y in (171, 293, 540, 815):
+            for j in range(12):
+                x = 49 * j
+                c = ("#ef7350", "#7bc3e7", "#ffc241", "#56c6a0", "#ff9a78")[j % 5]
+                with at(x, y, 1):
+                    if j % 3 == 1:
+                        shape(
+                            [-18, 0, -17, -54, -9, -69, -10, -86, 9, -86, 10, -68, 18, -56, 18, 0],
+                            c,
+                            2.6,
+                            k=0.3,
+                        )
+                        box(0, -87, 25, 12, 4, W, 2.8)
+                    elif j % 3 == 0:
+                        box(0, -34, 43, 69, 5, c, 2.9)
+                        oval(0, -67, 21, 6, W, 2.6)
+                    else:
+                        box(0, -42, 41, 85, 2, c, 2.7)
+                        ln(-18, -72, 18, -72, col=W, w=4)
+                    box(0, -31, 34, 27, 3, "#fff3cc", 0)
+                    dot(0, -31, 9, c)
+            box(270, y + 9, 600, 22, 2, "#57bea9", 3.4)
+            ln(0, y + 4, 545, y + 5, col="#a8f2ce", w=5)
+        box(265, 741, 592, 420, 0, "#85d4c0", 0)
+        for x in (34, 224, 416):
+            ln(x, 529, x, 966, w=3, col="#59b39f")
+
+
+def shelf(p):
+    with layer("shelf", p):
+        shape([-62, -111, 295, -110, 349, 3, -53, 3], "#ffce84", 4.9, k=0.04)
+        for x, y in ((20, -40), (82, -18), (185, -74), (255, -32)):
+            ln(x, y, x + 59, y + 1, w=2.6, col="#be7342")
+        shape([-52, 0, 349, 0, 351, 64, -48, 69], "#d57839", 4.7, k=0.04)
+        ln(-22, 12, 337, 12, w=6, col="#ffb45b")
+    with layer("price_rail", p):
+        box(151, 36, 392, 37, 4, "#fff2cb", 4.6)
+        for x in (51, 157, 265):
+            box(x, 36, 76, 30, 3, GOLD, 3)
+            for j in range(9):
+                ln(x - 26 + 6 * j, 29, x - 26 + 6 * j, 43, w=2 + j % 3, r=0.2)
+
+
+def payment_roll(p):
+    # 접힌 뒷면, 긴 앞면을 나눠 바닥에 내려앉는 끝과 바구니 입구를 연결한다.
+    with layer("paper_loop", p):
+        shape(
+            [-52, 123, -82, 116, -130, 148, -143, 173, -135, 191, -45, 197, 8, 166, 10, 143],
+            "#ffc46b",
+            4,
+            k=0.56,
+        )
+    with layer("subscription_slip", p):
+        shape(
+            [
+                -51,
+                -37,
+                27,
+                -48,
+                52,
+                -34,
+                69,
+                42,
+                56,
+                98,
+                25,
+                140,
+                -18,
+                156,
+                -88,
+                148,
+                -110,
+                165,
+                -96,
+                183,
+                -46,
+                189,
+                -50,
+                199,
+                -42,
+                206,
+                -48,
+                216,
+                -42,
+                225,
+                -92,
+                224,
+                -130,
+                207,
+                -144,
+                185,
+                -135,
+                151,
+                -104,
+                117,
+                -69,
+                103,
+                -38,
+                105,
+                -31,
+                83,
+                -37,
+                35,
+            ],
+            W,
+            4.4,
+            k=0.45,
+        )
+        with at(12, 34, 1, -6):
+            tag("자동결제", 0, -27, 21, TEAL, 77)
+            tag("구독료", 0, 5, 28, I, 79)
+            ln(-35, 24, 33, 23, col=RED, w=4)
+            for y in (37, 48):
+                ln(-34, y, 23, y - 1, w=3.2, col="#b79375")
+        for x, y in ((-93, 110), (-76, 108), (-57, 110), (-38, 111), (-20, 112)):
+            ln(x, y, x - 5, y + 27, w=3, col="#ad8263")
+        ln(-128, 188, -109, 205, -79, 208, w=3, col="#ad8263")
+
+
+def house():
+    box(0, 0, 50, 38, 4, "#ffdf92", 4)
+    shape([-36, -11, 0, -39, 36, -11, 29, -4, 0, -24, -29, -4], CORAL, 4, k=0.15)
+    box(-6, 8, 12, 21, 1, "#4291d8", 2.6)
+    box(11, 1, 11, 10, 1, W, 2.4)
+
+
+def wall_chart(p):
+    with layer("rent_guide", p):
+        shape([-147, -191, 149, -235, 147, 241, -146, 203], W, 4.3, k=0.05)
+        for x, y, a in ((-141, -186, -40), (144, -225, 31), (-142, 196, 29), (141, 228, -40)):
+            with at(x, y, 1, a):
+                box(0, 0, 82, 26, 2, "#ffd263", 2.5, "#c88a25")
+                for u in (-28, -10, 8, 26):
+                    ln(u, -11, u + 12, 11, col="#fff1ac", w=5)
+        for j in range(6):
+            ln(-114, 134 - 44 * j, 124, 147 - 50 * j, w=2.2, col="#c1dada")
+        for x, h in ((-85, 95), (-30, 125)):
+            box(x, 139 - h / 2, 44, h, 4, "#bdced1", 3.8)
+            for u in (-12, 1, 14):
+                ln(x + u, 129, x + u, 150 - h, w=2.7, col="#8faeb5")
+        ln(-116, -119, -117, 138, 120, 148, w=4, k=0.05)
+        with at(-71, -63, 0.95):
+            house()
+        with at(-27, -29, 0.81, -38):
+            ln(0, 0, 0, 41, 13, 41, w=14, k=0.05)
+            ln(0, 0, 0, 41, 13, 41, w=7, k=0.05, col=GOLD)
+            oval(0, 0, 15, 15, GOLD, 3.7)
+            dot(0, 0, 6, W)
+    with layer("board_title", p):
+        tag("전월세 비중", 0, -158, 44, I, 216, -7)
+        ln(-95, -124, 99, -145, w=6, col=GOLD)
+    with layer("rent_weight", p):
+        shape([23, 143, 22, -22, 101, -28, 101, 146], CORAL, 4.3, k=0.04)
+        for x in (34, 53, 72, 91):
+            ln(x, -12, x, 134, w=4, col="#ea4020")
+        box(53, 80, 109, 48, 8, "#ffeb87", 4)
+        tag("전월세", 49, 80, 32, I, 93)
+    with layer("rent_arrow", p):
+        shape([44, -33, 44, -76, 14, -76, 62, -129, 109, -77, 79, -77, 79, -33], RED, 4, k=0.07)
+        ln(41, -87, 61, -109, 79, -90, w=4, col="#ffc588")
+
+
+def calendar(p):
+    with layer("calendar", p):
+        box(0, 0, 143, 133, 15, "#ffb331", 5)
+        box(0, -7, 143, 127, 11, W, 4)
+        box(0, -51, 143, 39, 9, RED, 4)
+        for x in (-42, 42):
+            dot(x, -51, 9)
+            box(x, -70, 13, 41, 6, P, 3)
+        tag("11월", 0, 8, 46, I, 107)
+    with layer("turned_page", p):
+        shape([-68, 30, -20, 42, 24, 37, 57, 18, 70, 2, 69, 35, 46, 62, -66, 58], W, 3.4, k=0.42)
+        shape([19, 40, 47, 30, 70, 1, 67, 32, 49, 57], "#ffdb68", 3, k=0.35)
+
+
+def november(p):
+    with layer("november_board", p):
+        box(0, 10, 384, 306, 26, "#ffb53c", 6)
+        box(0, 0, 384, 305, 24, P, 5)
+        ln(-157, -67, 0, -64, 157, -68, w=4)
+        ln(-156, 120, 150, 121, w=4)
+    with layer("board_title", p):
+        tag("11월 소비자물가", 0, -105, 47, I, 324)
+    with layer("rate_before", p):
+        box(-77, 79, 119, 77, 6, "#51a7ee", 4)
+        for x in range(-120, -25, 21):
+            ln(x, 50, x, 109, col=BLUE, w=5)
+        tag("2.7%", -76, -9, 60, "#115bb6", 152)
+    with layer("question", p):
+        for j in range(6):
+            y = -30 + j * 25
+            for x in (26, 142):
+                ln(x, y, x, y + 12, w=4, col=TEAL)
+        for j in range(5):
+            x = 27 + 24 * j
+            ln(x, -37, x + 11, -37, w=4, col=TEAL)
+        tag("?", 84, 43, 106, RED)
+
+
+def rate_step(p):
+    with layer("november_board", p):
+        box(0, 7, 397, 181, 17, "#ff9838", 5.6)
+        box(0, 0, 397, 179, 15, W, 5.2)
+        for x in (-151, -126, 126, 151):
+            dot(x, -73, 8)
+            box(x, -86, 12, 33, 6, "#8fdced", 3.7)
+        ln(-185, -25, 0, -27, 184, -25, w=3)
+    with layer("board_title", p):
+        tag("11월 소비자물가 상승률", 0, -52, 34, I, 337)
+    with layer("rate_before", p):
+        box(-99, 64, 144, 25, 5, "#55a7f5", 3.8)
+        tag("2.7%", -99, 18, 61, "#1263ba", 142)
+    with layer("rate_after", p):
+        box(95, 55, 158, 43, 5, "#ff6148", 3.8)
+        txt("2.8%", 95, 3, 70, SCARLET, font=1, border=1.2, bcl=SCARLET, mw=150)
+        for j in range(6):
+            x = 28 + j * 25
+            ln(x, 45, x + 9, 65, w=5, col="#e63928")
+    with layer("rate_arrow", p.child(-6, 21, 0.92, -35)):
+        shape([-25, -7, 1, -7, 1, -21, 28, 0, 1, 21, 1, 7, -25, 7], GOLD, 3.9, k=0.13)
+
+
+def finished_bowl(p):
+    with layer("malatang", p):
+        oval(5, 79, 102, 16, "#c98448", 0)
+        box(0, 70, 89, 19, 7, P, 5)
+        shape([-113, -9, -89, 32, -43, 66, 44, 66, 90, 34, 114, -8], RED, 5.8, k=0.92)
+        ln(-92, 23, -47, 44, 8, 49, 71, 37, 92, 21, w=7, col="#ffe383")
+        oval(0, -9, 115, 45, W, 5.6)
+        oval(0, -8, 103, 34, "#ffdfaa", 3.8)
+        oval(-3, 4, 68, 19, "#ed5527", 2.2, "#ac4117")
+        for x, y in ((-58, -10), (32, -25), (75, -8), (-33, 3), (6, 10), (15, 0)):
+            oval(x, y, 8, 4, "#ffa227", 0)
+        with at(-22, 3, 0.9):
+            _chili()
+    with layer("spoon", p):
+        for w, c in [(21, I), (13, "#b6dbef")]:
+            ln(17, 1, 62, -106, w=w, col=c)
+        oval(8, 1, 28, 14, "#b6dbef", 3.8, a=-21)
+        ln(41, -56, 57, -97, w=4, col=W)
+
+
+def paper_plane(p):
+    with layer("card_statement", p):
+        shape([-165, -175, 183, -175, 589, 487, -542, 487], P, 5, k=0.025)
+        for y in (-38, 107):
+            for j in range(-11, 12):
+                x = j * 24
+                ln(x, y, x + 11, y, w=2.6, col="#d4995b")
+    with layer("subscription_line", p):
+        tag("챗GPT 구독료", 0, 37, 52, I, 350)
+
+    with layer("subscription_ring", p):
+        oval(0, 36, 201, 55, None, 8, SCARLET, a=-2)
+        ln(-192, 14, -88, -19, 79, -22, 169, -4, 206, 18, w=4, col=RED, k=1.2)
+
+
+def pendant():
+    with layer("pendant"):
+        ln(360, -4, 360, 197, w=7)
+        oval(360, 245, 103, 94, "#ffe7a1", 0)
+        oval(360, 245, 69, 68, "#fff4ad", 0)
+        box(360, 183, 39, 55, 9, "#974421", 4)
+        shape([287, 242, 306, 200, 332, 175, 388, 175, 414, 203, 433, 242], "#ff8939", 5, k=0.38)
+        ln(312, 216, 325, 196, 342, 188, w=6, col="#ffce6b")
+        oval(360, 242, 74, 14, "#ffcc62", 4)
+        oval(360, 248, 26, 23, "#fffedc", 4)
+        for x, y, a in [(305, 270, 36), (424, 265, -36), (359, 283, -3)]:
+            with at(x, y, 1, a):
+                ln(0, 0, 0, 16, w=5, col="#fda419")

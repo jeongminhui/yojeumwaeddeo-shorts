@@ -22,21 +22,64 @@ from layers_4a import (
 from PIL import Image, ImageChops
 from timeline import CUTS, HERE, KEYS, STORY, WAV, N, check_timing, ink, still_review
 
-# 화면 좌우 손이 실제로 잡거나 짚는 소품의 불투명 영역.
+# 등장인물별 L, R 장갑이 각각 짚는 소품. 의자와 식탁을 짚은 친구들도 모두 검사한다.
 GRIPS = {
-    "inspect_bill": ("red_pen", "magnifier"),
-    "second_circle": ("magnifier", "red_pen"),
-    "cart_surprise": ("red_pen", "magnifier"),
-    "pull_cart": ("basket_handle", "card_statement"),
-    "fan_cards": ("meal_kit", "ev_charge"),
-    "sort_items": ("meal_kit", "bracken"),
-    "lift_cart": ("basket_front", "basket_front"),
-    "raise_rent": ("rent_notice", "rent_weight"),
-    "first_rate": ("november_board", "november_board"),
-    "new_rate": ("november_board", "november_board"),
-    "borrow_lens": ("card_statement", "magnifier"),
-    "pick_tags": ("card_statement", "music_tag"),
-    "friends": ("card_statement", "play_tag"),
+    "inspect_bill": {"roll": ("card_statement", "magnifier")},
+    "second_circle": {"roll": ("card_statement", "red_pen")},
+    "cart_surprise": {"roll": ("card_statement", "desk_edge")},
+    "pull_cart": {"cat": ("basket_handle", "basket_handle")},
+    "fan_cards": {"cat": ("meal_kit", "ev_charge")},
+    "sort_items": {"cat": ("chat_subscription", "bracken")},
+    "lift_cart": {"bean": ("basket_front", "basket_front")},
+    "raise_rent": {"bean": ("rent_weight", "rent_notice")},
+    "first_rate": {"bean": ("november_board", "november_board")},
+    "new_rate": {"bean": ("november_board", "basket_front")},
+    "borrow_lens": {"bean": ("card_statement", "magnifier"), "roll": ("chair", "chair")},
+    "pick_tags": {"bean": ("music_tag", "card_statement")},
+    "friends": {
+        "bean": ("play_tag", "music_tag"),
+        "roll": ("counter", "counter"),
+        "cat": ("counter", "counter"),
+    },
+}
+
+# 종이 자체가 프레임을 가득 채우는 컷은 인쇄면의 강조 원과 품목 줄을 검사한다.
+SAFE_LAYERS = {
+    "heading",
+    "caption",
+    "source",
+    "item_legend",
+    "board_title",
+    "question",
+    "calendar",
+    "turned_page",
+    "november_board",
+    "rate_before",
+    "rate_after",
+    "rate_arrow",
+    "mala_top",
+    "malatang",
+    "mala_ring",
+    "subscription_line",
+    "subscription_ring",
+    "red_pen",
+    "magnifier",
+    "resting_lens",
+    "basket_sign",
+    "store_sign",
+    "meal_kit",
+    "ev_charge",
+    "chat_subscription",
+    "bracken",
+    "butane",
+    "paper_loop",
+    "rent_notice",
+    "delivery_app",
+    "subscription_slip",
+    "play_tag",
+    "music_tag",
+    "rent_weight",
+    "rent_arrow",
 }
 
 
@@ -56,26 +99,21 @@ def check_pose(row):
         mask = images[name].getchannel("A").point([0] * 128 + [255] * 128)
         assert ImageChops.subtract(mask, covered).getbbox(), (row["cut"], name, "전체 가림")
         covered = ImageChops.lighter(mask, covered)
-    for side, target in zip("LR", GRIPS[row["draw"]], strict=True):
-        (hand,) = [name for name in parts if name.endswith("_hand_" + side)]
-        mask = images[hand].getchannel("A")
-        for other in (hand.replace("_hand_", "_sleeve_"), target):
-            assert ImageChops.multiply(mask, images[other].getchannel("A")).getbbox(), (
-                row["cut"],
-                hand,
-                other,
-            )
+    targets = GRIPS[row["draw"]]
+    actors = {name.split("_")[0] for name in parts if "_hand_" in name}
+    assert actors == set(targets), (row["cut"], actors)
+    for who, props in targets.items():
+        for side, target in zip("LR", props, strict=True):
+            hand = f"{who}_hand_{side}"
+            mask = images[hand].getchannel("A")
+            for other in (hand.replace("_hand_", "_sleeve_"), target):
+                assert ImageChops.multiply(mask, images[other].getchannel("A")).getbbox(), (
+                    row["cut"],
+                    hand,
+                    other,
+                )
     for name, item in images.items():
-        if name.endswith(("_head", "_eyes", "_mouth")) or name in {
-            "heading",
-            "caption",
-            "source",
-            "rate_before",
-            "rate_after",
-            "question",
-            "item_legend",
-            "board_title",
-        }:
+        if name.endswith(("_head", "_eyes", "_mouth", "_hand_L", "_hand_R")) or name in SAFE_LAYERS:
             x, y, u, v = item.getbbox()
             assert x >= 24 and u <= 900 and y >= 62 and v <= 1640, (row["cut"], name, item.getbbox())
 
