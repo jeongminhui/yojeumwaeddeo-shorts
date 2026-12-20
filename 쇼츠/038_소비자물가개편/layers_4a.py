@@ -1,7 +1,6 @@
-"""038의 13개 대표 포즈와 4A 검수 자료만 생성한다.
+"""038의 13개 키 포즈만 만든다. 기존 검수 기록은 덮어쓰지 않는다.
 
 저장소 루트에서 python -B 쇼츠/038_소비자물가개편/layers_4a.py work/038-proof
-독립 PNG도 필요하면 --layers를 붙인다. 기존 검수 기록은 덮어쓰지 않는다.
 """
 
 import argparse
@@ -9,39 +8,35 @@ import hashlib
 import json
 from pathlib import Path
 
+from PIL import Image
+
 import props as p
 from drawing import (
-    NAVY,
-    RED,
-    SIZE,
-    TEAL,
+    I,
     P,
-    Pose,
     W,
+    TEAL,
+    SIZE,
+    Pose,
+    Grip,
     actor,
-    box,
     burst,
+    wood,
     composite,
     glints,
     grain,
     heading,
     images,
-    kitchen,
     layer,
     ln,
-    mitten,
     parts,
-    poly,
     register,
     reset,
-    shadow,
-    sleeve,
+    hands,
+    sleeves,
     source,
-    table,
     tag,
-    txt,
 )
-from PIL import Image
 from timeline import (
     CUTS,
     FPS,
@@ -58,273 +53,335 @@ from timeline import (
     still_review,
 )
 from timeline import ink as k
+from tools.handdrawn_v3.ink import box
 
 
-def inspector():
-    kitchen()
-    roll = Pose(210, 326, 1.05, -6)
-    actor("roll", roll, "hmm", 5)
-    table()
-    bill = Pose(223, 562, 1.28, -6)
-    pen = Pose(*bill.point(-36, -25), 1.12, -49)
-    lens = Pose(*roll.point(51, 2), 1.18, -30)
-    left, right = pen.point(0, -68), lens.point(0, 94)
-    sleeve("roll", "L", roll.point(-86, 54), left)
-    sleeve("roll", "R", roll.point(84, 24), right)
+def inspect_bill():
+    burst("#ffe485", "#fff4c9", (312, 367), 7)
+    roll = Pose(229, 388, 1.01, -3)
+    actor("roll", roll, "lens", 5)
+    wood()
+    bill = Pose(225, 598, 1.04, 4)
+    pen = bill.child(-52, -25, 1.09, -53)
+    lens = roll.child(82, 2, 1.04, -48)
+    grips = Grip(pen, 0, -86, 1.04, 30), Grip(lens, 0, 106, 1.04, 52)
+    sleeves("roll", roll, *grips)
     p.statement(bill, 1)
-    p.pencil(pen)
+    p.pen(pen)
     p.lens(lens)
-    mitten("roll", "L", left, 1.06, -30)
-    mitten("roll", "R", right, 1.08, 26)
-    glints((400, 340, 0.57), ticks=[(342, 253, -8, 0.96)])
+    hands("roll", *grips)
+    p.mala(Pose(117, 881, 0.92, -2))
+    glints((42, 406, 0.72), (458, 571, 0.72), (392, 854, 0.62), ticks=((420, 305, -7, 1.05),))
 
 
-def red_line():
-    table(0, True)
-    bill = Pose(234, 425, 1.50, -8)
-    pen = Pose(*bill.point(108, 34), 1.6, 31)
-    lens = Pose(*bill.point(-94, 30), 0.95, 29)
-    left, right = lens.point(0, 97), pen.point(0, -66)
+def second_circle():
+    burst("#ffe9a5", "#fff8e1", (341, 557), -3, 16)
+    roll = Pose(204, 312, 0.91, 9)
+    actor("roll", roll, "focus", 10)
+    wood()
+    bill = Pose(218, 545, 1.26, -8)
+    pen = Pose(*bill.point(133, 32), 1.19, 33)
+    lens = Pose(*bill.point(-115, 34), 0.79, 19)
+    grips = Grip(lens, 0, 99, 1.06, -25), Grip(pen, 0, -83, 1.13, -4)
+    sleeves("roll", roll, *grips)
     p.statement(bill)
-    sleeve("roll", "L", (-20, 644), left, 1.25)
-    sleeve("roll", "R", (560, 378), right, 1.25)
     p.lens(lens)
-    p.pencil(pen)
-    mitten("roll", "L", left, 1.42, -15)
-    mitten("roll", "R", right, 1.38, 34)
-    glints((373, 213, 0.6), ticks=[(421, 470, 53, 0.83)])
+    p.pen(pen)
+    hands("roll", *grips)
+    p.mala(Pose(121, 887, 0.9, 4))
+    glints(
+        (423, 203, 0.87),
+        (467, 637, 0.7),
+        (281, 871, 0.59),
+        ticks=((407, 569, 43, 0.98), (51, 222, 201, 0.84)),
+    )
 
 
-def cart_arrives():
-    kitchen()
-    roll = Pose(185, 325, 0.99, 6)
-    actor("roll", roll, "wow", 7)
-    table()
-    bill = Pose(153, 561, 1.04, -6)
-    cart = Pose(369, 559, 0.87, 4)
-    lens = Pose(360, 367, 1.01, 27)
-    pen = Pose(*bill.point(-34, -29), 0.90, -56)
-    left, right = pen.point(0, -77), lens.point(0, 95)
-    sleeve("roll", "L", roll.point(-83, 44), left)
-    sleeve("roll", "R", roll.point(85, 49), right)
+def cart_surprise():
+    burst("#ffde58", "#fff2a7", (227, 424), 4)
+    roll = Pose(219, 369, 1, 4)
+    actor("roll", roll, "shock", 9, sweat=True)
+    wood()
+    bill = Pose(220, 566, 1.02, -5)
+    lens = Pose(427, 478, 0.79, -9)
+    pen = Pose(*bill.point(-51, -26), 1.01, -48)
+    grips = Grip(pen, 0, -88, 0.98, 29), Grip(lens, 0, 103, 0.96, 37)
+    sleeves("roll", roll, *grips)
+    p.statement(bill)
+    p.pen(pen)
     p.lens(lens)
-    mitten("roll", "R", right, 0.97, 7)
-    with layer("cast_shadows"):
-        shadow(351, 650, 121)
-        shadow(175, 666, 134)
-    p.basket_back(cart, False, True)
-    p.basket_front(cart, "소비자물가")
+    hands("roll", *grips)
+    cart = Pose(357, 682, 0.78, 4)
+    p.cart_back(cart)
+    p.cart_front(cart)
+    p.mala(Pose(100, 669, 0.748, 1), resting=False)
+    glints(
+        (32, 208, 0.72),
+        (452, 388, 0.62),
+        (235, 684, 0.64),
+        (488, 742, 0.46),
+        ticks=((480, 637, 1, 0.87), (47, 302, 200, 0.85)),
+        surprise=(431, 290, 1.14, 16),
+    )
+
+
+def pull_cart():
+    burst("#ffefb0", "#fff9dc", (143, 499), 5, 16)
+    cat = Pose(255, 321, 0.91, -9)
+    actor("cat", cat, "rush")
+    wood()
+    cart = Pose(171, 621, 1.02, -9)
+    bill = Pose(341, 533, 0.75, 11)
+    grips = Grip(cart, -22, -143, 1.05, -12), Grip(bill, 137, -51, 0.91, 9)
+    sleeves("cat", cat, *grips)
+    p.cart_back(cart, True)
+    p.cart_front(cart)
     p.statement(bill)
-    p.pencil(pen)
-    mitten("roll", "L", left, 1.02, -16)
-    glints((319, 212, 0.61), ticks=[(294, 270, -9, 0.94), (456, 481, 14, 0.8)])
+    hands("cat", *grips)
+    glints(
+        (446, 393, 0.71),
+        (49, 389, 0.68),
+        (412, 628, 0.64),
+        ticks=((51, 567, 174, 0.89), (404, 214, -5, 0.94)),
+        stars=((73, 212, 0.72),),
+    )
 
 
-def snatch():
-    kitchen()
-    cat = Pose(309, 305, 0.92, -10)
-    actor("cat", cat, "look", -9)
-    table()
-    cart = Pose(165, 548, 1.12, -8)
-    bill = Pose(350, 547, 0.74, 10)
-    left, right = cart.point(3, -134), bill.point(106, -42)
-
-    sleeve("cat", "R", cat.point(76, 92), right, 0.9)
-    with layer("cart_shadow"):
-        shadow(191, 665, 141)
-    p.basket_back(cart, True, True)
-    sleeve("cat", "L", cat.point(-77, 101), left, 0.9)
-    p.basket_front(cart)
-    p.statement(bill)
-    mitten("cat", "L", left, 1.1, -18)
-    mitten("cat", "R", right, 1, -4)
-    glints((119, 288, 0.56), ticks=[(49, 550, 160, 0.9), (48, 577, 160, 0.5)])
-
-
-def new_items():
-    burst()
-    cat = Pose(228, 309, 0.97, -6)
+def fan_cards():
+    burst("#ffdc51", "#fff1ae", (224, 420), 4)
+    cat = Pose(227, 361, 0.976, 4)
     actor("cat", cat, "stars")
-    table(498)
-    cart = Pose(241, 616, 1.04)
-    meal, ev, chat = Pose(140, 451, 0.91, -8), Pose(324, 454, 1, 8), Pose(244, 517, 1.08, -4)
-    left, right = meal.point(-93, 23), ev.point(97, 18)
-    sleeve("cat", "L", cat.point(-74, 106), left, 0.95)
-    sleeve("cat", "R", cat.point(80, 91), right, 0.95)
-    p.basket_back(cart, False)
-    p.placard(meal, "밀키트", "meal_kit")
-    p.placard(ev, "전기차 충전료", "ev_charge")
-    p.placard(chat, "챗GPT 구독료", "chat_subscription")
-    p.basket_front(cart)
-    mitten("cat", "L", left, 1, -24)
-    mitten("cat", "R", right, 1, 41)
-    glints((68, 286, 0.6), (388, 249, 0.82), (418, 299, 0.32), ticks=[(395, 396, 7, 0.8)])
+    wood()
+    cart = Pose(241, 659, 1.17)
+    meal = Pose(134, 506, 0.94, -12)
+    ev = Pose(312, 503, 0.91, 8)
+    chat = Pose(225, 575, 1.15, -1)
+    grips = Grip(meal, -97, 15, 0.8, -13), Grip(ev, 141, -4, 0.75, 17)
+    sleeves("cat", cat, *grips)
+    p.cart_back(cart)
+    p.placard(meal, "meal_kit", "밀키트", 183)
+    p.placard(ev, "ev_charge", "전기차 충전료")
+    p.placard(chat, "chat_subscription", "챗GPT 구독료")
+    p.cart_front(cart, "short")
+    hands("cat", *grips)
+    glints(
+        (21, 337, 0.6),
+        (438, 306, 0.75),
+        (446, 610, 0.51),
+        hearts=((37, 260, 0.93, -16), (444, 202, 1.03, 18)),
+        ticks=((454, 455, -23, 0.79),),
+    )
 
 
-def sweep():
-    kitchen()
-    cat = Pose(223, 294, 0.82, 7)
-    actor("cat", cat, "smile", 5)
-    table(410)
-    # 식탁 끝에서 손등을 따라 두 장만 기울어 떨어진다.
-    with layer("table_edge"):
-        poly("#bd7953", -12, 588, 553, 563, 555, 677, -10, 696, w=2.3, ink="#95533b")
-        ln(-5, 592, 555, 569, w=6, col="#f7d396")
-        poly(P, 37, 395, 263, 402, 254, 608, 32, 600, w=2.5, ink="#a3724f")
-    meal, ev, chat = Pose(147, 438, 1, -3), Pose(146, 502, 1, 2), Pose(145, 564, 1, -3)
-    fern, gas = Pose(366, 494, 1, 12), Pose(365, 576, 1, 19)
-    left, right = meal.point(-91, -17), fern.point(-73, -22)
-    sleeve("cat", "L", cat.point(-77, 95), left, 0.88)
-    sleeve("cat", "R", cat.point(70, 95), right, 0.93)
-    p.placard(meal, "밀키트", "meal_kit")
-    p.placard(ev, "전기차 충전료", "ev_charge")
-    p.placard(chat, "챗GPT 구독료", "chat_subscription")
-    p.placard(fern, "고사리", "bracken", 152, True)
-    p.placard(gas, "부탄가스", "butane", 152, True)
-    mitten("cat", "L", left, 0.88, 20)
-    mitten("cat", "R", right, 0.98, 48)
+def sort_items():
+    burst("#ffeb95", "#fff7d2", (208, 428), 10, 16)
+    cat = Pose(222, 334, 0.845, -2)
+    actor("cat", cat, "smile")
+    wood()
+    cart = Pose(151, 602, 0.858)
+    meal, ev, chat = Pose(150, 439, 0.91, -5), Pose(144, 494, 0.94, 2), Pose(142, 548, 0.96, -3)
+    fern, gas = Pose(372, 496, 0.95, 17), Pose(361, 570, 0.97, 25)
+    grips = Grip(meal, -122, -17, 0.77, 6), Grip(fern, -91, -12, 0.83, 23)
+    sleeves("cat", cat, *grips, elbows=((94, 414), None))
+    p.cart_back(cart)
+    p.placard(meal, "meal_kit", "밀키트")
+    p.placard(ev, "ev_charge", "전기차 충전료")
+    p.placard(chat, "chat_subscription", "챗GPT 구독료")
+    p.cart_front(cart, "short")
+    p.placard(fern, "bracken", "고사리", 158, True)
+    p.placard(gas, "butane", "부탄가스", 168, True)
+    hands("cat", *grips)
     with layer("item_legend"):
-        for t, x, cl in [("새로 담김", 143, TEAL), ("빠짐", 380, RED)]:
-            box(x, 388, 118 if x < 300 else 85, 37, 16, cl, 0)
-            tag(t, x, 388, 23, W)
-        box(238, 670, 432, 71, 11, P, 2.5, NAVY)
-        for j, text in enumerate(ITEMS):
-            tag(text, 238, 654 + 30 * j, 21, TEAL if j == 0 else RED, 403)
-    glints((69, 301, 0.58), ticks=[(292, 538, 132, 0.66), (429, 445, 44, 0.8)])
+        box(232, 678, 426, 74, 13, W, 4)
+        tag(ITEMS[0], 232, 662, 22, TEAL, 407)
+        tag(ITEMS[1], 232, 693, 24, "#d53412", 395)
+    glints(
+        (36, 316, 0.85),
+        (392, 241, 0.91),
+        (425, 282, 0.42),
+        (462, 555, 0.49),
+        ticks=((381, 434, 1, 0.84), (323, 600, 129, 0.64)),
+        stars=((41, 221, 0.78),),
+    )
 
 
-def look_inside():
-    kitchen()
-    bean = Pose(231, 298, 0.91, 9)
-    actor("bean", bean, "hmm", 8)
-    table()
-    cart = Pose(235, 577, 1.13, -4)
-    left, right = cart.point(-120, -42), cart.point(119, -39)
-    with layer("basket_shadow"):
-        shadow(235, 664, 116, 9)
-    p.basket_back(cart, False)
-    sleeve("bean", "L", bean.point(-89, 106), left, 0.83)
-    sleeve("bean", "R", bean.point(89, 100), right, 0.82)
-    p.inside(cart.child(0, -4, 0.78))
-    p.basket_front(cart)
-    mitten("bean", "L", left, 1, -35)
-    mitten("bean", "R", right, 1, 24)
-    glints((389, 345, 0.66), ticks=[(80, 485, 189, 0.69)])
+def lift_cart():
+    burst("#ffdf5d", "#fff2b2", (242, 441), 8)
+    bean = Pose(240, 374, 0.95, 7)
+    actor("bean", bean, "hmm", -4, sweat=True)
+    wood()
+    cart = Pose(232, 626, 1.08, -3)
+    grips = Grip(cart, -145, -24, 1.06, -25), Grip(cart, 145, -23, 1.06, 30)
+    sleeves("bean", bean, *grips, elbows=((62, 565), (415, 556)))
+    p.cart_back(cart)
+    p.bills(cart.child(-4, -10, 0.883))
+    p.cart_front(cart, "short")
+    hands("bean", *grips)
+    glints(
+        (62, 219, 0.77),
+        (438, 426, 0.83),
+        (462, 648, 0.53),
+        ticks=((410, 283, -28, 0.85), (449, 540, 7, 0.81)),
+    )
 
 
-def rent_weight():
-    table(0, True)
-    slip, notice, track = Pose(116, 351, 1.03, -9), Pose(167, 537, 1.18, 7), Pose(371, 433, 1.24)
-    left, right = notice.point(-57, 24), track.point(14, -43)
-    p.phone(Pose(241, 325, 1.04, 9))
-    p.subscription(slip)
+def raise_rent():
+    burst("#ffcd8b", "#ffedaa", (329, 522), 3, 16)
+    bean = Pose(205, 309, 0.89, -9)
+    actor("bean", bean, "peek", 13)
+    wood()
+    notice = Pose(153, 601, 1.32, -7)
+    bar = Pose(346, 530, 1.24, 5)
+    grips = Grip(notice, -73, -32, 0.94, -32), Grip(bar, 47, -41, 1, 32)
+    sleeves("bean", bean, *grips, elbows=((55, 527), (429, 545)))
+    p.subscription(Pose(104, 467, 0.99, -14))
+    p.phone(Pose(211, 492, 0.88, 9))
     p.rent(notice)
-    p.rent_scale(track)
-    sleeve("bean", "L", (-20, 595), left, 1.14)
-    sleeve("bean", "R", (559, 479), right, 1.15)
-    mitten("bean", "L", left, 1.16, -22)
-    mitten("bean", "R", right, 1.13, 28)
-    glints((414, 238, 0.55), ticks=[(324, 237, 207, 0.76)])
+    p.rent_bar(bar)
+    hands("bean", *grips)
+    glints(
+        (34, 330, 0.65),
+        (461, 526, 0.8),
+        (288, 691, 0.64),
+        ticks=((416, 367, 0, 0.89),),
+        surprise=(422, 221, 1, 13),
+    )
 
 
-def flip():
-    kitchen()
-    bean = Pose(214, 302, 0.94, -12)
-    actor("bean", bean, "hmm", 8)
-    table(489)
-    board = Pose(239, 566, 1.01, -2)
-    left, right = board.point(-176, -11), board.point(146, -135)
-    sleeve("bean", "L", bean.point(-91, 108), left)
-    sleeve("bean", "R", bean.point(77, 91), right)
-    p.board(board, False)
-    mitten("bean", "L", left, 1.04, -14)
-    mitten("bean", "R", right, 1, 26)
-    glints((399, 314, 0.56), ticks=[(59, 401, 198, 0.93)])
+def first_rate():
+    burst("#ffdf9e", "#fff5cb", (217, 498), -4)
+    bean = Pose(227, 385, 0.98, -9)
+    actor("bean", bean, "focus", 9)
+    wood()
+    panel = Pose(234, 595, 0.959, -3)
+    grips = Grip(panel, -201, -36, 0.922, -12), Grip(panel, 182, -92, 0.96, 33)
+    sleeves("bean", bean, *grips, elbows=((63, 515), None))
+    p.board(panel, False)
+    hands("bean", *grips)
+    glints(
+        (58, 268, 0.86),
+        (449, 377, 0.82),
+        (400, 715, 0.57),
+        ticks=((39, 501, 190, 0.86), (450, 452, -46, 0.73)),
+    )
 
 
-def reveal():
-    burst(223, 437)
-    bean = Pose(155, 310, 0.83, -11)
-    actor("bean", bean, "wow", 7)
-    table(475)
-    cart, board = Pose(351, 400, 0.72, 7), Pose(239, 569, 1.04)
-    left, right = board.point(-173, -40), cart.point(-91, -23)
-    sleeve("bean", "L", bean.point(-78, 99), left, 0.85)
-    sleeve("bean", "R", bean.point(76, 91), right, 0.85)
-    p.basket_back(cart, False)
-    p.inside(cart, comparison=True)
-    p.basket_front(cart)
-    mitten("bean", "R", right, 0.85, 39)
-    p.board(board, True)
-    mitten("bean", "L", left, 0.95, -11)
-    glints((328, 225, 0.64), (389, 210, 0.39), ticks=[(50, 247, 207, 0.82), (442, 544, -6, 0.84)])
+def new_rate():
+    burst("#ffb272", "#ffe796", (228, 445), -3)
+    bean = Pose(222, 353, 0.90, 5)
+    actor("bean", bean, "stars")
+    wood()
+    cart = Pose(234, 540, 0.998)
+    panel = Pose(234, 628, 0.926)
+    grips = Grip(panel, -205, -52, 0.86, -20), Grip(panel, 205, -52, 0.86, 25)
+    sleeves("bean", bean, *grips, elbows=((65, 520), (402, 518)))
+    p.cart_back(cart)
+    p.contents(cart)
+    p.cart_front(cart, False)
+    p.board(panel, True)
+    hands("bean", *grips)
+    glints(
+        (40, 239, 0.88),
+        (422, 422, 0.69),
+        (472, 354, 0.54),
+        ticks=((38, 344, 209, 0.95), (459, 627, 4, 1.07)),
+        surprise=(421, 277, 1.19, 19),
+    )
 
 
-def revisit():
-    kitchen()
-    bean = Pose(233, 312, 0.97, 5)
-    actor("bean", bean, "look", -8)
-    table()
-    bill = Pose(177, 542, 1.13, -6)
-    lens = Pose(382, 439, 1.06, 22)
-    left, right = bill.point(-109, 60), lens.point(0, 97)
-    sleeve("bean", "L", bean.point(-78, 91), left)
-    sleeve("bean", "R", bean.point(75, 96), right)
+def borrow_lens():
+    burst("#ffe783", "#fff3ba", (309, 371), 7)
+    bean = Pose(221, 390, 1.012, -4)
+    actor("bean", bean, "lens", 2)
+    wood()
+    bill = Pose(211, 579, 1.015, -4)
+    lens = bean.child(78, 0, 1.13, -49)
+    grips = Grip(bill, -149, -3, 0.94, -24), Grip(lens, 0, 113, 1.03, 76)
+    sleeves("bean", bean, *grips, elbows=((84, 490), None))
     p.statement(bill)
     p.lens(lens)
-    mitten("bean", "L", left, 1, -26)
-    mitten("bean", "R", right, 1.02, 31)
-    glints((336, 596, 0.59), ticks=[(391, 356, 6, 0.66)])
+    hands("bean", *grips)
+    p.mala(Pose(125, 880, 0.89, 1))
+    glints(
+        (34, 355, 0.64), (425, 268, 0.86), (416, 613, 0.61), ticks=((59, 274, 201, 0.81), (407, 368, 3, 0.82))
+    )
 
 
-def choices():
-    table(0, True)
-    bill, movie, music = Pose(161, 439, 1.05, -7), Pose(359, 337, 1.34, 5), Pose(371, 515, 1.28, -3)
-    left, right = bill.point(-82, 68), music.point(42, -28)
+def pick_tags():
+    burst("#ffea9e", "#fff8d5", (287, 502), 12, 16)
+    bean = Pose(229, 327, 0.91, 11)
+    actor("bean", bean, "look", 9, sweat=True)
+    wood()
+    bill = Pose(154, 577, 0.88, -8)
+    movie = Pose(330, 493, 0.91, 8)
+    music = Pose(360, 630, 1.12, -6)
+    grips = Grip(bill, -116, -75, 1, -10), Grip(music, 63, -38, 0.91, 22)
+    sleeves("bean", bean, *grips)
     p.statement(bill)
     p.tent(movie, False)
     p.tent(music, True)
-    sleeve("bean", "L", (-20, 639), left, 1.21)
-    sleeve("bean", "R", (555, 584), right, 1.18)
-    mitten("bean", "L", left, 1.2, -32)
-    mitten("bean", "R", right, 1.15, 34)
-    glints((70, 268, 0.72), (103, 254, 0.35), ticks=[(385, 589, 95, 0.73)])
+    hands("bean", *grips)
+    p.resting_lens(Pose(108, 886, 0.975, 3))
+    glints((37, 297, 0.8), (393, 240, 0.88), (273, 694, 0.6), ticks=((391, 506, 6, 0.93),))
 
 
-def ending():
-    kitchen()
-    actor("roll", Pose(82, 351, 0.60, 9), "nod")
-    actor("cat", Pose(377, 349, 0.59, -8), "nod")
-    bean = Pose(228, 321, 0.70, 4)
-    actor("bean", bean, "smile")
-    table()
-    bill, movie, music = Pose(162, 550, 1.01, -6), Pose(328, 511, 0.88, 1), Pose(409, 517, 0.88, 8)
-    left, right = bill.point(-105, -83), movie.point(28, -53)
-    sleeve("bean", "L", bean.point(-81, 100), left, 0.75)
-    sleeve("bean", "R", bean.point(75, 92), right, 0.76)
+def friends():
+    burst("#ffe370", "#fff3ad", (233, 434), -1)
+    bean = Pose(232, 368, 0.94, 3)
+    actor("bean", bean, "joy")
+    wood()
+    bill = Pose(147, 620, 0.822, -4)
+    movie = Pose(309, 625, 0.818, -7)
+    music = Pose(406, 630, 0.80, 8)
+    grips = Grip(bill, -132, -57, 0.78, -14), Grip(movie, 4, -71, 0.737, 16)
+    sleeves("bean", bean, *grips)
+    actor("roll", Pose(98, 474, 0.386, 12), "nod")
+    actor("cat", Pose(366, 477, 0.39, -10), "nod")
     p.statement(bill)
     p.tent(music, True)
     p.tent(movie, False)
-    mitten("bean", "L", left, 0.85, -18)
-    mitten("bean", "R", right, 0.84, 15)
-    p.stamp(bill.child(44, 83, 0.97, 2))
-    glints((315, 231, 0.52), ticks=[(24, 252, 218, 0.5), (452, 268, -8, 0.6), (365, 619, 9, 0.69)])
+    hands("bean", *grips)
+    p.resting_lens(Pose(107, 883, 1.025, 2))
+    glints(
+        (28, 332, 0.7),
+        (461, 383, 0.73),
+        (487, 493, 0.55),
+        hearts=((57, 245, 1.12, -18), (420, 263, 1.19, 20)),
+        ticks=((40, 389, 224, 0.65), (403, 378, -41, 0.57)),
+    )
 
 
 DRAW = (
-    inspector,
-    red_line,
-    cart_arrives,
-    snatch,
-    new_items,
-    sweep,
-    look_inside,
-    rent_weight,
-    flip,
-    reveal,
-    revisit,
-    choices,
-    ending,
+    inspect_bill,
+    second_circle,
+    cart_surprise,
+    pull_cart,
+    fan_cards,
+    sort_items,
+    lift_cart,
+    raise_rent,
+    first_rate,
+    new_rate,
+    borrow_lens,
+    pick_tags,
+    friends,
+)
+
+# 각 원제에서 윗줄과 아랫줄의 빨간 부분만 고른다.
+TYPE = (
+    ("마라탕 옆에", "챗GPT"),
+    ("", "내 명세서"),
+    ("5년 만에", "바뀐"),
+    ("", "바구니를"),
+    ("뭘 새로", "담았지"),
+    ("들어오고,", "빠지고"),
+    ("매달", "빠져나가는"),
+    ("", "전월세"),
+    ("같은", "11월"),
+    ("한 칸", "올랐네"),
+    ("바뀐 건", "뭘까"),
+    ("", "이번 달"),
+    ("이번 달 제일", "아까운"),
 )
 
 
@@ -333,12 +390,9 @@ def frame(i):
     j = [c.key for c in CUTS].index(i)
     reset()
     DRAW[j]()
-    heading(CUTS[j].title)
-    if j == 12:
-        with layer("question"):
-            txt(QUESTION, 236, 688, 29, NAVY, font=1, mw=409, border=4, bcl=P)
+    heading(CUTS[j].title, *TYPE[j], compact=j in (4, 5, 6, 9))
     with layer("caption"):
-        k.caption(caption(i), x=237, y=749, max_width=384)
+        k.caption(caption(i), x=141 if j == 2 else 234, y=761 if j in (2, 5, 9) else 752, max_width=384)
     source()
     register("paper_grain", grain())
     return composite(images.values())
@@ -352,8 +406,9 @@ THUMB = (360, 640)
 def groups(names):
     """폴더만 묶고 합성 순서는 바꾸지 않는다. 구성원은 항상 개별 RGBA다."""
     families = {
-        "statement": ("card_statement", "pencil_circles"),
-        "basket": ("basket_back", "basket_front", "basket_sign"),
+        "bowl": ("malatang", "steam"),
+        "statement": ("card_statement", "mala_ring", "subscription_ring"),
+        "basket": ("basket_back", "basket_handle", "basket_front", "basket_sign"),
         "bills": ("delivery_app", "rent_notice", "subscription_slip"),
         "rates": ("rate_before", "rate_after", "rate_arrow"),
         "added": ("meal_kit", "ev_charge", "chat_subscription"),
@@ -362,7 +417,7 @@ def groups(names):
     }
     for who in ("roll", "bean", "cat"):
         if who + "_head" in names:
-            families[who] = tuple(who + "_" + n for n in ("torso", "head", "eyes", "mouth"))
+            families[who] = tuple(who + "_" + n for n in ("torso", "head", "eyes", "mouth", "sweat"))
             for pair in ("hand", "sleeve"):
                 families[f"{who}_{pair}s"] = tuple(f"{who}_{pair}_{side}" for side in "LR")
     lookup = {member: key for key, members in families.items() for member in members}
@@ -407,7 +462,7 @@ def row_for(j, names):
     if j + 1 == 6:
         row["on_screen"] = list(ITEMS)
     if j + 1 == 13:
-        row["on_screen"] = ["[요즘왜떠 도감 #038]", QUESTION]
+        row["on_screen"] = [QUESTION]
     return row
 
 
@@ -441,7 +496,7 @@ def label(j):
             270,
             19,
             24,
-            NAVY,
+            I,
             516,
         )
 

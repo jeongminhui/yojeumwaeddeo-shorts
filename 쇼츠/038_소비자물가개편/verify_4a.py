@@ -24,19 +24,19 @@ from timeline import CUTS, HERE, KEYS, STORY, WAV, N, check_timing, ink, still_r
 
 # 화면 좌우 손이 실제로 잡거나 짚는 소품의 불투명 영역.
 GRIPS = {
-    "inspector": ("red_pencil", "magnifier"),
-    "red_line": ("magnifier", "red_pencil"),
-    "cart_arrives": ("red_pencil", "magnifier"),
-    "snatch": ("basket_back", "card_statement"),
-    "new_items": ("meal_kit", "ev_charge"),
-    "sweep": ("meal_kit", "bracken"),
-    "look_inside": ("basket_front", "basket_front"),
-    "rent_weight": ("rent_notice", "rent_weight"),
-    "flip": ("november_board", "november_board"),
-    "reveal": ("november_board", "basket_front"),
-    "revisit": ("card_statement", "magnifier"),
-    "choices": ("card_statement", "music_tag"),
-    "ending": ("card_statement", "play_tag"),
+    "inspect_bill": ("red_pen", "magnifier"),
+    "second_circle": ("magnifier", "red_pen"),
+    "cart_surprise": ("red_pen", "magnifier"),
+    "pull_cart": ("basket_handle", "card_statement"),
+    "fan_cards": ("meal_kit", "ev_charge"),
+    "sort_items": ("meal_kit", "bracken"),
+    "lift_cart": ("basket_front", "basket_front"),
+    "raise_rent": ("rent_notice", "rent_weight"),
+    "first_rate": ("november_board", "november_board"),
+    "new_rate": ("november_board", "november_board"),
+    "borrow_lens": ("card_statement", "magnifier"),
+    "pick_tags": ("card_statement", "music_tag"),
+    "friends": ("card_statement", "play_tag"),
 }
 
 
@@ -66,14 +66,15 @@ def check_pose(row):
                 other,
             )
     for name, item in images.items():
-        if name.endswith(("_eyes", "_mouth")) or name in {
+        if name.endswith(("_head", "_eyes", "_mouth")) or name in {
             "heading",
             "caption",
             "source",
             "rate_before",
             "rate_after",
             "question",
-            "catalog_stamp",
+            "item_legend",
+            "board_title",
         }:
             x, y, u, v = item.getbbox()
             assert x >= 24 and u <= 900 and y >= 62 and v <= 1640, (row["cut"], name, item.getbbox())
@@ -154,6 +155,7 @@ def verify(folder=HERE):
     assert set(ink.fonts.report()["fallback"].get("InkMarks.otf", "")) == {"·", "–"}
     count = sum(len(row["layers"]) for row in rows)
     groups = sum(len(row["layer_groups"]) for row in rows)
+    assert count >= 100
     print(f"{N}프레임 · {len(rows)}컷 · {groups}그룹 · 독립 RGBA {count}개")
     print("장면표·스틸 4장 RGB 일치 · 대본·WAV·PCM 해시 일치 · 손 접촉·안전 여백 확인 · " + status)
 
