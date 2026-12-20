@@ -42,7 +42,7 @@ class StyleProfileTest(unittest.TestCase):
 
     def test_character_profile_per_format(self):
         from tools.style_profile import catalog
-        for fmt, version in (("long", 2), ("shorts", 3)):
+        for fmt, version in (("long", 2), ("shorts", 4)):
             ids = [p["id"] for p in catalog(fmt)]
             self.assertEqual([k for k in ids if k.startswith("character-ink@")],
                              [f"character-ink@{version}"])
@@ -59,6 +59,29 @@ class StyleProfileTest(unittest.TestCase):
                              ("#fff7e4", "#271f1d", "#f44726"))
             self.assertEqual((config["motion"]["art_fps"], config["render"]["output_fps"]), (15, 30))
         self.assertEqual(resolve("character-ink@2")[1]["production"]["art"]["line"], "#231F20")
+
+    def test_026_unstructured_episode(self):
+        self.plan.pop("level")
+        self.plan.pop("why")
+        self.plan.update(topic="장면", seconds=12, cues=[
+            dict(at=3, who="덥석", action="멈춤", say="응?"),
+            dict(at=9, who="손님", action="멈춤", say="응?", source="검사용 가정")])
+        path = self.episode("drawing", "character-ink@4")
+        for command in (("-m", "tools.story_v1", path), ("기획/대본검사.py", path, "--strict")):
+            result = invoke(*command)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertNotIn("권장", result.stdout)
+            self.assertNotIn("손은 이미", result.stdout)
+        with patch.object(sys, "argv", ["narrate", str(path), "--preview"]), \
+             patch.object(narrate, "run") as run, patch.object(narrate.subprocess, "run"):
+            narrate.main()
+            self.assertEqual(run.call_args.args[0], "응?\n응?")
+            self.assertEqual(run.call_args.args[1], "")
+        with self.assertRaises(ValueError):
+            read(self.episode("legacy", "character-ink@3"))
+        self.plan["cues"][1].pop("source")
+        with self.assertRaisesRegex(ValueError, "출처"):
+            read(self.episode("no-source", "character-ink@4"))
 
     def test_cli_switch_a_b_a(self):
         a = self.episode("a", "character-ink@1")

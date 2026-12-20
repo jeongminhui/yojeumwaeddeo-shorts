@@ -9,7 +9,6 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 
-import bite026
 import ink
 import proof026
 from still_review import verify
@@ -36,9 +35,17 @@ class ProofTest(unittest.TestCase):
 
     @staticmethod
     def scene(t):
-        def food(fold, eaten):
-            ink.oval(0, 0, 127-30*fold, 60, "#ffb5aa")
-        bite026.bite(round(t*15), 0, 16, 24, food, lambda p: ink.dot(83+24*p, 80, 6, ink.RED))
+        # An episode owns its drawings and the frames they occupy.
+        i = round(t * 15)
+        ink.ln(42, 633, 453, 636)
+        if i < 8:
+            ink.shape([90, 540, 134, 499, 168, 529, 170, 603, 114, 630], ink.W)
+        elif i < 15:
+            ink.shape([97, 503, 159, 388, 198, 394, 181, 436, 144, 544], ink.W)
+        elif i < 21:
+            ink.shape([93, 499, 168, 354, 207, 378, 163, 478, 144, 523], ink.W)
+        else:
+            ink.shape([96, 548, 183, 526, 193, 590, 135, 626], ink.W)
 
     def test_one_scene_for_board_and_film(self):
         # No text in this fixture, so no system font dependencies.
@@ -58,7 +65,7 @@ class ProofTest(unittest.TestCase):
         for i in expected:
             proof026.check_frame(expected, i, ink.frame(i, self.scene))
         with self.assertRaisesRegex(ValueError, "승인본"):
-            proof026.check_frame(expected, 15, ink.frame(16, self.scene))
+            proof026.check_frame(expected, 15, ink.frame(14, self.scene))
         with self.assertRaises(FileExistsError):
             proof026.prepare(self.root/"v1", ".", self.scene, [], self.voice, self.story, self.rows)
 
@@ -77,13 +84,36 @@ class ProofTest(unittest.TestCase):
             proof026.prepare(self.root/"v1", ".", self.scene, [], self.voice, self.story, self.rows)
         self.assertFalse((self.root/"v1").exists())
 
-    def test_bite_handoff_and_stationary_background(self):
-        seen = []
-        def scene(t):
-            bite026.bite(round(t*15), 0, 16, 24, lambda f, g: seen.append("food"),
-                         lambda p: seen.append("trace"))
-        images = [np.asarray(ink.frame(i, scene, scale=1)) for i in (0, 15, 16, 23)]
-        self.assertEqual(seen, ["food", "food", "trace", "trace"])
-        for image in images[1:]:
-            np.testing.assert_array_equal(images[0][:160], image[:160])
+    def test_authored_holds_no_mirror_or_intermediate_pose(self):
+        images = [np.asarray(ink.frame(i, self.scene, scale=1)) for i in (8, 14, 15, 20)]
+        np.testing.assert_array_equal(images[0], images[1])
+        np.testing.assert_array_equal(images[2], images[3])
         self.assertFalse(np.array_equal(images[1], images[2]))
+        for image in images[1:]:
+            np.testing.assert_array_equal(images[0][:620, 270:], image[:620, 270:])
+
+    def test_raw_canvas_and_direct_holds(self):
+        data, profile = resolve("character-ink@4")
+        lock = self.root / "style-lock_v2.json"
+        write_lock(lock, data)
+        def scene(t):
+            ink.c.drawCircle(77, 202, 66, ink.paint(ink.RED))
+
+        with patch.dict(os.environ, YOJEUM_STYLE_LOCK=str(lock)), \
+             patch.object(ink, "art", profile["production"]["art"]), patch.object(ink, "load_fonts"):
+            path = proof026.prepare(self.root/"v2", ".", scene, [], self.voice,
+                                    self.story, layers="도형과 바탕")
+            self.assertEqual(ink.strokes, 0)
+            raw = json.loads(path.read_text(encoding="utf8"))
+            self.assertFalse(raw["approved"])
+            self.assertNotIn("mode", raw)
+            self.assertEqual(len({e["sha256"] for e in raw["stills"].values()}), 1)
+            raw.update(approved=True, reviewer="test fixture")
+            path.write_text(json.dumps(raw), encoding="utf8")
+            verify(path, self.story, self.voice.tobytes(), style=profile["id"])
+            with self.assertRaisesRegex(ValueError, "녹음"):
+                verify(path, self.story, b"changed", style=profile["id"])
+            raw["stills"]["01"]["layers"] = ""
+            path.write_text(json.dumps(raw), encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "레이어"):
+                verify(path, self.story, self.voice.tobytes(), style=profile["id"])

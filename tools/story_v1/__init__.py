@@ -44,23 +44,48 @@ def timing(fmt, topic, duration, reason=""):
     return f"{topic} {duration:.2f}초 · 권장 {lo}~{hi}초 · {status}" + (f" · {reason}" if reason else "")
 
 
-def read(path):
+def freeform(profile):
+    return profile is not None and profile.get("id") == "character-ink@4"
+
+
+def read_with_profile(path, lock_path=None):
+    # Resolve the episode before applying any narrative structure, also in direct scripts.
+    if "." in (__package__ or ""):
+        from ..style_profile import for_story
+    else:
+        from style_profile import for_story
     plan = json.loads(Path(path).read_text(encoding="utf-8-sig"))
-    validate(plan)
-    return plan
-
-
-def validate(plan):
     require(isinstance(plan, dict), "연출표 객체가 필요합니다.")
-    for key in ("title", "version", "group", "format", "topic", "why", "answer", "limit"):
+    string(plan, "format")
+    string(plan, "style")
+    profile = for_story(plan, path, Path(lock_path) if lock_path is not None else None)
+    validate(plan, profile=profile)
+    return plan, profile
+
+
+def read(path, lock_path=None):
+    return read_with_profile(path, lock_path)[0]
+
+
+def validate(plan, *, profile=None):
+    direct = freeform(profile)
+    require(isinstance(plan, dict), "연출표 객체가 필요합니다.")
+    for key in ("title", "version", "group", "format", "topic", "answer", "limit"):
         string(plan, key)
+    if not direct or "why" in plan:
+        string(plan, "why")
     require(plan.get("style") in ("실사", "손그림"), "스타일은 실사 또는 손그림입니다.")
     if "exception" in plan:
         string(plan, "exception")
     fmt, topic, total = plan["format"], plan["topic"], plan.get("seconds")
-    timing(fmt, topic, total)
+    if direct:
+        require(fmt == "shorts" and plan["style"] == "손그림", "편별 작화는 손그림 쇼츠 전용입니다.")
+        require(seconds(total, "분량") > 0, "분량은 양수여야 합니다.")
+    else:
+        timing(fmt, topic, total)
     level = plan.get("level")
-    require(type(level) is int and 2 <= level <= 5, "유행 소개 다음에 답할 질문을 정하세요(2~5).")
+    if not direct or "level" in plan:
+        require(type(level) is int and 2 <= level <= 5, "질문 단계 확인(2~5).")
     if level == 5:
         for field in ("primary", "comparison", "korea"):
             string(plan, field)
@@ -75,12 +100,15 @@ def validate(plan):
         if i > 1 and "react" in cues[i - 2]:
             require(cues[i - 2]["react"] < at, f"{i-1}번 반응음이 다음 장면까지 밀렸습니다.")
         last = at
-        n = cue.get("act")
-        require(type(n) is int and n in (act, act + 1) and n > 0, f"{i}번 막 순서")
-        act = n
         action = string(cue, "action")
-        require(action not in actions, f"{i}번 행동 반복")
-        actions.add(action)
+        if not direct:
+            n = cue.get("act")
+            require(type(n) is int and n in (act, act + 1) and n > 0, f"{i}번 막 순서")
+            act = n
+            require(action not in actions, f"{i}번 행동 반복")
+            actions.add(action)
+        elif "act" in cue:
+            require(type(cue["act"]) is int and cue["act"] > 0, f"{i}번 막 번호")
         if "say" in cue:
             require(len(string(cue, "say").splitlines()) == 1, "한 장면의 낭독은 한 줄로 입력하세요.")
         if "source" in cue:
@@ -88,7 +116,8 @@ def validate(plan):
             proof.append(at)
         if "who" in cue:
             name = string(cue, "who")
-            require(name in CAST, f"배역 확인 {name}")
+            if not direct or "tone" in cue:
+                require(name in CAST, f"배역 확인 {name}")
             names.add(name)
         if "tone" in cue:
             require("who" in cue and cue["tone"] in ("의심", "놀람", "만족"), f"{i}번 반응음 확인")
@@ -102,14 +131,17 @@ def validate(plan):
             first = cues[j - 1].get("who")
             require(first and cue.get("who") and first != cue["who"], f"{i}번 상대 배역 확인")
             string(cue, "change")
-            require(not cue.get("say") or cue["say"].strip() != cues[j - 1].get("say", "").strip(),
-                    f"{i}번 상대 대사 그대로 반복")
+            if not direct:
+                require(not cue.get("say") or cue["say"].strip() != cues[j - 1].get("say", "").strip(),
+                        f"{i}번 상대 대사 그대로 반복")
             replies.update((first, cue["who"]))
         else:
             require("change" not in cue, f"{i}번에 받아칠 상대 장면을 지정하세요.")
-    if len(names) > 1:
+    if not direct and len(names) > 1:
         require(replies == names, "각 배역이 상대의 말이나 행동을 받아 선택을 바꾸는 지점을 적으세요.")
-    if fmt == "shorts":
+    if direct:
+        require(proof, "근거가 있는 장면에 출처를 남겨 주세요.")
+    elif fmt == "shorts":
         require(act == 4 and cues[0]["at"] < 2, "쇼츠는 첫 2초 행동과 4단계 전개를 확인하세요.")
         require(any(3 <= p <= 7 for p in proof), "3~7초에 출처와 함께 단서를 보여 주세요.")
     else:
@@ -122,26 +154,37 @@ def validate(plan):
     require(all(a + .2 <= b for a, b in zip(sounds, sounds[1:])), "반응음 순서와 여백 확인")
 
 
-def voice(plan, act=None):
-    cues = [c for c in plan["cues"] if "say" in c and (act is None or c["act"] == act)]
+def voice(plan, act=None, *, profile=None):
+    cues = [c for c in plan["cues"] if "say" in c and (act is None or c.get("act") == act)]
     require(cues, "이 구간은 낭독할 문장이 없습니다.")
+    text = "\n".join(c["say"].strip() for c in cues)
+    if freeform(profile):
+        return text, ""
     directions = ["한 화자의 음색을 유지한다. 인물의 마음은 호흡과 강세로만 구분한다."]
     for i, c in enumerate(cues, 1):
-        if "who" in c:
+        if c.get("who") in CAST:
             directions.append(f"{i}번째 줄은 {CAST[c['who']][2]}.")
-    return "\n".join(c["say"].strip() for c in cues), " ".join(directions)
+    return text, " ".join(directions)
 
 
-def sheet(plan):
-    lines = [timing(plan["format"], plan["topic"], plan["seconds"], plan.get("exception", ""))]
-    lines.extend([plan["title"], f"길이 근거 · {plan['why']}", f"답 · {plan['answer']}",
-                  f"해석의 한계 · {plan['limit']}"])
-    if plan["level"] == 5:
+def duration_label(plan, duration, profile=None):
+    if freeform(profile):
+        return f"{plan['topic']} {duration:.2f}초"
+    return timing(plan["format"], plan["topic"], duration, plan.get("exception", ""))
+
+
+def sheet(plan, *, profile=None):
+    lines = [duration_label(plan, plan["seconds"], profile), plan["title"]]
+    if "why" in plan:
+        lines.append(f"길이 근거 · {plan['why']}")
+    lines.extend([f"답 · {plan['answer']}", f"해석의 한계 · {plan['limit']}"])
+    if plan.get("level") == 5:
         lines.extend(plan[k] for k in ("primary", "comparison", "korea"))
     for i, cue in enumerate(plan["cues"], 1):
         name = cue.get("who", "장면")
-        lines.append(f"{i} / {cue['act']}막 / {cue['at']:g}초 / {name} · {cue['action']}")
-        if name in CAST:
+        section = f"{cue['act']}막 / " if "act" in cue else ""
+        lines.append(f"{i} / {section}{cue['at']:g}초 / {name} · {cue['action']}")
+        if not freeform(profile) and name in CAST:
             goal, move, line = CAST[name]
             lines.append(f"  {goal} → {move}" + (f" · {line}" if "say" in cue else " · 무언"))
         if "reply" in cue:
@@ -159,16 +202,18 @@ def track(plan, fps=15):
     return [(round(c["react"] * fps), c["who"], c["tone"]) for c in plan["cues"] if "tone" in c]
 
 
-def bind(plan, frames, beats, reactions, *, optional_reactions=False):
+def bind(plan, frames, beats, reactions, *, optional_reactions=False, profile=None):
     """완성 쇼츠에서 연출표의 핵심 행동과 실제 그린 구간, 반응음을 대조한다."""
-    validate(plan)
+    validate(plan, profile=profile)
     require(plan["format"] == "shorts", "세로 렌더러에는 쇼츠 연출표를 지정하세요.")
     require(round(plan["seconds"] * 15) == frames, "녹음·편집 뒤 연출표의 초를 맞춰 주세요.")
     expected = track(plan)
     require(all(a[0] + 3 <= b[0] for a, b in zip(expected, expected[1:]))
             and all(i <= frames - 3 for i, *_ in expected), "반응음이 겹치거나 잘립니다.")
-    require((optional_reactions or len(expected) >= 2) and expected == list(map(tuple, reactions)),
+    require((freeform(profile) or optional_reactions or len(expected) >= 2) and expected == list(map(tuple, reactions)),
             "배역별 반응음과 시점 불일치")
+    if freeform(profile):
+        return  # The original draw.py has no prescribed acting triples.
     for cue in plan["cues"]:
         if "who" not in cue:
             continue

@@ -66,8 +66,27 @@ def needs_review(meta, path):
     return False
 
 
+def freeform(take):
+    """The new take format is bound to four verified drawings from the same episode."""
+    if take.get("version") != "026-v4":
+        return False
+    proof = take.get("still_review") or {}
+    story = take.get("story") or {}
+    ids = proof.get("frames", [])
+    sha = proof.get("manifest_sha256", "")
+    require(
+        take.get("sample") is False and story.get("format") == "shorts"
+        and story.get("style") == "손그림" and proof.get("style") == "character-ink@4"
+        and isinstance(sha, str) and len(sha) == 64 and all(c in "0123456789abcdef" for c in sha)
+        and len(ids) == 4 and all(type(i) is int and 0 <= i < len(take["strokes"]) for i in ids)
+        and ids == sorted(set(ids)), "편별 작화 4A 검수 기록 불일치",
+    )
+    return True
+
+
 def optional_cast_reactions(take):
-    """The locked @3 render marks its verified 4A record; older takes keep the minimum."""
+    if freeform(take):
+        return True
     proof = take.get("still_review") or {}
     story = take.get("story") or {}
     return (take.get("sample") is False and story.get("format") == "shorts"
@@ -83,17 +102,23 @@ def sound_check(video, take, n):
     def rms(x):
         return np.sqrt(np.mean((x.astype(float) / 32768) ** 2))
 
-    optional = optional_cast_reactions(take)
+    direct = freeform(take)
+    optional = direct or optional_cast_reactions(take)
+    silent = set(take.get("silent_stems", []))
+    allowed = {"music", "foley"} if direct else set()
+    if direct and not any("say" in c for c in take["story"]["cues"]):
+        allowed.add("voice")
+    require(silent <= allowed, "생략할 수 없는 음향 트랙")
 
     def track(kind):
         path = video.parent / (kind + ".wav")
         require(digest(path) == take["stems"][kind], f"{kind} 파일 변경")
         sr, s = wav(path, mmap=True)
         shape = (n * 3200,) if kind == "voice" else (n * 3200, 2)
-        silent_cast = optional and kind == "cast" and not take["reactions"]
+        empty = kind in silent or (optional and kind == "cast" and not take["reactions"])
         require(
             sr == 48000 and s.dtype == np.int16 and s.shape == shape
-            and (not np.any(s) if silent_cast else rms(s) > 0.0005),
+            and (not np.any(s) if empty else rms(s) > 0.0005),
             f"{kind}의 길이·음량·형식",
         )
         return s
@@ -122,7 +147,8 @@ def sound_check(video, take, n):
         require(type(i) is int and last < i < n and action.strip(), "접촉음 순서")
         require(rms(foley[max(i - 1, 0) * 3200 : (i + 2) * 3200]) > 0.001, f"{i}번 {action} 소리 없음")
         last = i
-    require(take["contacts"] and take["contacts"][0][0] < 30, "첫 2초 행동음 없음")
+    if not direct:
+        require(take["contacts"] and take["contacts"][0][0] < 30, "첫 2초 행동음 없음")
 
     # 네 트랙을 합친 파형과 리미터를 거친 최종 믹스를 정합한다.
     def similarity(a, b):
@@ -245,7 +271,9 @@ def screen_check(video, cover, n, take):
     )
     frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 160, 90, 3)
     require(len(frames) == n * 2, "원화 수와 최종 프레임 불일치")
-    acting(frames[::2], take["beats"], take["contacts"])
+    direct = freeform(take)
+    if not direct:
+        acting(frames[::2], take["beats"], take["contacts"])
     prev = older = None
     still = 0
     for i, pair in enumerate(frames.reshape(-1, 2, 160, 90, 3)):
@@ -256,8 +284,9 @@ def screen_check(video, cover, n, take):
         require(f.std() > 8, f"{i}번 빈 화면")
         if prev is not None:
             delta = abs(f - prev).mean()
-            still = still + 1 if delta < 0.45 else 0
-            require(still < 15, f"{i}번까지 화면 정지")
+            if not direct:
+                still = still + 1 if delta < 0.45 else 0
+                require(still < 15, f"{i}번까지 화면 정지")
             if older is not None and delta > 18 and abs(prev - older).mean() > 18:
                 require(abs(f - older).mean() >= 3, f"{i - 1}번 한 장 깜빡임")
         older, prev = prev, f
@@ -270,16 +299,16 @@ def check(meta, base):
     record = video.parent / "take.json"
     record_hash = digest(record)
     take = read(record)
-    require(
-        take["version"] == "026-v3" and take["sample"] is False, "시연본 또는 이전 버전은 업로드 금지"
-    )
+    require(take["version"] in ("026-v3", "026-v4") and take["sample"] is False,
+            "시연본 또는 이전 버전은 업로드 금지")
+    direct = freeform(take)
     require(digest(video) == take["video"], "렌더 뒤 영상 변경")
     require(
         not any(k in video.name.casefold() for k in ("sample", "시연", "demo")), "시연본은 업로드 금지"
     )
     n = len(take["strokes"])
     require(
-        0 < n <= 2700 and all(type(k) is int and k > 0 for k in take["strokes"]),
+        0 < n <= 2700 and all(type(k) is int and k >= (0 if direct else 1) for k in take["strokes"]),
         "손선 기록 또는 길이 누락",
     )
     prev = 0
@@ -288,7 +317,8 @@ def check(meta, base):
             prev <= start < end <= n and line.strip() and not line.count("*") % 2, "자막 구간·강조 표시"
         )
         prev = end
-    require(prev > 0, "자막 누락")
+    if not direct or any("say" in c for c in take["story"]["cues"]):
+        require(prev > 0, "자막 누락")
     cover_hash = digest(cover)
     screen_check(video, cover, n, take)
     vol, peak = sound_check(video, take, n)
@@ -304,7 +334,12 @@ def check(meta, base):
         reference=REFERENCE,
         title=meta["title"],
         drawings=n,
+        **({"style": "character-ink@4"} if direct else {}),
     )
+
+
+def rubric(files):
+    return ("026 원본과 전체 재생 비교",) if files.get("style") == "character-ink@4" else RUBRIC
 
 
 def template(files):
@@ -315,7 +350,7 @@ def template(files):
         heard_full=False,
         compared_with_026=False,
         approved=False,
-        items={key: dict(grade="", frame=None, note="") for key in RUBRIC},
+        items={key: dict(grade="", frame=None, note="") for key in rubric(files)},
     )
 
 
@@ -328,7 +363,7 @@ def review(files, form):
         "전체 시청·청취·원본 대조 또는 검수자 승인 누락",
     )
     seen = set()
-    for key in RUBRIC:
+    for key in rubric(files):
         item = form["items"][key]
         note = item["note"]
         i = item["frame"]
@@ -359,7 +394,12 @@ def prepare(meta, base, reference):
     path = base / meta["review"]
     require(not path.exists(), "검수표를 덮어쓸 수 없습니다. 새 버전 경로를 쓰세요")
     video = (base / meta["file"]).resolve()
-    sheets(path.with_suffix(".poses"), reference, video, read(video.parent / "take.json")["beats"])
+    take = read(video.parent / "take.json")
+    rows = take["beats"]
+    if freeform(take):
+        rows = [(max(0, i-1), i, min(files["drawings"]-1, i+1))
+                for i in take["still_review"]["frames"]]
+    sheets(path.with_suffix(".poses"), reference, video, rows)
     with Image.open(base / meta["cover"]) as img:
         for size in [(144, 256), (236, 393), (236, 354)]:
             with path.with_suffix(f".{size[0]}x{size[1]}.png").open("xb") as f:

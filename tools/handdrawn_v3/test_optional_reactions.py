@@ -1,4 +1,4 @@
-"""Regression tests for the locked @3 reaction policy; no video render or upload."""
+"""Regression tests for the versioned reaction policies; no video render or upload."""
 import copy
 import json
 from pathlib import Path
@@ -89,3 +89,37 @@ class OptionalReactions(unittest.TestCase):
                         record["stems"]["voice"] = gate.digest(base / "voice.wav")
                         with self.assertRaisesRegex(ValueError, "해설이 겹침"):
                             gate.sound_check(video, record, n)
+
+    def test_freeform_audio_is_optional_but_matches_the_take(self):
+        n = 45
+        with TemporaryDirectory() as temp:
+            base = Path(temp)
+            video = base / "film.mp4"
+            sound.mix(base, np.zeros(n * 3200), None, lambda fx: fx.tick(2.3, 600, .2),
+                      [], direct=True, optional_reactions=True, silent_stems=["music", "voice"])
+            mix = wavfile.read(base / "mix.wav")[1]
+            record = dict(version="026-v4", sample=False, strokes=[0]*n,
+                          story=dict(format="shorts", style="손그림", cues=[{}]),
+                          still_review=dict(style="character-ink@4", frames=[2, 8, 15, 38],
+                                            manifest_sha256="a"*64),
+                          reactions=[], contacts=[(34, "기술 시험")], silent_stems=["music", "voice"],
+                          stems={k: gate.digest(base / (k+".wav"))
+                                 for k in ("voice", "cast", "foley", "music", "mix")})
+            result = SimpleNamespace(stdout=mix.astype("<i2").tobytes(),
+                                     stderr=b'{"input_i":"-14.5","input_tp":"-2.0"}')
+            with patch.object(gate.subprocess, "run", return_value=result):
+                self.assertEqual(gate.sound_check(video, record, n), (-14.5, -2.0))
+                with self.assertRaisesRegex(ValueError, "소리 없음"):
+                    gate.sound_check(video, dict(record, contacts=[(2, "누락")]), n)
+                with self.assertRaisesRegex(ValueError, "생략"):
+                    gate.sound_check(video, dict(record, silent_stems=["mix"]), n)
+                record["story"]["cues"][0]["say"] = "대사"
+                with self.assertRaisesRegex(ValueError, "생략"):
+                    gate.sound_check(video, record, n)
+                record["still_review"]["frames"][0] = 8
+                with self.assertRaisesRegex(ValueError, "4A"):
+                    gate.sound_check(video, record, n)
+
+
+if __name__ == "__main__":
+    unittest.main()

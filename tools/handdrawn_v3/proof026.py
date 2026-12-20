@@ -1,4 +1,4 @@
-"""캐릭터 손그림 쇼츠 @3. 같은 scene에서 4A와 4B를 뽑고 원화 번호로 대조한다."""
+"""캐릭터 손그림 쇼츠. 같은 scene에서 4A와 4B를 뽑고 원화 번호로 대조한다."""
 
 import hashlib
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 import ink
-from still_review import MODES, ROLES, digest
+from still_review import MODES, ROLES, SLOTS, digest
 
 
 def active(story):
@@ -21,11 +21,11 @@ def active(story):
 
     lock = Path(env).resolve() if env else default
     profile = check(lock, format="shorts", story_style="손그림")
-    if profile["id"] != "character-ink@3":
+    if profile["id"] not in ("character-ink@3", "character-ink@4"):
         return False
-    if not env or lock.parent != default.parent or getattr(ink, "art", None) != profile["production"]["art"]:
+    if not env or lock.parent != default.parent or ink.art != profile["production"]["art"]:
         raise ValueError("같은 편의 YOJEUM_STYLE_LOCK을 지정하고 새 프로세스로 시작하세요.")
-    return True
+    return profile["id"]
 
 
 def frame(i, scene, captions):
@@ -33,34 +33,51 @@ def frame(i, scene, captions):
     return ink.frame(i, scene, line)
 
 
-def prepare(dest, fonts, scene, captions, voice, story, rows, *, mode="A"):
-    """rows[role] = (원화 번호 4개, 대표 원화 번호, 움직일 레이어와 행동)."""
-    if not active(story):
-        raise ValueError("character-ink@3 쇼츠 전용입니다.")
-    if mode not in MODES or set(rows) != set(ROLES):
-        raise ValueError("4A 모드와 훅·증거·반전·여운을 확인하세요.")
+def prepare(dest, fonts, scene, captions, voice, story, rows=None, *, mode=None, layers=""):
+    """@4 samples the timeline for review only. Explicit rows can pick other drawings."""
+    style = active(story)
+    if not style:
+        raise ValueError("원화 대조를 지원하는 손그림 쇼츠 잠금이 필요합니다.")
     n, remainder = divmod(len(voice), 3200)
-    if remainder or voice.ndim != 1:
+    if remainder or voice.ndim != 1 or n < 4:
         raise ValueError("48 kHz 모노 음성과 원화 수를 맞추세요.")
-    for role in ROLES:
+    direct = style == "character-ink@4"
+    if direct:
+        keys = SLOTS
+        if rows is None:
+            # Four equally spaced samples per row, independent of cuts, acting or sound.
+            samples = [round(i * (n - 1) / 15) for i in range(16)]
+            rows = {key: (samples[i:i+4], samples[i+2], layers)
+                    for key, i in zip(keys, range(0, 16, 4))}
+    else:
+        keys = ROLES
+        mode = "A" if mode is None else mode
+        if mode not in MODES:
+            raise ValueError("4A 작화 모드를 확인하세요.")
+    if not isinstance(rows, dict) or set(rows) != set(keys):
+        raise ValueError("4A 장면표 네 줄을 확인하세요.")
+    for role in keys:
         indices, key, note = rows[role]
         if (len(indices) != 4 or any(type(i) is not int or not 0 <= i < n for i in indices)
-                or sorted(set(indices)) != list(indices) or type(key) is not int
+                or sorted(indices if direct else set(indices)) != list(indices) or type(key) is not int
                 or key not in indices or not note.strip()):
             raise ValueError(f"{role} 원화 번호·대표 그림·레이어 확인")
+    if len({row[1] for row in rows.values()}) != 4:
+        raise ValueError("4A 대표 원화 번호 중복")
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=False)
     ink.load_fonts(Path(fonts))
     board = Image.new("RGB", (4 * 206, 4 * 390), ink.INK)
     pen = ImageDraw.Draw(board)
-    record = dict(mode=mode, approved=False, reviewer="", story_sha256=digest(story),
+    record = dict(approved=False, reviewer="", story_sha256=digest(story),
                   voice_pcm_sha256=hashlib.sha256(voice.tobytes()).hexdigest(), stills={})
-    for y, role in enumerate(ROLES):
+    record.update({"style": style} if direct else {"mode": mode})
+    for y, role in enumerate(keys):
         indices, key, note = rows[role]
         for x, i in enumerate(indices):
             pic = frame(i, scene, captions)
             if i == key:
-                path = dest / f"{y+1:02}_{role}.png"
+                path = dest / (f"{role}.png" if direct else f"{y+1:02}_{role}.png")
                 pic.save(path)
                 record["stills"][role] = dict(file=path.name, sha256=digest(path), frame=i,
                                               poses=list(indices), layers=note)
@@ -79,11 +96,10 @@ def approved_frames(manifest, frames):
     manifest = Path(manifest)
     stills = json.loads(manifest.read_text(encoding="utf8"))["stills"]
     expected = {}
-    for role in ROLES:
-        entry = stills[role]
+    for entry in stills.values():
         i = entry.get("frame")
         if type(i) is not int or not 0 <= i < frames or i in expected:
-            raise ValueError(f"4A 대표 그림 번호 오류 / {role}")
+            raise ValueError(f"4A 대표 그림 번호 오류 / {i}")
         with Image.open(manifest.parent / entry["file"]) as pic:
             expected[i] = hashlib.sha256(pic.convert("RGB").tobytes()).hexdigest()
     return expected

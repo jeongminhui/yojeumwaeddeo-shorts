@@ -194,6 +194,7 @@ def main(argv=None):
     parser.add_argument("--format", choices=tuple(story.BANDS))
     parser.add_argument("--topic", choices=[t for group in story.BANDS.values() for t in group])
     parser.add_argument("--seconds", type=float, help="무언 연기를 포함한 편집 시간(초)")
+    parser.add_argument("--style-lock", type=Path, help="연출표와 같은 편의 스타일 잠금")
     parser.add_argument("--title", help="유튜브 제목 후보(목록형 여부 확인)")
     parser.add_argument("--strict", action="store_true", help="경고가 있으면 종료 코드 1")
     args = parser.parse_args(argv)
@@ -201,12 +202,25 @@ def main(argv=None):
         if args.script.suffix.lower() == ".json":
             if any(v is not None for v in (args.format, args.topic, args.seconds)):
                 parser.error("형식·소재·시간은 연출표에서 읽습니다.")
-            plan = story.read(args.script)
+            plan, profile = story.read_with_profile(args.script, args.style_lock)
+            if story.freeform(profile):
+                # Check the facts and pronunciation without imposing a writing template.
+                title = args.title or plan["title"]
+                text = " ".join(c["say"] for c in plan["cues"] if "say" in c)
+                print(story.duration_label(plan, plan["seconds"], profile))
+                issues = [f"금액 발음 ‘{m.group()}’ 확인" for m in BAD_PRICE.finditer(text)]
+                if CAUSE.search(title) or any(CAUSE.search(c.get("say", "")) for c in plan["cues"]):
+                    issues.append("인과 표현의 근거 확인")
+                for issue in issues:
+                    print("[주의]", issue)
+                return int(args.strict and bool(issues))
             script, _ = story.voice(plan)
             report = inspect_script(script, plan["format"], args.title or plan["title"],
                                     topic=plan["topic"], duration=plan["seconds"],
                                     reason=plan.get("exception", ""))
         else:
+            if args.style_lock:
+                parser.error("--style-lock에는 연출표 JSON이 필요합니다.")
             report = inspect_script(read_text(args.script), args.format or "shorts", args.title,
                                     topic=args.topic, duration=args.seconds)
     except (OSError, ValueError) as exc:

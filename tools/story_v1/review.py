@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from . import bind, require, seconds, timing, validate
+from . import bind, duration_label, freeform, require, seconds, validate
 
 
 def digest(path):
@@ -13,7 +13,7 @@ def digest(path):
 
 
 def inspect_media(plan, media, *, profile=None):
-    validate(plan)
+    validate(plan, profile=profile)
     media = Path(media)
     info = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_streams", "-of", "json", str(media.resolve())
@@ -42,14 +42,16 @@ def inspect_media(plan, media, *, profile=None):
         require(take["video"] == fingerprint and take["sample"] is False and take.get("story") == plan,
                 "손그림 완성본과 렌더 당시 연출표를 대조하세요.")
         optional = profile is not None and profile.get("id") == "character-ink@3"
-        if optional:
+        if optional or freeform(profile):
             proof = take.get("still_review") or {}
             require(proof.get("style") == profile["id"] and len(proof.get("frames", ())) == 4,
-                    "캐릭터 손그림 @3 원화 검수 기록 불일치")
-        bind(plan, len(take["strokes"]), take["beats"], take["reactions"], optional_reactions=optional)
+                    "캐릭터 손그림 원화 검수 기록 불일치")
+        require((take.get("version") == "026-v4") == freeform(profile), "편별 작화 버전 불일치")
+        bind(plan, len(take["strokes"]), take["beats"], take["reactions"],
+             optional_reactions=optional, profile=profile)
         checked = True
     return dict(schema="story-v1", video=fingerprint, plan=plan, seconds=actual,
-                timing=timing(plan["format"], plan["topic"], actual, plan.get("exception", "")),
+                timing=duration_label(plan, actual, profile),
                 cast_track_checked=checked, **({"style_profile": profile["id"]} if profile else {}))
 
 

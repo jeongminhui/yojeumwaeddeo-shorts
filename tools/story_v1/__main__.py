@@ -4,8 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from . import read, sheet
-from ..style_profile import for_story
+from . import read_with_profile, sheet
 from .review import inspect_media, moments
 
 
@@ -19,9 +18,8 @@ def main():
     if args.out and not args.media:
         parser.error("검수 기록에는 완성본이 필요합니다.")
     try:
-        plan = read(args.plan)
-        profile = for_story(plan, args.plan, args.style_lock)
-        print(sheet(plan))
+        plan, profile = read_with_profile(args.plan, args.style_lock)
+        print(sheet(plan, profile=profile))
         if profile:
             print("제작 스타일", profile["id"])
         if args.media:
