@@ -1,9 +1,9 @@
 {
   "file": "038_consumer_price_basket_ko-KR_v2.mp4",
-  "bytes": 28531263,
-  "video": "25e17ec1eba2003e34fecd0ec4ffc4e7fa76412157279d1593aebcb015df9cdc",
+  "bytes": 28521317,
+  "video": "8c61f8f59dfa23853c16a105369a922fa2263e476af27c55c8200e6fbe73dd6a",
   "cover": "7e13b2ddc4b5fb7ffe072c9d9a4df31e474297d9c2ad66c803a45100d519ff40",
-  "take": "aba8fe977dd0a6a8f7ffa796508225766e65a4a0c9be36db6aeec97139def890",
+  "take": "d137ce8a19537e05b8e42c9b6a7cdccaa04835934f6271063ccd2b0270fccfa8",
   "reference": "ccacd8a9f8370f6b565c75b9012c558bf49e4b7ed3312f26cefac1e81c4c905b",
   "title": "챗GPT 구독료가 나라 물가에 들어온 이유",
   "drawings": 461,
@@ -19,9 +19,9 @@
     "codec_name": "aac",
     "sample_rate": "48000",
     "channels": 2,
-    "duration": "30.733000"
+    "duration": "30.733333"
   },
-  "lufs": -13.96,
+  "lufs": -13.94,
   "true_peak_dbtp": -1.76,
   "master_gain_db": 4.6,
   "voice_fader_db": -2.0,
