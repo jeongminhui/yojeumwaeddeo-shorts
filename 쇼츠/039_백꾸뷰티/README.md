@@ -63,3 +63,11 @@ YOJEUM_STYLE_LOCK="$PWD/$E/style-lock.json" python -B "$E/verify_4b.py" work/039
 ```
 
 `stills_4a/still_review_v1.json`의 `voice_pcm_sha256`은 `audio_039.voice_pcm().tobytes()` 기준이다. 최종 MP4·WAV는 저장소에 커밋하지 않고 `downloads/039_bag_charm_beauty_final.mp4`, `downloads/039_kore_narration.wav`, `downloads/039_cover.png`에 둔다.
+
+## 유튜브 업로드 (@요즘-왜떠, 비공개)
+
+- 영상: https://www.youtube.com/shorts/lr2HjFByh1w (ID `lr2HjFByh1w`) · 스튜디오: https://studio.youtube.com/video/lr2HjFByh1w/edit
+- 제목: `가방에 선크림 달고 다니는 진짜 이유` · 공개 상태: 비공개 · 재생목록: `요즘 왜 줄 서?` · 아동용 아님 · AI 사용 `아니요, AI를 사용하지 않았습니다.` · 카테고리 교육 · 댓글 켜짐
+- 고정댓글은 공개/예약 전환 때 작성한다(비공개 동영상은 댓글 불가).
+- 증거 스크린샷: `downloads/039_studio_list_private.png`, `downloads/039_studio_details.png`, `downloads/039_studio_ai_no.png`, `downloads/039_youtube_private_watch.png`
+
