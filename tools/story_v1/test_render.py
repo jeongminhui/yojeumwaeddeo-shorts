@@ -1,13 +1,16 @@
 """검사용 도형과 정현파만 쓴다. 원본·녹음·게시 서비스에 접근하지 않는다."""
+import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools/handdrawn_v3"))
 from story_v1 import read, track
@@ -49,8 +52,21 @@ class Media(unittest.TestCase):
         with TemporaryDirectory() as d:
             dest = Path(d) / "test"
             fonts = ROOT / "롱폼/L06_AI사주/언어/ko-KR/손그림/v1"
+            import hashlib
+            from still_review import ROLES, digest
+            # Exercise the legacy 4A contract with test-only pictures.
+            review = Path(d) / "fixture.json"
+            stills = {}
+            for key, i in zip(ROLES, (0, 3, 6, 9)):
+                pic = Path(d) / (key + ".png")
+                ink.frame(i, scene).save(pic)
+                stills[key] = dict(file=pic.name, sha256=digest(pic))
+            review.write_text(json.dumps(dict(mode="A", reviewer="test fixture", approved=True,
+                                              story_sha256=digest(plan_path), stills=stills,
+                                              voice_pcm_sha256=hashlib.sha256(voice.tobytes()).hexdigest())))
             build.render(dest, fonts, frames, scene, [(0, 14, "기술 검사")], voice,
-                         music, foley, None, contacts, beats=beats, sample=False, story=plan_path)
+                         music, foley, None, contacts, beats=beats, sample=False, story=plan_path,
+                         still_review=review)
             media = dest / "film.mp4"
             report = inspect_media(plan, media)
             self.assertEqual(report["seconds"], 32)
@@ -60,6 +76,67 @@ class Media(unittest.TestCase):
             take = gate.read(dest / "take.json")
             # 실제 AAC와 렌더 트랙 비교. 이 시험용 영상의 전체 품질을 승인하지 않는다.
             gate.sound_check(media, take, frames)
+
+    def test_single_drawing_freeform(self):
+        import numpy as np
+        import build
+        import gate
+        import ink
+        import proof026
+        from tools.style_profile import resolve, write_lock
+
+        def scene(t):
+            ink.oval(135, 330, 85, 116, ink.RED)
+            ink.ln(74, 524, 109, 483, 130, 422, w=12)
+
+        with TemporaryDirectory() as d:
+            path = Path(d)
+            dest = path / "render"
+            lock = path / "style-lock.json"
+            data, profile = resolve("character-ink@4")
+            write_lock(lock, data)
+            plan_path = path / "story.json"
+            plan = dict(read(HERE / "shorts.json"), seconds=3,
+                        cues=[dict(at=0, action="한쪽 그림 유지", say="기술 검사", source="시험")])
+            plan_path.write_text(json.dumps(plan))
+            n = 45
+            voice = .20 * np.sin(np.arange(n * 3200) * (600 * 2 * np.pi / 48000))
+            fonts = ROOT / "롱폼/L06_AI사주/언어/ko-KR/손그림/v1"
+            captions = [(0, n, "기술 검사")]
+            with patch.dict(os.environ, YOJEUM_STYLE_LOCK=str(lock)), \
+                 patch.object(ink, "art", profile["production"]["art"]):
+                review = proof026.prepare(path/"board", fonts, scene, captions, voice,
+                                          plan_path, layers="바탕과 시험 도형")
+                raw = gate.read(review)
+                self.assertNotIn("mode", raw)
+                self.assertEqual(list(raw["stills"]), ["01", "02", "03", "04"])
+                self.assertEqual(len({s["sha256"] for s in raw["stills"].values()}), 1)
+                def render(draw):
+                    build.render(dest, fonts, n, draw, captions, voice, sample=False,
+                                 story=plan_path, still_review=review)
+
+                with self.assertRaisesRegex(ValueError, "명시적 승인"):
+                    render(scene)
+                self.assertFalse(dest.exists())
+                raw.update(reviewer="test fixture", approved=True)
+                review.write_text(json.dumps(raw))
+                render(scene)
+                media = dest / "film.mp4"
+                take = gate.read(dest/"take.json")
+                self.assertEqual(set(take["silent_stems"]), {"music", "foley"})
+                self.assertEqual(inspect_media(plan, media, profile=profile)["seconds"], 3)
+                with self.assertRaises(ValueError):
+                    inspect_media(plan, media, profile={"id": "character-ink@3"})
+                ink.frame(0, lambda t: ink.oval(288, 430, 222, 211, ink.DARK)).save(path/"cover.png")
+                files = gate.check(dict(file="render/film.mp4", cover="cover.png",
+                                        title="기술 검사", style="handdrawn"), path)
+                form = gate.template(files)
+                self.assertEqual(len(form["items"]), 1)
+                with self.assertRaisesRegex(ValueError, "승인 누락"):
+                    gate.review(files, form)
+                expected = proof026.approved_frames(review, n)
+                with self.assertRaisesRegex(ValueError, "승인본"):
+                    proof026.check_frame(expected, min(expected), ink.frame(0, scene))
 
     def test_final_long(self):
         plan = read(HERE / "long.json")

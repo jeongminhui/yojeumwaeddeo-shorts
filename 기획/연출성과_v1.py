@@ -11,7 +11,7 @@ from 본편점검_v1 import metrics
 from 성과요약 import number
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from story_v1 import require, timing, validate
+from story_v1 import duration_label, require, validate
 from story_v1.review import moments
 
 
@@ -83,13 +83,14 @@ def report(folder, month=None):
         item = json.loads((folder / entry["검수기록"]).read_text(encoding="utf-8-sig"))
         require(item["schema"] == "story-v1" and item["video"] == sha, "공개 파일과 검수 기록 지문 불일치")
         plan = item["plan"]
-        validate(plan)
+        profile = {"id": item.get("style_profile")}
+        validate(plan, profile=profile)
         require(entry["버전"] == plan["version"] and abs(plan["seconds"] - item["seconds"]) <= .1,
                 "공개 버전·길이와 검수 기록 불일치")
         short = plan["format"] == "shorts"
         if short and plan["style"] == "손그림":
             require(item["cast_track_checked"] is True, "손그림 반응 트랙 확인 필요")
-        actual = timing(plan["format"], plan["topic"], item["seconds"], plan.get("exception", ""))
+        actual = duration_label(plan, item["seconds"], profile)
         cast = "·".join(dict.fromkeys(c["who"] for c in plan["cues"] if "who" in c)) or "인물 없음"
         output.append(f"\n{plan['title']} [{key} / {entry['버전']}] {plan['group']} / {actual} / {cast}")
         checked += bool(entry["연기확인메모"])

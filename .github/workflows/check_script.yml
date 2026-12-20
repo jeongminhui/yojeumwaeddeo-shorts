@@ -41,6 +41,10 @@ jobs:
             /tools/handdrawn_v3/test_linebreak.py
             /tools/handdrawn_v3/still_review.py
             /tools/handdrawn_v3/test_still_review.py
+            /tools/handdrawn_v3/test_optional_reactions.py
+            /tools/handdrawn_v3/gate.py
+            /tools/handdrawn_v3/sound.py
+            /기획/새쇼츠/손그림/profile.json
             /tools/daily_topics.py
             /tools/test_daily_topics.py
             /templates/golden_shorts.json
@@ -61,8 +65,9 @@ jobs:
           python-version: '3.12'
       - name: Review and radar fixture checks
         run: |
-          python -m pip install 'Pillow>=11,<14'
+          python -m pip install 'Pillow>=11,<14' numpy scipy
           python -B -m unittest discover -s tools/handdrawn_v3 -p test_still_review.py
+          PYTHONPATH=.:tools/handdrawn_v3 python -B tools/handdrawn_v3/test_optional_reactions.py
           python -B -m unittest tools.test_daily_topics tools.test_style_profile
       - name: Existing checks and fixtures
         run: |

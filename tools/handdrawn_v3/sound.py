@@ -306,20 +306,27 @@ def narration(path, frames, breaks, *, until=None, pitch=(), emphasis=(), breath
     return y
 
 
-def mix(folder, voice, score, foley, reactions):
+def mix(folder, voice, score, foley, reactions, *, optional_reactions=False,
+        direct=False, silent_stems=()):
     """반주와 효과는 완성본 시간을 사용한다."""
     music = np.zeros((len(voice), 2))
     effects = np.zeros_like(music)
     cast = np.zeros_like(music)
-    score(instruments(music))
-    foley(instruments(effects, 41))
+    if not direct and silent_stems:
+        raise ValueError("이전 버전은 트랙을 생략할 수 없습니다.")
+    if "music" not in silent_stems:
+        score(instruments(music))
+    if "foley" not in silent_stems:
+        foley(instruments(effects, 41))
     fx = instruments(cast, 42)
     for i, name, tone in reactions:
         react(fx, i / 15, name, tone)
     env = np.sqrt(np.maximum(0, uniform_filter1d(voice**2, size=int(sr * 0.101))))
     duck = linear(-settings["voice_duck_db"] * np.clip(env / 0.102, 0, 1))
-    space = maximum_filter1d(np.max(abs(cast), axis=1), size=int(sr * 0.16))
-    dip = uniform_filter1d(np.clip(space / 0.08, 0, 1), size=int(sr * 0.08))
+    dip = 0
+    if not direct:
+        space = maximum_filter1d(np.max(abs(cast), axis=1), size=int(sr * 0.16))
+        dip = uniform_filter1d(np.clip(space / 0.08, 0, 1), size=int(sr * 0.08))
     music *= (duck * linear(settings["score_db"] - 7 * dip))[:, None]
     effects *= linear(settings["effects_db"])
     for track in (cast, music, effects):
@@ -329,6 +336,7 @@ def mix(folder, voice, score, foley, reactions):
     reduction = np.minimum(1, linear(settings["ceiling_dbfs"]) / np.maximum(1e-7, pk))
     full *= uniform_filter1d(reduction, int(sr * 0.014))[:, None]
     for key, y in zip(("voice", "music", "foley", "cast", "mix"), (voice, music, effects, cast, full)):
-        if not np.all(np.isfinite(y)) or np.max(abs(y)) < 0.005:
+        silent = key in silent_stems or (optional_reactions and key == "cast" and not reactions)
+        if not np.all(np.isfinite(y)) or (np.any(y) if silent else np.max(abs(y)) < 0.005):
             raise ValueError(f"{key} 트랙이 비었습니다")
         wavfile.write(folder / (key + ".wav"), sr, np.int16(np.clip(y * 32767, -32767, 32767)))

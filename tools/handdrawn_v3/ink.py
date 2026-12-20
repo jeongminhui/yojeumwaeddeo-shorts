@@ -22,11 +22,11 @@ W = "#fffefa"
 Y = "#ffd648"
 DARK = "#253632"
 
+art = None
 if os.environ.get("YOJEUM_STYLE_LOCK"):
     from tools.style_profile import runtime_config
     art = runtime_config("handdrawn_v3")["art"]
     INK, PAPER, RED = art["line"], art["paper"], art["accent"]
-
 
 
 def setc(cl):
@@ -523,7 +523,8 @@ def _frame(t, scene, subtitle, scale, width, height, i):
     bg(PAPER)
     strokes = 0
     scene(t)
-    if not strokes:
+    # A scene can also draw directly on the Skia canvas. Filled paths have no stroke counter.
+    if not strokes and not (art and art.get("canvas") == "skia"):
         raise ValueError(f"{i}번 그림에 026 손선이 없습니다")
     if width > height:
         caption(subtitle, x=480, y=491, max_width=LANDSCAPE_CAPTION_WIDTH)

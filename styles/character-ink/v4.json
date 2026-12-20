@@ -1,0 +1,40 @@
+{
+  "id": "character-ink@4",
+  "name": "캐릭터 손그림 · 026 편별 작화",
+  "formats": ["shorts"],
+  "story_style": "손그림",
+  "reference": "쇼츠/026_카디비고추참치/언어/ko-KR/손그림/README.md",
+  "render_guide": "tools/handdrawn_v3/빠른시작.md",
+  "production": {
+    "art": {
+      "canvas": "skia",
+      "paper": "#fff7e4",
+      "line": "#271f1d",
+      "accent": "#f44726",
+      "fonts": ["Gaegu Bold", "Jua Regular"]
+    },
+    "motion": {"art_fps": 15},
+    "voice": {"shorts": ""},
+    "audio": {
+      "sample_rate": 48000,
+      "narration_db": -0.35,
+      "score_db": -0.6,
+      "effects_db": 0.9,
+      "voice_duck_db": 3.7,
+      "peak_limit_dbtp": -1.1,
+      "target_lufs": -14.5,
+      "breath_gain_db": -10.5,
+      "ceiling_dbfs": -1.95
+    },
+    "render": {
+      "engine": "handdrawn_v3",
+      "shorts": [1080, 1920],
+      "output_fps": 30
+    },
+    "review": {
+      "shorts": "tools/handdrawn_v3/gate.py",
+      "reference": "026 v2",
+      "proof": "tools/handdrawn_v3/proof026.py"
+    }
+  }
+}

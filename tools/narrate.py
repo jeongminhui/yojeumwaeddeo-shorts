@@ -121,17 +121,14 @@ def main():
         if args.script.suffix.lower() == ".json":
             if __package__:
                 from . import story_v1 as story
-                from .style_profile import for_story
             else:
                 import story_v1 as story
-                from style_profile import for_story
-            plan = story.read(args.script)
+            plan, profile = story.read_with_profile(args.script, args.style_lock)
             if args.format and args.format != plan["format"]:
                 parser.error("형식이 연출표와 다릅니다.")
             args.format = plan["format"]
             if args.act is not None and args.format != "long":
                 parser.error("막 단위 낭독은 롱폼에만 씁니다.")
-            profile = for_story(plan, args.script, args.style_lock)
             if profile is not None:
                 if args.style is not None:
                     parser.error("스타일 잠금과 기존 --style 옵션을 함께 쓸 수 없습니다.")
@@ -143,12 +140,14 @@ def main():
                 parser.error("손그림 쇼츠 연출표를 지정하세요.")
             if args.format == "shorts":
                 checker = Path(__file__).resolve().parents[1] / "기획" / "대본검사.py"
-                subprocess.run([sys.executable, "-B", str(checker), str(args.script)])
-            text, direction = story.voice(plan, args.act)
+                flags = ["--style-lock", str(args.style_lock)] if args.style_lock else []
+                subprocess.run([sys.executable, "-B", str(checker), str(args.script), *flags])
+            text, direction = story.voice(plan, args.act, profile=profile)
             if profile is not None and "production" in profile:
                 preset = profile["production"]["voice"][args.format]
                 # Only character profiles keep the optional cast-specific delivery notes.
-                direction = (preset + " " + direction).strip() if profile["id"].startswith("character-ink@") else preset
+                use_cast = profile["id"].startswith("character-ink@")
+                direction = (preset + " " + direction).strip() if use_cast else preset
             elif profile is not None and "voice_direction" in profile:
                 direction = profile["voice_direction"]
             args.direction = (direction + " " + args.direction).strip()
