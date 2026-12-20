@@ -1,7 +1,7 @@
 {
   "mode": "B",
-  "reviewer": "",
-  "approved": false,
+  "reviewer": "정민희",
+  "approved": true,
   "story_sha256": "9b1286e7756632c871b2f23a52c76efcaed3498e9e2564b7a87dcbc24967c844",
   "voice_pcm_sha256": "d8e5481ca5f79de03d3a615f054623de450a1fa43e6a4857910bf7c1e511863c",
   "stills": {
