@@ -27,7 +27,7 @@ def verify():
                 with Image.open(REVIEW.parent / row["still"]) as still:
                     assert not ImageChops.difference(pic, still.convert("RGB")).getbbox()
                 assert read(REVIEW)["stills"][KEYS[j + 1]]["file"] == row["still"]
-    print("12컷, 독립 코드 레이어, 4개 스틸 RGB와 원음·4B 음성 해시 일치", review)
+    print(f"{len(CUTS)}컷, 독립 코드 레이어, 4개 스틸 RGB와 원음·4B 음성 해시 일치", review)
     return review
 
 

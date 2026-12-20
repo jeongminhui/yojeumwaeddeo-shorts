@@ -26,7 +26,7 @@ from layers_4a import scene
 from audio_039 import voice_pcm, prepare_score, foley, SETTINGS
 from verify_4a import verify
 
-MASTER_DB = 0.9
+MASTER_DB = 0.6
 
 
 def render(dest):

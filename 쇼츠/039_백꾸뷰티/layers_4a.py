@@ -73,7 +73,7 @@ class Motion:
         a, b, key, _, _, heading, *_ = CUTS[self.n - 1]
         end = START[self.n] - 1
         self.i = i
-        self.a, self.b, self.end = a, b, end
+        self.a, self.b, self.key, self.end = a, b, key, end
         self.t = (i - a) / (end - a)
         self.u = ease((i - a) / (b - a))  # 손이 닿는 순간 1
         self.v = ease((i - b) / (end - b))
@@ -143,11 +143,11 @@ def hang(m):
             with layer("float_lipbalm" + str(j), fx + 8 * sin(m.t * 3 + j), fy - 16 * v - 6 * j + 6 * sin(m.t * 2 + j), 0.62, -14 + j * 16):
                 p.lipbalm(c=[K, Y, M][j], cap=[V, O, G][j])
             sparkle(fx + 26, fy - 30 - 6 * j, 0.42 + 0.16 * sin(m.t * 3 + j), 8 * j, Y)
-        if m.i >= 521:
-            f = 1 - ease((m.i - 521) / 4)
+        if m.i >= m.key - 4:
+            f = 1 - ease((m.i - (m.key - 4)) / 4)
             with layer("seal", 257, 832 - 170 * f, 1 + 0.4 * f, -5):
                 p.stamp()
-            if 525 <= m.i < 531:
+            if m.key <= m.i < m.key + 6:
                 k.lines(436, 818, 30, 0.7, R)
                 k.lines(76, 834, 204, 0.66, R)
 
@@ -162,7 +162,7 @@ def phone(m):
     with layer("phone", px, py, ps, -6 + 10 * u - 8 * v + 4 * h):
         p.phone_back(stuck=stuck)
     x, y = 140 + 26 * u, 334 + 10 * v
-    shocked = m.i >= 78
+    shocked = m.i >= m.b + 10
     face(
         "roll",
         x,
@@ -265,7 +265,7 @@ def shop(m):
     backdrop("shop")
     title(m.heading)
     x, y = 148 + 16 * u, 352 - 8 * u + 8 * v
-    happy = m.i >= 222
+    happy = m.i >= m.b + 22
     face(
         "cat",
         x,
@@ -529,14 +529,14 @@ def jewelry(m):
         shine(446, 470, 0.36 + 0.2 * v, 8, W)
 
 
-DRAW = [hang, phone, pop, fan, shop, used, spin_arrow, feed, store, find, jewelry, hang]
+DRAW = [hang, phone, pop, fan, shop, used, feed, store, find, jewelry, hang]
 
 
 def scene(t):
     parts.clear()
     m = Motion(round(t * 15))
     DRAW[m.n - 1](m)
-    if m.n != 12:
+    if m.n != len(CUTS):
         with layer("source"):
             txt(
                 "뉴스1 · 파이낸셜뉴스 2026.12.20",

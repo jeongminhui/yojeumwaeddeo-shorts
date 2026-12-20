@@ -1,5 +1,6 @@
 """Kore 원음 보존, 2:1 음성 압축과 039 고유의 반주·효과음."""
 
+from math import ceil
 import numpy as np
 from scipy.ndimage import uniform_filter1d
 from timeline import WAV, N, CONTACTS
@@ -30,18 +31,18 @@ def motif(m):
     # 112.5 BPM. 가방에 달린 고리들이 짤랑거리는 밝은 반주.
     step = 8 / 15
     chords = [(55, 62, 67, 71, 74), (52, 59, 64, 67, 71), (48, 55, 60, 64, 67), (50, 57, 62, 66, 69)]
-    for bar in range(17):
+    for bar in range(ceil(N / 15 / (4 * step))):
         t = bar * 4 * step
         bass, fifth, low, mid, high = chords[bar % 4]
         m.pluck(t, bass, 0.71, 0.112, -0.08, 1)
         m.pluck(t + step * 2.5, fifth, 0.43, 0.074, 0.05, 1)
         for j in (1, 3):
-            m.brush(t + j * step, 0.016 if bar < 6 else 0.011)
-        if bar in (2, 5, 8, 10, 14):
+            m.brush(t + j * step, 0.016 if bar < 5 else 0.011)
+        if bar in (2, 5, 8, 10):
             continue
-        if bar < 6:
+        if bar < 5:
             notes = [(0, low), (0.5, mid), (1.5, high), (3, mid)]
-        elif bar < 13:
+        elif bar < 11:
             notes = [(0.5, mid), (2, low), (3.5, low - 5)]
         else:
             notes = [(0, low), (1, high), (1.5, mid), (2.5, high)]
@@ -49,15 +50,16 @@ def motif(m):
         for j, (offset, note) in enumerate(notes):
             m.pluck(t + offset * step, note, 0.39, 0.066, (-1) ** j * 0.22, bar % 3)
     for j, n in enumerate((67, 71, 74, 79, 86)):
-        m.pluck(34.35 + j * 0.045, n, 0.58, 0.072, 0.08, 1)
+        m.pluck(N / 15 - 1.18 + j * 0.045, n, 0.58, 0.072, 0.08, 1)
 
 
 def prepare_score(voice):
     # 미리 만든 반주의 RMS를 해설과 대조해 보정한 뒤, 공통 믹서에서 발화에만 덕킹한다.
     music = np.zeros((len(voice), 2))
     motif(sound.instruments(music, 350))
-    # 만족 반응(15.4초)이 들리도록 그 직전 0.3초 반주를 비운다.
-    start, stop = round(15.32 * 48000), round(15.62 * 48000)
+    # 만족 반응(202번 그림)이 들리도록 그 직전 0.3초 반주를 비운다.
+    react_at = 202 / 15
+    start, stop = round((react_at - 0.08) * 48000), round((react_at + 0.22) * 48000)
     music[start:stop] = 0
     ramp = np.linspace(0, 1, 720)[:, None]
     music[start - 720 : start] *= 1 - ramp
@@ -120,5 +122,5 @@ def foley(f):
             f.ping(t + 0.077, 0.69)
         else:
             raise ValueError(name)
-    for frame in (97, 141, 186, 235, 279, 322, 367, 414, 453, 494):
+    for frame in (73, 111, 160, 205, 244, 285, 332, 359, 392):
         f.sw(frame / 15, 0.13, 0.017, 280, 3300)
