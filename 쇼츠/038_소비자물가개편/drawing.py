@@ -119,7 +119,9 @@ def _letters(text, y, size, max_width, *, lead=False, red_until=0):
             col = "#e63112" if j < red_until else "#301a10"
             if outline:
                 col = W
-            weight = (size * 0.14 if lead else size * 0.18) if outline else size * (0.046 if lead else 0.022)
+            weight = (
+                (size * 0.14 if lead else size * 0.18) if outline else size * (0.046 if lead else 0.022)
+            )
             with at(234 + scale * width * u, y + dy, scale, tilt):
                 txt(char, 0, 0, size, col, font=font, border=weight, bcl=col)
 
@@ -420,10 +422,10 @@ def _roll():
     ln(-157, -83, -98, -94, 32, -101, 105, -103, w=4, col="#ffe7ac")
 
 
-def _eyes(mood, gaze):
+def _eyes(mood, gaze, opening=1):
     for side in (-1, 1):
         x = 72 * side
-        with at(x, 0, 1, side * 4):
+        with at(x, 0, 1, side * 4, opening):
             if mood in ("stars", "joy", "wow") and not (mood == "joy" and side == 1):
                 oval(0, 0, 34, 39, "#2d1b13", 2.2, r=0.94)
                 shine(-4, -5, 1.05, 9, W, 0)
@@ -516,7 +518,7 @@ def blush(x, y, d, cat=False):
             ln(j * 10 - 3, 5, j * 10 + 3, -6, w=2.2, col="#f56448", r=0.33)
 
 
-def face(who, pose, mood, gaze=0, sweat=0):
+def face(who, pose, mood, gaze=0, sweat=0, *, opening=1, mouth=1, drop_size=1):
     with layer(who + "_head", pose):
         {"cat": _cat, "bean": _bean, "roll": _roll}[who]()
         for d in (-1, 1):
@@ -524,14 +526,18 @@ def face(who, pose, mood, gaze=0, sweat=0):
         if who == "bean":
             oval(139, 39, 13, 9, W, 2.8, a=38)
     with layer(who + "_eyes", pose):
-        _eyes(mood, gaze)
+        _eyes(mood, gaze, opening)
     with layer(who + "_mouth", pose):
-        _mouth(mood)
+        if mouth == 1:
+            _mouth(mood)
+        else:
+            with at(0, 48 * (1 - mouth), 1, 0, mouth):
+                _mouth(mood)
     if sweat:
         with layer(who + "_sweat", pose):
-            drop(-137, -22, 0.95, -12)
+            drop(-137, -22, 0.95 * drop_size, -12)
             if sweat == 2:
-                drop(134, -34, 0.8, 14)
+                drop(134, -34, 0.8 * drop_size, 14)
 
 
 def profile(pose):

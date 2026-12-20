@@ -1,0 +1,127 @@
+{
+  "file": "038_consumer_price_basket_ko-KR_v2.mp4",
+  "bytes": 28531263,
+  "video": "25e17ec1eba2003e34fecd0ec4ffc4e7fa76412157279d1593aebcb015df9cdc",
+  "cover": "7e13b2ddc4b5fb7ffe072c9d9a4df31e474297d9c2ad66c803a45100d519ff40",
+  "take": "aba8fe977dd0a6a8f7ffa796508225766e65a4a0c9be36db6aeec97139def890",
+  "reference": "ccacd8a9f8370f6b565c75b9012c558bf49e4b7ed3312f26cefac1e81c4c905b",
+  "title": "챗GPT 구독료가 나라 물가에 들어온 이유",
+  "drawings": 461,
+  "video_stream": {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "avg_frame_rate": "30/1",
+    "nb_frames": "922",
+    "duration": "30.733333"
+  },
+  "audio_stream": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "30.733000"
+  },
+  "lufs": -13.96,
+  "true_peak_dbtp": -1.76,
+  "master_gain_db": 4.6,
+  "voice_fader_db": -2.0,
+  "input_seconds": 30.71,
+  "input_speed": 1.0,
+  "source_sha256": "5d77370ead192a65120dc3bfcc111e05d8b6d68736eb0d92860f229c11e8bc44",
+  "story_sha256": "9b1286e7756632c871b2f23a52c76efcaed3498e9e2564b7a87dcbc24967c844",
+  "approval_4a": {
+    "mode": "B",
+    "manifest_sha256": "55d98e3b8796b1a14dcfe6f653f63b570f885878e652ab3a0c0395d1bc2c3eca"
+  },
+  "layers": 318,
+  "layer_type": "코드 레이어 · 컷별 대표 포즈 기준 합계",
+  "cuts": 13,
+  "beats": 13,
+  "captions": 19,
+  "contacts": 13,
+  "reactions": [
+    [
+      89,
+      "딱지",
+      "놀람"
+    ],
+    [
+      183,
+      "덥석",
+      "만족"
+    ]
+  ],
+  "reaction_windows": [
+    {
+      "frame": 89,
+      "who": "딱지",
+      "tone": "놀람",
+      "voice_rms": 0.00033,
+      "approved_pcm_rms": 0.000428
+    },
+    {
+      "frame": 183,
+      "who": "덥석",
+      "tone": "만족",
+      "voice_rms": 0.003693,
+      "approved_pcm_rms": 0.004663
+    }
+  ],
+  "pace": {
+    "chars": 173,
+    "full_cps": 5.633,
+    "speech_cps": 6.297,
+    "silence_rule": "ffmpeg -42 dBFS, 0.25초 이상",
+    "pauses": [
+      0.367333,
+      0.684875,
+      0.2855,
+      0.314833,
+      0.678708,
+      0.3185,
+      0.316667,
+      0.268583
+    ]
+  },
+  "mix": {
+    "compressor_ratio": 2,
+    "threshold_dbfs": -17,
+    "bgm_relative_db": -19,
+    "voice_duck_db": 7,
+    "pitch": [],
+    "emphasis": [],
+    "breaths": [],
+    "breaks": []
+  },
+  "cast_track_checked": true,
+  "technical_gate": "gate.check passed",
+  "upload_approved": false,
+  "motion": {
+    "file": "038_consumer_price_basket_ko-KR_v2.mp4",
+    "pairs": 306,
+    "median_changed_pixels_pct": 8.72,
+    "median_active_tiles_pct": 47.92,
+    "review_1s": [
+      {
+        "start_s": 2,
+        "median_active_tiles_pct": 70.83
+      },
+      {
+        "start_s": 3,
+        "median_active_tiles_pct": 66.67
+      },
+      {
+        "start_s": 22,
+        "median_active_tiles_pct": 64.58
+      },
+      {
+        "start_s": 21,
+        "median_active_tiles_pct": 63.54
+      },
+      {
+        "start_s": 26,
+        "median_active_tiles_pct": 63.02
+      }
+    ]
+  }
+}

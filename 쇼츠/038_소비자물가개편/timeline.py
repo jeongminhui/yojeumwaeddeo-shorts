@@ -1,4 +1,4 @@
-"""038 게이트 4A. 한 컷당 한 포즈, 접촉은 나중에 사용할 원화 번호만 기록한다."""
+"""038의 원화·자막·음향 공용 시계. 끝 번호는 포함하지 않는다."""
 
 import os
 import sys
@@ -14,6 +14,7 @@ os.environ["YOJEUM_STYLE_LOCK"] = str(HERE / "style-lock.json")
 from tools import story_v1, style_profile
 from tools.handdrawn_v3 import ink, still_review
 
+FILM = "038_consumer_price_basket_ko-KR_v2.mp4"
 STORY = HERE / "story_v2.json"
 PLAN = story_v1.read(STORY)
 WAV = ROOT / PLAN["voice"]["file"]

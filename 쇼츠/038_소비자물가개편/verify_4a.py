@@ -157,7 +157,7 @@ def verify(folder=HERE):
     assert review["voice_pcm_sha256"] == hashlib.sha256(pcm).hexdigest()
     assert review["mode"] == "B" and set(review["stills"]) == set(still_review.ROLES)
     if review["approved"] is True:
-        still_review.verify(review_path, STORY, pcm)
+        approval = still_review.verify(review_path, STORY, pcm)
         status = "승인 확인"
     else:
         assert review["approved"] is False and review["reviewer"] == ""
@@ -196,6 +196,7 @@ def verify(folder=HERE):
     assert count >= 100
     print(f"{N}프레임 · {len(rows)}컷 · {groups}그룹 · 독립 RGBA {count}개")
     print("장면표·스틸 4장 RGB 일치 · 대본·WAV·PCM 해시 일치 · 손 접촉·안전 여백 확인 · " + status)
+    return approval if review["approved"] else None
 
 
 if __name__ == "__main__":

@@ -11,12 +11,16 @@ from gate import digest as sha
 
 
 def render(
-    dest, fonts, frames, scene, captions, voice, score, foley, reactions, contacts, *, beats, sample=True, story=None, still_review=None
+    dest, fonts, frames, scene, captions, voice, score, foley, reactions, contacts, *, beats, sample=True, story=None, still_review=None,
+    voice_fader_db=0,
 ):
     dest = Path(dest)
     ink.load_fonts(Path(fonts))
     if len(voice) != frames * 3200:
         raise ValueError("음성과 그림 길이가 다릅니다")
+    # 4A 승인은 입력 PCM 그대로 대조한다. 반응음과의 겹침은 실제 믹스에
+    # 쓰는 해설 트랙에서 측정한다. 페이더는 전 구간에 같은 게인만 허용한다.
+    mix_voice = voice if voice_fader_db == 0 else voice * sound.linear(float(voice_fader_db))
     prev = 0
     for a, b, line in captions:
         if not prev <= a < b <= frames or not line.strip() or line.count("*") % 2:
@@ -39,7 +43,7 @@ def render(
             reactions = track(story)
         bind(story, frames, beats, reactions)
         for i, name, _ in reactions:
-            if i > frames - 3 or (voice[i*3200:(i+3)*3200] ** 2).mean() >= .004**2:
+            if i > frames - 3 or (mix_voice[i*3200:(i+3)*3200] ** 2).mean() >= .004**2:
                 raise ValueError(f"{i}번 {name}의 반응음과 해설이 겹치거나 잘립니다.")
     approval = None
     if not sample:
@@ -50,7 +54,7 @@ def render(
     dest.mkdir(parents=True, exist_ok=False)
     art = dest / "art"
     art.mkdir()
-    sound.mix(dest, voice, score, foley, reactions)
+    sound.mix(dest, mix_voice, score, foley, reactions)
     counts = []
     for i in range(frames):
         line = next((s for a, b, s in captions if a <= i < b), "")
@@ -77,6 +81,8 @@ def render(
         glyphs=ink.fonts.report(),
         stems={k: sha(dest / (k + ".wav")) for k in ("voice", "music", "cast", "foley", "mix")},
     )
+    if voice_fader_db:
+        report["voice_fader_db"] = float(voice_fader_db)
     if story is not None:
         report["story"] = story
     if approval is not None:
