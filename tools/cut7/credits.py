@@ -23,7 +23,7 @@ def rec(e):
   t+='\n\n자료 영상 · Pexels\n일부 장면은 설명을 위한 예시 또는 AI 재현입니다. 한국어 AI 내레이션을 사용했습니다.\n음악·편집 · 요즘왜떠'
  title={'023':'한국 편의점에서 직접 만든 바나나 라떼, 왜 여행 코스가 됐을까?', '024':'동묘에서 2만 원대인 패딩, 모스크바에선 30만 원에 올라왔다고?', '025':'친구 한 명 오는데 치즈 다섯 팩? CU 플래터 매출이 약 7.5배로', '026':'카디비가 김에 싸 먹은 고추참치, 우리 집에도 재료가 다 있네', '027':'대만에서 주문한 한국 화장품이 이미 바다를 건넌 이유', 'L03':'앨범 98만 장이 팔리면 산 사람도 98만 명일까? 스트레이 키즈 일본 앨범 이야기', 'L04':ref['title']}[e]
  tags=re.findall(r'#([가-힣A-Za-z0-9]+)',t)
- meta=dict(title=title,description=t,tags=tags,target='private',privacy='private',locale='ko-KR',language='ko',synthetic=True,syntheticMedia=True,madeForKids=False,channel_id='UCj7OIquSSLtTcwTVxcYHyNw',status='비공개 전송 준비',version='v'+str(v),file='../영상/'+qa['file'],sha256=qa['sha256'],duration=qa['duration'],video_id=None,video_url=None,visibility=None)
+ meta=dict(title=title,description=t,tags=tags,target='private',privacy='private',locale='ko-KR',language='ko',synthetic=False,syntheticMedia=False,madeForKids=False,channel_id='UCj7OIquSSLtTcwTVxcYHyNw',status='비공개 전송 준비',version='v'+str(v),file='../영상/'+qa['file'],sha256=qa['sha256'],duration=qa['duration'],video_id=None,video_url=None,visibility=None)
  if ref.get('comment'):meta['comment']=ref['comment']
  save(p/'post.json',meta)
  if e!='L04':oldnote=sorted(src.glob('라이선스_출처_v*.md'))[-1].read_text()

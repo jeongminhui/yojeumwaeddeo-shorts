@@ -17,7 +17,7 @@
   "language": "ko",
   "category": "교육",
   "madeForKids": false,
-  "syntheticMedia": true,
+  "syntheticMedia": false,
   "source": {
     "name": "L04_ko-KR_v4 (1).mp4",
     "upload_name": "L04_ko-KR_v4.mp4",

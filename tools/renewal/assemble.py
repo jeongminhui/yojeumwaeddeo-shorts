@@ -129,7 +129,7 @@ def review(dest, movie, version):
     meta = json.loads(upload.read_text(encoding='utf-8'))
     assert meta['sha256'] == report['sha256'] and meta['target'] == 'private'
     meta.update(file='../영상/'+movie.name, privacy=meta['target'], language='ko',
-                syntheticMedia=meta['synthetic'], madeForKids=False,
+                syntheticMedia=False, madeForKids=False,
                 tags=re.findall(r'#([가-힣A-Za-z0-9]+)', meta['description']),
                 channel_id='UCj7OIquSSLtTcwTVxcYHyNw')
     save(upload, meta)

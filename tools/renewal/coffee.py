@@ -207,5 +207,5 @@ def edit():
     desc = re.sub(r'^\d\d:\d\d', chapter, desc, flags=re.M)
     comment = copy.split('## 고정 댓글')[1].split('## 작업 상태')[0].strip()
     save(ROOT/'게시/youtube_v3.json',dict(title=TITLE,description=desc,comment=comment,
-         target='private',locale='ko-KR',synthetic=True,status='렌더 완료',video_id=None,sha256=probe['sha256']))
+         target='private',locale='ko-KR',synthetic=False,status='렌더 완료',video_id=None,sha256=probe['sha256']))
     return ROOT, OUTPUT
