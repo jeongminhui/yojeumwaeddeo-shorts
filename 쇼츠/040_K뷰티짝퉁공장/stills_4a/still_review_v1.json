@@ -1,0 +1,51 @@
+{
+  "style": "실사+그래픽",
+  "reviewer": "",
+  "approved": false,
+  "status": "게이트 4A 검수 대기 — 정민희 님 승인 전",
+  "story": "story_v2.json",
+  "story_sha256": "c9584ec1631e89d80abae4eba438c1968328b61fdd1a917c3f61f20d761df4c5",
+  "voice": "downloads/040_kore_narration_v2_fast.wav",
+  "voice_sha256": "71c3429aeaee6b2f98025d5f89669a94c5db7413eb30408f226052465b8cb803",
+  "seconds": 23.866667,
+  "frames": 716,
+  "fps": 30,
+  "cuts": 7,
+  "stills": {
+    "hook": {
+      "file": "01_hook.png",
+      "sha256": "6b5c34f8d0d5c9b9cd1b4231a0a4b52825ad2e156106746ae94cd21d7fe20e5b",
+      "frame": 42,
+      "cut": 1,
+      "time_s": 1.4
+    },
+    "evidence": {
+      "file": "02_evidence.png",
+      "sha256": "255660a0d483b9fec0eea9b50ad429837963fe56dc4fd50d67c99c5447f70675",
+      "frame": 294,
+      "cut": 3,
+      "time_s": 9.8
+    },
+    "reaction": {
+      "file": "03_reaction.png",
+      "sha256": "ea918959b1753d58e4e082e2c005bb2f4f6ce2388f49a22bbba7451e161857ac",
+      "frame": 438,
+      "cut": 4,
+      "time_s": 14.6
+    },
+    "ending": {
+      "file": "04_ending.png",
+      "sha256": "a3a017bc9f9df6f319be72a770d01c5d509fe38ce409d91dd1da8c05d7cb5fb7",
+      "frame": 690,
+      "cut": 7,
+      "time_s": 23.0
+    }
+  },
+  "notes": [
+    "01_hook: 검정 배경 위 제로모공패드 공식 제품 실사 + 인스타그램 'skincraftfactory' 게시물 갈무리(대한경제 2026-12-20). 상단 타이틀 '아마존 1위 메디큐브, 중국 짝퉁이?'.",
+    "02_evidence: 지식재산처 보도자료 단속 사진 위로 '가품 제조사 30~40곳+'와 '6만 1천여 건 차단(올해 10월까지·전년 대비 약 71%↑)' 그래픽.",
+    "03_reaction: 해외 직구 제품을 쓰는 손 실사(Pexels 자료화면·연출 표기) 위로 '인기↑ → 가품↑' 화살표와 'K-뷰티 = 가짜?' 딱지.",
+    "04_ending: 제로모공패드 공식 제품 실사 위로 '다음 편에서 또 짚어줄게요' 예고와 구독 버튼.",
+    "4A 단계에서는 렌더·업로드하지 않는다. 4B 전에 컷 4의 Pexels 자료화면 대체 여부와 뉴스 사진 인용 범위를 최종 확인한다."
+  ]
+}
