@@ -1,0 +1,311 @@
+{
+ "fps": 30,
+ "duration": 27.4,
+ "header": {
+  "chip": "해외",
+  "kicker": "아마존 1위 K-뷰티 패드의 그림자",
+  "titleHTML": "메디큐브 짝퉁 공장?"
+ },
+ "media": [
+  {
+   "start": 0.0,
+   "end": 3.45,
+   "type": "image",
+   "src": "medicube_extra2.jpg",
+   "fx": 0.5,
+   "fy": 0.62,
+   "z0": 1.0,
+   "z1": 1.07,
+   "label": "자료 · medicube 공식몰",
+   "deco": "hook",
+   "rankAt": 0.45,
+   "stampAt": 2.2
+  },
+  {
+   "start": 3.45,
+   "end": 7.0,
+   "type": "image",
+   "src": "dnews_main.jpg",
+   "fx": 0.5,
+   "fy": 0.5,
+   "z0": 1.0,
+   "z1": 1.0,
+   "label": "자료 · 대한경제 2026.12.20 (인스타그램 갈무리)",
+   "deco": "insta",
+   "b1At": 0.3,
+   "b2At": 1.75,
+   "claimAt": 2.6
+  },
+  {
+   "start": 7.0,
+   "end": 10.2,
+   "type": "image",
+   "src": "encoss_factory.png",
+   "fx": 0.5,
+   "fy": 0.7,
+   "z0": 1.0,
+   "z1": 1.05,
+   "label": "자료 · 신흥뉴스 2026.12.09 (엔코스 오산 제2공장)",
+   "deco": "made",
+   "okAt": 0.85,
+   "vsAt": 2.1
+  },
+  {
+   "start": 10.2,
+   "end": 13.3,
+   "type": "image",
+   "src": "medicube_counterfeit.webp",
+   "crop": [
+    0,
+    56,
+    400,
+    830
+   ],
+   "fit": true,
+   "fitx": 0.08,
+   "fx": 0.5,
+   "fy": 0.5,
+   "z0": 1.0,
+   "z1": 1.04,
+   "label": "medicube 공식 안내 사진 · 중국 가품 공장 내부",
+   "deco": "count",
+   "fillAt": 0.5,
+   "rangeAt": 1.95
+  },
+  {
+   "start": 13.3,
+   "end": 16.8,
+   "type": "graphic",
+   "id": "g3",
+   "growAt": 0.9,
+   "badgeAt": 1.75,
+   "exAt": 2.1
+  },
+  {
+   "start": 16.8,
+   "end": 18.85,
+   "type": "clip",
+   "src": "42122",
+   "in": 5.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "label": "자료화면",
+   "deco": "follow",
+   "aAt": 0.1,
+   "bAt": 1.2
+  },
+  {
+   "start": 18.85,
+   "end": 22.5,
+   "type": "clip",
+   "src": "4915",
+   "in": 3.0,
+   "cx": 0.5,
+   "cy": 0.62,
+   "label": "자료화면 · 실제 인증 화면 아님",
+   "deco": "qr",
+   "scanAt": 1.95,
+   "okAt": 2.9
+  },
+  {
+   "start": 22.5,
+   "end": 27.4,
+   "type": "graphic",
+   "id": "g4",
+   "aAt": 1.7,
+   "bAt": 2.05,
+   "subAt": 2.88
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 2.15,
+   "text": "아마존 **1위**\n메디큐브 패드,"
+  },
+  {
+   "start": 2.15,
+   "end": 3.45,
+   "text": "**중국 공장**이\n만든다고요?"
+  },
+  {
+   "start": 3.45,
+   "end": 5.15,
+   "text": "중국 업체가\n인스타에"
+  },
+  {
+   "start": 5.15,
+   "end": 7.0,
+   "text": "**직접 만든다고**\n홍보했는데,"
+  },
+  {
+   "start": 7.0,
+   "end": 10.2,
+   "text": "정품은 **전부**\n**국내 공장**에서 만들어요"
+  },
+  {
+   "start": 10.2,
+   "end": 12.05,
+   "text": "브랜드가 파악한\n가품 업체만"
+  },
+  {
+   "start": 12.05,
+   "end": 13.3,
+   "text": "**수십 군데**고,"
+  },
+  {
+   "start": 13.3,
+   "end": 14.85,
+   "text": "올해 해외에서 막힌"
+  },
+  {
+   "start": 14.85,
+   "end": 16.8,
+   "text": "가짜 판매글도\n**6만 건**이 넘어요"
+  },
+  {
+   "start": 16.8,
+   "end": 18.85,
+   "text": "잘 팔릴수록\n**가짜가 따라붙는** 거죠"
+  },
+  {
+   "start": 18.85,
+   "end": 20.2,
+   "text": "해외 직구면,"
+  },
+  {
+   "start": 20.2,
+   "end": 22.5,
+   "text": "박스 속 **QR**부터\n꼭 찍어 보세요"
+  },
+  {
+   "start": 22.5,
+   "end": 25.3,
+   "text": "가품인 거 알아도,\n**싸면** 사실 거예요?"
+  },
+  {
+   "start": 25.3,
+   "end": 27.4,
+   "text": "다음 편에서\n또 짚어줄게요"
+  }
+ ],
+ "voice": {
+  "file": "narration_v1.wav",
+  "gainDb": 0
+ },
+ "music": {
+  "file": "m983.mp3",
+  "offset": 0.49,
+  "gainDb": -3,
+  "duck": true,
+  "duckThreshold": 0.1,
+  "duckRatio": 2
+ },
+ "sfx": [
+  {
+   "t": 0.018,
+   "file": "s3005.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 0.45,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 2.2,
+   "file": "s1133.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 3.43,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 3.8,
+   "file": "s2568.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 6.15,
+   "file": "s2354.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 6.98,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 7.85,
+   "file": "s2364.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 10.18,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 12.15,
+   "file": "s1133.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 13.28,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 14.2,
+   "file": "s1464.mp3",
+   "gainDb": -13
+  },
+  {
+   "t": 15.05,
+   "file": "s2354.mp3",
+   "gainDb": -11
+  },
+  {
+   "t": 16.78,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 18.0,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 18.83,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 21.75,
+   "file": "s2364.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 22.48,
+   "file": "s166.mp3",
+   "gainDb": -14
+  },
+  {
+   "t": 24.2,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 24.55,
+   "file": "s2568.mp3",
+   "gainDb": -12
+  },
+  {
+   "t": 25.38,
+   "file": "s2354.mp3",
+   "gainDb": -12
+  }
+ ]
+}

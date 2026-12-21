@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 040 K-뷰티 짝퉁 공장 · 009/010 실사 엔진(build.py·render.js) 그대로, overlay만 이 편 장식으로 새로 짰다.
+     배지: 해외 하늘 #38BDF8 · 1줄차/강조: 노랑 #FFD400 · 자막 핵심어 노랑 -->
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--chip:#38BDF8;--red:#FF3B30;--ok:#22C55E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 해외 배지(하늘) · 1줄차 노랑 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--chip);color:#06202C;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+.src2{margin-top:12px;font-weight:600;font-size:22px;color:#8A8A8A;letter-spacing:-.3px}
+/* hook */
+#hk .tg{left:56px;top:80px;padding:18px 28px 22px}
+#hk .n1{font-weight:800;font-size:28px;color:#555;letter-spacing:-.5px}
+#hk .n2{font-weight:900;font-size:58px;letter-spacing:-2px;line-height:1.05}
+#hk .rk{position:absolute;left:56px;top:262px;background:var(--acc);color:#1A1400;border-radius:999px;padding:12px 30px 16px;font-weight:900;font-size:46px;letter-spacing:-1.5px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#hk .rk small{font-size:30px;font-weight:800;margin-left:8px;letter-spacing:-.8px}
+#hk .s{position:absolute;left:640px;top:150px;width:360px;height:360px;border-radius:50%;border:16px solid var(--red);color:var(--red);text-align:center;background:rgba(0,0,0,.6);box-shadow:0 0 50px rgba(255,59,48,.35)}
+#hk .s .a{position:absolute;left:0;right:0;top:70px;font-weight:800;font-size:40px;letter-spacing:-1px;color:#fff}
+#hk .s .b{position:absolute;left:0;right:0;top:122px;font-weight:900;font-size:120px;letter-spacing:-6px;line-height:1}
+#hk .hs{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:22px;color:rgba(255,255,255,.85);background:rgba(0,0,0,.5);padding:4px 10px 6px;border-radius:6px}
+/* insta: 대한경제 갈무리 위 강조 상자 */
+#ig .bx{position:absolute;border:7px solid var(--acc);border-radius:14px;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 30px rgba(255,212,0,.45)}
+#ig .tag{position:absolute;background:var(--acc);color:#1A1400;border-radius:12px;padding:6px 16px 9px;font-weight:900;font-size:34px;letter-spacing:-1px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#ig .claim{position:absolute;right:28px;top:22px;background:var(--red);color:#fff;border-radius:12px;padding:8px 18px 11px;font-weight:900;font-size:34px;letter-spacing:-.8px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* made: 정품 생산 */
+#md .card{left:40px;right:330px;top:70px;padding:20px 26px 22px}
+#md .p{font-weight:800;font-size:32px;color:#666;letter-spacing:-.8px}
+#md .row{margin-top:8px;display:flex;align-items:center;gap:16px;font-weight:900;font-size:52px;letter-spacing:-2.5px;line-height:1.1}
+#md .ck{width:70px;height:70px;border-radius:50%;background:var(--ok);color:#fff;font-size:48px;line-height:68px;text-align:center;flex:none}
+#md .row small{font-size:40px;color:#444;letter-spacing:-1.2px}
+#md .vs{margin-top:12px;padding-top:10px;border-top:3px dashed #DDD;font-weight:800;font-size:28px;color:#888;letter-spacing:-1px}
+#md .vs b{color:var(--red)}
+/* count: 가품 제조사 30~40곳 */
+#ct .card{left:560px;right:36px;top:60px;padding:22px 26px 24px}
+#ct .p{font-weight:800;font-size:32px;color:#666;letter-spacing:-.8px}
+#ct .num{margin-top:2px;font-weight:900;font-size:96px;letter-spacing:-5px;line-height:1.02}
+#ct .num small{font-size:60px;letter-spacing:-2px;margin-left:6px}
+#ct .grid{margin-top:12px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+#ct .grid i{display:block;height:34px;border-radius:8px;background:#E6E6E6}
+#ct .grid i.on{background:var(--red)}
+#ct .grid i.maybe{background:#FFB4AE}
+/* follow */
+#fw .c1,#fw .c2{position:absolute;left:0;right:0;text-align:center}
+#fw .c1 span,#fw .c2 span{display:inline-block;border-radius:20px;padding:16px 34px 22px;font-weight:900;font-size:62px;letter-spacing:-2.5px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#fw .c1{top:120px}#fw .c1 span{background:#fff;color:#111}
+#fw .ar{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:900;font-size:90px;color:var(--acc);text-shadow:0 6px 20px rgba(0,0,0,.6)}
+#fw .c2{top:360px}#fw .c2 span{background:var(--red);color:#fff}
+/* qr */
+#qr .card{left:70px;right:70px;top:80px;padding:26px 30px 28px;display:flex;gap:28px;align-items:center}
+#qr .code{width:190px;height:190px;flex:none;border-radius:14px;background:#fff;border:6px solid #111;position:relative;overflow:hidden}
+#qr .code i{position:absolute;background:#111}
+#qr .scan{position:absolute;left:0;right:0;height:6px;background:var(--red);box-shadow:0 0 18px var(--red)}
+#qr .t1{font-weight:800;font-size:32px;color:#666;letter-spacing:-.8px}
+#qr .t2{font-weight:900;font-size:56px;letter-spacing:-2px;line-height:1.1}
+#qr .ok{margin-top:12px;display:inline-block;background:var(--ok);color:#fff;border-radius:12px;padding:8px 18px 11px;font-weight:900;font-size:36px;letter-spacing:-1px}
+#qr .src2{font-size:20px}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#16202A 0%,#0E141B 60%,#090C10 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
+.gt{position:absolute;left:72px;top:64px;font-weight:900;font-size:58px;color:#fff;letter-spacing:-2px}
+.gs{position:absolute;left:72px;top:136px;font-weight:600;font-size:29px;color:var(--muted);letter-spacing:-.8px}
+/* g3: 차단 게시물 3만6천 → 6만1천 */
+#g3 .lab{position:absolute;left:72px;font-weight:800;font-size:38px;color:#C8C8C8;letter-spacing:-1px}
+#g3 .lab b{color:#fff;font-weight:900}
+#g3 .tr{position:absolute;left:72px;right:72px;height:84px;background:#1C2630;border-radius:18px;overflow:hidden}
+#g3 .tr .f{position:absolute;left:0;top:0;bottom:0;border-radius:18px}
+#g3 #f0{background:#4B5966}
+#g3 #f1{background:var(--acc);box-shadow:0 0 40px rgba(255,212,0,.35)}
+#g3 #pc{position:absolute;left:0;right:0;top:530px;text-align:center;font-weight:900;font-size:150px;color:#fff;letter-spacing:-7px;line-height:1}
+#g3 #pc small{font-size:64px;letter-spacing:-2px;margin-left:8px}
+#g3 #bd{position:absolute;right:72px;top:378px;width:230px;background:var(--red);color:#fff;border-radius:20px;padding:10px 0 14px;text-align:center;font-weight:900;font-size:60px;letter-spacing:-2px}
+#g3 .ex{position:absolute;left:72px;right:72px;top:178px;text-align:left;font-weight:700;font-size:32px;color:#B8C2CC;letter-spacing:-1px}
+#g3 .ex b{color:#fff}
+/* g4 ending */
+#g4{background:#000}
+#g4 .q1{position:absolute;top:84px;width:100%;text-align:center;font-weight:600;font-size:40px;color:var(--muted);letter-spacing:-1px}
+#g4 .q2{position:absolute;top:146px;width:100%;text-align:center;font-weight:900;font-size:86px;color:#fff;letter-spacing:-4px;line-height:1.08}
+#g4 .q2 b{color:var(--acc)}
+#g4 .card{position:absolute;top:360px;width:420px;height:230px;background:#1A1A1A;border:3px solid #333;border-radius:28px;box-shadow:none;color:#fff}
+#g4 .card .ab{position:absolute;top:22px;left:0;right:0;text-align:center;font-weight:900;font-size:42px;color:var(--acc)}
+#g4 .card .tx{position:absolute;top:84px;left:0;right:0;text-align:center;font-weight:900;font-size:60px;color:#fff;letter-spacing:-2.5px;line-height:1.1}
+#g4 #cA{left:70px}#g4 #cB{left:590px}
+#g4 .vs{position:absolute;top:430px;left:50%;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:var(--acc);color:#1A1400;font-weight:900;font-size:40px;line-height:88px;text-align:center;letter-spacing:-1px}
+#g4 .cm{position:absolute;top:630px;width:100%;text-align:center;font-weight:800;font-size:40px;color:#CFCFCF;letter-spacing:-1.5px}
+#g4 .sub{position:absolute;top:620px;left:0;right:0;text-align:center}
+#g4 .sub span{display:inline-block;background:#FF0033;color:#fff;border-radius:999px;padding:12px 34px 16px;font-weight:900;font-size:44px;letter-spacing:-1.5px}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="label">자료화면</div>
+
+<div id="hk" class="deco">
+  <div class="card tg"><div class="n1">메디큐브 (에이피알)</div><div class="n2">제로모공패드</div></div>
+  <div class="rk" id="hkr">아마존 뷰티 1위<small>2026 프라임데이</small></div>
+  <div class="s" id="hks"><div class="a">중국 공장이?</div><div class="b">짝퉁?</div></div>
+  <div class="hs">순위: 에이피알 발표(아마존 뷰티 전체 부문) · 한국경제 2026.07.03</div>
+</div>
+<div id="ig" class="deco">
+  <div class="bx" id="igb1" style="left:12px;top:428px;width:300px;height:52px"></div>
+  <div class="tag" id="igt1" style="left:16px;top:360px">중국 업체 계정</div>
+  <div class="bx" id="igb2" style="left:628px;top:500px;width:262px;height:270px"></div>
+  <div class="tag" id="igt2" style="left:628px;top:436px">제로모공패드 용기?!</div>
+  <div class="claim" id="igc">OEM 직접 생산 홍보 · 업체 주장</div>
+</div>
+
+<div id="md" class="deco"><div class="card">
+  <div class="p">메디큐브 제로모공패드 정품은</div>
+  <div class="row" id="mdr"><div class="ck">✓</div><div>국내 OEM 엔코스<br><small>전량 국내 생산</small></div></div>
+  <div class="vs" id="mdv">중국 업체가 ‘직접 생산’했다면 → <b>정품 아님</b></div>
+  <div class="src2">대한경제 2026.12.20 · 공식몰 표기<br>‘화장품제조업자 (주)엔코스’</div>
+</div></div>
+<div id="ct" class="deco"><div class="card">
+  <div class="p">브랜드가 파악한<br>가품 제조사</div>
+  <div class="num"><span id="ctn">0</span><small id="cts">곳</small></div>
+  <div class="grid" id="ctg"></div>
+  <div class="src2">대한경제 2026.12.20<br>(메디큐브 측 설명)</div>
+</div></div>
+<div id="fw" class="deco">
+  <div class="c1" id="fw1"><span>잘 팔릴수록</span></div>
+  <div class="ar" id="fwa">↓</div>
+  <div class="c2" id="fw2"><span>가짜도 따라붙는다</span></div>
+</div>
+<div id="qr" class="deco"><div class="card">
+  <div class="code" id="qrc"><div class="scan" id="qrs"></div></div>
+  <div>
+    <div class="t1">해외 직구 메디큐브라면</div>
+    <div class="t2">박스 속 QR 스캔</div>
+    <div class="ok" id="qrk">✓ 정품 인증 확인</div>
+    <div class="src2">메디큐브 해외 공식 안내: 단상자 QR → medicubeverify.com</div>
+  </div>
+</div></div>
+
+<div id="g3" class="panel">
+  <div class="gt">해외 K-뷰티 위조 판매글 차단</div><div class="gs">해외 온라인 플랫폼 · 지식재산처 집계</div>
+  <div class="lab" style="top:236px">2025년 1년 동안 <b>3만 6천 건</b></div>
+  <div class="tr" style="top:290px"><div class="f" id="f0"></div></div>
+  <div class="lab" style="top:400px">2026년 <b>1~10월</b></div>
+  <div class="tr" style="top:454px"><div class="f" id="f1"></div></div>
+  <div id="pc"></div>
+  <div id="bd">+71%</div>
+  <div class="ex" id="g3x">UAE 현지 단속 · 위조 화장품 <b>8천여 점</b> 압수</div>
+  <div class="src">자료: 지식재산처 보도자료 (2026.12.09)</div>
+</div>
+<div id="g4" class="panel">
+  <div class="q1">여러분은?</div><div class="q2">가품인 거 알아도<br><b>싸면</b> 산다?</div>
+  <div class="card" id="cA"><div class="ab">A</div><div class="tx">싸면<br>산다</div></div>
+  <div class="vs" id="vs">VS</div>
+  <div class="card" id="cB"><div class="ab">B</div><div class="tx">그래도<br>정품</div></div>
+  <div class="sub" id="sub"><span>▶ 다음 편에서 또 짚어줄게요</span></div>
+</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+// 가짜 QR 무늬(실제 코드 아님): 고정 패턴
+function buildQR(){const c=$('qrc');const n=9,cell=178/n;let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const fin=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5);
+    if(fin?((x%6===0||x%6===2||y%6===0||y%6===2)||(x%6===1&&y%6===1)):rnd()>.5){const i=document.createElement('i');
+      i.style.left=(x*cell)+'px';i.style.top=(y*cell)+'px';i.style.width=(cell+.5)+'px';i.style.height=(cell+.5)+'px';c.appendChild(i)}}}
+function buildGrid(){const g=$('ctg');for(let i=0;i<40;i++)g.appendChild(document.createElement('i'))}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  buildQR();buildGrid();window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+function renderHK(u){pop($('hk').querySelector('.tg'),u,0.0,0.25,-60,0);pop($('hkr'),u,CUR.rankAt,0.25,-40,0);
+  const s=$('hks'),k=(u-CUR.stampAt)/0.18;s.style.opacity=clamp(k*2).toFixed(3);s.style.transform='rotate(-8deg) scale('+(1.9-0.9*easeOutCubic(k)).toFixed(3)+')'}
+function renderIG(u){pop($('igb1'),u,CUR.b1At,0.22,0,0);pop($('igt1'),u,CUR.b1At+0.05,0.22,0,10);
+  pop($('igb2'),u,CUR.b2At,0.22,0,0);pop($('igt2'),u,CUR.b2At+0.05,0.22,0,-10);pop($('igc'),u,CUR.claimAt,0.22,30,0);$('igc').style.transform+=' rotate(2deg)'}
+function renderMD(u){pop($('md').querySelector('.card'),u,0.05,0.28,-60,0);pop($('mdr'),u,CUR.okAt,0.25,0,20);pop($('mdv'),u,CUR.vsAt,0.25,0,16)}
+function renderCT(u){pop($('ct').querySelector('.card'),u,0.05,0.28,0,50);
+  const cells=$('ctg').children,k=easeOutCubic((u-CUR.fillAt)/1.2);const on=Math.round(30*k);
+  for(let i=0;i<40;i++)cells[i].className=i<on?'on':(i<40&&u>CUR.rangeAt?'maybe':'');
+  const n=Math.round(30*easeOutCubic((u-CUR.fillAt)/1.2));$('ctn').textContent=u>CUR.rangeAt?'30~40':String(n);}
+function renderFW(u){pop($('fw1'),u,CUR.aAt,0.25,0,-30);pop($('fwa'),u,CUR.aAt+0.3,0.2,0,-20);pop($('fw2'),u,CUR.bAt,0.28,0,30)}
+function renderQR(u){pop($('qr').querySelector('.card'),u,0.05,0.28,0,50);
+  const sc=$('qrs');const k=clamp((u-CUR.scanAt)/0.9);sc.style.top=(8+164*(0.5-0.5*Math.cos(k*Math.PI*2)))+'px';sc.style.opacity=(u>CUR.scanAt&&u<CUR.okAt+0.2)?1:0;
+  pop($('qrk'),u,CUR.okAt,0.22,0,0)}
+function renderG3(u){pop($('g3').querySelector('.gt'),u,0,0.2,0,12);pop($('g3').querySelector('.gs'),u,0.05,0.2,0,12);
+  const W=936,base=W*36/61;$('f0').style.width=(base*easeOutCubic(u/0.5))+'px';
+  const k=easeOutCubic((u-CUR.growAt)/0.8);$('f1').style.width=(base*easeOutCubic(u/0.5)+(W-base)*k)+'px';
+  const n=Math.round(36000+25000*k);$('pc').innerHTML=(k>=0.999?'6만 1천여':n.toLocaleString('en-US'))+'<small>건</small>';
+  $('pc').style.opacity=clamp(u/0.3);
+  pop($('bd'),u,CUR.badgeAt,0.25,0,0);$('bd').style.transform+=' rotate(-4deg)';pop($('g3x'),u,CUR.exAt,0.25,0,12)}
+function renderG4(u){const g=$('g4');pop(g.querySelector('.q1'),u,0,0.18,0,12);pop(g.querySelector('.q2'),u,0.08,0.22,0,18);
+  pop($('cA'),u,CUR.aAt,0.22,0,40);pop($('vs'),u,(CUR.aAt+CUR.bAt)/2,0.2,0,0);pop($('cB'),u,CUR.bAt,0.22,0,40);
+  pop($('sub'),u,CUR.subAt,0.25,0,20);if(u>CUR.subAt+0.6){const p=1+0.06*Math.max(0,Math.sin((u-CUR.subAt-0.6)*6));$('sub').querySelector('span').style.transform='scale('+p.toFixed(3)+')'}
+  $('cA').style.borderColor=u>CUR.aAt&&u<CUR.bAt?'#FFD400':'#333';$('cB').style.borderColor=u>CUR.bAt&&u<CUR.subAt?'#FFD400':'#333'}
+const DECO={hook:['hk',renderHK],insta:['ig',renderIG],made:['md',renderMD],count:['ct',renderCT],follow:['fw',renderFW],qr:['qr',renderQR]};
+function render(t){const seg=segAt(t);CUR=seg;const u=t-seg.start;
+  $('label').style.display=seg.label?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.entries(DECO).forEach(([k,[id,fn]])=>{const on=seg.deco===k;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  ['g3','g4'].forEach(id=>{$(id).style.display=(seg.type==='graphic'&&seg.id===id)?'block':'none'});
+  if(seg.type==='graphic')({g3:renderG3,g4:renderG4})[seg.id](u);
+  setCaption(t)}
+</script>
+</body></html>
