@@ -1,0 +1,289 @@
+{
+  "version": "4b-v1",
+  "note": "040 게이트 4B 타임라인 — 4A 승인 장면표(scenes_4a.json)의 7컷을 유지하고, 승인 원음 시각(10ms RMS 실측)에 맞춰 자막 줄·서브숏 경계·전환·줌/패닝을 확정했다. 4A 명목 subshot 시각과 다른 곳은 note에 적었다.",
+  "story": "story_v2.json",
+  "story_sha256": "c9584ec1631e89d80abae4eba438c1968328b61fdd1a917c3f61f20d761df4c5",
+  "voice": "downloads/040_kore_narration_v2_fast.wav",
+  "voice_sha256": "71c3429aeaee6b2f98025d5f89669a94c5db7413eb30408f226052465b8cb803",
+  "fps": 30,
+  "frames": 716,
+  "seconds": 23.866667,
+  "size": [1080, 1920],
+  "cuts": [
+    {
+      "cut": 1,
+      "start": 0,
+      "end": 110,
+      "first": true,
+      "kicker": "아마존 1위 K-뷰티",
+      "title_lines": ["아마존 1위 메디큐브,", "중국 짝퉁이?"],
+      "media_top": 408,
+      "subshots": [
+        {
+          "id": "1a",
+          "start": 0,
+          "end": 45,
+          "draw": "hook",
+          "zoom": [1.0, 1.03],
+          "focus": [[0.42, 0.5], [0.45, 0.48]],
+          "ease": "smooth",
+          "source": "사진: 대한경제 2026-12-20(인스타그램 갈무리) · medicube 공식몰",
+          "note": "4A 컷 1 그대로. 제품 실사+인스타 갈무리, 천천히 밀어 넣기."
+        },
+        {
+          "id": "1b",
+          "start": 45,
+          "end": 110,
+          "draw": "hook_highlight",
+          "zoom": [1.04, 1.06],
+          "focus": [[0.55, 0.4], [0.62, 0.38]],
+          "ease": "linear",
+          "source": "사진: 대한경제 2026-12-20(인스타그램 갈무리) · medicube 공식몰",
+          "note": "인스타그램 갈무리 카드 강조 — 핸들 노란 박스가 숨 쉬듯 번쩍이며 오른쪽 카드로 팬."
+        }
+      ]
+    },
+    {
+      "cut": 2,
+      "start": 110,
+      "end": 256,
+      "first": false,
+      "kicker": "전량 국내 생산, 그런데…",
+      "title_lines": null,
+      "media_top": 215,
+      "subshots": [
+        {
+          "id": "2a",
+          "start": 110,
+          "end": 168,
+          "draw": "origin",
+          "zoom": [1.0, 1.018],
+          "focus": [[0.5, 0.62], [0.5, 0.75]],
+          "ease": "linear",
+          "source": "사진: 신흥뉴스 2026-12-09 · 대한경제 2026-12-20 · China News Service CC BY 4.0",
+          "note": "4A 컷 2 그대로(엔코스 공장+비교 카드). 원음 '이 패드는 전량 국내산인데'(3.83~5.53초)에 맞춰 5.60초까지."
+        },
+        {
+          "id": "2b",
+          "start": 168,
+          "end": 207,
+          "draw": "instagram_big",
+          "zoom": [1.0, 1.05],
+          "focus": [[0.48, 0.45], [0.52, 0.42]],
+          "ease": "linear",
+          "source": "사진: 대한경제 2026-12-20(인스타그램 갈무리) · '직접 양산'은 해당 계정 홍보 주장",
+          "note": "4A 컷 2 subshot 2 'skincraftfactory 인스타그램 게시물 확대'(명목 5.30~6.80)를 원음 '인스타로 홍보하고'(5.69~6.85초)에 맞춰 5.60~6.90초로 옮김. 핸들·홍보 문구·생산 설비 화면."
+        },
+        {
+          "id": "2c",
+          "start": 207,
+          "end": 256,
+          "draw": "canton",
+          "zoom": [1.0, 1.04],
+          "focus": [[0.5, 0.55], [0.5, 0.6]],
+          "ease": "linear",
+          "source": "사진: China News Service CC BY 4.0 (Wikimedia Commons) · 대한경제 2026-12-20",
+          "note": "4A 컷 2 subshot 3 '광저우 캔톤페어 자료화면 + 바이어 공장 방문 상담'(명목 6.80~8.53)을 원음 '바이어 상담까지 열었어요'(6.96~8.39초)에 맞춰 6.90~8.53초로 옮김."
+        }
+      ]
+    },
+    {
+      "cut": 3,
+      "start": 256,
+      "end": 341,
+      "first": false,
+      "kicker": "가품 제조사 30~40곳+",
+      "title_lines": null,
+      "media_top": 215,
+      "subshots": [
+        {
+          "id": "3a",
+          "start": 256,
+          "end": 292,
+          "draw": "evidence_count",
+          "zoom": [1.0, 1.04],
+          "focus": [[0.5, 0.3], [0.5, 0.34]],
+          "ease": "linear",
+          "source": "출처: 지식재산처 2026-12-09 · 연합뉴스 2026-12-10 · 대한경제 2026-12-20",
+          "note": "4A 컷 3 subshot 1(명목 8.53~9.60)을 원음 '브랜드가 파악한 가품 업체만'(8.68~9.72초)에 맞춰 9.73초까지. 40칸 타일이 8.62~9.50초에 하나씩 차오름."
+        },
+        {
+          "id": "3b",
+          "start": 292,
+          "end": 341,
+          "draw": "evidence_stats",
+          "zoom": [1.04, 1.065],
+          "focus": [[0.48, 0.55], [0.42, 0.62]],
+          "ease": "linear",
+          "source": "출처: 지식재산처 2026-12-09 · 연합뉴스 2026-12-10 · 대한경제 2026-12-20",
+          "note": "4A 컷 3 subshot 2(명목 9.60~11.37)를 원음 '서른 곳이 넘죠'(9.80~11.24초)에 맞춤. 6만 1천여 건·71%↑ 통계 블록에 노란 강조 테두리가 숨 쉼."
+        }
+      ]
+    },
+    {
+      "cut": 4,
+      "start": 341,
+      "end": 510,
+      "first": false,
+      "kicker": "인기↑ → 가품↑",
+      "title_lines": null,
+      "media_top": 215,
+      "subshots": [
+        {
+          "id": "4a",
+          "start": 341,
+          "end": 396,
+          "draw": "unbox",
+          "zoom": [1.0, 1.06],
+          "focus": [[0.45, 0.42], [0.53, 0.48]],
+          "ease": "linear",
+          "source": "사진: Pexels ArtHouse Studio (Pexels License) · 자료화면(연출)",
+          "note": "4A 컷 4 subshot 1(명목 11.37~13.00)을 원음 '해외서 잘 나간다는 증거지만'(11.53~13.15초)에 맞춰 13.20초까지. Pexels 언박싱(M06) 위 '해외 직구 박스' 라벨."
+        },
+        {
+          "id": "4b",
+          "start": 396,
+          "end": 443,
+          "draw": "reaction_base",
+          "zoom": [1.0, 1.05],
+          "focus": [[0.55, 0.45], [0.6, 0.5]],
+          "ease": "linear",
+          "source": "사진: Pexels Sarah Chai (Pexels License) · 자료화면(연출)",
+          "note": "4A 컷 4 subshot 2(명목 13.00~15.50)를 원음 '가짜를 쓴 사람은'(13.24~14.76초)에 맞춤. 패드 사용(M07) 위 '인기↑→가품↑', 딱지 없음."
+        },
+        {
+          "id": "4c",
+          "start": 443,
+          "end": 510,
+          "draw": "reaction_stamp",
+          "zoom": [1.03, 1.06],
+          "focus": [[0.48, 0.45], [0.55, 0.52]],
+          "ease": "linear",
+          "source": "사진: Pexels Sarah Chai (Pexels License) · 자료화면(연출)",
+          "note": "4A 컷 4 subshot 3(명목 15.50~17.00)을 원음 'K-뷰티 전체를 가짜로 기억해요'(14.76~16.84초)에 맞춰 14.77초에 시작. 'K-뷰티 = 가짜?' 딱지가 튀어나오듯 찍히며 번짐(선택 인셋 M09는 4A 대표 스틸처럼 넣지 않음)."
+        }
+      ]
+    },
+    {
+      "cut": 5,
+      "start": 510,
+      "end": 590,
+      "first": false,
+      "kicker": "정품 확인",
+      "title_lines": null,
+      "media_top": 215,
+      "subshots": [
+        {
+          "id": "5a",
+          "start": 510,
+          "end": 553,
+          "draw": "check_qr",
+          "zoom": [1.0, 1.045],
+          "focus": [[0.45, 0.42], [0.5, 0.45]],
+          "ease": "linear",
+          "source": "출처: medicube.us 공식 위조품 안내 번역 · 사진: Pexels iMin Technology (Pexels License)",
+          "note": "4A 컷 5 subshot 1(명목 17.00~18.30)을 원음 '정품인지 확인해 사야'(17.15~18.42초)에 맞춰 18.43초까지. '정품 인증 QR → medicubeverify.com' 까지만 보여 주고 체크 표시는 숨김."
+        },
+        {
+          "id": "5b",
+          "start": 553,
+          "end": 590,
+          "draw": "check_done",
+          "zoom": [1.03, 1.06],
+          "focus": [[0.5, 0.48], [0.52, 0.52]],
+          "ease": "linear",
+          "source": "출처: medicube.us 공식 위조품 안내 번역 · 사진: Pexels iMin Technology (Pexels License)",
+          "note": "4A 컷 5 subshot 2(명목 18.30~19.67)를 원음 'K-뷰티가 안 망가져요'(18.48~19.51초)에 맞춤. 18.43초부터 '✓ 정품 확인' 초록 박스·구매 조건·공식 안내 번역이 차례로 나타남."
+        }
+      ]
+    },
+    {
+      "cut": 6,
+      "start": 590,
+      "end": 672,
+      "first": false,
+      "kicker": "가품이면?",
+      "title_lines": null,
+      "media_top": 215,
+      "subshots": [
+        {
+          "id": "6a",
+          "start": 590,
+          "end": 639,
+          "draw": "genuine",
+          "zoom": [1.0, 1.03],
+          "focus": [[0.48, 0.46], [0.5, 0.44]],
+          "ease": "smooth",
+          "source": "사진: medicube 공식몰 · medicube.us 공식 위조품 안내(다른 제품 자료화면)",
+          "note": "4A 컷 6 subshot 1(명목 19.67~21.20)을 원음 '이 패드가 가품인 줄 알면,'(19.79~21.21초)에 맞춰 21.30초까지. 흰 배경에 정품 패드 실사와 공식 제품 정보를 크게."
+        },
+        {
+          "id": "6b",
+          "start": 639,
+          "end": 672,
+          "draw": "question",
+          "zoom": [1.0, 1.04],
+          "focus": [[0.5, 0.55], [0.5, 0.66]],
+          "ease": "linear",
+          "source": "사진: medicube 공식몰 · medicube.us 공식 위조품 안내(다른 제품 자료화면)",
+          "note": "4A 컷 6 subshot 2(명목 21.20~22.40)를 원음 '그냥 쓰시겠어요?'(21.43~22.27초)에 맞춤. 4A 대표 스틸(정품/가품 두 단+노란 '가품이면?' 배지)로 전환되고 배지가 21.30초에 튀어나옴."
+        }
+      ]
+    },
+    {
+      "cut": 7,
+      "start": 672,
+      "end": 716,
+      "first": false,
+      "kicker": "다음 편 예고",
+      "title_lines": null,
+      "media_top": 215,
+      "subshots": [
+        {
+          "id": "7a",
+          "start": 672,
+          "end": 716,
+          "draw": "ending",
+          "zoom": [1.0, 1.04],
+          "focus": [[0.5, 0.6], [0.5, 0.85]],
+          "ease": "linear",
+          "source": "사진: medicube 공식몰 · 040 K-뷰티 짝퉁 공장",
+          "note": "4A 컷 7 그대로. 제품 3종 실사+예고 문구+빨간 '▶ 구독' 버튼이 22.8·23.4초에 두 번 박자 맞춰 커짐."
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {"frame": 45, "half": 2},
+    {"frame": 110, "half": 3},
+    {"frame": 168, "half": 2},
+    {"frame": 207, "half": 1},
+    {"frame": 256, "half": 3},
+    {"frame": 292, "half": 1},
+    {"frame": 341, "half": 3},
+    {"frame": 396, "half": 2},
+    {"frame": 443, "half": 2},
+    {"frame": 510, "half": 3},
+    {"frame": 553, "half": 1},
+    {"frame": 590, "half": 3},
+    {"frame": 639, "half": 2},
+    {"frame": 672, "half": 3}
+  ],
+  "captions": [
+    {"id": "c01", "start": 0, "end": 45, "lines": [{"at": 0, "text": "아마존 1위 *메디큐브*,"}]},
+    {"id": "c02", "start": 45, "end": 110, "lines": [{"at": 45, "text": "중국 *짝퉁* 업체가"}, {"at": 71, "text": "직접 만든다고요?"}]},
+    {"id": "c03", "start": 110, "end": 168, "lines": [{"at": 111, "text": "이 패드는"}, {"at": 127, "text": "*전량 국내산*인데,"}]},
+    {"id": "c04", "start": 168, "end": 207, "lines": [{"at": 168, "text": "인스타로 홍보하고"}]},
+    {"id": "c05", "start": 207, "end": 256, "lines": [{"at": 208, "text": "*바이어 상담*까지 열었어요."}]},
+    {"id": "c06", "start": 256, "end": 292, "lines": [{"at": 257, "text": "브랜드가 파악한 가품 업체만"}]},
+    {"id": "c07", "start": 292, "end": 341, "lines": [{"at": 293, "text": "*서른 곳*이 넘죠."}]},
+    {"id": "c08", "start": 341, "end": 396, "lines": [{"at": 344, "text": "해외서 잘 나간다는 *증거*지만,"}]},
+    {"id": "c09", "start": 396, "end": 443, "lines": [{"at": 397, "text": "가짜를 쓴 사람은"}]},
+    {"id": "c10", "start": 443, "end": 510, "lines": [{"at": 443, "text": "*K-뷰티 전체*를"}, {"at": 472, "text": "가짜로 기억해요."}]},
+    {"id": "c11", "start": 510, "end": 553, "lines": [{"at": 513, "text": "*정품인지 확인*해 사야"}]},
+    {"id": "c12", "start": 553, "end": 590, "lines": [{"at": 554, "text": "K-뷰티가 안 망가져요."}]},
+    {"id": "c13", "start": 590, "end": 639, "lines": [{"at": 593, "text": "이 패드가 *가품인 줄 알면*,"}]},
+    {"id": "c14", "start": 639, "end": 672, "lines": [{"at": 642, "text": "그냥 쓰시겠어요?"}]},
+    {"id": "c15", "start": 672, "end": 716, "lines": [{"at": 675, "text": "*다음 편*에서 또 짚어줄게요."}]}
+  ]
+}

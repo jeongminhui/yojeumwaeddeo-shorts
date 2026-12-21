@@ -1,0 +1,356 @@
+{
+  "version": "4b-v1",
+  "rendered_at": "2026-12-21 09:57:02 +0900",
+  "film": "040_kbeauty_counterfeit_ko-KR_v1.mp4",
+  "bytes": 14416845,
+  "megabytes": 14.42,
+  "streams": {
+    "video": {
+      "index": 0,
+      "codec_name": "h264",
+      "profile": "High",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "23.866667",
+      "bit_rate": "4662591",
+      "nb_frames": "716"
+    },
+    "audio": {
+      "index": 1,
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "23.866667",
+      "bit_rate": "161016",
+      "nb_frames": "1120"
+    }
+  },
+  "format": {
+    "duration": "23.866667",
+    "size": "14416845",
+    "bit_rate": "4832461"
+  },
+  "frames_decoded": 716,
+  "seconds": 23.8667,
+  "loudness": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbtp": -4.2,
+    "lra": 2.0
+  },
+  "checks": {
+    "resolution_1080x1920": true,
+    "fps_30": true,
+    "frames_716": true,
+    "duration_23.867": true,
+    "video_h264_high_yuv420p": true,
+    "audio_aac_48k_stereo": true,
+    "audio_video_length_match": true,
+    "size_le_23MB": true,
+    "loudness_-14.0±0.5": true,
+    "true_peak_le_-1.5": true,
+    "full_decode": true
+  },
+  "frame_checks": {
+    "dark_frames": [],
+    "white_frames": [],
+    "max_still_run_frames": 1,
+    "mean_brightness_range": [
+      29.6,
+      105.5
+    ],
+    "subshots": [
+      {
+        "id": "1a",
+        "start": 0,
+        "end": 45,
+        "frames": 45,
+        "mean_brightness": 63.4,
+        "mean_frame_diff": 0.47,
+        "min_frame_diff": 0.03
+      },
+      {
+        "id": "1b",
+        "start": 45,
+        "end": 110,
+        "frames": 65,
+        "mean_brightness": 65.6,
+        "mean_frame_diff": 0.7,
+        "min_frame_diff": 0.12
+      },
+      {
+        "id": "2a",
+        "start": 110,
+        "end": 168,
+        "frames": 58,
+        "mean_brightness": 55.2,
+        "mean_frame_diff": 1.01,
+        "min_frame_diff": 0.21
+      },
+      {
+        "id": "2b",
+        "start": 168,
+        "end": 207,
+        "frames": 39,
+        "mean_brightness": 42.6,
+        "mean_frame_diff": 1.57,
+        "min_frame_diff": 0.92
+      },
+      {
+        "id": "2c",
+        "start": 207,
+        "end": 256,
+        "frames": 49,
+        "mean_brightness": 45.8,
+        "mean_frame_diff": 1.01,
+        "min_frame_diff": 0.55
+      },
+      {
+        "id": "3a",
+        "start": 256,
+        "end": 292,
+        "frames": 36,
+        "mean_brightness": 31.9,
+        "mean_frame_diff": 1.11,
+        "min_frame_diff": 0.45
+      },
+      {
+        "id": "3b",
+        "start": 292,
+        "end": 341,
+        "frames": 49,
+        "mean_brightness": 32.3,
+        "mean_frame_diff": 0.91,
+        "min_frame_diff": 0.3
+      },
+      {
+        "id": "4a",
+        "start": 341,
+        "end": 396,
+        "frames": 55,
+        "mean_brightness": 82.6,
+        "mean_frame_diff": 1.38,
+        "min_frame_diff": 0.54
+      },
+      {
+        "id": "4b",
+        "start": 396,
+        "end": 443,
+        "frames": 47,
+        "mean_brightness": 92.1,
+        "mean_frame_diff": 0.92,
+        "min_frame_diff": 0.4
+      },
+      {
+        "id": "4c",
+        "start": 443,
+        "end": 510,
+        "frames": 67,
+        "mean_brightness": 86.5,
+        "mean_frame_diff": 1.38,
+        "min_frame_diff": 0.66
+      },
+      {
+        "id": "5a",
+        "start": 510,
+        "end": 553,
+        "frames": 43,
+        "mean_brightness": 53.5,
+        "mean_frame_diff": 1.01,
+        "min_frame_diff": 0.37
+      },
+      {
+        "id": "5b",
+        "start": 553,
+        "end": 590,
+        "frames": 37,
+        "mean_brightness": 54.5,
+        "mean_frame_diff": 2.05,
+        "min_frame_diff": 0.8
+      },
+      {
+        "id": "6a",
+        "start": 590,
+        "end": 639,
+        "frames": 49,
+        "mean_brightness": 103.7,
+        "mean_frame_diff": 1.26,
+        "min_frame_diff": 0.16
+      },
+      {
+        "id": "6b",
+        "start": 639,
+        "end": 672,
+        "frames": 33,
+        "mean_brightness": 94.3,
+        "mean_frame_diff": 2.2,
+        "min_frame_diff": 0.66
+      },
+      {
+        "id": "7a",
+        "start": 672,
+        "end": 716,
+        "frames": 44,
+        "mean_brightness": 50.0,
+        "mean_frame_diff": 1.05,
+        "min_frame_diff": 0.28
+      }
+    ]
+  },
+  "quality_vs_source": [
+    {
+      "subshot": "1a",
+      "frame": 27,
+      "time_s": 0.9,
+      "ssim_vs_source": 0.9881,
+      "psnr_db": 37.9
+    },
+    {
+      "subshot": "1b",
+      "frame": 84,
+      "time_s": 2.8,
+      "ssim_vs_source": 0.9884,
+      "psnr_db": 38.35
+    },
+    {
+      "subshot": "2a",
+      "frame": 144,
+      "time_s": 4.8,
+      "ssim_vs_source": 0.9894,
+      "psnr_db": 34.76
+    },
+    {
+      "subshot": "2b",
+      "frame": 191,
+      "time_s": 6.367,
+      "ssim_vs_source": 0.9888,
+      "psnr_db": 36.63
+    },
+    {
+      "subshot": "2c",
+      "frame": 236,
+      "time_s": 7.867,
+      "ssim_vs_source": 0.9899,
+      "psnr_db": 35.65
+    },
+    {
+      "subshot": "3a",
+      "frame": 277,
+      "time_s": 9.233,
+      "ssim_vs_source": 0.9896,
+      "psnr_db": 36.11
+    },
+    {
+      "subshot": "3b",
+      "frame": 321,
+      "time_s": 10.7,
+      "ssim_vs_source": 0.9894,
+      "psnr_db": 34.53
+    },
+    {
+      "subshot": "4a",
+      "frame": 374,
+      "time_s": 12.467,
+      "ssim_vs_source": 0.9876,
+      "psnr_db": 38.11
+    },
+    {
+      "subshot": "4b",
+      "frame": 424,
+      "time_s": 14.133,
+      "ssim_vs_source": 0.9886,
+      "psnr_db": 38.43
+    },
+    {
+      "subshot": "4c",
+      "frame": 483,
+      "time_s": 16.1,
+      "ssim_vs_source": 0.9889,
+      "psnr_db": 37.0
+    },
+    {
+      "subshot": "5a",
+      "frame": 535,
+      "time_s": 17.833,
+      "ssim_vs_source": 0.9884,
+      "psnr_db": 36.51
+    },
+    {
+      "subshot": "5b",
+      "frame": 575,
+      "time_s": 19.167,
+      "ssim_vs_source": 0.9892,
+      "psnr_db": 35.93
+    },
+    {
+      "subshot": "6a",
+      "frame": 619,
+      "time_s": 20.633,
+      "ssim_vs_source": 0.9921,
+      "psnr_db": 38.77
+    },
+    {
+      "subshot": "6b",
+      "frame": 658,
+      "time_s": 21.933,
+      "ssim_vs_source": 0.989,
+      "psnr_db": 38.12
+    },
+    {
+      "subshot": "7a",
+      "frame": 698,
+      "time_s": 23.267,
+      "ssim_vs_source": 0.9866,
+      "psnr_db": 38.16
+    }
+  ],
+  "hashes": {
+    "film": "0d45377e9115dd7b8d2eee03284e75477768a38731c3a3b8932576a8ba57e320",
+    "cover": "aae94f625c29693749a75af387d15a8bf02c8960be6f4db441c68f62c88083e5",
+    "mix_wav": "7a2a58fc02b767890ab5eb564a6d521b7ffefffd73573ce9d3ef5ec942657497",
+    "voice": "71c3429aeaee6b2f98025d5f89669a94c5db7413eb30408f226052465b8cb803",
+    "timeline_4b": "589b6d6ece8fed8534aa229c43a4a5fa454e6f8fca445f7f6b00d29f3bb53f52",
+    "scenes_4a": "10a366938fb57534e87f6a45c233c55e5d0bcec3bfcb518a8b40fa16eb7b4a8f",
+    "story_v2": "c9584ec1631e89d80abae4eba438c1968328b61fdd1a917c3f61f20d761df4c5",
+    "contact_4b": "1c1185977d42d0a604496c7fce85877caf4796bdfea97c317eedd82638ba6c62",
+    "frame_1": "f749858ca606a22c74c4f8c0a33f5018088e8752430f18496d72feeda55b600f",
+    "frame_2": "12860855fc5a41fb22fea9f68565e8648a2501d33eea5d386ba5608749d6fefa"
+  },
+  "encoder": {
+    "crf": 17,
+    "maxrate": "8600k",
+    "preset": "medium",
+    "audio_bitrate": "160k",
+    "ffmpeg": "ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "mix_info": {
+    "voice_source": "/workspace/downloads/040_kore_narration_v2_fast.wav",
+    "voice_sha256": "71c3429aeaee6b2f98025d5f89669a94c5db7413eb30408f226052465b8cb803",
+    "voice_rms_dbfs": -13.82,
+    "music_gain_db_rel_voice": -0.92,
+    "music_relative_db": -19.0,
+    "voice_duck_db": 7.0,
+    "master_gain_db": -2.9,
+    "limiter_ceiling_dbfs": -1.9,
+    "raw": {
+      "integrated_lufs": -11.1,
+      "true_peak_dbtp": -1.3,
+      "lra": 2.0
+    },
+    "mastered_wav": {
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -4.2,
+      "lra": 2.0
+    },
+    "final_mp4": {
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -4.2,
+      "lra": 2.0
+    }
+  }
+}

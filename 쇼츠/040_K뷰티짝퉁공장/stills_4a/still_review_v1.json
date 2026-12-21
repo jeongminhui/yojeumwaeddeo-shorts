@@ -1,8 +1,8 @@
 {
   "style": "실사+그래픽",
-  "reviewer": "",
-  "approved": false,
-  "status": "게이트 4A 검수 대기 — 정민희 님 승인 전",
+  "reviewer": "정민희",
+  "approved": true,
+  "status": "게이트 4A 승인 완료 — 2026-12-21 정민희 님 OK(‘이대로 게이트 4B 진행’) · 4B 본편 렌더 승인 대기",
   "story": "story_v2.json",
   "story_sha256": "c9584ec1631e89d80abae4eba438c1968328b61fdd1a917c3f61f20d761df4c5",
   "voice": "downloads/040_kore_narration_v2_fast.wav",
