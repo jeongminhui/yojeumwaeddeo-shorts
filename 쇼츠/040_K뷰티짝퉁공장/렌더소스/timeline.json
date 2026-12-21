@@ -57,7 +57,7 @@
    "src": "medicube_counterfeit.webp",
    "crop": [
     0,
-    56,
+    118,
     400,
     830
    ],
@@ -67,7 +67,7 @@
    "fy": 0.5,
    "z0": 1.0,
    "z1": 1.04,
-   "label": "medicube 공식 안내 사진 · 중국 가품 공장 내부",
+   "label": "자료 · medicube.us 공식 위조품 안내 (중국 가품 공장 내부)",
    "deco": "count",
    "fillAt": 0.5,
    "rangeAt": 1.95
