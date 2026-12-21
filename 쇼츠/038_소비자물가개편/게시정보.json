@@ -5,5 +5,5 @@
   "cover": "cover.png",
   "review": "review_4b.json",
   "privacy": "private",
-  "upload_approved": false
+  "upload_approved": true
 }
