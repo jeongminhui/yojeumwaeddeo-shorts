@@ -3,11 +3,11 @@
 
 말소리는 자르지 않는다: 각 무음 구간 앞쪽 0.12초(말끝 여유), 뒤쪽 0.08초(다음 말 시작 여유)를 남기고
 가운데만 지운 뒤 10ms 교차 페이드로 잇는다. 단어 시점(words)도 같은 규칙으로 옮긴다.
-usage: voice_edit.py <workdir>
+usage: voice_edit.py [workdir]   (생략하면 이 스크립트가 있는 폴더)
 """
 import json, os, subprocess, sys
 
-W = os.path.abspath(sys.argv[1])
+W = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(W, 'src', 'voice', 'leda_take02_raw.wav')
 OUT = os.path.join(W, 'src', 'voice', 'narration_v1.wav')
 # (지울 구간 시작, 끝) — 원음 기준 초. silencedetect -40dB 실측 구간에서 앞 0.12 / 뒤 0.08 남김
