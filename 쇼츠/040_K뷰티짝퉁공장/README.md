@@ -27,7 +27,7 @@
 | `언어/ko-KR/미리보기/040_live-action_cover_v1.png` | 1080×1920 전용 표지(프레임 캡처 아님) | `b0d474a3fa69072459597428da2b97ad56728d443a5b1d72fffadf8cbd93de6d` |
 | `이미지/미리보기/v1_프레임12장.jpg` | 0.8초부터 2.25초 간격 12컷 | |
 
-비공개 보관: 태그 `040-kbeauty-counterfeit-ko-kr-v1`(jeongminhui/yojeumwaeddeo-media). 이 세션은 Release 생성 권한이 없어(HTTP 403) **소유자 보관 대기**다. 보관 뒤 이 표에 Release 링크를 적는다.
+비공개 보관: 이 세션은 Release 생성 권한이 없어(HTTP 403) 비공개 저장소 jeongminhui/yojeumwaeddeo-media의 브랜치 `claude/040-kbeauty-counterfeit-v1`(커밋 `9a3b1f6`) 폴더 `040-kbeauty-counterfeit-ko-kr-v1/`에 MP4·WAV·표지와 SHA256SUMS를 보관했다. Release(태그 `040-kbeauty-counterfeit-ko-kr-v1`)로 옮기는 명령은 그 폴더 README에 있다.
 
 ## 내레이션
 
