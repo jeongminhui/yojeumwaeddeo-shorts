@@ -29,7 +29,12 @@
  "syntheticMedia": false,
  "ai_disclosure": "아니요",
  "madeForKids": false,
- "status": "게이트 4B v2 완료 · 일부공개 업로드 대기",
- "video_id": null,
- "comment": "공짜라서 더 자주 가는 곳, 어디 있으세요?"
+ "status": "일부공개 업로드 완료 · 고정댓글 고정 완료",
+ "video_id": "UQMneZ2JNto",
+ "video_url": "https://youtube.com/shorts/UQMneZ2JNto",
+ "uploaded_at": "2026-12-22 16:05 KST",
+ "playlist": "요즘 왜 줄 서?",
+ "comment": "공짜라서 더 자주 가는 곳, 어디 있으세요?",
+ "comment_pinned": true,
+ "comment_pinned_at": "2026-12-22 16:12 KST"
 }
