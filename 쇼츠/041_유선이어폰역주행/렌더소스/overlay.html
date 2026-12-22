@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 041 유선 이어폰 역주행 · 040 v3 실사 엔진(build.py·render.js)·헤더·자막 그대로, 장식만 이 편용으로 새로 짰다.
+     배지: 해외 하늘 #38BDF8 · 1줄차/강조: 노랑 #FFD400 · 자막 핵심어 노랑 -->
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--chip:#38BDF8;--red:#FF3B30;--ok:#22C55E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 해외 배지(하늘) · 1줄차 노랑 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--chip);color:#06202C;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+.src2{margin-top:12px;font-weight:600;font-size:22px;color:#8A8A8A;letter-spacing:-.3px}
+/* 01 에어팟 → 줄 이어폰 */
+.pill{position:absolute;border-radius:20px;padding:12px 30px 18px;font-weight:900;font-size:62px;letter-spacing:-2.5px;box-shadow:0 14px 40px rgba(0,0,0,.45);white-space:nowrap}
+#h1 .pill{left:56px;top:96px;background:#fff;color:#111}
+#h1 .x{position:absolute;left:14px;right:14px;top:54px;height:9px;border-radius:6px;background:var(--red);transform-origin:0 50%}
+#h2 .bx{position:absolute;border:7px solid var(--acc);border-radius:14px;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 30px rgba(255,212,0,.45)}
+#h2 .pill{background:var(--acc);color:#1A1400}
+/* 03a SKYLRK */
+#sk .card{left:40px;top:84px;padding:20px 30px 24px}
+#sk .n1{font-weight:800;font-size:32px;color:#666;letter-spacing:-.8px}
+#sk .n2{font-weight:900;font-size:60px;letter-spacing:-2.5px;line-height:1.1}
+#sk .price{position:absolute;left:640px;top:96px;background:var(--acc);color:#1A1400;border-radius:18px;padding:6px 28px 14px;font-weight:900;font-size:84px;letter-spacing:-4px;box-shadow:0 12px 36px rgba(0,0,0,.4)}
+.crd{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:22px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.55);padding:4px 10px 6px;border-radius:6px;letter-spacing:-.3px}
+/* 03b 품절 */
+#so .card{left:40px;top:84px;padding:18px 28px 22px;font-weight:900;font-size:46px;letter-spacing:-2px}
+#so .card small{display:block;font-weight:800;font-size:28px;color:#666;letter-spacing:-.6px}
+#so .s{position:absolute;left:300px;top:300px;width:480px;height:250px;border:18px solid var(--red);border-radius:34px;color:var(--red);background:rgba(0,0,0,.72);text-align:center;font-weight:900;font-size:176px;line-height:196px;letter-spacing:-8px}
+/* 06b 인용 */
+#qt .card{left:36px;top:150px;width:500px;padding:26px 30px 28px}
+#qt .q{font-weight:900;font-size:44px;letter-spacing:-2px;line-height:1.24;word-break:keep-all}
+#qt .q b{background:linear-gradient(transparent 58%,#FFE566 58%)}
+#qt .w{margin-top:14px;font-weight:800;font-size:27px;color:#555;letter-spacing:-.8px}
+/* 07 끄기 */
+#of .dim{position:absolute;inset:0;background:#000}
+#of .sw{position:absolute;left:0;right:0;top:110px;text-align:center}
+#of .sw>div{display:inline-flex;align-items:center;gap:28px;background:rgba(20,24,30,.92);border:3px solid #3A444F;border-radius:999px;padding:20px 30px 22px 44px;color:#fff;font-weight:900;font-size:56px;letter-spacing:-2px}
+#of .tg{position:relative;width:150px;height:78px;border-radius:999px;background:#22C55E}
+#of .tg i{position:absolute;top:8px;left:8px;width:62px;height:62px;border-radius:50%;background:#fff}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#16202A 0%,#0E141B 60%,#090C10 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
+.gt{position:absolute;left:72px;top:64px;font-weight:900;font-size:58px;color:#fff;letter-spacing:-2px}
+.gs{position:absolute;left:72px;top:136px;font-weight:600;font-size:29px;color:var(--muted);letter-spacing:-.8px}
+/* g2 +53% */
+#g2 .lab{position:absolute;left:72px;font-weight:800;font-size:40px;color:#C8C8C8;letter-spacing:-1px}
+#g2 .lab b{color:#fff;font-weight:900}
+#g2 .tr{position:absolute;left:72px;width:936px;height:92px;background:#1C2630;border-radius:18px}
+#g2 .f{position:absolute;left:0;top:0;bottom:0;border-radius:18px}
+#g2 #f0{background:#5A6A78}#g2 #f1{background:var(--acc);box-shadow:0 0 40px rgba(255,212,0,.35)}
+#g2 .v{position:absolute;right:22px;top:0;line-height:88px;font-weight:900;font-size:56px;letter-spacing:-2px;color:#fff}
+#g2 #f1 .v{color:#1A1400;font-size:80px;letter-spacing:-4px}
+#g2 .ex{position:absolute;left:72px;top:610px;font-weight:700;font-size:32px;color:#B8C2CC;letter-spacing:-1px}
+#g2 .ex b{color:#fff}
+/* g5 분실·충전·끊김 */
+#g5 .c{position:absolute;top:222px;width:296px;height:330px;border-radius:26px;background:#1A232C;border:3px solid #2C3844;text-align:center}
+#g5 .c svg{position:absolute;left:58px;top:30px;width:180px;height:180px}
+#g5 .c div{position:absolute;left:0;right:0;bottom:24px;font-weight:900;font-size:60px;color:#fff;letter-spacing:-2px}
+#g5 .c .x{position:absolute;left:18px;top:100px;bottom:auto;width:260px;right:auto;height:14px;border-radius:7px;background:var(--red);transform-origin:50% 50%}
+#g5 .ex{position:absolute;left:72px;top:592px;font-weight:700;font-size:34px;color:#B8C2CC;letter-spacing:-1px}
+#g5 .ex b{color:#fff;font-weight:900}
+/* g6 디카 · CD */
+#g6 .h{position:absolute;left:0;width:1080px;height:477px;overflow:hidden}
+#g6 .h img{position:absolute;left:0;width:1080px}
+#g6 .t{position:absolute;left:36px;background:rgba(255,255,255,.97);color:#111;border-radius:20px;padding:12px 24px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-weight:900;font-size:46px;letter-spacing:-2px;line-height:1.15}
+#g6 .t b{color:#D92D20;font-size:64px;letter-spacing:-3px;margin-left:8px}
+#g6 .t small{display:block;font-weight:700;font-size:25px;color:#666;letter-spacing:-.6px}
+/* g9 예고 */
+#g9{background:#000}
+#g9 .im{position:absolute;top:96px;width:440px;height:300px;border-radius:26px;overflow:hidden}
+#g9 .im img{position:absolute;width:560px}
+#g9 .ch{position:absolute;top:436px;width:100%;text-align:center;font-weight:900;font-size:64px;color:#fff;letter-spacing:-3px}
+#g9 .ch b{color:var(--acc)}
+#g9 .sub{position:absolute;top:548px;left:0;right:0;text-align:center}
+#g9 .sub span{display:inline-flex;align-items:center;gap:18px;background:#FF0033;color:#fff;border-radius:999px;padding:14px 44px 20px;font-weight:900;font-size:58px;letter-spacing:-2px}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="h1" class="deco"><div class="pill">에어팟<div class="x"></div></div></div>
+<div id="h2" class="deco"><div class="bx" style="left:464px;top:400px;width:94px;height:340px"></div><div class="pill" style="left:166px;top:420px">줄 이어폰</div></div>
+<div id="sk" class="deco"><div class="card"><div class="n1">저스틴 비버 브랜드</div><div class="n2">SKYLRK 유선 이어폰</div></div><div class="price">25달러</div><div class="crd">MarketWatch 2026.12.21 · 이데일리 2026.12.21</div></div>
+<div id="so" class="deco"><div class="card"><small>이달 초 미국 타깃 출시</small>SKYLRK 25달러 유선 이어폰</div><div class="s">품절</div><div class="crd">출시 직후 품절 · MarketWatch 2026.12.21 · 이데일리 2026.12.21</div></div>
+<div id="qt" class="deco"><div class="card"><div class="q">“젊은 사람들은 기술을<br><b>자기가 통제한다</b>고<br>느끼고 싶어 한다”</div><div class="w">사회심리학자 클레이 라우틀리지<br>MarketWatch 2026.12.21 · 요약 번역</div></div></div>
+<div id="of" class="deco"><div class="dim"></div><div class="sw"><div>디지털 피곤함<span class="tg"><i></i></span></div></div></div>
+<div id="g2" class="panel">
+  <div class="gt">미국 유선 헤드폰 구매 증가율</div><div class="gs">온라인 구매량 · 전년 같은 기간 대비 · 12월 14일까지</div>
+  <div class="lab" style="top:216px">헤드폰 전체</div><div class="tr" style="top:272px"><div class="f" id="f0"><span class="v">+27%</span></div></div>
+  <div class="lab" style="top:404px"><b>유선 헤드폰</b></div><div class="tr" style="top:460px"><div class="f" id="f1"><span class="v" id="v1"></span></div></div>
+  <div class="ex">다른 집계 · Circana 2026년 유선 헤드폰 <b>매출</b>은 <b>+16%</b></div>
+  <div class="src">자료: RetailMeNot · Circana (MarketWatch 2026.12.21 · 이데일리 2026.12.21)</div>
+</div>
+<div id="g5" class="panel">
+  <div class="gt">무선 이어폰, 이게 지쳤다</div><div class="gs">줄 이어폰은 충전도, 블루투스 연결도 필요 없다</div>
+  <div class="c" id="c1" style="left:72px"><svg viewBox="0 0 180 180" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M28 40H152V112Q152 158 90 162Q28 158 28 112Z"/><path d="M28 66H152" stroke-dasharray="10 14"/><path d="M76 98Q78 84 91 84Q105 85 105 98Q105 107 91 114V122" stroke="#FFD400"/><circle cx="91" cy="139" r="3" stroke="#FFD400"/></svg><div>분실</div><div class="x"></div></div>
+  <div class="c" id="c2" style="left:392px"><svg viewBox="0 0 180 180" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="52" width="132" height="76" rx="14"/><path d="M162 78V102"/><rect x="32" y="68" width="18" height="44" rx="4" fill="#FF3B30" stroke="none"/><path d="M98 66L80 92H102L86 116" stroke="#FFD400"/></svg><div>충전</div><div class="x"></div></div>
+  <div class="c" id="c3" style="left:712px"><svg viewBox="0 0 180 180" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><circle cx="90" cy="136" r="8" fill="#FFD400" stroke="none"/><path d="M62 108Q90 84 118 108"/><path d="M40 82Q58 65 78 60M102 60Q122 65 140 82"/><path d="M18 56Q42 34 72 28M108 28Q138 34 162 56" stroke="#5A6A78"/></svg><div>끊김</div><div class="x"></div></div>
+  <div class="ex" id="g5x"><b>“에어팟을 세 번쯤 새로 샀다”</b> 뉴욕 35세 소비자</div>
+  <div class="src">자료: MarketWatch 2026.12.21</div>
+</div>
+<div id="g6" class="panel">
+  <div class="h" style="top:0"><img src="src/img/pexels_216340.jpg" style="width:1200px;top:-130px"></div>
+  <div class="h" style="top:483px"><img src="src/img/pexels_5701204.jpg" style="top:-70px"></div>
+  <div class="t" id="t1" style="top:346px"><small>Circana · 전년 대비</small>똑딱이 디카 판매량<b>+61%</b></div>
+  <div class="t" id="t2" style="top:512px"><small>RIAA · 2026년 상반기</small>CD 매출<b>+58.6%</b></div>
+  <div class="crd">MarketWatch 2026.12.21 · 이데일리 2026.12.21</div>
+</div>
+<div id="g9" class="panel">
+  <div class="im" style="left:80px"><img src="src/img/pexels_983831.jpg" style="left:-60px;top:-70px"></div>
+  <div class="im" style="left:560px"><img src="src/img/pexels_216340.jpg" style="left:-90px;top:-36px"></div>
+  <div class="ch">다음 트렌드도 <b>요즘왜떠</b></div>
+  <div class="sub" id="sub"><span><svg width="50" height="54" viewBox="0 0 50 54" fill="#fff"><path d="M25 3a5 5 0 0 1 5 5c7 2 11 8 11 15v11l5 7H4l5-7V23c0-7 4-13 11-15a5 5 0 0 1 5-5zM18 44h14a7 7 0 0 1-14 0z"/></svg>구독</span></div>
+</div>
+<div id="label">자료화면</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+const q=(id,s)=>$(id).querySelector(s);
+function renderH1(u){pop(q('h1','.pill'),u,0,.22,-40,0);q('h1','.x').style.transform='scaleX('+easeOutCubic((u-CUR.xAt)/.25).toFixed(3)+')'}
+function renderH2(u){pop(q('h2','.bx'),u,CUR.bAt,.22,0,0);pop(q('h2','.pill'),u,CUR.bAt+.05,.22,30,0)}
+function renderSK(u){pop(q('sk','.card'),u,.05,.25,-60,0);pop(q('sk','.price'),u,CUR.pAt,.22,-40,0)}
+function renderSO(u){pop(q('so','.card'),u,.05,.25,-60,0);const s=q('so','.s'),k=(u-CUR.stampAt)/.18;s.style.opacity=clamp(k*2).toFixed(3);s.style.transform='rotate(-8deg) scale('+(1.9-.9*easeOutCubic(k)).toFixed(3)+')'}
+function renderQT(u){pop(q('qt','.card'),u,CUR.qAt,.28,-50,0)}
+function renderOF(u){const k=easeOutCubic((u-CUR.offAt)/.25);q('of','.dim').style.opacity=(.05+.4*k).toFixed(3);pop(q('of','.sw'),u,1.15,.25,0,-30);
+  q('of','.tg').style.background=k>.5?'#59636E':'#22C55E';q('of','.tg i').style.left=(80-72*k)+'px'}
+function renderG2(u){pop(q('g2','.gt'),u,0,.2,0,12);pop(q('g2','.gs'),u,.05,.2,0,12);const W=936;
+  $('f0').style.width=Math.max(190,W*27/53*easeOutCubic(u/.6))+'px';const k=easeOutCubic((u-CUR.growAt)/.8);$('f1').style.width=Math.max(230,W*k)+'px';$('f1').style.opacity=clamp((u-CUR.growAt)/.1);$('v1').textContent='+'+Math.round(53*k)+'%';
+  pop(q('g2','.ex'),u,2.2,.25,0,12)}
+function renderG5(u){pop(q('g5','.gt'),u,0,.2,0,12);pop(q('g5','.gs'),u,.05,.2,0,12);
+  [['c1',CUR.aAt],['c2',CUR.bAt],['c3',CUR.cAt]].forEach(([id,t])=>{pop($(id),u,t,.22,0,30);q(id,'.x').style.transform='rotate(-38deg) scaleX('+easeOutCubic((u-CUR.qAt)/.3).toFixed(3)+')'});pop($('g5x'),u,CUR.qAt+.2,.25,0,12)}
+function renderG6(u){pop($('t1'),u,CUR.aAt,.22,-40,0);pop($('t2'),u,CUR.bAt,.22,-40,0);q('g6','.h:nth-child(2)').style.opacity=clamp((u-CUR.bAt+.15)/.12)}
+function renderG9(u){pop($('sub'),u,CUR.subAt,.25,0,20);if(u>CUR.subAt+.6){const p=1+.05*Math.max(0,Math.sin((u-CUR.subAt-.6)*6));q('sub','span').style.transform='scale('+p.toFixed(3)+')'}}
+const DECO={h1:renderH1,h2:renderH2,sk:renderSK,so:renderSO,qt:renderQT,of:renderOF},PAN={g2:renderG2,g5:renderG5,g6:renderG6,g9:renderG9};
+// layer: all(합성용) | graphic(장식·그래픽만) | text(헤더·라벨·자막만) — 4A 레이어 검수용
+function render(t,layer='all'){const seg=segAt(t);CUR=seg;const u=t-seg.start,G=layer!=='text',T=layer!=='graphic';
+  ['chip','kicker','title','cap'].forEach(i=>$(i).style.visibility=T?'visible':'hidden');
+  $('label').style.display=seg.label&&T?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.entries(DECO).forEach(([id,fn])=>{const on=G&&seg.deco===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  Object.entries(PAN).forEach(([id,fn])=>{const on=G&&seg.type==='graphic'&&seg.id===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  setCaption(t)}
+</script>
+</body></html>
