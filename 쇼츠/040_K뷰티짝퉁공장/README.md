@@ -1,6 +1,7 @@
 # 040 K-뷰티 짝퉁 공장 · 실사(live-action@2) v3
 
-- 상태: **완성본 v3(음성·영상·표지) · 정민희 님 검토 대기 · 미업로드** (`게시정보.json` privacy private, upload_approved false, syntheticMedia false)
+- 상태: **완성본 v3(음성·영상·표지) · 2026-12-22 유튜브 공개 완료** (`video_id` `voMdjHqspoo` · https://youtube.com/shorts/voMdjHqspoo · 2026-12-22 07:02 KST 공개 전환 · AI 사용 '아니요' 확인 · @요즘-왜떠 고정댓글 게시·고정 · PR #79 병합 `e9495eb` · `게시정보.json` privacy public, upload_approved true, syntheticMedia false)
+- 진행 이력: 2026-12-21 v3 비공개 업로드 완료 → 2026-12-22 07:02 KST 공개 전환(비공개→공개). `스타일/실사.md`(`live-action@2`) 기준.
 - 형식: 009 캪틴큐·010 칸쵸초코호빵의 실사+그래픽 흐름. 상단 헤더(해외 칩·노란 키커·흰 제목) + 1080×960 실사 창 + 하단 흰/노랑 자막 + 검은 그래픽 화면 + 음악 덕킹·효과음·loudnorm.
 - feat/040-kbeauty-counterfeit-factory 초안(Kore 음성·영상·표지·레이아웃)은 재사용하지 않았다. 사실·출처 기록만 참고했다.
 

@@ -10,7 +10,7 @@ from 대본검사 import inspect_script, main, numbers
 import narrate
 
 # 분량·숫자 감지용 고정 예문. 최종 원고는 편별 검수에서 확인한다.
-CLEAN = """미국 래퍼 카디비가, 한인마트 고추참치를 라이브로 먹었습니다.
+CLEAN = """미국 래퍼 카디비가 고추참치를 먹었습니다.
 밥에 비비고 마요네즈 얹어 김에 싸 먹고, 한국인들은 미쳤다고 했죠.
 영상은 유튜브에서 사백만 뷰를 넘겼고,
 고추참치 담긴 참치캔의 미국 수출은 일 년 새 백사십일 퍼센트 늘었습니다.
@@ -26,13 +26,13 @@ def report(text, **options):
 class ScriptChecks(unittest.TestCase):
     def test_clean_script_has_no_warning(self):
         result = report(CLEAN)
-        self.assertIn("공백 제외 199자", result)
+        self.assertIn("공백 제외 190자", result)
         self.assertIn("읽는 대비 숫자 2개: 사백만 뷰, 백사십일 퍼센트", result)
         self.assertIn("목소리 질문형", result)
         self.assertNotIn("[주의]", result)
 
     def test_length_depends_on_material(self):
-        self.assertIn("유행 20~30", report("짧아요."))
+        self.assertIn("유행 24~30", report("짧아요."))
         self.assertNotIn("[주의]", report(CLEAN + "하나 더.", topic="서사", duration=47))
         self.assertIn("길이 근거 확인", report(CLEAN, topic="유행", duration=47))
         self.assertIn("별도 판단", report("짧아요.", fmt="long", topic="전략",
@@ -111,11 +111,11 @@ class ScriptChecks(unittest.TestCase):
         self.assertNotIn("[주의]", report(text, fmt="long"))
 
     def test_hook_sentence_and_connector_limits(self):
-        self.assertIn("첫 훅은", report("가" * 33))
+        self.assertIn("첫 훅은", report("가" * 26))
         self.assertIn("한글 38자", report("뭐예요? " + "가" * 39 + "."))
         self.assertIn("설명 접속어가 4회", report("사실 익숙해요. 그런데 달라요. 그래서 봐요. 결국 사요."))
         self.assertNotIn("설명 접속어", report("실제로 만든 사실상 즉석 제품이에요."))
-        self.assertNotIn("첫 훅은", report("가" * 32))
+        self.assertNotIn("첫 훅은", report("가" * 25))
 
     def test_golden_passes_strict(self):
         path = Path(__file__).resolve().parents[1] / "templates" / "golden_shorts.json"
