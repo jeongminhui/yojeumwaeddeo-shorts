@@ -1,0 +1,420 @@
+{
+ "fps": 30,
+ "duration": 31.3,
+ "header": {
+  "chip": "국내",
+  "kicker": "입장료 0원인데",
+  "titleHTML": "한 해 413억?"
+ },
+ "media": [
+  {
+   "cut": "01a",
+   "start": 0.0,
+   "end": 1.866667,
+   "still": 1.5,
+   "type": "image",
+   "src": "wm_nmk_2026.jpg",
+   "fx": 0.35,
+   "fy": 0.5,
+   "z0": 1.0,
+   "z1": 1.04,
+   "label": "국립중앙박물관 · 2026년 3월",
+   "deco": "z1",
+   "stampAt": 0.35
+  },
+  {
+   "cut": "01b",
+   "start": 1.866667,
+   "end": 3.8,
+   "still": 1.6,
+   "type": "image",
+   "src": "cap_article.png",
+   "z0": 1.0,
+   "z1": 1.0,
+   "label": "기사 제목 인용",
+   "deco": "n1",
+   "box": [
+    771,
+    240,
+    113,
+    74
+   ],
+   "credit": "출처: 세계일보·다음뉴스 (조회 2026.12.22)"
+  },
+  {
+   "cut": "02a",
+   "start": 3.8,
+   "end": 6.2,
+   "still": 1.8,
+   "type": "image",
+   "src": "wm_nmk_entrance.jpg",
+   "fx": 0.2,
+   "fy": 0.5,
+   "z0": 1.0,
+   "z1": 1.04,
+   "label": "국립중앙박물관 · 2019년",
+   "deco": "rk"
+  },
+  {
+   "cut": "02b",
+   "start": 6.2,
+   "end": 7.733333,
+   "still": 1.2,
+   "type": "graphic",
+   "id": "g2"
+  },
+  {
+   "cut": "03a",
+   "start": 7.733333,
+   "end": 9.866667,
+   "still": 1.8,
+   "type": "graphic",
+   "id": "g3",
+   "aAt": 0.4,
+   "bAt": 0.8
+  },
+  {
+   "cut": "03b",
+   "start": 9.866667,
+   "end": 13.066667,
+   "still": 2.0,
+   "type": "graphic",
+   "id": "g4",
+   "zeroAt": 0.25
+  },
+  {
+   "cut": "04a",
+   "start": 13.066667,
+   "end": 14.2,
+   "still": 0.9,
+   "type": "image",
+   "src": "yt_mcRMXkBeMwg_1.jpg",
+   "crop": [
+    128,
+    180,
+    830,
+    612
+   ],
+   "fit": true,
+   "z0": 1.0,
+   "z1": 1.0,
+   "label": "공식 영상 화면",
+   "deco": "c1"
+  },
+  {
+   "cut": "04b",
+   "start": 14.2,
+   "end": 15.9,
+   "still": 1.4,
+   "type": "image",
+   "src": "yt_mcRMXkBeMwg_0.jpg",
+   "crop": [
+    30,
+    235,
+    830,
+    712
+   ],
+   "fit": true,
+   "z0": 1.0,
+   "z1": 1.05,
+   "label": "공식 영상 화면",
+   "deco": "c2"
+  },
+  {
+   "cut": "04c",
+   "start": 15.9,
+   "end": 17.5,
+   "still": 0.8,
+   "type": "image",
+   "src": "goods_najeon.jpg",
+   "fit": false,
+   "z0": 1.0,
+   "z1": 1.04,
+   "label": "공식 상품 사진",
+   "deco": "ja",
+   "name": "자개소반 무선충전기",
+   "price": "11만 원",
+   "priceX": 640,
+   "credit": "출처: 국립박물관문화재단 뮷즈 공식몰 (조회 2026.12.22)",
+   "crop": [
+    60,
+    700,
+    1200,
+    1713
+   ],
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "cut": "04d",
+   "start": 17.5,
+   "end": 18.666667,
+   "still": 0.9,
+   "type": "image",
+   "src": "goods_tiger.jpg",
+   "fit": false,
+   "z0": 1.0,
+   "z1": 1.04,
+   "label": "재단 제공 사진",
+   "deco": "bd",
+   "credit": "출처: 한국경제 · 재단 제공 사진 (조회 2026.12.22)",
+   "crop": [
+    645,
+    0,
+    1098,
+    403
+   ],
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "cut": "05a",
+   "start": 18.666667,
+   "end": 19.7,
+   "still": 0.9,
+   "type": "image",
+   "src": "wm_nmk_exterior.jpg",
+   "fx": 0.3,
+   "fy": 1,
+   "z0": 1.0,
+   "z1": 1.03,
+   "label": "국립중앙박물관 · 2019년",
+   "deco": "tk"
+  },
+  {
+   "cut": "05b",
+   "start": 19.7,
+   "end": 22.8,
+   "still": 1.9,
+   "type": "graphic",
+   "id": "g5",
+   "aAt": 0.15,
+   "bAt": 0.45
+  },
+  {
+   "cut": "06",
+   "start": 22.8,
+   "end": 26.966667,
+   "still": 2.9,
+   "type": "graphic",
+   "id": "g6",
+   "growAt": 0.4
+  },
+  {
+   "cut": "07",
+   "start": 26.966667,
+   "end": 31.3,
+   "still": 3.0,
+   "type": "graphic",
+   "id": "g7",
+   "ctaAt": 0.7,
+   "askAt": 2.0
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 1.866667,
+   "text": "입장료 **공짜**인 박물관이,"
+  },
+  {
+   "start": 1.866667,
+   "end": 3.8,
+   "text": "한 해 **413억**을 벌었습니다"
+  },
+  {
+   "start": 3.8,
+   "end": 6.2,
+   "text": "**세계 3위** 국중박,"
+  },
+  {
+   "start": 6.2,
+   "end": 7.733333,
+   "text": "비결은 ‘**뮷즈**’예요"
+  },
+  {
+   "start": 7.733333,
+   "end": 9.866667,
+   "text": "루브르·바티칸이\n표값 받을 때,"
+  },
+  {
+   "start": 9.866667,
+   "end": 13.066667,
+   "text": "여긴 **무료**로\n문턱부터 없앴죠"
+  },
+  {
+   "start": 13.066667,
+   "end": 14.2,
+   "text": "찬 술 따르면"
+  },
+  {
+   "start": 14.2,
+   "end": 15.9,
+   "text": "**얼굴 빨개지는** 잔,"
+  },
+  {
+   "start": 15.9,
+   "end": 16.9,
+   "text": "**자개 충전기** 같은"
+  },
+  {
+   "start": 16.9,
+   "end": 18.666667,
+   "text": "위트로 지갑을 열었습니다"
+  },
+  {
+   "start": 18.666667,
+   "end": 19.7,
+   "text": "표값 대신"
+  },
+  {
+   "start": 19.7,
+   "end": 20.6,
+   "text": "**발길** 모으고"
+  },
+  {
+   "start": 20.6,
+   "end": 22.8,
+   "text": "**굿즈**로 버는 구조"
+  },
+  {
+   "start": 22.8,
+   "end": 23.8,
+   "text": "관람객보다"
+  },
+  {
+   "start": 23.8,
+   "end": 26.966667,
+   "text": "굿즈 매출이\n**더 빨리** 커졌죠"
+  }
+ ],
+ "music": {
+  "file": "m983.mp3",
+  "offset": 0.49,
+  "gainDb": -3,
+  "duck": true,
+  "duckThreshold": 0.1,
+  "duckRatio": 2.5,
+  "fadeOut": 1.2
+ },
+ "sfx": [
+  {
+   "t": 0.4,
+   "file": "s1989.mp3",
+   "gainDb": -5,
+   "v1GainDb": -1,
+   "why": "'0원' 도장"
+  },
+  {
+   "t": 2.0,
+   "file": "s1993.mp3",
+   "gainDb": -3,
+   "v1GainDb": 1,
+   "why": "'413억' 등장, 동전"
+  },
+  {
+   "t": 3.88,
+   "file": "s2354.mp3",
+   "gainDb": -12,
+   "v1GainDb": -8,
+   "why": "'세계 3위' 카드"
+  },
+  {
+   "t": 8.15,
+   "file": "s2568.mp3",
+   "gainDb": -13,
+   "v1GainDb": -9,
+   "why": "루브르 가격표"
+  },
+  {
+   "t": 8.55,
+   "file": "s2568.mp3",
+   "gainDb": -13,
+   "v1GainDb": -9,
+   "why": "바티칸 가격표"
+  },
+  {
+   "t": 10.147,
+   "file": "s2354.mp3",
+   "gainDb": -11,
+   "v1GainDb": -8,
+   "why": "3위 '0원' 줄"
+  },
+  {
+   "t": 13.03,
+   "file": "s1310.mp3",
+   "gainDb": -10,
+   "v1GainDb": -7,
+   "why": "무언 반응: 술 따르는 소리",
+   "in": 0.4,
+   "dur": 1.25
+  },
+  {
+   "t": 14.2,
+   "file": "s2836.mp3",
+   "gainDb": -18,
+   "v1GainDb": -14,
+   "why": "변색: 잔 부딪힘"
+  },
+  {
+   "t": 14.25,
+   "file": "s866.mp3",
+   "gainDb": -5,
+   "v1GainDb": -1,
+   "why": "변색: 얼굴 붉어짐"
+  },
+  {
+   "t": 18.72,
+   "file": "s166.mp3",
+   "gainDb": -16,
+   "v1GainDb": -12,
+   "why": "무언 반응: 표값에 취소선"
+  },
+  {
+   "t": 19.18,
+   "file": "s1989.mp3",
+   "gainDb": -5,
+   "v1GainDb": -1,
+   "why": "'0원' 도장"
+  },
+  {
+   "t": 20.03,
+   "file": "s1993.mp3",
+   "gainDb": -3,
+   "v1GainDb": 1,
+   "why": "'413억' 칸, 동전"
+  },
+  {
+   "t": 23.7,
+   "file": "s2354.mp3",
+   "gainDb": -11,
+   "v1GainDb": -8,
+   "why": "+94.2% 막대 도달"
+  },
+  {
+   "t": 26.987,
+   "file": "s2354.mp3",
+   "gainDb": -12,
+   "v1GainDb": -8,
+   "why": "엔딩 카드 등장"
+  }
+ ],
+ "voice": {
+  "file": "043_muds_leda_v4.wav",
+  "gainDb": 3,
+  "holds": [
+   {
+    "at": 12.266667,
+    "dur": 0.8
+   },
+   {
+    "at": 21.1,
+    "dur": 0.9
+   },
+   {
+    "at": 24.266667,
+    "dur": 1.0
+   }
+  ]
+ }
+}

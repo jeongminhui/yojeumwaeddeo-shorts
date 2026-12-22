@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 043 뮷즈 무료입장 · 041 live-action@2 엔진(build.py·render.js·still.js)·헤더·자막 그대로, 장식만 이 편용으로 새로 짰다.
+     배지: 국내 노랑 #FFD400 · 1줄차/강조: 노랑 #FFD400 · 자막 핵심어 노랑 -->
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--chip:#FFD400;--red:#FF3B30;--ok:#22C55E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 국내 배지(노랑) · 1줄차 노랑 · 2줄차 흰색 */
+#chip{position:absolute;top:198px;left:50%;transform:translateX(-50%);background:var(--chip);color:#1A1400;font-weight:800;font-size:30px;letter-spacing:-.5px;padding:5px 16px 7px;border-radius:8px;line-height:1.15}
+#kicker{position:absolute;top:262px;width:100%;text-align:center;color:var(--acc);font-weight:800;font-size:62px;letter-spacing:-2.5px;line-height:1.1}
+#title{position:absolute;top:344px;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:110px;letter-spacing:-4px;line-height:1.05;white-space:nowrap}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+.src2{margin-top:12px;font-weight:600;font-size:22px;color:#8A8A8A;letter-spacing:-.3px}
+.crd{position:absolute;left:24px;bottom:20px;font-weight:600;font-size:26px;color:#fff;background:rgba(0,0,0,.62);padding:5px 12px 8px;border-radius:7px;letter-spacing:-.5px}
+.pill{position:absolute;border-radius:20px;padding:12px 30px 18px;font-weight:900;font-size:56px;letter-spacing:-2.5px;box-shadow:0 14px 40px rgba(0,0,0,.45);white-space:nowrap;background:#fff;color:#111}
+.pill.y{background:var(--acc);color:#1A1400}
+.stamp{position:absolute;border:14px solid var(--red);border-radius:28px;color:var(--red);background:rgba(255,255,255,.94);text-align:center;font-weight:900;letter-spacing:-6px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+/* 01a 0원 */
+#z1 .stamp{left:300px;top:150px;width:480px;padding:10px 0 26px}#z1 .stamp small{display:block;font-size:46px;letter-spacing:-1.5px;line-height:1.2}#z1 .stamp b{font-size:190px;line-height:1}
+/* 01b 기사 제목 + 413억 */
+#n1 .big{position:absolute;left:0;right:0;top:440px;text-align:center;font-weight:900;font-size:230px;line-height:1.05;letter-spacing:-12px;white-space:nowrap;color:var(--acc);-webkit-text-stroke:0;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+#n1 .big small{display:block;font-size:40px;letter-spacing:-1.2px;color:#fff;font-weight:800;line-height:1.2}
+#n1 .hl{position:absolute;border:5px solid var(--red);border-radius:12px}
+#n1 .fn{position:absolute;left:0;right:0;top:744px;text-align:center;font-weight:700;font-size:30px;color:#fff;letter-spacing:-.8px}
+/* 02a 순위 */
+#rk .card{left:40px;top:84px;width:640px;padding:22px 32px 28px}
+#rk .n1{font-weight:800;font-size:32px;color:#666;letter-spacing:-.9px}#rk .n2{font-weight:900;font-size:104px;letter-spacing:-6px;line-height:1.08}#rk .n2 b{color:#D92D20}
+#rk .n3{font-weight:800;font-size:38px;letter-spacing:-1.4px;color:#222}#rk .n4{font-weight:700;font-size:26px;letter-spacing:-.7px;color:#777;margin-top:8px}
+/* 04 굿즈 */
+#c1 .pill,#c2 .pill{left:40px;top:84px}
+#ja .card,#bd .card{left:40px;top:76px;padding:18px 30px 22px}#ja .n2,#bd .n2{font-weight:900;font-size:56px;letter-spacing:-2.5px;line-height:1.12}#ja .n1,#bd .n1{font-weight:800;font-size:30px;color:#666;letter-spacing:-.8px}
+#ja .pill,#bd .pill{top:88px;font-size:68px}
+/* 05a 표값 */
+#tk .tkt{position:absolute;left:110px;top:170px;width:520px;height:230px;background:#fff;border-radius:22px;color:#111;box-shadow:0 18px 50px rgba(0,0,0,.5);transform:rotate(-4deg);text-align:center;font-weight:900;font-size:110px;line-height:214px;letter-spacing:-5px;border-right:26px dashed #D5D5D5}
+#tk .x{position:absolute;left:30px;right:16px;top:104px;height:16px;border-radius:8px;background:var(--red);transform-origin:0 50%}
+#tk .stamp{left:600px;top:290px;width:360px;font-size:150px;line-height:190px}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#16202A 0%,#0E141B 60%,#090C10 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:22px;font-weight:600;font-size:24px;color:#7A7A7A;letter-spacing:-.3px}
+.gt{position:absolute;left:72px;top:64px;font-weight:900;font-size:58px;color:#fff;letter-spacing:-2px}
+.gs{position:absolute;left:72px;top:136px;font-weight:600;font-size:29px;color:var(--muted);letter-spacing:-.8px}
+.src{color:#B4BCC4;font-size:26px;bottom:20px}
+/* g2 뮷즈 */
+#g2 .eq{position:absolute;left:0;right:0;top:84px;text-align:center;color:#fff;font-weight:900;font-size:64px;letter-spacing:-3px}#g2 .eq i{font-style:normal;color:#8D98A3;margin:0 14px}#g2 .eq b{color:var(--acc)}
+#g2 .nm{position:absolute;left:0;right:0;top:170px;text-align:center;color:var(--acc);font-weight:900;font-size:132px;letter-spacing:-7px;line-height:1.15}#g2 .nm small{font-size:58px;color:#fff;letter-spacing:-1px;margin-left:20px}
+.im{position:absolute;overflow:hidden;border-radius:24px}.im img{position:absolute}
+/* g3 루브르 · 바티칸 */
+#g3 .h{position:absolute;left:0;width:1080px;height:477px;overflow:hidden}#g3 .h img{position:absolute}
+#g3 .t{position:absolute;left:36px;background:rgba(255,255,255,.97);color:#111;border-radius:20px;padding:12px 26px 18px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-weight:900;font-size:48px;letter-spacing:-2px;line-height:1.15}
+#g3 .t b{color:#D92D20;font-size:68px;letter-spacing:-3px;margin-left:12px}
+#g3 .pc{left:auto;right:20px;bottom:auto;font-size:21px;height:38px;line-height:28px}
+/* g4 비교 카드 */
+#g4 .gt{top:48px}#g4 .gs{top:118px}#g4 .r{position:absolute;left:60px;width:960px;height:124px;border-radius:24px;background:#1C2630;color:#fff}
+#g4 .r .k{position:absolute;left:32px;top:35px;width:70px;font-weight:900;font-size:42px;color:#8D98A3;letter-spacing:-2px}#g4 .r .n{position:absolute;left:122px;top:27px;font-weight:900;font-size:52px;letter-spacing:-2.4px}
+#g4 .r .p{position:absolute;right:34px;top:18px;font-weight:900;font-size:64px;letter-spacing:-3px}
+#g4 #r3{height:166px;background:var(--acc);color:#1A1400;box-shadow:0 0 50px rgba(255,212,0,.35)}#g4 #r3 .k{color:#1A1400;top:54px}#g4 #r3 .n{top:47px}#g4 #r3 .p{font-size:120px;top:2px;letter-spacing:-6px}
+#g4 .ex{position:absolute;left:62px;top:636px;font-weight:700;font-size:28px;color:#C8D0D8;letter-spacing:-.9px}
+/* g5 구조 */
+#g5 .b{position:absolute;top:210px;width:288px;height:340px;border-radius:26px;background:#1A232C;border:3px solid #2C3844;text-align:center;color:#fff}
+#g5 .b svg{position:absolute;left:79px;top:28px;width:130px;height:130px}#g5 .b .a{position:absolute;left:0;right:0;top:172px;font-weight:800;font-size:38px;letter-spacing:-1.5px;color:#C8D0D8}#g5 .b .v{position:absolute;left:0;right:0;top:222px;font-weight:900;font-size:78px;letter-spacing:-4px}
+#g5 #b3{background:var(--acc);border-color:var(--acc);color:#1A1400}#g5 #b3 .a{color:#1A1400}
+#g5 .ar{position:absolute;top:350px;width:48px;height:60px;color:var(--acc)}
+#g5 .ex{position:absolute;left:62px;top:590px;font-weight:700;font-size:30px;color:#C8D0D8;letter-spacing:-1px;line-height:1.4}
+/* g6 증가율 */
+#g6 .lab{position:absolute;left:72px;font-weight:900;font-size:42px;color:#fff;letter-spacing:-1.4px}#g6 .lab small{font-weight:700;font-size:29px;color:#AEB8C2;letter-spacing:-.8px;margin-left:14px}
+#g6 .tr{position:absolute;left:72px;width:936px;height:104px;background:#1C2630;border-radius:18px}#g6 .f{position:absolute;left:0;top:0;bottom:0;border-radius:18px}
+#g6 #f0{background:#5A6A78}#g6 #f1{background:var(--acc);box-shadow:0 0 40px rgba(255,212,0,.35)}
+#g6 .v{position:absolute;right:26px;top:0;line-height:98px;font-weight:900;font-size:72px;letter-spacing:-3px;color:#fff}#g6 #f1 .v{color:#1A1400;font-size:86px;letter-spacing:-4px}
+#g6 .ex{position:absolute;left:72px;top:604px;font-weight:700;font-size:29px;color:#C8D0D8;letter-spacing:-.9px;line-height:1.45}#g6 .ex b{color:#fff}
+/* g7 엔딩 카드(v2) */
+#g7{background:radial-gradient(120% 90% at 50% 42%,#1D2B3A 0%,#121B26 58%,#0B1017 100%)}
+#g7 .chip7{position:absolute;left:50%;top:48px;width:226px;margin-left:-113px;height:54px;line-height:46px;border:3px solid var(--acc);border-radius:999px;color:var(--acc);text-align:center;font-weight:800;font-size:31px;letter-spacing:-1px}
+#g7 .flow{position:absolute;left:0;right:0;top:124px;display:flex;justify-content:center;align-items:center;gap:22px;color:#E6ECF2;font-weight:800;font-size:54px;letter-spacing:-2.2px;line-height:1.3;white-space:nowrap}#g7 .flow svg{width:46px;height:34px}#g7 .flow b{color:var(--acc);font-weight:900}
+#g7 .hr{position:absolute;left:90px;right:90px;top:218px;height:3px;background:#2F3F50}
+#g7 .q{position:absolute;left:0;right:0;top:246px;text-align:center;color:#fff;font-weight:900;font-size:134px;letter-spacing:-7px;line-height:1.17;white-space:nowrap}#g7 .q b{color:var(--acc);font-weight:900}#g7 .q span{position:relative;display:inline-block}
+#g7 .ul{position:absolute;left:0;right:0;bottom:-2px;height:12px;border-radius:6px;background:var(--acc);transform-origin:0 50%}
+#g7 .act{position:absolute;left:120px;width:840px;top:756px;height:108px;border-radius:26px;background:#F4F6F8;color:#141B23;display:flex;align-items:center;justify-content:center;gap:20px;font-weight:900;font-size:48px;letter-spacing:-2px;padding-bottom:4px;box-shadow:0 14px 40px rgba(0,0,0,.4)}#g7 .act svg{width:50px;height:50px}#g7 .act i{font-style:normal;color:#8A96A3}#g7 .act b{color:#E0002D;font-weight:900}
+</style>
+</head>
+<body>
+<div id="chip"></div><div id="kicker"></div><div id="title"></div>
+<div id="z1" class="deco"><div class="stamp"><small>상설전시</small><b>0원</b></div><div class="crd">사진: Charcoalchoe25 · Wikimedia Commons CC0</div></div>
+<div id="n1" class="deco"><div class="hl"></div><div class="big"><small>2025년 뮷즈 매출</small>413억</div><div class="fn">※ 2025년 재단 전체 기준 413억 3,700만 원</div><div class="crd" id="n1c"></div></div>
+<div id="rk" class="deco"><div class="card"><div class="n1">2025년 관람객</div><div class="n2">세계 <b>3위</b></div><div class="n3">650만 7,483명 · 상설전시 0원</div><div class="n4">중국 박물관 다수 미포함 조사 기준</div></div><div class="crd">출처: 아트뉴스페이퍼 (조회 2026.12.22) · 사진: E. D. White CC BY-SA 4.0</div></div>
+<div id="c1" class="deco"><div class="pill">따르기 전</div><div class="crd">출처: 뮷즈 공식 유튜브 (조회 2026.12.22)</div></div>
+<div id="c2" class="deco"><div class="pill y">찬 술을 따르면</div><div class="crd">취객선비 3인방 변색잔 · 출처: 뮷즈 공식 유튜브 (조회 2026.12.22)</div></div>
+<div id="ja" class="deco"><div class="card"><div class="n1">국립박물관 문화상품</div><div class="n2" id="jan"></div></div><div class="pill y" id="jap"></div><div class="crd" id="jac"></div></div>
+<div id="bd" class="deco"><div class="card"><div class="n1">2025년 약 9만 개 판매</div><div class="n2">까치 호랑이 배지</div></div><div class="pill y" style="left:500px;font-size:60px">매출 13억 원</div><div class="crd" id="bdc"></div></div>
+<div id="tk" class="deco"><div class="tkt">입장권<div class="x"></div></div><div class="stamp">0원</div><div class="crd">사진: Tristan Surtel · Wikimedia Commons CC BY-SA 4.0</div></div>
+<div id="g2" class="panel">
+  <div class="eq">뮤지엄<i>+</i>굿즈<i>=</i></div><div class="nm">뮷즈<small>MU:DS</small></div>
+  <div class="im" style="left:60px;top:350px;width:468px;height:390px"><img src="src/img/yt_piAaFqc8pM8_3.jpg" style="width:1000px;left:-420px;top:-78px"></div>
+  <div class="im" style="left:552px;top:350px;width:468px;height:390px"><img src="src/img/yt_S27BcBUyEDw_0.jpg" style="width:1010px;left:-530px;top:-150px"></div>
+  <div class="src">출처: 뮷즈 공식 유튜브 (조회 2026.12.22)</div>
+</div>
+<div id="g3" class="panel">
+  <div class="h" style="top:0"><img src="src/img/wm_louvre.jpg" style="width:1300px;left:-110px;top:0"></div>
+  <div class="h" style="top:483px"><img src="src/img/wm_vatican.jpg" style="width:1400px;left:-310px;top:-190px"></div>
+  <div class="t" id="t1" style="top:64px">루브르<b>약 3만 8천 원</b></div>
+  <div class="t" id="t2" style="top:512px">바티칸<b>약 3만 4천 원</b></div>
+  <div class="crd pc" style="top:424px">사진: Benh Lieu Song CC BY-SA 4.0</div><div class="crd pc" style="top:496px">사진: Captain Raju CC BY-SA 4.0</div>
+  <div class="crd">출처: 아트뉴스페이퍼 · 허프포스트코리아 환산 (조회 2026.12.22) · 루브르는 인상 전</div>
+</div>
+<div id="g4" class="panel">
+  <div class="gt">세계 관람객 1·2·3위 입장료</div><div class="gs">상설전시 성인 · 루브르는 인상 전 · 원화 환산</div>
+  <div class="r" id="r1" style="top:176px"><div class="k">1위</div><div class="n">루브르</div><div class="p">약 3만 8천 원</div></div>
+  <div class="r" id="r2" style="top:312px"><div class="k">2위</div><div class="n">바티칸</div><div class="p">약 3만 4천 원</div></div>
+  <div class="r" id="r3" style="top:448px"><div class="k">3위</div><div class="n">국립중앙박물관</div><div class="p">0원</div></div>
+  <div class="ex">순위는 2025년 관람객 · 중국 박물관 다수 미포함 조사 · 기획특별전은 유료</div>
+  <div class="src">출처: 아트뉴스페이퍼 · 국립박물관문화재단 등 (조회 2026.12.22)</div>
+</div>
+<div id="g5" class="panel">
+  <div class="gt">표값 대신 발길, 그다음 굿즈</div><div class="gs">국립중앙박물관과 뮷즈 · 2025년</div>
+  <div class="b" id="b1" style="left:60px"><svg viewBox="0 0 130 130" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M18 112V52L65 20L112 52V112"/><path d="M8 112H122M44 112V72H86V112" /><path d="M65 72V112" stroke="#FFD400"/></svg><div class="a">입장료</div><div class="v">0원</div></div>
+  <div class="b" id="b2" style="left:396px"><svg viewBox="0 0 130 130" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><circle cx="65" cy="42" r="18" stroke="#FFD400"/><path d="M34 106Q34 74 65 74Q96 74 96 106" stroke="#FFD400"/><circle cx="26" cy="54" r="12"/><circle cx="104" cy="54" r="12"/><path d="M8 100Q8 80 24 78M122 100Q122 80 106 78"/></svg><div class="a">관람객</div><div class="v">650만</div></div>
+  <div class="b" id="b3" style="left:732px"><svg viewBox="0 0 130 130" fill="none" stroke="#1A1400" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M22 44H108L116 116H14Z"/><path d="M44 58V36Q44 16 65 16Q86 16 86 36V58"/></svg><div class="a">굿즈 매출</div><div class="v">413억</div></div>
+  <svg class="ar" id="a1" style="left:348px" viewBox="0 0 48 60"><path d="M6 6L42 30L6 54Z" fill="#FFD400"/></svg><svg class="ar" id="a2" style="left:684px" viewBox="0 0 48 60"><path d="M6 6L42 30L6 54Z" fill="#FFD400"/></svg>
+  <div class="ex">※ 2025년 재단 전체 기준 413억 3,700만 원<br>지역 박물관 · 온라인 · 기업특판 매출 포함</div>
+  <div class="src">출처: 아트뉴스페이퍼 · 국립박물관문화재단 등 (조회 2026.12.22)</div>
+</div>
+<div id="g6" class="panel">
+  <div class="gt">1년 새 얼마나 늘었나</div><div class="gs">2024년 → 2025년 증가율</div>
+  <div class="lab" style="top:204px">관람객<small>국립중앙박물관 한 곳</small></div><div class="tr" style="top:264px"><div class="f" id="f0"><span class="v">약 +71%</span></div></div>
+  <div class="lab" style="top:404px">뮷즈 매출<small>재단 전체(지역관 · 온라인 포함)</small></div><div class="tr" style="top:464px"><div class="f" id="f1"><span class="v" id="v1"></span></div></div>
+  <div class="ex" id="g6x">두 수치는 집계 범위가 다름<br><b>※ 2025년 재단 전체 기준 413억 3,700만 원</b></div>
+  <div class="src">출처: 아트뉴스페이퍼 · 국립박물관문화재단 등 (조회 2026.12.22)</div>
+</div>
+<div id="g7" class="panel">
+  <div class="chip7">한눈에 요약</div>
+  <div class="flow"><span>0원 입장</span><svg viewBox="0 0 46 34"><path d="M3 17H40M27 4L41 17L27 30" fill="none" stroke="#FFD400" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>650만 명</span><svg viewBox="0 0 46 34"><path d="M3 17H40M27 4L41 17L27 30" fill="none" stroke="#FFD400" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>413억</b></div>
+  <div class="hr"></div>
+  <div class="q"><b>공짜라서</b><br>더 자주 가는 곳,<br><span>어디 있으세요?<i class="ul"></i></span></div>
+  <div class="act"><svg viewBox="0 0 50 50"><path d="M8 7H42Q47 7 47 12V32Q47 37 42 37H24L13 46V37H8Q3 37 3 32V12Q3 7 8 7Z" fill="#141B23"/><circle cx="15" cy="22" r="3.4" fill="#FFD400"/><circle cx="25" cy="22" r="3.4" fill="#FFD400"/><circle cx="35" cy="22" r="3.4" fill="#FFD400"/></svg><span>댓글로 알려 주세요</span><i>·</i><b>구독</b></div>
+  <div class="src">413억은 2025년 재단 전체 매출 · 출처: 아트뉴스페이퍼 · 국립박물관문화재단 (조회 2026.12.22)</div>
+</div>
+<div id="label">자료화면</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){const el=$('title'),sp=$('tspan');let fs=110;el.style.fontSize=fs+'px';
+  while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}
+  el.style.top=(344+(115-fs*1.05)/2)+'px'}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;$('kicker').textContent=tl.header.kicker;$('title').innerHTML='<span id="tspan">'+tl.header.titleHTML+'</span>';
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+const q=(id,s)=>$(id).querySelector(s);
+function stamp(el,u,t,r){const k=(u-t)/.18;el.style.opacity=clamp(k*2).toFixed(3);el.style.transform='rotate('+r+'deg) scale('+(1.9-.9*easeOutCubic(k)).toFixed(3)+')'}
+function growX(el,u,t,d){el.style.transform='scaleX('+easeOutCubic((u-t)/d).toFixed(3)+')'}
+function renderZ1(u){stamp(q('z1','.stamp'),u,CUR.stampAt,-5)}
+function renderN1(u){const h=q('n1','.hl'),b=CUR.box;['left','top','width','height'].forEach((k,i)=>h.style[k]=b[i]+'px');pop(h,u,.15,.2,0,0);pop(q('n1','.big'),u,.3,.25,0,40);pop(q('n1','.fn'),u,.5,.2,0,12);$('n1c').textContent=CUR.credit}
+function renderRK(u){pop(q('rk','.card'),u,.05,.25,-60,0)}
+function renderC1(u){pop(q('c1','.pill'),u,.03,.2,-40,0)}
+function renderC2(u){pop(q('c2','.pill'),u,.03,.2,-40,0)}
+function renderJA(u){$('jan').textContent=CUR.name;$('jap').textContent=CUR.price;$('jac').textContent=CUR.credit;pop(q('ja','.card'),u,.03,.22,-60,0);const p=$('jap');p.style.left=CUR.priceX+'px';p.style.display=CUR.price?'block':'none';pop(p,u,.4,.22,-30,0)}
+function renderBD(u){$('bdc').textContent=CUR.credit;pop(q('bd','.card'),u,.03,.2,-60,0);pop(q('bd','.pill'),u,.2,.2,-30,0)}
+function renderTK(u){pop(q('tk','.x').parentNode,u,0,.12,0,0);q('tk','.tkt').style.transform='rotate(-4deg)';growX(q('tk','.x'),u,.2,.2);stamp(q('tk','.stamp'),u,.45,-7)}
+function renderG2(u){pop(q('g2','.eq'),u,0,.2,0,12);pop(q('g2','.nm'),u,.12,.25,0,30);document.querySelectorAll('#g2 .im').forEach((e,i)=>pop(e,u,.25+.12*i,.22,0,30))}
+function renderG3(u){pop($('t1'),u,CUR.aAt,.22,-40,0);pop($('t2'),u,CUR.bAt,.22,-40,0);q('g3','.h:nth-child(2)').style.opacity=clamp((u-CUR.bAt+.15)/.12)}
+function renderG4(u){pop(q('g4','.gt'),u,0,.2,0,12);pop(q('g4','.gs'),u,.05,.2,0,12);[['r1',.05],['r2',.12],['r3',CUR.zeroAt]].forEach(([id,t])=>pop($(id),u,t,.22,-40,0));pop(q('g4','.ex'),u,CUR.zeroAt+.05,.2,0,10)}
+function renderG5(u){pop(q('g5','.gt'),u,0,.15,0,12);pop(q('g5','.gs'),u,.03,.15,0,12);[['b1',0],['a1',CUR.aAt],['b2',CUR.aAt+.05],['a2',CUR.bAt],['b3',CUR.bAt+.05]].forEach(([id,t])=>pop($(id),u,t,.2,-24,0));pop(q('g5','.ex'),u,CUR.bAt+.15,.2,0,10)}
+function renderG6(u){pop(q('g6','.gt'),u,0,.2,0,12);pop(q('g6','.gs'),u,.05,.2,0,12);const W=936;
+  $('f0').style.width=Math.max(330,W*71/94.2*easeOutCubic(u/.5))+'px';const k=easeOutCubic((u-CUR.growAt)/.6);$('f1').style.width=Math.max(330,W*k)+'px';$('f1').style.opacity=clamp((u-CUR.growAt)/.1);$('v1').textContent='+'+(94.2*k).toFixed(1)+'%';pop($('g6x'),u,CUR.growAt+.4,.2,0,10)}
+function renderG7(u){pop(q('g7','.chip7'),u,0,.2,0,-14);pop(q('g7','.flow'),u,.06,.22,0,14);growX(q('g7','.hr'),u,.1,.3);pop(q('g7','.q'),u,.12,.25,0,30);growX(q('g7','.ul'),u,CUR.askAt,.35);pop(q('g7','.act'),u,CUR.ctaAt,.22,0,24);pop(q('g7','.src'),u,.3,.2,0,0)}
+const DECO={z1:renderZ1,n1:renderN1,rk:renderRK,c1:renderC1,c2:renderC2,ja:renderJA,bd:renderBD,tk:renderTK},PAN={g2:renderG2,g3:renderG3,g4:renderG4,g5:renderG5,g6:renderG6,g7:renderG7};
+// layer: all(합성용) | graphic(장식·그래픽만) | text(헤더·라벨·자막만) — 4A 레이어 검수용
+function render(t,layer='all'){const seg=segAt(t);CUR=seg;const u=t-seg.start,G=layer!=='text',T=layer!=='graphic';
+  ['chip','kicker','title','cap'].forEach(i=>$(i).style.visibility=T?'visible':'hidden');
+  $('label').style.display=seg.label&&T?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.entries(DECO).forEach(([id,fn])=>{const on=G&&seg.deco===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  Object.entries(PAN).forEach(([id,fn])=>{const on=G&&seg.type==='graphic'&&seg.id===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  setCaption(t)}
+</script>
+</body></html>
