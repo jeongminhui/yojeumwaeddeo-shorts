@@ -11,6 +11,8 @@ python3 기획/유튜브업로드.py <업로드정보.json> [--privacy private|u
 - v2 · 2026-12-16. 세로 영상은 style을 지정한다. 손그림은 handdrawn과 cover, review가 필수다.
   tools/handdrawn_v3/README.md 참조. --dry-run에서도 동일하게 검사한다.
 - 기본 공개 상태는 JSON의 privacy(없으면 private). 고정댓글·쇼츠 썸네일은 API로 못 하므로 앱·스튜디오에서 한다.
+- 업로드 순서(AGENTS.md): 바로 공개가 아니면 `--privacy unlisted`(일부공개)로 올려 고정댓글을 미리 작성·고정한 뒤
+  공개(또는 예약)로 전환한다. 예약·비공개 상태는 공개 전 댓글 작성이 불가하므로 예약은 공개 후 댓글을 단다.
 """
 import argparse
 import hashlib
@@ -27,7 +29,8 @@ API = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&
 
 ap = argparse.ArgumentParser()
 ap.add_argument('meta')
-ap.add_argument('--privacy', choices=['private', 'unlisted', 'public'])
+ap.add_argument('--privacy', choices=['private', 'unlisted', 'public'],
+                help='private 비공개 / unlisted 일부공개(고정댓글 사전 고정용) / public 공개')
 ap.add_argument('--dry-run', action='store_true')
 a = ap.parse_args()
 

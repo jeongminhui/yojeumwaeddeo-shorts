@@ -18,9 +18,11 @@ import story_v1 as story
 NUMBER_CAP = 2  # 소리로 읽는 대비 숫자, 프로젝트지침 '숫자 상한'
 LONG_NUMBER_CAP = 12  # 롱폼 전체에서 소리로 읽는 대비 숫자, 롱폼/README '롱폼 7가지 기준'
 
-# 초는 연출표의 권장 범위. 아래는 쇼츠 낭독의 밀도 상한으로 독립 적용한다.
+# 초는 연출표의 기본 범위(story_v1.BANDS). 아래는 쇼츠 낭독의 밀도 상한(참고)으로 독립 적용한다.
+# 쇼츠 공통 목표는 24~28초·최대 30초, 공백 제외 160~200자(스타일별 예외는 스타일/README.md).
+# SHORT_BUDGET은 예전 편의 상한 호환용이며, 자수·문장 수는 참고 상한으로만 본다.
 SHORT_BUDGET = {"유행": (230, 9), "반전": (330, 13), "서사": (430, 17)}
-HOOK_CAP = 32
+HOOK_CAP = 25  # AGENTS.md 첫 1.5초 후킹: 첫 문장 공백 제외 25자 이내
 SENTENCE_HANGUL_CAP = 38
 CONNECTOR_CAP = 3
 CONNECTORS = re.compile(r"(?<![가-힣])(?:사실|그런데|그래서|그러니까|실제로|게다가|즉|결국)(?![가-힣])")
@@ -101,11 +103,13 @@ def inspect_script(text, fmt="shorts", title=None, *, topic=None, duration=None,
         raise ValueError("낭독문이 비어 있습니다.")
     lines, warn = [], []
     chars = len(re.sub(r"\s", "", text))
-    lines.append(f"분량: 공백 제외 {chars}자 · 편집 시간은 원음과 무언 반응을 포함해 결정")
+    lines.append(f"분량: 공백 제외 {chars}자 · 편집 시간은 원음과 무언 반응을 포함해 결정"
+                 + (" · 쇼츠 기본 목표 24~28초·최대 30초(스타일별 예외는 스타일/README.md)" if fmt == "shorts" else ""))
     if topic is None:
         if duration is not None:
             raise ValueError("--seconds에는 --topic을 함께 지정하세요.")
-        lines.append("소재별 참고(초) " + " / ".join(
+        label = "쇼츠 기본 기준(초 · 스타일별 예외는 스타일/README.md)" if fmt == "shorts" else "롱폼 기본 기준(초)"
+        lines.append(f"{label}: " + " / ".join(
             f"{name} {a}~{b}" for name, (a, b) in story.BANDS[fmt].items()))
     elif topic not in story.BANDS[fmt]:
         raise ValueError("형식과 소재를 확인하세요.")

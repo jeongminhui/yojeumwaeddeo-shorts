@@ -22,15 +22,18 @@
   "true_peak_dbtp": -3.9,
   "lra": 1.5
  },
- "privacy": "private",
- "target": "private",
+ "privacy": "public",
+ "target": "public",
+ "visibility": "public",
  "upload_approved": true,
  "synthetic": false,
  "syntheticMedia": false,
  "ai_disclosure": "아니요",
  "madeForKids": false,
- "status": "비공개 업로드 완료",
+ "status": "2026-12-22 유튜브 공개 완료",
+ "published_at": "2026-12-22 07:02 KST",
  "video_id": "voMdjHqspoo",
  "video_url": "https://youtube.com/shorts/voMdjHqspoo",
+ "pinned_comment": "@요즘-왜떠 고정댓글 게시·고정 (2026-12-22)",
  "comment": "직구로 산 화장품, 정품인지 의심해 본 적 있나요? 다음 편에서 또 짚어줄게요."
 }

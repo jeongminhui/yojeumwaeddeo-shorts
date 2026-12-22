@@ -91,9 +91,9 @@ class Editing(unittest.TestCase):
 
     def test_real_cut_duration(self):
         spec = dict(series="해외", title="제목", kicker="장면", duration_topic="서사",
-                    cuts=[dict(seconds=45.001, clip="a", caption="근거")])
+                    cuts=[dict(seconds=27.001, clip="a", caption="근거")])
         with patch("sys.stderr", new=io.StringIO()) as out:
-            self.assertEqual(make_timeline.build(spec)["duration"], 45)
+            self.assertEqual(make_timeline.build(spec)["duration"], 27)
         self.assertIn("권장 안", out.getvalue())
 
 

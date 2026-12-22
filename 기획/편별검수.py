@@ -43,7 +43,8 @@ def check(ep):
     target = load(folder / f"게시/youtube_{version}.json")
     tl = load(folder / f"편집/timeline_{version}.json")
     assert sha256(movie.read_bytes()).hexdigest() == report["sha256"] == target["sha256"], ep
-    assert target["target"] == target["privacy"] == "private" and target["locale"] == "ko-KR"
+    # 업로드 직후 기록은 비공개(private) 또는 일부공개(unlisted, 고정댓글 사전 고정용)일 수 있다. 공개 전환은 별도 기록이다.
+    assert target["privacy"] in ("private", "unlisted") and target["target"] in ("private", "unlisted", "public") and target["locale"] == "ko-KR"
     assert target["channel_id"] == "UCj7OIquSSLtTcwTVxcYHyNw"
     assert target["syntheticMedia"] is False and target["synthetic"] is False and target["madeForKids"] is False
     assert (folder / "게시" / target["file"]).resolve() == movie.resolve()
