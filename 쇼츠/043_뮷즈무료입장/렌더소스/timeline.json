@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "duration": 27.4,
+ "duration": 31.3,
  "header": {
   "chip": "국내",
   "kicker": "입장료 0원인데",
@@ -76,16 +76,16 @@
   {
    "cut": "03b",
    "start": 9.866667,
-   "end": 12.266667,
+   "end": 13.066667,
    "still": 2.0,
    "type": "graphic",
    "id": "g4",
-   "zeroAt": 0.6
+   "zeroAt": 0.25
   },
   {
    "cut": "04a",
-   "start": 12.266667,
-   "end": 13.4,
+   "start": 13.066667,
+   "end": 14.2,
    "still": 0.9,
    "type": "image",
    "src": "yt_mcRMXkBeMwg_1.jpg",
@@ -103,8 +103,8 @@
   },
   {
    "cut": "04b",
-   "start": 13.4,
-   "end": 15.1,
+   "start": 14.2,
+   "end": 15.9,
    "still": 1.4,
    "type": "image",
    "src": "yt_mcRMXkBeMwg_0.jpg",
@@ -122,8 +122,8 @@
   },
   {
    "cut": "04c",
-   "start": 15.1,
-   "end": 16.7,
+   "start": 15.9,
+   "end": 17.5,
    "still": 0.8,
    "type": "image",
    "src": "goods_najeon.jpg",
@@ -147,8 +147,8 @@
   },
   {
    "cut": "04d",
-   "start": 16.7,
-   "end": 17.866667,
+   "start": 17.5,
+   "end": 18.666667,
    "still": 0.9,
    "type": "image",
    "src": "goods_tiger.jpg",
@@ -169,8 +169,8 @@
   },
   {
    "cut": "05a",
-   "start": 17.866667,
-   "end": 18.9,
+   "start": 18.666667,
+   "end": 19.7,
    "still": 0.9,
    "type": "image",
    "src": "wm_nmk_exterior.jpg",
@@ -183,54 +183,32 @@
   },
   {
    "cut": "05b",
-   "start": 18.9,
-   "end": 21.1,
+   "start": 19.7,
+   "end": 22.8,
    "still": 1.9,
    "type": "graphic",
    "id": "g5",
-   "aAt": 0.35,
-   "bAt": 0.9
+   "aAt": 0.15,
+   "bAt": 0.45
   },
   {
    "cut": "06",
-   "start": 21.1,
-   "end": 24.266667,
+   "start": 22.8,
+   "end": 26.966667,
    "still": 2.9,
    "type": "graphic",
    "id": "g6",
-   "growAt": 1.0
+   "growAt": 0.4
   },
   {
-   "cut": "07a",
-   "start": 24.266667,
-   "end": 26.266667,
-   "still": 1.0,
-   "type": "image",
-   "src": "wm_nmk_main.jpg",
-   "fx": 0.5,
-   "fy": 0.85,
-   "z0": 1.0,
-   "z1": 1.04,
-   "label": "국립중앙박물관 · 2019년",
-   "deco": "ed",
-   "ctaAt": 1.1333,
-   "credit": "사진: Tristan Surtel · Wikimedia Commons CC BY-SA 4.0"
-  },
-  {
-   "cut": "07b",
-   "start": 26.266667,
-   "end": 27.4,
-   "still": 0.9,
-   "type": "image",
-   "src": "wm_nmk_hall.jpg",
-   "fx": 0.5,
-   "fy": 0.92,
-   "z0": 1.0,
-   "z1": 1.03,
-   "label": "국립중앙박물관 · 자료화면",
-   "deco": "ed",
-   "ctaAt": -1,
-   "credit": "사진: Allen R Francis · Wikimedia Commons 퍼블릭 도메인"
+   "cut": "07",
+   "start": 26.966667,
+   "end": 31.3,
+   "still": 3.0,
+   "type": "graphic",
+   "id": "g7",
+   "ctaAt": 0.7,
+   "askAt": 2.0
   }
  ],
  "captions": [
@@ -261,277 +239,182 @@
   },
   {
    "start": 9.866667,
-   "end": 12.266667,
+   "end": 13.066667,
    "text": "여긴 **무료**로\n문턱부터 없앴죠"
   },
   {
-   "start": 12.266667,
-   "end": 13.4,
+   "start": 13.066667,
+   "end": 14.2,
    "text": "찬 술 따르면"
   },
   {
-   "start": 13.4,
-   "end": 15.1,
+   "start": 14.2,
+   "end": 15.9,
    "text": "**얼굴 빨개지는** 잔,"
   },
   {
-   "start": 15.1,
-   "end": 16.1,
+   "start": 15.9,
+   "end": 16.9,
    "text": "**자개 충전기** 같은"
   },
   {
-   "start": 16.1,
-   "end": 17.866667,
+   "start": 16.9,
+   "end": 18.666667,
    "text": "위트로 지갑을 열었습니다"
   },
   {
-   "start": 17.866667,
-   "end": 18.9,
+   "start": 18.666667,
+   "end": 19.7,
    "text": "표값 대신"
   },
   {
-   "start": 18.9,
-   "end": 19.8,
+   "start": 19.7,
+   "end": 20.6,
    "text": "**발길** 모으고"
   },
   {
-   "start": 19.8,
-   "end": 21.1,
+   "start": 20.6,
+   "end": 22.8,
    "text": "**굿즈**로 버는 구조"
   },
   {
-   "start": 21.1,
-   "end": 22.1,
+   "start": 22.8,
+   "end": 23.8,
    "text": "관람객보다"
   },
   {
-   "start": 22.1,
-   "end": 24.266667,
+   "start": 23.8,
+   "end": 26.966667,
    "text": "굿즈 매출이\n**더 빨리** 커졌죠"
-  },
-  {
-   "start": 24.266667,
-   "end": 26.266667,
-   "text": "**공짜라서** 더 자주 가는 곳,"
-  },
-  {
-   "start": 26.266667,
-   "end": 27.4,
-   "text": "어디 있으세요?"
   }
  ],
  "music": {
   "file": "m983.mp3",
   "offset": 0.49,
-  "gainDb": -1,
+  "gainDb": -3,
   "duck": true,
-  "duckThreshold": 0.03,
-  "duckRatio": 1.75
+  "duckThreshold": 0.1,
+  "duckRatio": 2.5,
+  "fadeOut": 1.2
  },
  "sfx": [
   {
-   "t": 0.018,
-   "file": "s3005.mp3",
-   "gainDb": -15,
-   "why": "첫 자막"
-  },
-  {
    "t": 0.4,
    "file": "s1989.mp3",
-   "gainDb": -1,
-   "why": "접촉: '0원' 도장이 닿음"
-  },
-  {
-   "t": 1.62,
-   "file": "s166.mp3",
-   "gainDb": -15,
-   "why": "전환 01b"
+   "gainDb": -5,
+   "v1GainDb": -1,
+   "why": "'0원' 도장"
   },
   {
    "t": 2.0,
    "file": "s1993.mp3",
-   "gainDb": 1,
-   "why": "접촉: '413억' 등장, 동전"
-  },
-  {
-   "t": 3.55,
-   "file": "s166.mp3",
-   "gainDb": -14,
-   "why": "전환 02a (무언)"
+   "gainDb": -3,
+   "v1GainDb": 1,
+   "why": "'413억' 등장, 동전"
   },
   {
    "t": 3.88,
    "file": "s2354.mp3",
-   "gainDb": -8,
-   "why": "접촉: '세계 3위' 카드"
-  },
-  {
-   "t": 5.95,
-   "file": "s166.mp3",
-   "gainDb": -15,
-   "why": "전환 02b"
-  },
-  {
-   "t": 6.34,
-   "file": "s2568.mp3",
-   "gainDb": -8,
-   "why": "'뮷즈' 글자"
-  },
-  {
-   "t": 7.48,
-   "file": "s166.mp3",
-   "gainDb": -13,
-   "why": "전환 03a (무언)"
+   "gainDb": -12,
+   "v1GainDb": -8,
+   "why": "'세계 3위' 카드"
   },
   {
    "t": 8.15,
    "file": "s2568.mp3",
-   "gainDb": -9,
+   "gainDb": -13,
+   "v1GainDb": -9,
    "why": "루브르 가격표"
   },
   {
    "t": 8.55,
    "file": "s2568.mp3",
-   "gainDb": -9,
+   "gainDb": -13,
+   "v1GainDb": -9,
    "why": "바티칸 가격표"
   },
   {
-   "t": 9.62,
-   "file": "s166.mp3",
-   "gainDb": -15,
-   "why": "전환 03b"
+   "t": 10.147,
+   "file": "s2354.mp3",
+   "gainDb": -11,
+   "v1GainDb": -8,
+   "why": "3위 '0원' 줄"
   },
   {
-   "t": 10.44,
-   "file": "s2356.mp3",
-   "gainDb": -14,
-   "why": "접촉: 3위 '0원' 줄"
-  },
-  {
-   "t": 12.23,
+   "t": 13.03,
    "file": "s1310.mp3",
-   "gainDb": -7,
+   "gainDb": -10,
+   "v1GainDb": -7,
    "why": "무언 반응: 술 따르는 소리",
    "in": 0.4,
    "dur": 1.25
   },
   {
-   "t": 13.4,
+   "t": 14.2,
    "file": "s2836.mp3",
-   "gainDb": -14,
+   "gainDb": -18,
+   "v1GainDb": -14,
    "why": "변색: 잔 부딪힘"
   },
   {
-   "t": 13.45,
+   "t": 14.25,
    "file": "s866.mp3",
-   "gainDb": -1,
+   "gainDb": -5,
+   "v1GainDb": -1,
    "why": "변색: 얼굴 붉어짐"
   },
   {
-   "t": 14.85,
+   "t": 18.72,
    "file": "s166.mp3",
-   "gainDb": -15,
-   "why": "전환 04c"
-  },
-  {
-   "t": 15.52,
-   "file": "s2568.mp3",
-   "gainDb": -9,
-   "why": "11만 원"
-  },
-  {
-   "t": 16.71,
-   "file": "s2354.mp3",
-   "gainDb": -9,
-   "why": "전환 04d 카드"
-  },
-  {
-   "t": 16.92,
-   "file": "s2568.mp3",
-   "gainDb": -10,
-   "why": "매출 13억 원"
-  },
-  {
-   "t": 17.87,
-   "file": "s3005.mp3",
    "gainDb": -16,
-   "why": "전환 05a 입장권"
-  },
-  {
-   "t": 17.92,
-   "file": "s166.mp3",
-   "gainDb": -12,
+   "v1GainDb": -12,
    "why": "무언 반응: 표값에 취소선"
   },
   {
-   "t": 18.38,
+   "t": 19.18,
    "file": "s1989.mp3",
-   "gainDb": -1,
-   "why": "접촉: '0원' 도장이 닿음"
+   "gainDb": -5,
+   "v1GainDb": -1,
+   "why": "'0원' 도장"
   },
   {
-   "t": 18.9,
-   "file": "s2354.mp3",
-   "gainDb": -10,
-   "why": "전환 05b"
-  },
-  {
-   "t": 19.27,
-   "file": "s2568.mp3",
-   "gainDb": -10,
-   "why": "관람객 칸"
-  },
-  {
-   "t": 19.68,
+   "t": 20.03,
    "file": "s1993.mp3",
-   "gainDb": 1,
-   "why": "접촉: 굿즈 매출 칸, 동전"
+   "gainDb": -3,
+   "v1GainDb": 1,
+   "why": "'413억' 칸, 동전"
   },
   {
-   "t": 20.85,
-   "file": "s166.mp3",
-   "gainDb": -15,
-   "why": "전환 06"
-  },
-  {
-   "t": 22.08,
-   "file": "s1464.mp3",
-   "gainDb": -14,
-   "why": "굿즈 막대가 자람"
-  },
-  {
-   "t": 22.58,
-   "file": "s2356.mp3",
-   "gainDb": -14,
-   "why": "접촉: +94.2% 도달"
-  },
-  {
-   "t": 24.02,
-   "file": "s166.mp3",
-   "gainDb": -13,
-   "why": "전환 07a (무언)"
-  },
-  {
-   "t": 25.42,
+   "t": 23.7,
    "file": "s2354.mp3",
-   "gainDb": -8,
-   "why": "댓글·구독 버튼"
+   "gainDb": -11,
+   "v1GainDb": -8,
+   "why": "+94.2% 막대 도달"
   },
   {
-   "t": 25.56,
-   "file": "s2568.mp3",
-   "gainDb": -9,
-   "why": "예고 띠"
-  },
-  {
-   "t": 26.02,
-   "file": "s166.mp3",
-   "gainDb": -16,
-   "why": "전환 07b"
+   "t": 26.987,
+   "file": "s2354.mp3",
+   "gainDb": -12,
+   "v1GainDb": -8,
+   "why": "엔딩 카드 등장"
   }
  ],
  "voice": {
   "file": "043_muds_leda_v4.wav",
-  "gainDb": -4
+  "gainDb": 3,
+  "holds": [
+   {
+    "at": 12.266667,
+    "dur": 0.8
+   },
+   {
+    "at": 21.1,
+    "dur": 0.9
+   },
+   {
+    "at": 24.266667,
+    "dur": 1.0
+   }
+  ]
  }
 }

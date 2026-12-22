@@ -15,7 +15,7 @@ BUILD = os.path.join(WORK, 'build')
 os.makedirs(BUILD, exist_ok=True)
 MW, MH = 1080, 960          # media window
 MEDIA_TOP = 560
-TARGET_LUFS = -13.5  # 리미터가 약 0.5 LU 낮추므로 완성본은 -14.0 LUFS
+TARGET_LUFS = -14.0
 
 
 def run(cmd):
@@ -99,12 +99,33 @@ def build_media(plates=None):
          os.path.join(BUILD, 'media.mp4')])
 
 
+def held_voice(v):
+    """043 v2: 승인 원음의 문장 사이 무음에 디지털 무음만 끼운다. 끼운 무음을 빼면 원음 샘플과 똑같은지 확인한다."""
+    import wave
+    with wave.open(os.path.join(WORK, 'src', 'voice', v['file'])) as w:
+        p, rate, raw = w.getparams(), w.getframerate(), w.readframes(w.getnframes())
+    size, parts, last = p.sampwidth * p.nchannels, [], 0
+    for h in v.get('holds', []):
+        at = round(round(h['at'] * FPS) / FPS * rate) * size
+        parts += [raw[last:at], bytes(round(h['dur'] * rate) * size)]
+        last = at
+    parts.append(raw[last:])
+    assert b''.join(parts[::2]) == raw
+    out = os.path.join(BUILD, 'voice_held.wav')
+    with wave.open(out, 'wb') as w:
+        w.setparams(p)
+        w.writeframes(b''.join(parts))
+    return out
+
+
 def build_audio():
     aud = os.path.join(MIX, 'audio')
     m = TL['music']
     inputs = ['-ss', str(m['offset']), '-t', str(DUR + 0.5), '-i', os.path.join(aud, m['file'])]
     chains = [f"[0:a]aresample=48000,aformat=channel_layouts=stereo,volume={m['gainDb']}dB,"
-              f"afade=t=in:st=0:d=0.04,afade=t=out:st={DUR - 0.9:.2f}:d=0.9,atrim=0:{DUR}[mus]"]
+              f"afade=t=in:st=0:d=0.04,atrim=0:{DUR}[mus]"]
+    fd = m.get('fadeOut', 0.9)
+    out = f'afade=t=out:st={DUR - fd:.2f}:d={fd}'  # 덕킹이 풀린 뒤에 줄여야 엔딩에서 다시 커지지 않는다
     labs = ['[mus]']
     for k, s in enumerate(TL['sfx']):
         # 043 추가: in/dur(초)가 있으면 원본의 그 구간만 쓰고 끝 0.25초를 줄인다
@@ -118,20 +139,20 @@ def build_audio():
     v = TL.get('voice')
     if v:
         k = len(TL['sfx']) + 1
-        inputs += ['-i', os.path.join(WORK, 'src', 'voice', v['file'])]
+        inputs += ['-i', held_voice(v)]
         chains.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=80,"
                       f"acompressor=threshold=-22dB:ratio=3:attack=5:release=120:makeup=4,volume={v.get('gainDb', 0)}dB,"
                       f"apad,atrim=0:{DUR},asplit=2[vo][vsc]")
         if m.get('duck'):
             chains[0] = chains[0].replace('[mus]', '[mus0]')
-            chains.append(f"[mus0][vsc]sidechaincompress=threshold={m.get('duckThreshold', 0.03)}:ratio={m.get('duckRatio', 5)}:attack=30:release=400:makeup=1[mus]")
+            chains.append(f"[mus0][vsc]sidechaincompress=threshold={m.get('duckThreshold', 0.03)}:ratio={m.get('duckRatio', 5)}:attack=30:release=400:makeup=1,{out}[mus]")
         else:
             chains.append('[vsc]anullsink')
         labs.append('[vo]')
     fc = ';'.join(chains) + ';' + ''.join(labs) + \
-        f"amix=inputs={len(labs)}:normalize=0:duration=first,atrim=0:{DUR},alimiter=limit=0.95:level=disabled[a]"
+        f"amix=inputs={len(labs)}:normalize=0:duration=first,atrim=0:{DUR}[a]"
     raw = os.path.join(BUILD, 'mix_raw.wav')
-    run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', fc, '-map', '[a]', raw])
+    run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', fc, '-map', '[a]', '-c:a', 'pcm_f32le', raw])  # v2: 32bit float라 +3dB 목소리도 여기서 눌리거나 깨지지 않는다
     # 043: 실측 후 일정한 게인으로 약 -14 LUFS, 4배 오버샘플 리미터로 AAC 뒤에도 -1.5 dBTP 이하.
     # 한 번에 거는 loudnorm은 동적 모드라 말 사이 쉼에서 음악이 들썩여 쓰지 않는다.
     log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', raw, '-af', 'ebur128', '-f', 'null', '-'],
@@ -140,7 +161,7 @@ def build_audio():
     gain = TARGET_LUFS - lufs
     print(f'raw {lufs} LUFS -> gain {gain:+.2f} dB')
     run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
-         f'volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.63:attack=2:release=60:level=disabled,aresample=48000',
+         f'volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.77:attack=2:release=60:level=disabled,aresample=48000',
          '-ar', '48000', os.path.join(BUILD, 'mix.wav')])
 
 
