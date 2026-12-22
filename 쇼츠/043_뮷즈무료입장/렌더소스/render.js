@@ -13,8 +13,9 @@ const path = require('path');
   const total = Math.round(tl.duration * tl.fps);
 
   let jobs; // [{t, name}]
+  // 043 4B: 시작값이 6자리로 올림된 컷(1.866667 등)에서 오버레이가 한 프레임 늦게 바뀌지 않게 1e-5초를 더한다
   if (mode === 'all') {
-    jobs = Array.from({ length: total }, (_, f) => ({ t: f / tl.fps, name: String(f).padStart(5, '0') + '.png' }));
+    jobs = Array.from({ length: total }, (_, f) => ({ t: f / tl.fps + 1e-5, name: String(f).padStart(5, '0') + '.png' }));
   } else {
     jobs = mode.split(',').map(s => ({ t: parseFloat(s), name: 't' + s + '.png' }));
   }

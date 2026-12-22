@@ -25,11 +25,31 @@ C = [(0, '입장료 **공짜**인 박물관이,'), (1.8667, '한 해 **413억**�
  (15.1, '**자개 충전기** 같은'), (16.1, '위트로 지갑을 열었습니다'), (17.866667, '표값 대신'), (18.9, '**발길** 모으고'), (19.8, '**굿즈**로 버는 구조'),
  (21.1, '관람객보다'), (22.1, '굿즈 매출이\n**더 빨리** 커졌죠'), (24.266667, '**공짜라서** 더 자주 가는 곳,'), (26.266667, '어디 있으세요?')]
 END = 27.4
+# 4B 음향: Mixkit 무료 음원(fetch_media.sh). 시각은 '소리의 최대점이 화면 접촉 순간에 오도록' 앞당긴 값. in/dur는 원본에서 쓸 구간(초)
+MUSIC = dict(file='m983.mp3', offset=.49, gainDb=-1, duck=True, duckThreshold=.03, duckRatio=1.75)
+X = lambda t, s, g, why, **k: dict(t=t, file=f's{s}.mp3', gainDb=g - 1 + {2568: 5, 2354: 5, 1989: 2, 1310: 3, 866: -2, 1464: 1}.get(s, 0), why=why, **k)
+SFX = [
+ X(.018, 3005, -14, '첫 자막'), X(.40, 1989, -2, "접촉: '0원' 도장이 닿음"),
+ X(1.62, 166, -14, '전환 01b'), X(2.0, 1993, 2, "접촉: '413억' 등장, 동전"),
+ X(3.55, 166, -13, '전환 02a (무언)'), X(3.88, 2354, -12, "접촉: '세계 3위' 카드"),
+ X(5.95, 166, -14, '전환 02b'), X(6.34, 2568, -12, "'뮷즈' 글자"),
+ X(7.48, 166, -12, '전환 03a (무언)'), X(8.15, 2568, -13, '루브르 가격표'), X(8.55, 2568, -13, '바티칸 가격표'),
+ X(9.62, 166, -14, '전환 03b'), X(10.44, 2356, -13, "접촉: 3위 '0원' 줄"),
+ X(12.23, 1310, -9, '무언 반응: 술 따르는 소리', **{'in': .4, 'dur': 1.25}),
+ X(13.4, 2836, -13, '변색: 잔 부딪힘'), X(13.45, 866, 2, '변색: 얼굴 붉어짐'),
+ X(14.85, 166, -14, '전환 04c'), X(15.52, 2568, -13, '11만 원'),
+ X(16.71, 2354, -13, '전환 04d 카드'), X(16.92, 2568, -14, '매출 13억 원'),
+ X(17.87, 3005, -15, '전환 05a 입장권'), X(17.92, 166, -11, '무언 반응: 표값에 취소선'), X(18.38, 1989, -2, "접촉: '0원' 도장이 닿음"),
+ X(18.9, 2354, -14, '전환 05b'), X(19.27, 2568, -14, '관람객 칸'), X(19.68, 1993, 2, '접촉: 굿즈 매출 칸, 동전'),
+ X(20.85, 166, -14, '전환 06'), X(22.08, 1464, -14, '굿즈 막대가 자람'), X(22.58, 2356, -13, '접촉: +94.2% 도달'),
+ X(24.02, 166, -12, '전환 07a (무언)'), X(25.42, 2354, -12, '댓글·구독 버튼'), X(25.56, 2568, -13, '예고 띠'),
+ X(26.02, 166, -15, '전환 07b'),
+]
 import os
 over = json.load(open('assets.json', encoding='utf-8')) if os.path.exists('assets.json') else {}
 media = [dict(cut=c, start=F(s), end=F(M[i + 1][1] if i + 1 < len(M) else END), still=st, **{**d, **over.get(c, {})}) for i, (c, s, st, d) in enumerate(M)]
 caps = [dict(start=F(s), end=F(C[i + 1][0] if i + 1 < len(C) else END), text=t) for i, (s, t) in enumerate(C)]
 assert round(END * 30) == 822
 json.dump(dict(fps=30, duration=END, header=dict(chip='국내', kicker='입장료 0원인데', titleHTML='한 해 413억?'), media=media, captions=caps,
-               voice=dict(file='../../../../../work/043_leda_narration_v4.wav', gainDb=0)), open('timeline.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+               music=MUSIC, sfx=SFX, voice=dict(file='043_muds_leda_v4.wav', gainDb=-4)), open('timeline.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(media), '컷')

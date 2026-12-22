@@ -15,6 +15,7 @@ BUILD = os.path.join(WORK, 'build')
 os.makedirs(BUILD, exist_ok=True)
 MW, MH = 1080, 960          # media window
 MEDIA_TOP = 560
+TARGET_LUFS = -13.5  # 리미터가 약 0.5 LU 낮추므로 완성본은 -14.0 LUFS
 
 
 def run(cmd):
@@ -106,9 +107,12 @@ def build_audio():
               f"afade=t=in:st=0:d=0.04,afade=t=out:st={DUR - 0.9:.2f}:d=0.9,atrim=0:{DUR}[mus]"]
     labs = ['[mus]']
     for k, s in enumerate(TL['sfx']):
-        inputs += ['-i', os.path.join(aud, s['file'])]
+        # 043 추가: in/dur(초)가 있으면 원본의 그 구간만 쓰고 끝 0.25초를 줄인다
+        cut = ['-ss', str(s['in']), '-t', str(s['dur'])] if 'dur' in s else []
+        inputs += cut + ['-i', os.path.join(aud, s['file'])]
+        fade = f"afade=t=out:st={s['dur'] - 0.25:.2f}:d=0.25," if cut else ''
         ms = int(round(s['t'] * 1000))
-        chains.append(f"[{k + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={s['gainDb']}dB,"
+        chains.append(f"[{k + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={s['gainDb']}dB,{fade}"
                       f"adelay={ms}|{ms}[s{k}]")
         labs.append(f'[s{k}]')
     v = TL.get('voice')
@@ -125,12 +129,19 @@ def build_audio():
             chains.append('[vsc]anullsink')
         labs.append('[vo]')
     fc = ';'.join(chains) + ';' + ''.join(labs) + \
-        f"amix=inputs={len(labs)}:normalize=0:duration=first,atrim=0:{DUR},alimiter=limit=0.89[a]"
+        f"amix=inputs={len(labs)}:normalize=0:duration=first,atrim=0:{DUR},alimiter=limit=0.95:level=disabled[a]"
     raw = os.path.join(BUILD, 'mix_raw.wav')
     run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', fc, '-map', '[a]', raw])
-    # two-pass-ish loudness: measure then normalize to -14 LUFS (Shorts playback target)
+    # 043: 실측 후 일정한 게인으로 약 -14 LUFS, 4배 오버샘플 리미터로 AAC 뒤에도 -1.5 dBTP 이하.
+    # 한 번에 거는 loudnorm은 동적 모드라 말 사이 쉼에서 음악이 들썩여 쓰지 않는다.
+    log = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', raw, '-af', 'ebur128', '-f', 'null', '-'],
+                         capture_output=True, text=True, check=True).stderr
+    lufs = float(log[log.rindex('Summary'):].split('I:')[1].split()[0])
+    gain = TARGET_LUFS - lufs
+    print(f'raw {lufs} LUFS -> gain {gain:+.2f} dB')
     run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
-         'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', os.path.join(BUILD, 'mix.wav')])
+         f'volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.63:attack=2:release=60:level=disabled,aresample=48000',
+         '-ar', '48000', os.path.join(BUILD, 'mix.wav')])
 
 
 def build_final(out):
@@ -142,7 +153,7 @@ def build_final(out):
          '-framerate', str(FPS), '-i', ov, '-i', os.path.join(BUILD, 'mix.wav'),
          '-filter_complex', fc, '-map', '[v]', '-map', '2:a',
          '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
-         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', str(DUR), out])
+         '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(DUR), out])
 
 
 def build_preview(times, out):

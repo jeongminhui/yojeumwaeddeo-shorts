@@ -1,6 +1,6 @@
 # 043 뮷즈 무료입장 · 실사(live-action@2)
 
-- 상태: **게이트 4A 완료(2026-12-22) · 정민희 님 검수 대기** — 게이트 3 Leda v4 음성 승인본(27.39초, 쉼 편집 없음) 사용
+- 상태: **게이트 4B 완료(2026-12-22) · 정민희 님 검수 대기 · 미업로드** — 4A는 `이대로 승인 · 4B 본 렌더 진행`으로 승인됨. Leda v4 음성 27.39초, 쉼 편집 없음
 - 형식: 009·010·040·041의 실사+그래픽 흐름(`live-action@2`) · 보이스 `Leda` · 유튜브 AI 표시는 게이트 5에서 `syntheticMedia: false`
 - 브랜치: `feat/043-muds-free-entry` (기준 `origin/main` `dcb1160` — PR #80 외부 사이트 캡처 기준 반영 / `c214313` — PR #81 진짜 반전 기준 병합)
 - 슬러그: `쇼츠/043_뮷즈무료입장` · category `국내` · 비즈니스 구조
@@ -65,7 +65,7 @@
 - 7큐를 15컷으로 나눴다. 큐 시작은 0.000/3.800/7.733/12.267/17.867/21.100/24.267초 그대로, 전체 27.400초·30fps·822프레임이다. 컷별 대사·자료·교체 장면은 [라이선스_출처](라이선스_출처.md#3-4a-타임라인의-사용-구간)에 있다.
 - 실제 자료: 변색잔 전후(공식 유튜브 화면), 자개소반 무선충전기(공식몰 사진), 까치 호랑이 배지(재단 제공 사진), 세계일보 기사 제목, 국립중앙박물관·루브르·바티칸 실사(위키미디어 공용). 일반 스톡은 쓰지 않았다.
 - **공개 전 필수**: 재단·공식 채널·언론 자료(M08~M13)는 이용 허락이나 자유이용 표시를 확인하지 못해 `확인 중`이다.
-- 멈춤: 본 렌더(MP4)·오디오 믹스·업로드는 하지 않았다. 정민희 님 OK 뒤 게이트 4B.
+- 4A 단계에서는 MP4를 만들지 않았다. 본 렌더는 아래 게이트 4B에서 했다.
 
 ~~~sh
 cd 쇼츠/043_뮷즈무료입장/렌더소스 && npm install
@@ -73,4 +73,45 @@ bash fetch_media.sh
 python3 -B make_timeline.py && python3 -B build.py . plates
 node still.js build/plates build/stills build/layers && node cover.js build/cover.png
 cp build/stills/*.png ../이미지/4A_스틸/ && cp build/cover.png ../이미지/043_live-action_cover_v1.png && node contact.js ../이미지
+~~~
+
+## 게이트 4B — 모션·믹스·본 렌더 (2026-12-22)
+
+| 파일 | 규격 | SHA-256 |
+|---|---|---|
+| `영상/뮷즈무료입장_쇼츠_v1.mp4` (커밋 안 함) | 1080×1920 · 30fps · 822프레임 · 27.40초 · H.264 High yuv420p · AAC-LC 48kHz 스테레오 · 7,799,397 B · CRF 17 preset slow | `629ccbe396be84b8bb3086372f7e21e3ee62afd42c7d70c16c539409247dbed4` |
+| `이미지/043_live-action_cover_v1.png` (4A 표지 그대로) | 1080×1920 | `e964cb3e03061e6e3396404f240690361657c884fe66babd232331be42c12be8` |
+| 승인 원음 `043_muds_leda_v4.wav` (커밋 안 함) | 24kHz 모노 16bit · 27.39초 | `dcc592fcd4120bb1f07c3c0ed1fc6ace8eca6a33db4815db270c04bf9616f387` |
+
+- 보관: 비공개 `jeongminhui/yojeumwaeddeo-media` 브랜치 `claude/043-muds-free-entry-v1`의 `043-muds-free-entry-ko-kr-v1/`. 이름은 `043_muds_free_entry_ko-KR_v1.mp4`이며 위 MP4와 같은 파일이다.
+- 음량(최종 MP4 `ebur128=peak=true`): **−14.0 LUFS · −3.2 dBTP · LRA 2.1 LU**. 기준 −14.0±0.5 LUFS, −1.5 dBTP 이하.
+- 음향: BGM Mixkit m983은 −18.9 LUFS로 깔고 말하는 동안 평균 7.6dB(최대 8.6dB) 덕킹. 효과음 33개는 전환·접촉·변색·무언 반응에 배치했고 시각과 용도는 `timeline.json`의 `sfx[].why`에 있다.
+- 무언 반응: 술 따르는 소리(12.23초), 취소선(17.92초). 말 사이 쉼에서 시작한다.
+- 용량 7.8MB로 25MB 한도 안이라 별도 저용량본은 만들지 않았다.
+
+### 4A에서 바뀐 것
+
+컷·자막·표지·대본·타이밍은 그대로다. `timeline.json`에서는 `music`·`sfx`를 넣고 `voice`의 파일 경로·게인만 바꿨다.
+
+- `render.js`: 6개 컷(01b·03b·04a·05a·07a·07b)에서 오버레이가 배경보다 1프레임 늦게 바뀌는 오류를 고쳤다. 컷 시작값이 올림돼 생긴 문제라 렌더 시각에 0.00001초를 더했다.
+- `build.py`: 처음 설정은 AAC 인코딩 뒤 −0.7 dBTP라 기준을 넘었다. 일정 게인 + 4배 오버샘플 리미터, AAC 256k로 바꿨다. 효과음 구간 자르기(`in`·`dur`)도 추가했다.
+- 음성은 자르거나 속도를 바꾸지 않았고, 믹스에서 기존 흐름의 저역 컷·가벼운 압축·게인만 걸었다.
+
+### 검수
+
+- 4A 스틸 재현: 14컷 SSIM 1.000000, 01b 0.999989(기사 화면을 다시 캡처한 차이).
+- 최종 MP4: 822프레임 전체 디코딩 오류 없음, 14개 컷 경계의 직전·첫 프레임·2프레임 뒤를 확인. 깨짐·자막 겹침 없음. [검수시트](이미지/4B_검수시트.png)
+- 싱크: 승인 원음과 최종 오디오의 상호상관 차이 약 7ms.
+- 외부 인용 컷은 01b 1.93 · 04a 1.13 · 04b 1.70 · 04c 1.60 · 04d 1.17초로 모두 2초 이내, 화면 출처·조회일 유지.
+- `대본검사.py --strict` exit 0 · `tools.story_v1` 통과 · `유튜브업로드.py --dry-run` 통과(게시정보에 업로드가이드의 설명·태그를 합친 임시 파일, 업로드 없음).
+- **사람 확인 필요**: 믹스는 수치로만 검증했다. 음성·효과음 균형과 `뮷즈`·`루브르` 발음은 직접 들어 봐야 한다.
+- **공개 전 필수**: M08~M13과 표지의 변색잔 화면은 이용 허락 미확인이다.
+
+~~~sh
+cd 쇼츠/043_뮷즈무료입장/렌더소스 && npm install && bash fetch_media.sh
+# src/voice/043_muds_leda_v4.wav 는 비공개 보관본의 narration.wav 를 이 이름으로 넣는다
+python3 -B make_timeline.py && python3 -B build.py . plates
+node render.js . build/ov all 4
+python3 -B build.py . media && python3 -B build.py . audio
+mkdir -p ../영상 && python3 -B build.py . final ../영상/뮷즈무료입장_쇼츠_v1.mp4
 ~~~

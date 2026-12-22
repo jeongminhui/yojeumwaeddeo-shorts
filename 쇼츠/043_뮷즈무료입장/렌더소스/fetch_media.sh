@@ -34,3 +34,8 @@ df67927465d397f8d29c1922be1ca9f5264fb033f055088eb86fd3ffd16afafe  yt_mcRMXkBeMwg
 2d2bc6860f5c1b9e146e66f3a458b75c755dcbe3c46850feb910809ebbe235e2  yt_piAaFqc8pM8_3.jpg
 SUM
 cd ../..; [ -s src/img/cap_article.png ] || node cap_article.js   # 기사 화면은 다시 찍으면 해시가 달라질 수 있음
+# 4B 음악·효과음(Mixkit License, 커밋하지 않음)
+mkdir -p src/mixkit/audio; cd src/mixkit/audio
+get m983.mp3 https://assets.mixkit.co/music/983/983.mp3
+for s in 166 866 1310 1464 1989 1993 2354 2356 2568 2836 3005; do get s$s.mp3 https://assets.mixkit.co/active_storage/sfx/$s/$s-preview.mp3; done
+# 음성(src/voice/043_muds_leda_v4.wav)은 비공개 보관본에서 받아 넣는다. SHA-256 dcc592fcd4120bb1f07c3c0ed1fc6ace8eca6a33db4815db270c04bf9616f387
