@@ -1,0 +1,32 @@
+{
+ "episode": "041",
+ "slug": "wired-headphones",
+ "style": "live-action",
+ "style_key": "live-action@2",
+ "format": "shorts",
+ "locale": "ko-KR",
+ "language": "ko",
+ "version": "v1",
+ "title": "미국에선 에어팟 버리고 줄 이어폰? 유선 헤드폰 구매 53% 뛰었다",
+ "file": "영상/유선이어폰역주행_쇼츠_v1.mp4",
+ "sha256": "edb71d24496ee0ad573759e69f17eb402afffa7cae7041301964d4c341d94429",
+ "bytes": 9337920,
+ "duration": 30.0,
+ "cover": "이미지/041_live-action_cover_v1.png",
+ "cover_sha256": "3a0ba5be413b1e293cb87ca5f226cbbc821fa9e0877f3b3cda37ed471f014ef7",
+ "narration_sha256": "6903329b51879d7d1848599bf978d080678e76e8e5cea243c10b077ceb532e45",
+ "loudness": {
+  "integrated_lufs": -14.2,
+  "true_peak_dbtp": -3.8,
+  "lra": 1.2
+ },
+ "privacy": "private",
+ "target": "private",
+ "upload_approved": false,
+ "synthetic": false,
+ "syntheticMedia": false,
+ "ai_disclosure": "아니요",
+ "madeForKids": false,
+ "status": "완성본 v1 검토 대기 · 미업로드",
+ "comment": "여러분은 다시 줄 이어폰으로 돌아갈 수 있나요?"
+}

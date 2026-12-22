@@ -1,6 +1,6 @@
 # 041 유선 이어폰 역주행 · 실사(live-action@2)
 
-- 상태: **게이트 4A 스틸·레이어·표지 시안 제출(2026-12-22) · 정민희 님 확인 대기** (4B 본 렌더·오디오 믹스·업로드 안 함)
+- 상태: **게이트 4B 완성본 v1(2026-12-22) · 정민희 님 검토 대기 · 미업로드** (4A는 같은 날 정민희 님 승인)
 - 형식: 009·010·040의 실사+그래픽 흐름(`live-action@2`) · 보이스 `Leda` · 유튜브 AI 표시는 게이트 5에서 `syntheticMedia: false`
 - 브랜치: `feat/041-wired-headphones` (기준 `origin/main` `f1075bc`)
 - 슬러그: `쇼츠/041_유선이어폰역주행` · category `해외` · 소비심리
@@ -67,4 +67,13 @@
 | 8 | 25.27–28.00 | 08 |
 | 9 | 28.00–30.00 | 09 |
 
-재현: `렌더소스/`에서 `npm install` → `./fetch_media.sh` → `python3 voice_edit_v2.py` → `python3 build.py . plates` → `node still.js build/plates build/stills build/layers` → `node cover.js build/cover.png` → 스틸·표지를 `../이미지/`에 복사 → `node contact.js ../이미지`. `build.py`·`render.js`는 040 v3 엔진이고 `plates`(MP4 없이 컷별 한 프레임) 단계만 더했다. 음악·효과음은 4B에서 `timeline.json`에 넣는다.
+재현: `렌더소스/`에서 `npm install` → `./fetch_media.sh` → `python3 voice_edit_v2.py` → `python3 build.py . plates` → `node still.js build/plates build/stills build/layers` → `node cover.js build/cover.png` → 스틸·표지를 `../이미지/`에 복사 → `node contact.js ../이미지`. `build.py`·`render.js`는 040 v3 엔진이고 `plates`(MP4 없이 컷별 한 프레임) 단계만 더했다.
+
+## 게이트 4B — 완성본 v1
+
+- `영상/유선이어폰역주행_쇼츠_v1.mp4` (커밋 안 함) · 30.00초 900프레임 · H.264 1080×1920 30fps · AAC 48kHz 스테레오 · 9,337,920 B · −14.2 LUFS · −3.8 dBTP · LRA 1.2
+- SHA-256 `edb71d24496ee0ad573759e69f17eb402afffa7cae7041301964d4c341d94429`
+- 4A 승인 화면·표지·음성 그대로, 움직임과 음악(Mixkit 983)·효과음만 더했다. 음성은 1.0배, 040과 같은 압축·음악 덕킹.
+- 렌더: `python3 build.py . media` · `python3 build.py . audio` · `node render.js . build/ov all 3` · `python3 build.py . final ../영상/유선이어폰역주행_쇼츠_v1.mp4`
+- 검수: 자막 전환·컷 끝 30개 시점 프레임 확인, 검은 화면 구간 없음, 완성 믹스 받아쓰기에서 9문장 순서 일치. 받아쓰기는 '삽니다'를 '선입니다', '대란'을 '대량'으로 적어 귀로 확인이 필요하다.
+- 업로드 세트: [업로드가이드.md](업로드가이드.md) · [게시정보.json](게시정보.json). MP4 비공개 보관은 아직 하지 않았다.
