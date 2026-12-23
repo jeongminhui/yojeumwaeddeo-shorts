@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 044 이장님 밈 · 043 live-action@2 엔진(타임라인·자막·레이어 구조) 재사용, 헤더 띠·장식·그래픽은 이 편용 -->
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--chip:#FFD400;--red:#FF3B30;--ok:#22C55E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 노랑 띠에 붙인 국내 배지 + 흰 굵은 2줄 타이틀 */
+#band{position:absolute;left:0;top:190px;width:1080px;height:16px;background:var(--acc)}
+#chip{position:absolute;top:190px;left:50%;transform:translateX(-50%);background:var(--chip);color:#1A1400;font-weight:800;font-size:36px;letter-spacing:-.5px;padding:8px 30px 11px;border-radius:0 0 14px 14px;line-height:1.15}
+.tl{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;letter-spacing:-4px;line-height:1.1;white-space:nowrap}
+#t1{top:284px;font-size:100px}#t2{top:404px;font-size:100px}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+.src2{margin-top:12px;font-weight:600;font-size:22px;color:#8A8A8A;letter-spacing:-.3px}
+.crd{position:absolute;left:24px;bottom:20px;font-weight:600;font-size:26px;color:#fff;background:rgba(0,0,0,.62);padding:5px 12px 8px;border-radius:7px;letter-spacing:-.5px}
+.pill{position:absolute;border-radius:20px;padding:12px 30px 18px;font-weight:900;font-size:56px;letter-spacing:-2.5px;box-shadow:0 14px 40px rgba(0,0,0,.45);white-space:nowrap;background:#fff;color:#111}
+.pill.y{background:var(--acc);color:#1A1400}
+.stamp{position:absolute;border:14px solid var(--red);border-radius:28px;color:var(--red);background:rgba(255,255,255,.94);text-align:center;font-weight:900;letter-spacing:-6px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+
+/* 01a */
+#hd .card{left:60px;top:96px;padding:20px 34px 26px}#hd .n1{font-weight:800;font-size:34px;color:#666;letter-spacing:-1px}#hd .n2{font-weight:900;font-size:78px;letter-spacing:-4px;line-height:1.12}
+#hd .stamp{left:470px;top:380px;width:540px;padding:14px 0 26px;font-size:104px;line-height:1.1}
+/* 03a 팻말 */
+#sg .post{position:absolute;left:523px;top:470px;width:34px;height:330px;background:#7A5230}#sg .bd{position:absolute;left:110px;top:170px;width:860px;height:330px;background:#8F6238;border:12px solid #6B4526;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:center;color:#fff;font-weight:900}#sg .bd small{display:block;margin-top:34px;font-size:46px;font-weight:800;letter-spacing:-1.5px;color:#FFE58A}#sg .bd b{font-size:124px;letter-spacing:-7px;line-height:1.25;white-space:nowrap}
+/* 04a 취소선 */
+.no{position:absolute;white-space:nowrap}.no .x{position:absolute;left:-14px;right:-14px;top:50%;height:10px;margin-top:-4px;border-radius:7px;background:var(--red);transform-origin:0 50%}
+#dn .no{left:60px;background:rgba(255,255,255,.97);color:#111;border-radius:22px;padding:14px 36px 22px;font-weight:900;font-size:84px;letter-spacing:-4px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+/* 05a */
+#fm .card{left:50px;top:84px;padding:26px 38px 34px}#fm .n1{font-weight:800;font-size:36px;color:#666;letter-spacing:-1px}#fm .n2{font-weight:900;font-size:86px;letter-spacing:-5px;line-height:1.15}
+/* 06a */
+#nx .pill{left:60px;top:90px;font-size:80px;padding:14px 40px 24px}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#16202A 0%,#0E141B 60%,#090C10 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:20px;font-weight:600;font-size:26px;color:#B4BCC4;letter-spacing:-.5px}
+.gt{position:absolute;left:60px;top:52px;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2.6px;white-space:nowrap}.gt b{color:var(--acc)}
+.gs{position:absolute;left:62px;top:132px;font-weight:600;font-size:32px;color:#AEB8C2;letter-spacing:-.9px}
+.abs{position:absolute}.abs svg{width:100%;height:100%;display:block}
+/* g1 카운터 */
+#g1 .k{position:absolute;left:0;right:0;top:84px;text-align:center;color:#E6ECF2;font-weight:800;font-size:50px;letter-spacing:-2px}
+#g1 .v{position:absolute;left:0;right:0;top:146px;text-align:center;color:var(--acc);font-weight:900;font-size:226px;letter-spacing:-13px;line-height:1.1;white-space:nowrap}#g1 .v small{font-size:108px;letter-spacing:-6px;color:#fff;margin-left:22px}
+#g1 .tr{position:absolute;left:90px;width:900px;top:500px;height:40px;border-radius:20px;background:#24303C}#g1 .f{position:absolute;left:0;top:0;bottom:0;border-radius:20px;background:var(--acc)}
+#g1 .m{position:absolute;top:484px;width:8px;height:72px;margin-left:-4px;border-radius:4px;background:#fff}
+#g1 .ml{position:absolute;top:572px;font-weight:800;font-size:38px;letter-spacing:-1.4px;color:#fff;white-space:nowrap;line-height:1.3}#g1 .ml small{display:block;font-weight:700;font-size:30px;color:#AEB8C2;letter-spacing:-1px}
+/* g2 블록 마을 */
+#g2{background:linear-gradient(#8FD3FF 0,#CBEBFF 52%,#7CC26B 52%,#5BA34C 100%)}
+#g2 .card{left:60px;top:76px;width:960px;padding:24px 38px 30px}#g2 .n1{font-weight:800;font-size:36px;color:#555;letter-spacing:-1.2px}#g2 .n2{font-weight:900;font-size:122px;letter-spacing:-7px;line-height:1.14;white-space:nowrap}#g2 .n2 b{color:#D92D20}#g2 .n2 small{font-size:56px;letter-spacing:-3px;margin-right:18px}
+#g2 .src,#g3 .src{left:24px}#g2 .src{color:#fff;background:rgba(0,0,0,.62);padding:5px 12px 8px;border-radius:7px}
+#g2 .tag{position:absolute;right:24px;top:20px;font-weight:600;font-size:24px;color:#fff;background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px}
+/* g3 흐름 */
+#g3 .b{position:absolute;left:60px;width:960px;height:156px;border-radius:26px;background:#1C2630;color:#fff}#g3 .b .a{position:absolute;left:36px;top:46px;font-weight:900;font-size:52px;letter-spacing:-2.4px}#g3 .b .d{position:absolute;left:352px;top:26px;font-weight:800;font-size:32px;color:#AEB8C2;letter-spacing:-1px}#g3 .b .e{position:absolute;left:352px;top:70px;font-weight:900;font-size:46px;letter-spacing:-2px;white-space:nowrap}
+#g3 #f3{background:var(--acc);color:#1A1400}#g3 #f3 .d{color:#4A3E00}
+#g3 .ar{position:absolute;left:150px;width:60px;height:34px}
+/* g4 출마 목록 */
+#g4 .r{position:absolute;left:60px;width:960px;height:92px;border-radius:20px;background:#1C2630;color:#fff}#g4 .r .n{position:absolute;left:30px;top:19px;font-weight:900;font-size:42px;letter-spacing:-1.8px;white-space:nowrap}#g4 .r .n small{font-weight:700;font-size:32px;color:#AEB8C2;margin-left:14px;letter-spacing:-1px}#g4 .r .p{position:absolute;right:30px;top:12px;font-weight:900;font-size:52px;letter-spacing:-2.4px;color:var(--acc);white-space:nowrap}#g4 .r .p small{font-size:30px;font-weight:800;color:#fff;margin-right:14px;letter-spacing:-1px}
+#g4 .br{position:absolute;left:60px;top:594px;width:960px;display:flex;gap:14px;align-items:center;white-space:nowrap}#g4 .br span{font-weight:800;font-size:34px;letter-spacing:-1.5px;color:#111;background:#fff;border-radius:14px;padding:9px 18px 13px}#g4 .br i{font-style:normal;font-weight:800;font-size:34px;color:#AEB8C2;letter-spacing:-1.2px}
+#g4 .fn{position:absolute;left:62px;top:686px;font-weight:700;font-size:29px;color:#C8D0D8;letter-spacing:-.9px}
+#g4 .stamp{left:800px;top:34px;width:214px;font-size:80px;line-height:104px;border-width:10px;border-radius:22px;letter-spacing:-3px;padding-bottom:10px}
+/* g5 템플릿 */
+#g5 .tp{position:absolute;left:60px;top:60px;width:960px;height:262px;border-radius:30px;background:#fff;color:#111;text-align:center;font-weight:900;box-shadow:0 18px 50px rgba(0,0,0,.5)}#g5 .tp div{font-size:56px;letter-spacing:-2.6px;margin-top:28px;color:#444}#g5 .tp p{margin:4px 0 0;font-size:88px;letter-spacing:-5px;white-space:nowrap;line-height:1.3}
+.bl{display:inline-block;width:250px;height:92px;border:8px dashed #E0A800;border-radius:20px;background:#FFF6CC;vertical-align:-14px;margin:0 10px 0 18px}
+#g5 .s{position:absolute;left:60px;width:960px;height:112px;border-radius:24px;background:#1C2630;color:#fff;font-weight:900;font-size:54px;letter-spacing:-2.6px;line-height:104px;padding-left:124px}#g5 .s i{position:absolute;left:28px;top:20px;width:72px;height:72px;border-radius:36px;background:var(--acc);color:#1A1400;font-style:normal;text-align:center;line-height:68px;font-size:46px;letter-spacing:0}#g5 .s svg{position:absolute;right:30px;top:24px;width:64px;height:64px}
+#g5 .nos{position:absolute;left:62px;top:606px;display:flex;gap:44px}#g5 .no{position:relative;font-weight:800;font-size:36px;letter-spacing:-1.4px;color:#C8D0D8;padding:0 4px}#g5 .no .x{height:5px;left:-6px;right:-6px;margin-top:0}
+/* g6 비교 */
+#g6 .c{position:absolute;top:150px;width:462px;height:530px;border-radius:30px;text-align:center;background:#1C2630;color:#fff}#g6 .c .a{position:absolute;left:0;right:0;top:28px;font-weight:900;font-size:54px;letter-spacing:-2.6px}#g6 .c .v{position:absolute;left:0;right:0;top:362px;font-weight:900;font-size:62px;letter-spacing:-3px;line-height:1.2}
+#g6 #c2{background:var(--acc);color:#1A1400;box-shadow:0 0 50px rgba(255,212,0,.35)}#g6 .vs{position:absolute;left:494px;top:360px;width:92px;height:92px;border-radius:46px;background:#fff;color:#111;font-weight:900;font-size:42px;text-align:center;line-height:86px;letter-spacing:-1px}
+/* g7 구조 */
+#g7 .q0{position:absolute;left:60px;top:48px;color:#fff;font-weight:900;font-size:58px;letter-spacing:-2.8px;white-space:nowrap}#g7 .q0 b{color:var(--acc)}
+#g7 .r{position:absolute;left:60px;width:960px;height:112px;border-radius:22px;background:#fff;color:#111}#g7 .r .n{position:absolute;left:0;top:0;width:262px;height:112px;border-radius:22px 0 0 22px;background:#26323E;color:#fff;text-align:center;font-weight:900;font-size:46px;line-height:104px;letter-spacing:-2px}#g7 .r .m{position:absolute;left:294px;top:0;line-height:106px;font-weight:900;font-size:46px;letter-spacing:-2.2px;white-space:nowrap}#g7 .r .m b{background:#FFE664;border-radius:8px;padding:2px 5px 6px;margin:0 1px}
+#g7 .fn{position:absolute;left:62px;top:678px;font-weight:700;font-size:29px;color:#C8D0D8;letter-spacing:-.9px}
+/* g8 엔딩 카드 */
+#g8{background:radial-gradient(120% 90% at 50% 42%,#1D2B3A 0%,#121B26 58%,#0B1017 100%)}
+#g8 .chip7{position:absolute;left:50%;top:56px;width:226px;margin-left:-113px;height:58px;line-height:49px;border:3px solid var(--acc);border-radius:999px;color:var(--acc);text-align:center;font-weight:800;font-size:33px;letter-spacing:-1px}
+#g8 .flow{position:absolute;left:0;right:0;top:134px;text-align:center;color:#E6ECF2;font-weight:800;font-size:52px;letter-spacing:-2.4px;line-height:1.3;white-space:nowrap}#g8 .flow b{color:var(--acc);font-weight:900}
+#g8 .hr{position:absolute;left:90px;right:90px;top:228px;height:3px;background:#2F3F50}
+#g8 .q{position:absolute;left:0;right:0;top:252px;text-align:center;color:#fff;font-weight:900;font-size:138px;letter-spacing:-7px;line-height:1.18;white-space:nowrap}#g8 .q b{color:var(--acc);font-weight:900}#g8 .q span{position:relative;display:inline-block}
+#g8 .ul{position:absolute;left:0;right:0;bottom:-2px;height:12px;border-radius:6px;background:var(--acc);transform-origin:0 50%}
+#g8 .act{position:absolute;left:120px;width:840px;top:786px;height:112px;border-radius:26px;background:#F4F6F8;color:#141B23;display:flex;align-items:center;justify-content:center;gap:20px;font-weight:900;font-size:50px;letter-spacing:-2px;padding-bottom:4px;box-shadow:0 14px 40px rgba(0,0,0,.4)}#g8 .act svg{width:50px;height:50px}#g8 .act i{font-style:normal;color:#8A96A3}#g8 .act b{color:#E0002D;font-weight:900}
+</style>
+</head>
+<body>
+<div id="band"></div><div id="chip"></div><div id="t1" class="tl"></div><div id="t2" class="tl"></div>
+<div id="hd" class="deco"><div class="card"><div class="n1">HD현대 광고</div><div class="n2">「큰일합니다」</div></div><div class="stamp">이장님 한 줄</div><div class="crd">사진: Wvdp · Wikimedia Commons CC0 (상호 글자 흐림 처리)</div></div>
+<div id="sg" class="deco"><div class="post"></div><div class="bd"><small>이 마을에서는</small><b>우리 동네 이장님</b></div><div class="crd">영상: Mixkit · 실제 마을과 무관</div></div>
+<div id="dn" class="deco"><div class="no" style="top:90px">춤·안무 외우기<div class="x"></div></div><div class="no" style="top:240px">고음 내기<div class="x"></div></div><div class="crd">영상: Mixkit</div></div>
+<div id="fm" class="deco"><div class="card"><div class="n1">기업이 받는 질문</div><div class="n2">“뭐 하는<br>회사예요?”</div></div><div class="crd">영상: Mixkit · 실제 광고 촬영장과 무관</div></div>
+<div id="nx" class="deco"><div class="pill y">다음 편 예고</div><div class="crd">영상: Mixkit</div></div>
+<div id="g1" class="panel">
+  <div class="k">HD현대 「큰일합니다」 광고 조회수</div><div class="v"><span id="cnt"></span><small>뷰</small></div>
+  <div class="tr"><div class="f"></div></div><div class="m" id="m1" style="left:630px"></div>
+  <div class="ml" id="l1" style="left:470px;width:320px;text-align:center">900만<small>공개 엿새 만에</small></div><div class="ml" id="l2" style="right:90px;text-align:right">1,500만 돌파<small>12/21 기준</small></div>
+  <div class="src">출처: 유튜버월드 2026.12.22 (조회 2026.12.23) · 중앙일보 보도 인용</div>
+</div>
+<div id="g2" class="panel">
+  <div class="abs" style="left:30px;top:372px;width:250px;height:212px" data-h="#F4E3C1,#D9534F"></div><div class="abs" style="left:790px;top:372px;width:250px;height:212px" data-h="#DDEBF7,#3C78B4"></div>
+  <div class="abs" style="left:180px;top:510px;width:184px;height:240px" data-f="a"></div><div class="abs" style="left:716px;top:510px;width:184px;height:240px" data-f="b"></div><div class="abs" style="left:432px;top:440px;width:236px;height:308px" data-f="c"></div>
+  <div class="card"><div class="n1">틱톡 @larpniverse ‘In this town’ · 2026-11-13</div><div class="n2"><small>엿새 만에</small><b id="c36"></b> 뷰</div></div>
+  <div class="src">로블록스풍 3D 상황극을 직접 그린 도식 · 출처: 유튜버월드 2026.12.22 (조회 2026.12.23)</div>
+</div>
+<div id="g3" class="panel">
+  <div class="gt">이렇게 <b>한국</b>으로 건너왔다</div>
+  <div class="b" id="f1" style="top:152px"><div class="a">틱톡</div><div class="d">2026년 11월 13일</div><div class="e">‘In this town’ 상황극</div></div>
+  <svg class="ar" id="a1" style="top:317px" viewBox="0 0 60 34"><path d="M4 4L30 30L56 4" fill="none" stroke="#FFD400" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="b" id="f2" style="top:360px"><div class="a">인스타 릴스</div><div class="d">11월 하순</div><div class="e">‘이 마을에서는 ○○입니다’</div></div>
+  <svg class="ar" id="a2" style="top:525px" viewBox="0 0 60 34"><path d="M4 4L30 30L56 4" fill="none" stroke="#FFD400" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="b" id="f3" style="top:568px"><div class="a">X</div><div class="d">12월 초</div><div class="e">‘이장님’ 버전 확산</div></div>
+  <div class="src">출처: 유튜버월드 2026.12.22 (조회 2026.12.23)</div>
+</div>
+<div id="g4" class="panel">
+  <div class="gt">너도나도 <b>이장님 출마</b></div>
+  <div class="r" style="top:172px"><div class="n">ENHYPEN 공식<small>‘양정원’</small></div><div class="p"><small>16시간 만에</small>45만 회</div></div>
+  <div class="r" style="top:276px"><div class="n">재재</div><div class="p">9.4만 회</div></div>
+  <div class="r" style="top:380px"><div class="n">티빙<small>김종민</small></div><div class="p">5.9만 회</div></div>
+  <div class="r" style="top:484px"><div class="n">OURBIRTHDAY<small>‘베이비’</small></div><div class="p">1.2만 회</div></div>
+  <div class="br"><i>브랜드</i><span>페리페라 ‘김페페’</span><span>캐리어</span><span>아마스빈</span><span>HD현대</span></div>
+  <div class="fn">※ 조회수는 12-21 유튜브 확인 기준</div>
+  <div class="stamp">출마</div>
+  <div class="src">출처: 유튜버월드 2026.12.22 (조회 2026.12.23)</div>
+</div>
+<div id="g5" class="panel">
+  <div class="tp"><div>이 마을에서는</div><p>이장님이<span class="bl"></span>임</p></div>
+  <div class="s" id="s1" style="top:346px"><i>1</i>이장님 한 명 정하기<svg viewBox="0 0 64 64"><path d="M10 34L26 50L56 14" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="s" id="s2" style="top:474px"><i>2</i>규칙 몇 줄만 쓰기<svg viewBox="0 0 64 64"><path d="M10 34L26 50L56 14" fill="none" stroke="#22C55E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="nos"><div class="no">춤·안무 외우기<div class="x"></div></div><div class="no">고음 내기<div class="x"></div></div></div>
+  <div class="src">출처: 유튜버월드 2026.12.22 (조회 2026.12.23)</div>
+</div>
+<div id="g6" class="panel">
+  <div class="gt">회사 소개, <b>뭐가 더 쌀까</b></div>
+  <div class="c" id="c1" style="left:60px"><div class="a">톱배우 광고</div><svg class="abs" style="left:121px;top:122px;width:220px;height:210px" viewBox="0 0 220 210"><g fill="#5A6A78"><rect x="20" y="150" width="180" height="40" rx="8"/><rect x="32" y="106" width="180" height="40" rx="8"/><rect x="14" y="62" width="180" height="40" rx="8"/><rect x="28" y="18" width="180" height="40" rx="8"/></g><g fill="#C8D0D8"><circle cx="110" cy="170" r="13"/><circle cx="122" cy="126" r="13"/><circle cx="104" cy="82" r="13"/><circle cx="118" cy="38" r="13"/></g></svg><div class="v">큰<br>제작비</div></div>
+  <div class="c" id="c2" style="left:558px"><div class="a">이장님 밈</div><div class="abs" style="left:158px;top:112px;width:180px;height:236px" data-f="d"></div><div class="v">이장 한 명<br>+ 규칙 몇 줄</div></div>
+  <div class="vs">vs</div>
+  <div class="src">실제 광고비 비교가 아닌 구조 도식 · 출처: 유튜버월드 2026.12.22 (조회 2026.12.23)</div>
+</div>
+<div id="g7" class="panel">
+  <div class="q0">“뭐 하는 회사예요?” → <b>빈칸에 쓱</b></div>
+  <div class="r" style="top:156px"><div class="n">페리페라</div><div class="m">이장님이 <b>‘김페페’</b></div></div>
+  <div class="r" style="top:284px"><div class="n">캐리어</div><div class="m"><b>따뜻함</b>을 잃지 않는 마을</div></div>
+  <div class="r" style="top:412px"><div class="n">아마스빈</div><div class="m">이장님이 <b>아마스빈</b>임</div></div>
+  <div class="r" style="top:540px"><div class="n">HD현대</div><div class="m"><b>「큰일합니다」</b></div></div>
+  <div class="fn">※ 브랜드 이름은 사례 설명용</div>
+  <div class="src">출처: 유튜버월드 2026.12.22 (조회 2026.12.23)</div>
+</div>
+<div id="g8" class="panel">
+  <div class="chip7">한 줄 요약</div>
+  <div class="flow">이장 한 명 + 규칙 몇 줄 = <b>빈칸 템플릿</b></div><div class="hr"></div>
+  <div class="q">여러분 주변의<br><b>이장님</b>은<br><span>누구인가요?<i class="ul"></i></span></div>
+  <div class="act"><svg viewBox="0 0 50 50"><path d="M8 7H42Q47 7 47 12V32Q47 37 42 37H24L13 46V37H8Q3 37 3 32V12Q3 7 8 7Z" fill="#141B23"/><circle cx="15" cy="22" r="3.4" fill="#FFD400"/><circle cx="25" cy="22" r="3.4" fill="#FFD400"/><circle cx="35" cy="22" r="3.4" fill="#FFD400"/></svg><span>댓글로 알려 주세요</span><i>·</i><b>구독</b></div>
+</div>
+<div id="label">자료화면</div>
+<div id="cap"></div>
+<script src="folk.js"></script>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){['t1','t2'].forEach(id=>{const el=$(id),sp=el.firstChild;let fs=100;el.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}})}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;tl.header.lines.forEach((s,i)=>$('t'+(i+1)).innerHTML='<span>'+s+'</span>');
+  const F={a:folk({shirt:'#E5735C'}),b:folk({shirt:'#6C7FD8',up:true}),c:folk(CHIEF),d:folk({...CHIEF,horn:'#E5484D'})};document.querySelectorAll('[data-f]').forEach(e=>e.innerHTML=F[e.dataset.f]);document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=house(...e.dataset.h.split(',')));
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+const q=(id,s)=>$(id).querySelector(s);
+function stamp(el,u,t,r){const k=(u-t)/.18;el.style.opacity=clamp(k*2).toFixed(3);el.style.transform='rotate('+r+'deg) scale('+(1.9-.9*easeOutCubic(k)).toFixed(3)+')'}
+function growX(el,u,t,d){el.style.transform='scaleX('+easeOutCubic((u-t)/d).toFixed(3)+')'}
+const qa=s=>[...document.querySelectorAll(s)],num=n=>Math.round(n).toLocaleString('en-US');
+function renderHD(u){pop(q('hd','.card'),u,.03,.22,-60,0);stamp(q('hd','.stamp'),u,CUR.stampAt,-5)}
+function renderSG(u){pop(q('sg','.post'),u,0,.15,0,60);pop(q('sg','.bd'),u,.03,.22,0,60)}
+function renderDN(u){qa('#dn .no').forEach((e,i)=>{pop(e,u,.03+.08*i,.18,-50,0);growX(e.querySelector('.x'),u,.3+.12*i,.2)})}
+function renderFM(u){pop(q('fm','.card'),u,.03,.22,-60,0)}
+function renderNX(u){pop(q('nx','.pill'),u,.03,.22,-40,0)}
+function renderG1(u){const k=easeOutCubic((u-.02)/.45);pop(q('g1','.k'),u,0,.15,0,12);$('cnt').textContent=num(1500*k)+'만';q('g1','.f').style.width=900*k+'px';pop($('m1'),u,.3,.15,0,0);pop($('l1'),u,.3,.18,0,12);pop($('l2'),u,.45,.18,0,12)}
+function renderG2(u){pop(q('g2','.card'),u,.03,.22,0,-40);$('c36').textContent=num(3600*easeOutCubic((u-.15)/.5))+'만';qa('#g2 [data-f]').forEach((e,i)=>pop(e,u,.05+.07*i,.22,0,50))}
+function renderG3(u){pop(q('g3','.gt'),u,0,.15,0,12);[['f1',.02],['a1',.1],['f2',.14],['a2',.24],['f3',.3]].forEach(([id,t])=>pop($(id),u,t,.2,-30,0))}
+function renderG4(u){pop(q('g4','.gt'),u,0,.15,0,12);qa('#g4 .r').forEach((e,i)=>pop(e,u,.03+.06*i,.2,-40,0));pop(q('g4','.br'),u,.3,.2,0,14);pop(q('g4','.fn'),u,.36,.15,0,0);stamp(q('g4','.stamp'),u,.4,-8)}
+function renderG5(u){pop(q('g5','.tp'),u,.02,.22,0,30);[['s1',.3],['s2',.6]].forEach(([id,t])=>{pop($(id),u,t,.2,-40,0);pop($(id).querySelector('svg'),u,t+.15,.2,0,0)});qa('#g5 .no').forEach((e,i)=>{pop(e,u,.1,.15,0,0);growX(e.querySelector('.x'),u,.2,.2)})}
+function renderG6(u){pop(q('g6','.gt'),u,0,.15,0,12);pop($('c1'),u,.03,.2,-40,0);pop($('c2'),u,.3,.22,40,0);pop(q('g6','.vs'),u,.22,.18,0,0)}
+function renderG7(u){pop(q('g7','.q0'),u,0,.15,0,12);qa('#g7 .r').forEach((e,i)=>pop(e,u,.04+.1*i,.2,-40,0));pop(q('g7','.fn'),u,.45,.15,0,0);}
+function renderG8(u){pop(q('g8','.chip7'),u,0,.2,0,-14);pop(q('g8','.flow'),u,.05,.22,0,14);growX(q('g8','.hr'),u,.1,.3);pop(q('g8','.q'),u,.12,.25,0,30);growX(q('g8','.ul'),u,CUR.askAt,.35);pop(q('g8','.act'),u,.85,.22,0,24)}
+const DECO={hd:renderHD,sg:renderSG,dn:renderDN,fm:renderFM,nx:renderNX},PAN={g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4,g5:renderG5,g6:renderG6,g7:renderG7,g8:renderG8};
+// layer: all(합성용) | graphic(장식·그래픽만) | text(헤더·라벨·자막만) — 4A 레이어 검수용
+function render(t,layer='all'){const seg=segAt(t);CUR=seg;const u=t-seg.start,G=layer!=='text',T=layer!=='graphic';
+  ['band','chip','t1','t2','cap'].forEach(i=>$(i).style.visibility=T?'visible':'hidden');
+  $('label').style.display=seg.label&&T?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.entries(DECO).forEach(([id,fn])=>{const on=G&&seg.deco===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  Object.entries(PAN).forEach(([id,fn])=>{const on=G&&seg.type==='graphic'&&seg.id===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  setCaption(t)}
+</script>
+</body></html>
