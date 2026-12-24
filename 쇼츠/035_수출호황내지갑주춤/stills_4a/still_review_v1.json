@@ -1,0 +1,35 @@
+{
+  "mode": "B",
+  "reviewer": "Codex · 035 자동 진행 요청에 따른 시각 검수",
+  "approved": true,
+  "story_sha256": "df6a9bec6ab88352b1d2b304827e6215d847dd6b3e571c57ef64a00462906554",
+  "voice_pcm_sha256": "98735f9ff24726e2ebc6b510b1b5333276fd04b6bcb5dc63c27b2fa8cf9bc882",
+  "stills": {
+    "hook": {
+      "file": "01_hook.png",
+      "sha256": "8c553a6c3d126d22a85d39e2cdc8930a9351d0b2cf33fa1ed01d53d73233a17a",
+      "frame": 69
+    },
+    "evidence": {
+      "file": "02_evidence.png",
+      "sha256": "3649ebe72a4aff7d624348900f3d7f8d809a9c86615a45d4cb9b35072cdb7307",
+      "frame": 145
+    },
+    "reaction": {
+      "file": "03_reaction.png",
+      "sha256": "4b8d5acfa14acb9d675d98cca48c1cdad7be4d0a874dc23bc170b8aafe077e6a",
+      "frame": 449
+    },
+    "ending": {
+      "file": "04_ending.png",
+      "sha256": "9776f9fa2474ff71c54d2eab71c1226f4f5b09f1d2770a73ebb31d771c2db687",
+      "frame": 642
+    }
+  },
+  "notes": [
+    "딱지의 돋보기 안에 오른쪽 눈이 들어가며 통장의 잔액선이 보인다.",
+    "연필 끝과 밑줄이 맞닿고 10월 소매판매 수치와 전월 대비가 읽힌다.",
+    "반도체와 지갑 사이의 모래시계를 왜콩이 내려놓는다.",
+    "첫 신문과 통장 사이에 모래시계가 남고 질문과 도장이 구분된다."
+  ]
+}
