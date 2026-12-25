@@ -26,6 +26,7 @@ if [ "${AUDIO:-0}" = 1 ]; then
   for m in 852 595 443 983; do get src/mixkit/audio/m$m.mp3 https://assets.mixkit.co/music/$m/$m.mp3; done
   for s in 1989 1993 2354 2568; do get src/mixkit/audio/s$s.mp3 https://assets.mixkit.co/active_storage/sfx/$s/$s-preview.mp3; done
 fi
-# 음성: gh run download 51809093865 -R jeongminhui/leda-voice-automation → src/voice/048_lucky_charm_leda.wav
-# SHA-256 abdca737cf1c964366ed644a491d9cecb8f8f63dd4dc79c3584c09845ed4f38a
+# v3 새 04a 컷은 외부 자료 없이 overlay.html의 SVG로만 그렸다(추가로 받을 파일 없음)
+# 음성(v3 원음 30.85초): gh run download 51822104382 -R jeongminhui/leda-voice-automation → src/voice/048_lucky_charm_leda_v3.wav
+# SHA-256 5e1cbfd7db90619480b0466fe175289e841f1853b1823616e96aba9c33240760 · 쉼 편집은 make_timeline.py의 TRIMS를 build.py가 적용한다
 # 4A 재현: python3 make_timeline.py && python3 build.py . plates && node still.js build/plates ../이미지/4A_스틸 build/layers && node cover.js ../이미지/048_live-action_cover_v1.png && node contact.js ../이미지 && node hold_check.js

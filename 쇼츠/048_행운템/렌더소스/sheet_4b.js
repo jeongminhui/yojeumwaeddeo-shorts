@@ -1,5 +1,5 @@
 // 046과 같은 스크립트에 프레임 샘플 시트(--samples)를 더했다
-// node sheet_4b.js <최종.mp4> <출력.png> [--samples] — 완성 MP4에서 직접 뽑은 11컷 × 3프레임(첫 프레임 / 4A 스틸 시점 / 마지막 프레임) 검수시트. --samples는 컷마다 첫 프레임 / 4A 스틸 시점(엔딩 06b는 카드가 완성된 25.9초) 2프레임만 담는다
+// node sheet_4b.js <최종.mp4> <출력.png> [--samples] — 완성 MP4에서 직접 뽑은 컷마다 3프레임(첫 프레임 / 4A 스틸 시점 / 마지막 프레임) 검수시트. --samples는 컷마다 첫 프레임 / 4A 스틸 시점(엔딩 07b는 카드가 완성된 28.0초) 2프레임만 담는다
 const { chromium } = require('playwright'); const { execFileSync } = require('child_process'); const fs = require('fs'), path = require('path');
 (async () => {
   const [mp4, out] = process.argv.slice(2).map(p => path.resolve(p)), tl = JSON.parse(fs.readFileSync(path.join(__dirname, 'timeline.json')));
@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const { execFileSync } = require('ch
   const F = s => Math.round(s * tl.fps), pick = [];
   for (const m of tl.media) {
     pick.push([m.cut, '첫 프레임', F(m.start)]);
-    if (samples && m.id === 'g6') pick.push([m.cut, '엔딩 카드', F(25.9)]); else pick.push([m.cut, '4A 스틸 시점', F(m.start + m.still)]);
+    if (samples && m.id === 'g7') pick.push([m.cut, '엔딩 카드', F(28.0)]); else pick.push([m.cut, '4A 스틸 시점', F(m.start + m.still)]);
     if (!samples) pick.push([m.cut, '마지막 프레임', F(m.end) - 1]);
   }
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', mp4, '-vf', `select=${pick.map(p => `eq(n\\,${p[2]})`).join('+')}`, '-fps_mode', 'passthrough', path.join(dir, '%02d.png')]);

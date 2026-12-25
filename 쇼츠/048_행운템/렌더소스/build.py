@@ -109,7 +109,7 @@ def build_media(plates=None):
 
 
 def held_voice(v):
-    """승인 원음에서 trims 구간만 빼고(048은 비어 있어 원음 그대로), holds 위치에는 디지털 무음만 끼운다. 그 밖의 샘플은 원음과 똑같다.
+    """승인 원음에서 trims 구간만 빼고(048 v3는 문장 경계 쉼 6곳), holds 위치에는 디지털 무음만 끼운다. 그 밖의 샘플은 원음과 똑같다.
     at/dur는 모두 원음 기준 초. 자르는 구간 피크가 -24dBFS를 넘으면 말소리일 수 있어 멈춘다."""
     import array, wave
     with wave.open(os.path.join(WORK, 'src', 'voice', v['file'])) as w:

@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 (async () => {
   const out = path.resolve(process.argv[2]), tl = JSON.parse(fs.readFileSync(__dirname + '/timeline.json')), f = s => s.toFixed(2);
-  const say = {}; tl.media.forEach(m => say[m.cut] = tl.captions.filter(c => c.start < m.end - .01 && c.end > m.start + .01).map(c => c.text.replace(/\*\*/g, '').replace(/\n/g, ' ')).join(' / ') || '여러분이 올해 꼭 품고 싶은 행운템, 하나만 댓글로 남겨보세요! (카드 질문)');
+  const say = {}; tl.media.forEach(m => say[m.cut] = tl.captions.filter(c => c.start < m.end - .01 && c.end > m.start + .01).map(c => c.text.replace(/\*\*/g, '').replace(/\n/g, ' ')).join(' / ') || '여러분 가방이나 책상에 두고 싶은 행운템, 하나만 댓글로 남겨보세요! (카드 질문)');
   const src = m => m.type === 'graphic' ? `직접 만든 그래픽 · 완성 후 홀드 ${m.hold}초` : `${m.type === 'clip' ? '실사 영상' : '실사 사진'} · Pexels ${m.src.replace('.jpg', '')}` + (m.hold ? ` · 얹은 글자·그림 홀드 ${m.hold}초` : '');
   const font = `@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf)}*{box-sizing:border-box}body{margin:0;background:#20252B;color:#fff;font-family:P;padding:30px}h1{font-size:40px;margin:0 0 22px}h1 small{font-size:24px;color:#AEB8C2;margin-left:14px}`;
   const cell = (img, a, b, c) => `<div class="c"><img src="${img}"><p><b>${a}</b><br>${b}<br><i>${c}</i></p></div>`;

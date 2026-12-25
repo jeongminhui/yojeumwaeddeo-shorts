@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
     const a = Math.round(m.start * 30), z = Math.round(m.end * 30) - 1;
     const shot = async f => { await p.evaluate(t => render(t, 'graphic'), f / 30); return p.screenshot({ clip: { x: 0, y: 560, width: 1080, height: 960 }, omitBackground: true }); };
     const last = await shot(z); let f = z; while (f > a && (await shot(f - 1)).equals(last)) f--;
-    const hold = (z + 1 - f) / 30, [lo, hi] = m.id === 'g6' ? [1, 1.5] : [2.2, 2.8], ok = hold >= lo - 1e-6 && hold <= hi + 1e-6; if (!ok) bad++;
+    const hold = (z + 1 - f) / 30, [lo, hi] = m.id === 'g7' ? [1, 1.5] : [2.2, 2.8], ok = hold >= lo - 1e-6 && hold <= hi + 1e-6; if (!ok) bad++;
     console.log(`${ok ? 'OK ' : 'BAD'} ${m.cut} 컷 ${(m.end - m.start).toFixed(2)}초 · 실제 완성 ${((f - a) / 30).toFixed(2)}초(계획 ${m.done}) · 정지 홀드 ${hold.toFixed(2)}초`); await p.close();
   };
   const q = tl.media.filter(m => 'done' in m); await Promise.all([0, 1, 2].map(async () => { while (q.length) await run(q.shift()); }));
