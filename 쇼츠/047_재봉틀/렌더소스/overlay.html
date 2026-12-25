@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 047 재봉틀 · 046 live-action@2 엔진(타임라인·자막·레이어 구조) 재사용, 장식·그래픽은 이 편용으로 새로 작성. 공통 모티프 = 바느질 땀(점선) -->
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--chip:#FFD400;--red:#FF3B30;--ok:#22C55E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 노랑 띠에 붙인 국내 배지 + 흰 굵은 2줄 타이틀 */
+#band{position:absolute;left:0;top:190px;width:1080px;height:16px;background:var(--acc)}
+#chip{position:absolute;top:190px;left:50%;transform:translateX(-50%);background:var(--chip);color:#1A1400;font-weight:800;font-size:36px;letter-spacing:-.5px;padding:8px 30px 11px;border-radius:0 0 14px 14px;line-height:1.15}
+.tl{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;letter-spacing:-4px;line-height:1.1;white-space:nowrap}
+#t1{top:284px;font-size:100px}#t2{top:404px;font-size:100px}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+.src2{margin-top:12px;font-weight:600;font-size:22px;color:#8A8A8A;letter-spacing:-.3px}
+.crd{position:absolute;left:24px;bottom:20px;font-weight:600;font-size:26px;color:#fff;background:rgba(0,0,0,.62);padding:5px 12px 8px;border-radius:7px;letter-spacing:-.5px}
+.pill{position:absolute;border-radius:20px;padding:12px 30px 18px;font-weight:900;font-size:56px;letter-spacing:-2.5px;box-shadow:0 14px 40px rgba(0,0,0,.45);white-space:nowrap;background:#fff;color:#111}
+.pill.y{background:var(--acc);color:#1A1400}
+.stamp{position:absolute;border:14px solid var(--red);border-radius:28px;color:var(--red);background:rgba(255,255,255,.94);text-align:center;font-weight:900;letter-spacing:-6px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+
+/* 실사 위 큰 글자(흰 카드 없이) */
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-size:152px;letter-spacing:-9px;line-height:1.15;color:#fff;white-space:nowrap;text-shadow:0 0 6px rgba(0,0,0,.9),0 8px 34px rgba(0,0,0,.85)}.big.y{color:var(--acc)}
+.big small{display:block;font-size:46px;font-weight:800;letter-spacing:-1.8px;color:#fff;margin-bottom:2px}
+.shade{position:absolute;left:0;right:0;top:0;height:430px;background:linear-gradient(rgba(6,9,13,.72),rgba(6,9,13,.42) 65%,transparent)}
+.crd.two{font-size:22px;line-height:1.27;bottom:7px;padding:1px 10px 4px}
+/* 05b 삐뚤어도 내 손길: 왼쪽 어두운 면 + 직접 그린 데님 덧댐과 삐뚤빼뚤한 땀 */
+#md .pn{position:absolute;left:0;top:0;bottom:0;width:640px;background:linear-gradient(90deg,rgba(7,10,14,.95) 0%,rgba(7,10,14,.88) 70%,transparent)}
+#md .h{position:absolute;left:52px;top:78px;font-weight:900;font-size:88px;letter-spacing:-4.6px;color:#fff;line-height:1.16;white-space:nowrap}#md .h b{color:var(--acc)}
+#md .pt{position:absolute;left:46px;top:300px;width:420px;height:300px}
+#md .n{position:absolute;left:54px;top:618px;color:#fff;white-space:nowrap}#md .n b{display:block;font-weight:900;font-size:46px;letter-spacing:-2px;color:var(--acc)}#md .n span{font-weight:700;font-size:31px;letter-spacing:-1.2px}
+
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#16202A 0%,#0E141B 60%,#090C10 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:20px;font-weight:600;font-size:26px;color:#B4BCC4;letter-spacing:-.5px}
+.gt{position:absolute;left:60px;top:52px;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2.6px;white-space:nowrap}.gt b{color:var(--acc)}
+.gs{position:absolute;left:62px;top:132px;font-weight:600;font-size:32px;color:#AEB8C2;letter-spacing:-.9px}
+.abs{position:absolute}.abs svg{width:100%;height:100%;display:block}
+/* 공통: 바느질 땀 테두리 · 기준 배지 */
+.st{position:absolute;border:5px dashed rgba(255,212,0,.55);border-radius:34px}
+.bdg{display:inline-block;background:var(--acc);color:#1A1400;font-weight:900;font-size:38px;letter-spacing:-1.6px;border-radius:12px;padding:6px 22px 11px}
+.k{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:58px;letter-spacing:-2.6px;white-space:nowrap}
+.v{position:absolute;left:0;right:0;text-align:center;color:var(--acc);font-weight:900;font-size:226px;letter-spacing:-12px;line-height:1.1;white-space:nowrap}
+.bw{position:absolute;left:0;right:0;text-align:center}
+.r{position:absolute;left:60px;width:960px;height:134px;border-radius:24px;background:#1C2630;color:#fff}.r .n{position:absolute;left:36px;top:22px;font-weight:900;font-size:42px;letter-spacing:-1.9px;white-space:nowrap}.r .s{position:absolute;left:37px;top:80px;font-weight:700;font-size:29px;color:#AEB8C2;letter-spacing:-.9px;white-space:nowrap}.r .p{position:absolute;right:36px;top:27px;font-weight:900;font-size:64px;letter-spacing:-3px;color:var(--acc);white-space:nowrap}
+/* g2 전년=100 막대 */
+#g2 .bl{position:absolute;left:60px;width:190px;text-align:right;font-weight:800;font-size:38px;letter-spacing:-1.6px;color:#C8D0D8;white-space:nowrap}
+#g2 .br{position:absolute;left:276px;height:84px;border-radius:0 18px 18px 0;transform-origin:0 50%}
+#g2 .bv{position:absolute;font-weight:900;font-size:52px;letter-spacing:-2px;color:#fff;white-space:nowrap}
+/* g3 두 칸 대조 */
+#g3 .c{position:absolute;top:166px;width:450px;height:560px;border-radius:32px;text-align:center;background:#1C2630;color:#fff}#g3 .c .s{position:absolute;left:0;right:0;top:34px;font-weight:800;font-size:36px;letter-spacing:-1.4px;color:#AEB8C2}#g3 .c .w{position:absolute;left:0;right:0;top:92px;font-weight:900;font-size:76px;letter-spacing:-4px;line-height:1.16;white-space:nowrap}#g3 .c .m{position:absolute;left:28px;right:28px;top:380px;height:146px;border-radius:24px;background:#2A3744;font-weight:900;font-size:64px;letter-spacing:-3.4px;line-height:134px;white-space:nowrap}#g3 .c svg{position:absolute;left:195px;top:300px;width:60px;height:56px}
+#g3 #w2{background:var(--acc);color:#1A1400}#g3 #w2 .s{color:#5A4B00}#g3 #w2 .m{background:#1A1400;color:var(--acc)}
+#g3 .eq{position:absolute;left:488px;top:206px;width:104px;height:104px;border-radius:52px;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.5)}#g3 .eq svg{width:104px;height:104px;display:block}
+/* g4 설문 */
+#g4 .pp{position:absolute;top:146px;width:84px;height:150px}#g4 .pp svg{width:84px;height:150px;display:block}
+#g4 .v{top:300px;font-size:208px}
+#g4 .q4{position:absolute;left:0;right:0;top:530px;text-align:center;color:#fff;font-weight:800;font-size:40px;letter-spacing:-1.9px;white-space:nowrap}
+#g4 .sv{position:absolute;left:0;right:0;top:732px;text-align:center;font-weight:700;font-size:31px;color:#DCE3EA;letter-spacing:-1px;white-space:nowrap}
+/* g5 똑같은 결과물 격자 */
+#g5 .t{position:absolute;width:236px;height:180px;border-radius:22px;background:#1C2630}#g5 .t svg{position:absolute;left:58px;top:24px;width:120px;height:132px}
+#g5 .same{position:absolute;left:822px;top:158px;width:200px;text-align:center;color:#fff;font-weight:900;font-size:44px;letter-spacing:-2px;line-height:1.3}#g5 .same b{display:block;color:var(--acc);font-size:112px;letter-spacing:-6px;line-height:1.25}#g5 .same i{display:block;font-style:normal;color:#AEB8C2;font-size:32px;letter-spacing:-1.4px;font-weight:800}
+#g5 .cur{position:absolute;left:836px;top:520px;width:170px;height:190px}
+/* g6 엔딩 카드 */
+#g6{background:radial-gradient(120% 90% at 50% 42%,#1D2B3A 0%,#121B26 58%,#0B1017 100%)}
+#g6 .chip7{position:absolute;left:50%;top:44px;width:206px;margin-left:-103px;height:54px;line-height:45px;border:3px solid var(--acc);border-radius:999px;color:var(--acc);text-align:center;font-weight:800;font-size:31px;letter-spacing:-1px}
+#g6 .flow{position:absolute;left:0;right:0;top:112px;text-align:center;color:#E6ECF2;font-weight:800;font-size:50px;letter-spacing:-2.4px;line-height:1.3;white-space:nowrap}#g6 .flow b{color:var(--acc);font-weight:900}
+#g6 .hr{position:absolute;left:90px;right:90px;top:200px;height:3px;background:#2F3F50}
+#g6 .q{position:absolute;left:0;right:0;top:222px;text-align:center;color:#fff;font-weight:900;font-size:80px;letter-spacing:-4.2px;line-height:1.24;white-space:nowrap}#g6 .q b{display:block;color:var(--acc);font-size:124px;letter-spacing:-6.4px;line-height:1.2}#g6 .q span{position:relative;display:inline-block}
+#g6 .ul{position:absolute;left:0;right:0;bottom:-6px;height:11px;border-radius:6px;background:var(--acc);transform-origin:0 50%}
+#g6 .act{position:absolute;left:120px;width:840px;top:744px;height:108px;display:flex;gap:20px}#g6 .act div{flex:1;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:900;font-size:50px;letter-spacing:-2px;padding-bottom:4px}#g6 .act .c1{background:#F4F6F8;color:#141B23}#g6 .act .c2{background:#E0002D;color:#fff}#g6 .act svg{width:48px;height:48px}
+#g6 .nx{position:absolute;left:0;right:0;top:872px;text-align:center;font-weight:800;font-size:36px;letter-spacing:-1.5px;color:#C8D0D8}
+</style>
+</head>
+<body>
+<div id="band"></div><div id="chip"></div><div id="t1" class="tl"></div><div id="t2" class="tl"></div>
+<div id="ai" class="deco"><div class="shade"></div><div class="big" style="top:70px"><small>글도, 그림도</small>AI가 다 해 줘도</div><div class="crd">영상: Mixkit</div></div>
+<div id="ws" class="deco"><div class="shade"></div><div class="big y" style="top:70px"><small>퇴근 후</small>재봉틀 공방</div><div class="crd two">서울 성수동·합정동 원데이 클래스 · 퇴근 후 성동구 공방(12/16)<br>출처: 머니투데이 (2026-12-19) · 영상: Pexels · 실제 공방·수강생과 무관</div></div>
+<div id="th" class="deco"><div class="crd">영상: Pexels</div></div>
+<div id="bt" class="deco"><div class="crd">영상: Pexels · 출처: 머니투데이 (2026-12-19)</div></div>
+<div id="pt" class="deco"><div class="crd">영상: Pexels · 실제 공방·수강생과 무관</div></div>
+<div id="md" class="deco"><div class="pn"></div><div class="h">삐뚤어도<br><b>내 손길</b></div><svg class="pt" viewBox="0 0 420 300"><path d="M34 30L386 22L396 270L28 280Z" fill="#3E6A9B"/><path d="M34 30L386 22L396 270L28 280Z" fill="none" stroke="#9DBBD8" stroke-width="6" stroke-dasharray="3 5"/><g id="stc" fill="none" stroke-width="9" stroke-linecap="round"><path d="M62 49L89 49" stroke="#FFD400"/><path d="M96 44L128 58" stroke="#FFD400"/><path d="M157 57L178 44" stroke="#FFD400"/><path d="M202 40L216 51" stroke="#FFD400"/><path d="M242 43L270 54" stroke="#FFD400"/><path d="M275 44L306 41" stroke="#FFD400"/><path d="M332 51L347 49" stroke="#FFD400"/><path d="M367 52L370 74" stroke="#FFD400"/><path d="M366 86L363 121" stroke="#FFD400"/><path d="M373 134L371 153" stroke="#FFD400"/><path d="M378 173L369 207" stroke="#FFD400"/><path d="M363 208L377 238" stroke="#FFD400"/><path d="M363 242L326 253" stroke="#FFD400"/><path d="M312 255L290 249" stroke="#FFD400"/><path d="M268 261L252 257" stroke="#FFD400"/><path d="M219 247L199 252" stroke="#FFD400"/><path d="M171 248L147 247" stroke="#FFD400"/><path d="M138 256L116 262" stroke="#FFD400"/><path d="M82 249L70 265" stroke="#FFD400"/><path d="M57 241L43 214" stroke="#FFD400"/><path d="M52 205L59 188" stroke="#FFD400"/><path d="M55 178L46 145" stroke="#FFD400"/><path d="M52 129L51 112" stroke="#FFD400"/><path d="M63 87L55 78" stroke="#FFD400"/><path d="M103 117L116 116" stroke="#fff"/><path d="M134 106L168 104" stroke="#fff"/><path d="M176 109L196 109" stroke="#fff"/><path d="M227 102L247 99" stroke="#fff"/><path d="M248 112L287 109" stroke="#fff"/><path d="M301 107L318 108" stroke="#fff"/><path d="M91 164L123 152" stroke="#fff"/><path d="M137 148L169 161" stroke="#fff"/><path d="M176 161L208 157" stroke="#fff"/><path d="M211 160L246 162" stroke="#fff"/><path d="M255 156L278 152" stroke="#fff"/><path d="M297 155L332 148" stroke="#fff"/><path d="M100 204L136 204" stroke="#fff"/><path d="M132 205L170 209" stroke="#fff"/><path d="M183 205L202 203" stroke="#fff"/><path d="M210 204L234 194" stroke="#fff"/><path d="M250 203L268 194" stroke="#fff"/><path d="M290 205L319 204" stroke="#fff"/></g></svg><div class="n"><b>비저블 멘딩</b><span>바느질 자국을 드러내 개성으로</span></div><div class="crd two">보도 서술을 바탕으로 한 해석 · 영상: Pexels<br>출처: 머니투데이 (2026-12-19) · 문화일보 (2026-11-23)</div></div>
+<div id="g1" class="panel">
+  <div class="st" style="left:60px;top:38px;width:960px;height:416px"></div>
+  <div class="k" style="top:62px">틱톡 #SewingTok 영상</div><div class="v" style="top:128px"><span class="cnt"></span></div><div class="bw" style="top:374px"><span class="bdg">글로벌 기준 · 최근 1년</span></div>
+  <div class="r" style="top:478px"><div class="n">틱톡 #CraftTok 영상</div><div class="s">수공예 해시태그 · 글로벌 기준 · 최근 1년</div><div class="p">+60%</div></div>
+  <div class="r" style="top:628px"><div class="n">핀터레스트 ‘sashiko ideas’ 검색</div><div class="s">일본 전통 바느질 · 2026 취미 트렌드 보고서 · 전년 대비</div><div class="p" style="font-size:58px;top:31px">+1,509%</div></div>
+  <div class="src" style="font-size:23px">출처: 문화일보 (2026-11-23) · 아시아경제 (2026-11-28) · 보그비즈니스 틱톡 데이터 분석 인용</div>
+</div>
+<div id="g2" class="panel">
+  <div class="st" style="left:60px;top:38px;width:960px;height:416px"></div>
+  <div class="k" style="top:62px">쇼피파이 공예 재료 매출</div><div class="v" style="top:128px"><span class="cnt"></span></div><div class="bw" style="top:374px"><span class="bdg">글로벌 기준 · 2026-09-30 기준</span></div>
+  <div class="bl" style="top:496px">1년 전</div><div class="br" style="top:478px;width:430px;background:#4A5B6C"></div><div class="bv" style="left:726px;top:488px;color:#C8D0D8">100</div>
+  <div class="bl" style="top:596px">올해</div><div class="br" style="top:578px;width:666px;background:var(--acc)"></div><div class="bv" style="left:816px;top:588px;color:#1A1400">155</div>
+  <div class="bw ln" style="top:694px;color:#fff;font-weight:800;font-size:40px;letter-spacing:-1.7px">뜨개질·코바늘 용품은 <b style="color:var(--acc);font-weight:900">+48%</b></div>
+  <div class="src" style="font-size:24px">출처: ZDNet 코리아 (2026-12-07) · 수도시민경제 (2026-12-06) · 막대는 1년 전 = 100 환산</div>
+</div>
+<div id="g3" class="panel">
+  <div class="gt">돈 아끼려는 것만은 <b>아니었다</b></div>
+  <div class="c" id="w1" style="left:60px"><div class="s">펀플레이션</div><div class="w">여가 물가<br>부담</div><svg viewBox="0 0 60 56"><path d="M30 4V48M8 28L30 50L52 28" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="m">저렴한 취미</div></div>
+  <div class="c" id="w2" style="left:570px"><div class="s">디지털 과부하</div><div class="w">디지털<br>피로</div><svg viewBox="0 0 60 56"><path d="M30 4V48M8 28L30 50L52 28" fill="none" stroke="#1A1400" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="m">아날로그 위안</div></div>
+  <div class="eq"><svg viewBox="0 0 104 104"><path d="M22 52H82M36 36L20 52L36 68M68 36L84 52L68 68" fill="none" stroke="#141B23" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="src" style="font-size:25px">출처: ZDNet 코리아 (2026-12-07) · 수도시민경제 (2026-12-06) · 매체 서술 기반</div>
+</div>
+<div id="g4" class="panel">
+  <div class="gt">한국 성인 <b>10명 중 7명</b></div><div class="pp" style="left:60px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#FFD400"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#FFD400"/></svg></div><div class="pp" style="left:157px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#FFD400"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#FFD400"/></svg></div><div class="pp" style="left:254px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#FFD400"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#FFD400"/></svg></div><div class="pp" style="left:351px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#FFD400"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#FFD400"/></svg></div><div class="pp" style="left:448px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#FFD400"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#FFD400"/></svg></div><div class="pp" style="left:545px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#FFD400"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#FFD400"/></svg></div><div class="pp" style="left:642px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#FFD400"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#FFD400"/></svg></div><div class="pp" style="left:739px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#33414F"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#33414F"/></svg></div><div class="pp" style="left:836px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#33414F"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#33414F"/></svg></div><div class="pp" style="left:933px"><svg viewBox="0 0 84 150"><circle cx="42" cy="30" r="25" fill="#33414F"/><path d="M8 146V94Q8 64 42 64Q76 64 76 94V146Z" fill="#33414F"/></svg></div>
+  <div class="v"><span class="cnt"></span></div>
+  <div class="q4">“디지털 기기 사용이 많아질수록 아날로그 활동이 필요하다”</div>
+  <div class="r" style="top:606px;height:112px"><div class="n" style="top:28px;font-size:39px">AI가 발달할수록 아날로그가 소중</div><div class="p" style="top:17px">64.3%</div></div>
+  <div class="sv">엠브레인 트렌드모니터 (2026년 3월, 만 19~59세 성인 1,000명)</div><div class="src" style="font-size:24px">출처: 머니투데이 (2026-12-19)</div>
+</div>
+<div id="g5" class="panel">
+  <div class="gt">‘딸깍’ 하면 <b>남들과 똑같이</b></div><div class="t" style="left:60px;top:152px"><svg viewBox="0 0 120 132"><path d="M36 8L6 28L16 58L30 52V124H90V52L104 58L114 28L84 8Q60 28 36 8Z" fill="#8FA6BC"/><path d="M60 58L66 76L84 82L66 88L60 106L54 88L36 82L54 76Z" fill="#fff"/></svg></div><div class="t" style="left:312px;top:152px"><svg viewBox="0 0 120 132"><path d="M36 8L6 28L16 58L30 52V124H90V52L104 58L114 28L84 8Q60 28 36 8Z" fill="#8FA6BC"/><path d="M60 58L66 76L84 82L66 88L60 106L54 88L36 82L54 76Z" fill="#fff"/></svg></div><div class="t" style="left:564px;top:152px"><svg viewBox="0 0 120 132"><path d="M36 8L6 28L16 58L30 52V124H90V52L104 58L114 28L84 8Q60 28 36 8Z" fill="#8FA6BC"/><path d="M60 58L66 76L84 82L66 88L60 106L54 88L36 82L54 76Z" fill="#fff"/></svg></div><div class="t" style="left:60px;top:348px"><svg viewBox="0 0 120 132"><path d="M36 8L6 28L16 58L30 52V124H90V52L104 58L114 28L84 8Q60 28 36 8Z" fill="#8FA6BC"/><path d="M60 58L66 76L84 82L66 88L60 106L54 88L36 82L54 76Z" fill="#fff"/></svg></div><div class="t" style="left:312px;top:348px"><svg viewBox="0 0 120 132"><path d="M36 8L6 28L16 58L30 52V124H90V52L104 58L114 28L84 8Q60 28 36 8Z" fill="#8FA6BC"/><path d="M60 58L66 76L84 82L66 88L60 106L54 88L36 82L54 76Z" fill="#fff"/></svg></div><div class="t" style="left:564px;top:348px"><svg viewBox="0 0 120 132"><path d="M36 8L6 28L16 58L30 52V124H90V52L104 58L114 28L84 8Q60 28 36 8Z" fill="#8FA6BC"/><path d="M60 58L66 76L84 82L66 88L60 106L54 88L36 82L54 76Z" fill="#fff"/></svg></div><div class="t" style="left:60px;top:544px"><svg viewBox="0 0 120 132"><path d="M36 8L6 28L16 58L30 52V124H90V52L104 58L114 28L84 8Q60 28 36 8Z" fill="#8FA6BC"/><path d="M60 58L66 76L84 82L66 88L60 106L54 88L36 82L54 76Z" fill="#fff"/></svg></div><div class="t" style="left:312px;top:544px"><svg viewBox="0 0 120 132"><path d="M36 8L6 28L16 58L30 52V124H90V52L104 58L114 28L84 8Q60 28 36 8Z" fill="#8FA6BC"/><path d="M60 58L66 76L84 82L66 88L60 106L54 88L36 82L54 76Z" fill="#fff"/></svg></div><div class="t" style="left:564px;top:544px"><svg viewBox="0 0 120 132"><path d="M36 8L6 28L16 58L30 52V124H90V52L104 58L114 28L84 8Q60 28 36 8Z" fill="#8FA6BC"/><path d="M60 58L66 76L84 82L66 88L60 106L54 88L36 82L54 76Z" fill="#fff"/></svg></div>
+  <div class="same"><i>AI 결과물 예시</i><b>9개</b>전부 똑같다</div>
+  <svg class="cur" viewBox="0 0 170 190"><g stroke="#FFD400" stroke-width="10" stroke-linecap="round"><path d="M62 10V34M14 28L32 46M110 28L92 46M4 76H28"/></g><path d="M56 62V166L82 142L98 182L122 172L105 133H140Z" fill="#fff" stroke="#0E141B" stroke-width="6" stroke-linejoin="round"/></svg>
+  <div class="src" style="font-size:24px">보도 서술을 바탕으로 한 해석 · 출처: 머니투데이 (2026-12-19)</div>
+</div>
+<div id="g6" class="panel">
+  <div class="chip7">한 줄 요약</div>
+  <div class="flow">다 똑같아질수록 <b>서툰 손작업이 개성</b></div><div class="hr"></div>
+  <div class="q">여러분이 요즘<b>손으로 직접</b>만들고 싶은 것,<br><span>하나만 댓글로 남겨보세요!<i class="ul"></i></span></div>
+  <div class="act"><div class="c1"><svg viewBox="0 0 50 50"><path d="M8 7H42Q47 7 47 12V32Q47 37 42 37H24L13 46V37H8Q3 37 3 32V12Q3 7 8 7Z" fill="#141B23"/><circle cx="15" cy="22" r="3.4" fill="#FFD400"/><circle cx="25" cy="22" r="3.4" fill="#FFD400"/><circle cx="35" cy="22" r="3.4" fill="#FFD400"/></svg>댓글</div><div class="c2">구독</div></div>
+  <div class="nx">다음 편에서도 또 짚어줄게요</div>
+</div>
+<div id="label">자료화면</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){['t1','t2'].forEach(id=>{const el=$(id),sp=el.firstChild;let fs=100;el.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}})}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;tl.header.lines.forEach((s,i)=>$('t'+(i+1)).innerHTML='<span>'+s+'</span>');
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+const q=(id,s)=>$(id).querySelector(s);
+function stamp(el,u,t,r){const k=(u-t)/.18;el.style.opacity=clamp(k*2).toFixed(3);el.style.transform='rotate('+r+'deg) scale('+(1.9-.9*easeOutCubic(k)).toFixed(3)+')'}
+function growX(el,u,t,d){el.style.transform='scaleX('+easeOutCubic((u-t)/d).toFixed(3)+')'}
+const qa=s=>[...document.querySelectorAll(s)],num=n=>Math.round(n).toLocaleString('en-US');
+const qAll=(id,sel)=>[...$(id).querySelectorAll(sel)];
+const cnt=(id,v,u,t,d,f)=>{q(id,'.cnt').textContent=(id==='g4'?'':'+')+(v*easeOutCubic((u-t)/d)).toFixed(f)+'%'};
+function renderAI(u){pop(q('ai','.big'),u,-.05,.2,0,-30)}
+function renderWS(u){pop(q('ws','.big'),u,-.02,.22,0,30)}
+function renderNO(){} // 02b·04b·06a는 자막과 출처 줄만
+function renderMD(u){pop(q('md','.pn'),u,-.05,.15,0,0);pop(q('md','.h'),u,-.02,.2,-30,0);pop(q('md','.pt'),u,.02,.2,-30,0);
+  const p=[...$('stc').children];p.forEach((e,i)=>e.style.opacity=u>=.1+.3*i/p.length?1:0);pop(q('md','.n'),u,.22,.2,-20,0)}
+function renderG1(u){pop(q('g1','.st'),u,0,.15,0,0);pop(q('g1','.k'),u,0,.15,0,10);cnt('g1',90,u,.02,.38,0);pop(q('g1','.bw'),u,.1,.18,0,10);qAll('g1','.r').forEach((e,i)=>pop(e,u,.2+.1*i,.2,-40,0))}
+function renderG2(u){pop(q('g2','.st'),u,0,.15,0,0);pop(q('g2','.k'),u,0,.15,0,10);cnt('g2',55,u,.02,.33,0);pop(q('g2','.bw'),u,.08,.18,0,10);qAll('g2','.bl').forEach((e,i)=>pop(e,u,.08+.06*i,.15,0,0));qAll('g2','.br').forEach((e,i)=>growX(e,u,.1+.06*i,.26));qAll('g2','.bv').forEach((e,i)=>pop(e,u,.22+.03*i,.17,0,0));pop(q('g2','.ln'),u,.24,.18,0,10)}
+function renderG3(u){pop(q('g3','.gt'),u,0,.15,0,12);pop($('w1'),u,.02,.2,-40,0);pop($('w2'),u,.2,.22,40,0);pop(q('g3','.eq'),u,.24,.18,0,0)}
+function renderG4(u){pop(q('g4','.gt'),u,0,.15,0,12);qAll('g4','.pp').forEach((e,i)=>pop(e,u,.02+.02*i,.14,0,16));cnt('g4',69.9,u,.04,.36,1);pop(q('g4','.q4'),u,.18,.18,0,10);pop(q('g4','.r'),u,.26,.2,-40,0);pop(q('g4','.sv'),u,.1,.15,0,0)}
+function renderG5(u){pop(q('g5','.gt'),u,0,.15,0,12);qAll('g5','.t').forEach((e,i)=>pop(e,u,.02+.035*i,.14,0,0));pop(q('g5','.same'),u,.3,.18,30,0);stamp(q('g5','.cur'),u,.4,0)}
+function renderG6(u){pop(q('g6','.chip7'),u,0,.2,0,-14);pop(q('g6','.flow'),u,.05,.22,0,14);growX(q('g6','.hr'),u,.1,.3);pop(q('g6','.q'),u,.1,.25,0,30);growX(q('g6','.ul'),u,CUR.askAt,.3);pop(q('g6','.act'),u,.7,.22,0,24);pop(q('g6','.nx'),u,.95,.2,0,12)}
+const DECO={ai:renderAI,ws:renderWS,th:renderNO,bt:renderNO,pt:renderNO,md:renderMD},PAN={g1:renderG1,g2:renderG2,g3:renderG3,g4:renderG4,g5:renderG5,g6:renderG6};
+// layer: all(합성용) | graphic(장식·그래픽만) | text(헤더·라벨·자막만) — 4A 레이어 검수용
+function render(t,layer='all'){const seg=segAt(t);CUR=seg;const u=t-seg.start,G=layer!=='text',T=layer!=='graphic';
+  ['band','chip','t1','t2','cap'].forEach(i=>$(i).style.visibility=T?'visible':'hidden');
+  $('label').style.display=seg.label&&T?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.entries(DECO).forEach(([id,fn])=>{const on=G&&seg.deco===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  Object.entries(PAN).forEach(([id,fn])=>{const on=G&&seg.type==='graphic'&&seg.id===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  setCaption(t)}
+</script>
+</body></html>
