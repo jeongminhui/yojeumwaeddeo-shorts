@@ -5,11 +5,11 @@
   "style": "실사",
   "format": "shorts",
   "topic": "반전",
-  "seconds": 26.5,
-  "why": "연말연초라서 행운템이 팔린다는 반박을 먼저 꺼낸 뒤, 29CM 액막이 상품 판매량 29배·'행운' 검색 +74%가 2026년 1월부터 10월까지의 전년 동기 대비 숫자라 계절 특수가 아님을 보여 준다. 이어 쾰른대 연구진(2010)의 '행운의 공' 실험(퍼팅 성공 10회 중 평균 6.42 vs 4.75, 상대 증가 35.2%)으로, 물건 자체가 운을 바꾸는 게 아니라 '잘 될 거야'라는 자신감(자기효능감)이 수행을 끌어올린다는 심리를 짚는다. 매일경제 2026-12-18과 Damisch, Stoberock & Mussweiler (2010) Psychological Science 21(7), 1014–1020을 기준으로 한다.",
-  "answer": "행운템이 운을 바꾸는 게 아니라, '잘 될 거야'라는 자신감이 집중력을 끌어올린다 — 29배는 연말 특수가 아니라 연중 내내 커진 자신감 소비다.",
+  "seconds": 31.0,
+  "why": "연말연초라서 행운템이 팔린다는 반박을 먼저 꺼낸 뒤, 29CM 액막이 상품 판매량 29배·'행운' 검색 +74%가 2026년 1월부터 10월까지의 전년 동기 대비 숫자라 계절 특수가 아님을 보여 준다. 이어 경기·진로가 불안할수록 사람들이 작은 '확신'(행운템)을 찾는다는 배경을 짚고, 쾰른대 연구진(2010)의 '행운의 공' 실험(퍼팅 성공 10회 중 평균 6.42 vs 4.75, 상대 증가 35.2%)으로, 물건 자체가 운을 바꾸는 게 아니라 '잘 될 거야'라는 자신감(자기효능감)이 수행을 끌어올린다는 심리를 짚는다. 매일경제 2026-12-18과 Damisch, Stoberock & Mussweiler (2010) Psychological Science 21(7), 1014–1020을 기준으로 한다.",
+  "answer": "행운템이 운을 바꾸는 게 아니라, '잘 될 거야'라는 자신감이 집중력을 끌어올린다 — 29배는 연말 특수가 아니라 불안할수록 작은 확신을 찾는 자신감 소비다.",
   "level": 3,
-  "limit": "매일경제 2026-12-18 13:27(변덕호 기자) https://www.mk.co.kr/news/economy/12237693 — 29CM이 올해 1월부터 10월까지 '행운' 관련 키워드 검색량이 전년 동기 대비 74% 이상 증가, 액막이 상품 판매량은 같은 기간 29배 늘었다고 밝힌 기사다(플랫폼 자체 집계, 전체 시장 아님). '연말연초라서 그런 거 아니냐고요?'는 시청자가 흔히 떠올릴 반박을 대본이 먼저 꺼내는 말이고, '아닙니다. 1월부터 10월, 작년 같은 기간 대비 숫자거든요.'는 기사가 밝힌 기간(2026년 1~10월 · 전년 동기 대비, 11~12월 미포함)을 그대로 따른 것이다. 독일 연구진은 Damisch, Stoberock & Mussweiler (2010), Psychological Science 21(7), 1014–1020, DOI 10.1177/0956797610372631 — 쾰른대학교, Experiment 1은 대학생 28명(남 12·여 16)이 100cm에서 10회 퍼팅, '행운의 공' M=6.42(SD 1.88) vs '일반 공' M=4.75(SD 2.15), t(26)=2.14, p<.05, d=0.83. 35%는 두 평균의 상대 증가율 (6.42−4.75)/4.75=35.2%를 '약 35%'로 말한 것이며 원논문에 35%라는 수치가 직접 적혀 있지는 않다(절대 차이는 10회 중 +1.67개, 64.2% vs 47.5%). 원논문이 확인한 기전은 지각된 자기효능감(perceived self-efficacy)이고 Experiment 4에서 과제 지속성(task persistence)이 경로 중 하나다 — '집중력'은 이를 대중적으로 풀어 쓴 표현이다. 한국심리학신문 2026-12-25 http://psytimes.co.kr/news/view.php?idx=13330 은 보조 맥락으로만 쓰며, 이 기사는 연구자명을 '리샨 다민쉬'로 적었으나 원논문 저자명은 Lysann Damisch이고, 통제 조건을 '아무 말도 듣지 못한 집단'으로 적었으나 원논문 대조군은 중립 공을 주며 “This is the ball everyone has used so far”라고 말한 집단이며, 도파민 언급은 원논문에 없다. 기사·SNS 사진과 29CM 화면 캡처는 쓰지 않고 직접 만든 카드로 시각화한다.",
+  "limit": "매일경제 2026-12-18 13:27(변덕호 기자) https://www.mk.co.kr/news/economy/12237693 — 29CM이 올해 1월부터 10월까지 '행운' 관련 키워드 검색량이 전년 동기 대비 74% 이상 증가, 액막이 상품 판매량은 같은 기간 29배 늘었다고 밝힌 기사다(플랫폼 자체 집계, 전체 시장 아님). '연말연초라서 그런 거 아니냐고요?'는 시청자가 흔히 떠올릴 반박을 대본이 먼저 꺼내는 말이고, '아닙니다. 1월부터 10월, 작년 같은 기간 대비 숫자거든요.'는 기사가 밝힌 기간(2026년 1~10월 · 전년 동기 대비, 11~12월 미포함)을 그대로 따른 것이다. 독일 연구진은 Damisch, Stoberock & Mussweiler (2010), Psychological Science 21(7), 1014–1020, DOI 10.1177/0956797610372631 — 쾰른대학교, Experiment 1은 대학생 28명(남 12·여 16)이 100cm에서 10회 퍼팅, '행운의 공' M=6.42(SD 1.88) vs '일반 공' M=4.75(SD 2.15), t(26)=2.14, p<.05, d=0.83. 35%는 두 평균의 상대 증가율 (6.42−4.75)/4.75=35.2%를 '약 35%'로 말한 것이며 원논문에 35%라는 수치가 직접 적혀 있지는 않다(절대 차이는 10회 중 +1.67개, 64.2% vs 47.5%). 원논문이 확인한 기전은 지각된 자기효능감(perceived self-efficacy)이고 Experiment 4에서 과제 지속성(task persistence)이 경로 중 하나다 — '집중력'은 이를 대중적으로 풀어 쓴 표현이다. 한국심리학신문 2026-12-25 http://psytimes.co.kr/news/view.php?idx=13330 은 보조 맥락으로만 쓰며, 이 기사는 연구자명을 '리샨 다민쉬'로 적었으나 원논문 저자명은 Lysann Damisch이고, 통제 조건을 '아무 말도 듣지 못한 집단'으로 적었으나 원논문 대조군은 중립 공을 주며 “This is the ball everyone has used so far”라고 말한 집단이며, 도파민 언급은 원논문에 없다. 또 '경기·진로가 불안할수록 사람들은 작은 '확신'을 찾습니다.'는 기사가 전한 배경 분석(불확실한 미래에 대한 불안, 취업과 진로, 경제적 부담)을 한 줄로 요약한 표현이며 별도 통계 수치가 아니다. 기사·SNS 사진과 29CM 화면 캡처는 쓰지 않고 직접 만든 카드로 시각화한다.",
   "cues": [
     {
       "act": 1,
@@ -20,32 +20,32 @@
       "source_windows": [
         [
           0.0,
-          3.2
+          3.0
         ]
       ]
     },
     {
       "act": 2,
-      "at": 3.2,
+      "at": 3.0,
       "action": "회의적인 시선 카드 — 달력 '12월'과 선물 상자 아이콘 위로 말풍선 '연말연초 특수 아니야?'가 뜨고 물음표가 크게 튀어 오른다. 각주 '예상 반박: 연말연초 시즌 특수'",
       "say": "연말연초라서 그런 거 아니냐고요?",
       "source": "시청자가 흔히 떠올릴 반박을 대본이 먼저 꺼내는 말이다(기사에 직접 인용문으로 있는 문장은 아님). 매일경제 기사는 수치의 기간을 \"올해 1월부터 10월까지\"로 밝혀 11~12월(연말연초)을 포함하지 않는다 — https://www.mk.co.kr/news/economy/12237693",
       "source_windows": [
         [
-          3.2,
-          5.6
+          3.0,
+          5.7
         ]
       ]
     },
     {
       "act": 2,
-      "at": 5.6,
+      "at": 5.7,
       "action": "달력 1월→10월 구간 막대가 채워지고 11·12월 칸은 비어 있는 그래픽 + '전년 동기 대비' 카운터 — '행운 검색 +74%' · '액막이 판매 29배'가 나란히 뜬다. 각주 '출처: 매일경제 (2026-12-18) · 29CM 올해 1~10월 vs 작년 1~10월'",
       "say": "아닙니다. 1월부터 10월, 작년 같은 기간 대비 숫자거든요.",
       "source": "매일경제 2026-12-18 13:27(변덕호 기자) https://www.mk.co.kr/news/economy/12237693 — \"29CM에서는 올해 1월부터 10월까지 ‘행운’ 관련 키워드 검색량이 전년 동기 대비 74% 이상 증가했다. 액막이 상품 판매량은 같은 기간 29배 늘었다.\" · 보조(화면 카드용, 대본에는 숫자 2개 상한 때문에 미사용): \"투썸플레이스는 지난 10월 캐릭터 ‘가나디’와 협업해 ‘행운의 가나디’ 한정판 굿즈 5종을 선보였다 ... 출시 3주 만에 약 80%의 판매율을 기록했다.\" · \"지난 11월 초 대학가 인근 매장에서 진행한 ‘행운 카페’ 이벤트 ... 체험 신청 경쟁률은 약 36대 1에 달했다.\"",
       "source_windows": [
         [
-          5.6,
+          5.7,
           10.2
         ]
       ]
@@ -53,40 +53,54 @@
     {
       "act": 3,
       "at": 10.2,
-      "action": "퍼팅 그린 대조 카드 — '행운의 공' 6.42개(10회 중) vs '일반 공' 4.75개, 상대 증가 '+35.2% → 약 35%' 카운터가 터진다. 작은 각주 '출처: Psychological Science (2010) · 쾰른대 대학생 28명 · 100cm · 10회 퍼팅'",
-      "say": "독일 연구진은 '행운의 공'이라 믿은 것만으로 퍼팅 성공률이 35% 오른 걸 확인했습니다.",
-      "source": "Damisch, L., Stoberock, B., & Mussweiler, T. (2010). Keep Your Fingers Crossed! How Superstition Improves Performance. Psychological Science, 21(7), 1014–1020. DOI 10.1177/0956797610372631 — https://www.hf.uni-koeln.de/data/dppsenglich/File/PDFSStudien/PsychS21_7.pdf · Experiment 1: \"We recruited 28 university students (12 males, 16 females) as participants and randomly assigned them to a superstition-activated or a control condition.\" · \"the experimenter said, ‘Here is your ball. So far it has turned out to be a lucky ball’ (superstition-activated condition) or ‘This is the ball everyone has used so far’ (control condition). Finally, participants performed the required 10 putts from a distance of 100 cm.\" · \"participants performed better when playing with an ostensibly lucky ball (M = 6.42, SD = 1.88) rather than a neutral ball (M = 4.75, SD = 2.15), t(26) = 2.14, p < .05, Cohen’s d = 0.83.\" · 상대 증가율 (6.42−4.75)/4.75 = 35.16% → '약 35%'(원논문에 35% 직접 표기 없음, 저희 계산).",
+      "action": "불안 그래픽 카드 — 흔들리는 경기·진로 그래프와 고민하는 사람 아이콘 위로 '불안할수록 → 작은 확신' 문구가 뜨고, 가방 키링·책상 위 행운 인형 실사와 겹쳐진다. 작은 각주 '배경: 매일경제 (2026-12-18) · 불확실한 미래에 대한 불안'",
+      "say": "경기·진로가 불안할수록 사람들은 작은 '확신'을 찾습니다.",
+      "source": "매일경제 2026-12-18 13:27(변덕호 기자) https://www.mk.co.kr/news/economy/12237693 — \"이 같은 흐름에는 불확실한 미래에 대한 심리적 불안이 자리 잡고 있다는 분석이 나온다. 취업과 진로, 경제적 부담 등 미래를 쉽게 예측하기 어려운 환경에서 작은 물건을 통해 위안과 긍정적인 기분을 얻으려는 것이다.\" · \"불확실한 미래에 대한 불안을 달래기 위해 전통적인 행운의 상징에 개성 있는 디자인과 소장 가치를 더한 이른바 ‘개운(開運) 소비’가 새로운 취향으로 자리 잡는 모습이다.\" — '경기·진로가 불안할수록 사람들은 작은 '확신'을 찾습니다.'는 이 배경 분석을 한 줄로 요약한 표현이다(설문·통계 수치 아님).",
       "source_windows": [
         [
           10.2,
-          16.4
+          14.6
         ]
       ]
     },
     {
       "act": 3,
-      "at": 16.4,
+      "at": 14.6,
+      "action": "퍼팅 그린 대조 카드 — '행운의 공' 6.42개(10회 중) vs '일반 공' 4.75개, 상대 증가 '+35.2% → 약 35%' 카운터가 터진다. 작은 각주 '출처: Psychological Science (2010) · 쾰른대 대학생 28명 · 100cm · 10회 퍼팅'",
+      "say": "독일 연구진도 '행운의 공'이라 믿은 것만으로 퍼팅 성공률이 35% 오른 걸 확인했죠.",
+      "source": "Damisch, L., Stoberock, B., & Mussweiler, T. (2010). Keep Your Fingers Crossed! How Superstition Improves Performance. Psychological Science, 21(7), 1014–1020. DOI 10.1177/0956797610372631 — https://www.hf.uni-koeln.de/data/dppsenglich/File/PDFSStudien/PsychS21_7.pdf · Experiment 1: \"We recruited 28 university students (12 males, 16 females) as participants and randomly assigned them to a superstition-activated or a control condition.\" · \"the experimenter said, ‘Here is your ball. So far it has turned out to be a lucky ball’ (superstition-activated condition) or ‘This is the ball everyone has used so far’ (control condition). Finally, participants performed the required 10 putts from a distance of 100 cm.\" · \"participants performed better when playing with an ostensibly lucky ball (M = 6.42, SD = 1.88) rather than a neutral ball (M = 4.75, SD = 2.15), t(26) = 2.14, p < .05, Cohen’s d = 0.83.\" · 상대 증가율 (6.42−4.75)/4.75 = 35.16% → '약 35%'(원논문에 35% 직접 표기 없음, 저희 계산).",
+      "source_windows": [
+        [
+          14.6,
+          20.6
+        ]
+      ]
+    },
+    {
+      "act": 3,
+      "at": 20.6,
       "action": "'운을 바꾸는 물건'에 X 표시 → '자신감(자기효능감)' → '집중·지속' → '성과'로 이어지는 화살표 카드, 퍼팅 공 실사 컷 위로 '잘 될 거야' 말풍선이 뜬다. 각주 '출처: Psychological Science (2010) · 자기효능감(perceived self-efficacy)·과제 지속성'",
-      "say": "물건이 운을 바꾸는 게 아니라, '잘 될 거야'라는 자신감이 집중력을 끌어올리는 거죠.",
+      "say": "물건이 운을 바꾸는 게 아니라, '잘 될 거야'라는 자신감이 집중력을 끌어올리는 겁니다.",
       "source": "Damisch et al. (2010) Abstract — \"Experiments 3 and 4 demonstrate that these performance benefits are produced by changes in perceived self-efficacy. Activating a superstition boosts participants’ confidence in mastering upcoming tasks, which in turn improves performance. Finally, Experiment 4 shows that increased task persistence constitutes one means by which self-efficacy, enhanced by superstition, improves performance.\" · General Discussion — \"these performance-enhancing effects are mediated by an increase in perceived level of self-efficacy. Activating a good-luck superstition leads to improved performance by boosting people’s belief in their ability to master a task.\"",
       "source_windows": [
         [
-          16.4,
-          21.8
+          20.6,
+          26.5
         ]
       ]
     },
     {
       "act": 4,
-      "at": 21.8,
-      "action": "질문 자막 '여러분이 올해 꼭 품고 싶은 행운템, 하나만 댓글로 남겨보세요!'와 '댓글로 알려 주세요 · 구독' 액션 바가 이어지고, 어두운 톤 전용 엔딩 카드로 핵심 1줄 요약('운을 바꾸는 건 물건이 아니라, 잘 될 거야라는 자신감') + 같은 질문 + 댓글/구독을 닫는다(끝 1.0~1.5초 홀드). 고정댓글 질문: '여러분이 요즘 가방이나 책상에 두고 싶은 행운템, 하나만 댓글로 남겨보세요!'",
-      "say": "여러분이 올해 꼭 품고 싶은 행운템, 하나만 댓글로 남겨보세요!",
+      "at": 26.5,
+      "action": "질문 자막 '여러분 가방이나 책상에 두고 싶은 행운템, 하나만 댓글로 남겨보세요!'와 '댓글로 알려 주세요 · 구독' 액션 바가 이어지고, 어두운 톤 전용 엔딩 카드로 핵심 1줄 요약('운을 바꾸는 건 물건이 아니라, 잘 될 거야라는 자신감') + 같은 질문 + 댓글/구독을 닫는다(끝 1.0~1.5초 홀드). 고정댓글 질문: '여러분 가방이나 책상에 두고 싶은 행운템, 하나만 댓글로 남겨보세요!'",
+      "say": "여러분 가방이나 책상에 두고 싶은 행운템, 하나만 댓글로 남겨보세요!",
       "source_windows": [
         [
-          21.8,
-          26.5
+          26.5,
+          31.0
         ]
       ]
     }
-  ]
+  ],
+  "exception": "채널 정밀 분석(2026-12-20)의 쇼츠 목표는 24~28초·최대 30초. 정민희 님이 2026-12-26 02:25에 승인한 수정 대본 v3(공백 제외 192자·7줄·8문장) 원문을 토씨·문장부호·줄바꿈 그대로 쓴다. v2(163자·27.12초)에서 3→4번 논리 점프를 잇는 한 줄(경기·진로가 불안할수록 … 작은 '확신'을 찾습니다.)이 늘고 마지막 질문을 고정댓글 문구에 맞춰(올해 제거) 29자가 늘었다. Leda 6.2자/초 기준 약 31초로 예상돼 목표 상한을 넘을 수 있다 — 게이트 3 재합성 실측과 30초 초과 시 쉼 편집 가능량은 story_v2.json에 적는다."
 }
