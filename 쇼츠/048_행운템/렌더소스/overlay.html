@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 048 행운템 · 047 live-action@2 엔진(타임라인·자막·레이어 구조) 재사용, 장식·그래픽은 이 편용으로 새로 작성. 공통 모티프 = 빨간 X 도장과 노란 말풍선 -->
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--chip:#FFD400;--red:#FF3B30;--ok:#22C55E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 노랑 띠에 붙인 국내 배지 + 흰 굵은 2줄 타이틀 */
+#band{position:absolute;left:0;top:190px;width:1080px;height:16px;background:var(--acc)}
+#chip{position:absolute;top:190px;left:50%;transform:translateX(-50%);background:var(--chip);color:#1A1400;font-weight:800;font-size:36px;letter-spacing:-.5px;padding:8px 30px 11px;border-radius:0 0 14px 14px;line-height:1.15}
+.tl{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;letter-spacing:-4px;line-height:1.1;white-space:nowrap}
+#t1{top:284px;font-size:100px}#t2{top:404px;font-size:100px}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+.src2{margin-top:12px;font-weight:600;font-size:22px;color:#8A8A8A;letter-spacing:-.3px}
+.crd{position:absolute;left:24px;bottom:20px;font-weight:600;font-size:26px;color:#fff;background:rgba(0,0,0,.62);padding:5px 12px 8px;border-radius:7px;letter-spacing:-.5px}
+.pill{position:absolute;border-radius:20px;padding:12px 30px 18px;font-weight:900;font-size:56px;letter-spacing:-2.5px;box-shadow:0 14px 40px rgba(0,0,0,.45);white-space:nowrap;background:#fff;color:#111}
+.pill.y{background:var(--acc);color:#1A1400}
+.stamp{position:absolute;border:14px solid var(--red);border-radius:28px;color:var(--red);background:rgba(255,255,255,.94);text-align:center;font-weight:900;letter-spacing:-6px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+
+/* 실사 위 큰 글자(흰 카드 없이) */
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-size:152px;letter-spacing:-9px;line-height:1.15;color:#fff;white-space:nowrap;text-shadow:0 0 6px rgba(0,0,0,.9),0 8px 34px rgba(0,0,0,.85)}.big.y{color:var(--acc)}
+.big small{display:block;font-size:46px;font-weight:800;letter-spacing:-1.8px;color:#fff;margin-bottom:2px}
+.shade{position:absolute;left:0;right:0;top:0;height:430px;background:linear-gradient(rgba(6,9,13,.72),rgba(6,9,13,.42) 65%,transparent)}
+.crd.two{font-size:22px;line-height:1.27;bottom:7px;padding:1px 10px 4px}
+/* 01b 복고양이 옆 29배 */
+#ct .k1{position:absolute;left:600px;top:92px;font-weight:900;font-size:58px;letter-spacing:-3px;color:#fff;white-space:nowrap}
+#ct .v1{position:absolute;left:592px;top:166px;font-weight:900;font-size:204px;letter-spacing:-13px;line-height:1.1;color:var(--acc);white-space:nowrap}
+#ct .b1{position:absolute;left:600px;top:410px}
+#ct .m1{position:absolute;left:602px;top:492px;font-weight:800;font-size:38px;letter-spacing:-1.8px;line-height:1.36;color:#fff;white-space:nowrap}
+/* 02a 회의적인 시선 */
+#gf .dim{position:absolute;inset:0;background:linear-gradient(rgba(20,2,4,.62),rgba(20,2,4,.18) 45%,rgba(20,2,4,.12) 70%,rgba(20,2,4,.6))}
+.bub{position:absolute;background:var(--acc);color:#1A1400;border-radius:34px;font-weight:900;letter-spacing:-4px;white-space:nowrap;text-align:center}
+.bub:after{content:"";position:absolute;bottom:-38px;left:var(--tx,120px);border:20px solid transparent;border-top:24px solid var(--acc);border-left:26px solid var(--acc)}
+#gf .bub{left:60px;top:84px;width:760px;height:150px;line-height:140px;font-size:80px}
+#gf .cal{position:absolute;left:56px;top:330px;width:300px;height:340px}
+#gf .qm{position:absolute;left:832px;top:22px;width:210px;text-align:center;font-weight:900;font-size:290px;line-height:1;color:#fff;text-shadow:0 10px 34px rgba(0,0,0,.7)}
+/* X 도장 */
+.xx{position:absolute}.xx svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+#dc .xx{left:500px;top:436px;width:330px;height:330px}#dc .lft{width:600px}
+#dc .tag{position:absolute;left:54px;top:86px;font-weight:900;font-size:78px;letter-spacing:-4.2px;line-height:1.16;color:#fff;white-space:nowrap}#dc .tag b{color:var(--acc)}
+.lft{position:absolute;left:0;top:0;bottom:0;width:760px;background:linear-gradient(90deg,rgba(7,10,14,.94) 0%,rgba(7,10,14,.82) 55%,transparent)}
+#pt .lft{width:560px;background:linear-gradient(90deg,rgba(10,16,4,.72),rgba(10,16,4,.5) 60%,transparent)}#pt .h{position:absolute;left:44px;top:92px;font-weight:900;font-size:108px;letter-spacing:-7px;line-height:1.15;color:var(--acc);white-space:nowrap;text-shadow:0 6px 26px rgba(0,0,0,.75)}#pt .h small{display:block;font-size:44px;letter-spacing:-2px;font-weight:800;color:#fff;margin:0 0 8px 8px}
+#tm .h{position:absolute;left:54px;top:150px;font-weight:900;font-size:104px;letter-spacing:-6px;line-height:1.16;color:#fff;white-space:nowrap}
+#tm .xx{left:560px;top:270px;width:440px;height:440px}
+
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#16202A 0%,#0E141B 60%,#090C10 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:14px;font-weight:600;font-size:25px;line-height:1.32;color:#B4BCC4;letter-spacing:-.8px;white-space:nowrap}.src.two{font-size:23px;line-height:1.2;bottom:8px}
+.gt{position:absolute;left:60px;top:44px;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2.6px;white-space:nowrap}.gt b{color:var(--acc)}
+.bdg{display:inline-block;background:var(--acc);color:#1A1400;font-weight:900;font-size:38px;letter-spacing:-1.6px;border-radius:12px;padding:6px 22px 11px;white-space:nowrap}
+/* g3 1~10월 칸 */
+#g3 .mo{position:absolute;top:150px;width:148px;height:92px;border-radius:16px;font-weight:900;font-size:44px;letter-spacing:-2px;line-height:86px;text-align:center;background:var(--acc);color:#1A1400}
+#g3 .mo.off{background:transparent;border:4px dashed #6B7885;color:#8E9AA6;line-height:80px}
+#g3 .per{position:absolute;left:60px;top:372px;width:960px;color:#fff;font-weight:800;font-size:40px;letter-spacing:-1.8px;white-space:nowrap}#g3 .per .bdg{margin-right:18px;font-size:36px}
+#g3 .box{position:absolute;top:462px;width:468px;height:310px;border-radius:30px;background:#1C2630;text-align:center;color:#fff}
+#g3 .box .a{position:absolute;left:0;right:0;top:22px;font-weight:900;font-size:44px;letter-spacing:-2px}
+#g3 .box .n{position:absolute;left:0;right:0;top:72px;font-weight:900;font-size:142px;letter-spacing:-8px;line-height:1.15;color:var(--acc);white-space:nowrap}
+#g3 .box .s{position:absolute;left:0;right:0;top:244px;font-weight:700;font-size:32px;letter-spacing:-1.2px;color:#C8D0D8;white-space:nowrap}
+/* g4 불안 → 작은 확신 (v3 새 4번 줄). 그래프는 모양만 있는 설명용 그림이라 축·숫자를 넣지 않는다 */
+#g4 .bx{position:absolute;left:60px;top:142px;width:960px;height:342px;border-radius:30px;background:#1C2630;overflow:hidden}
+#g4 .bx svg{position:absolute;left:0;top:0;width:960px;height:342px}
+#g4 .tg{position:absolute;left:30px;height:62px;line-height:52px;padding:0 22px;border-radius:14px;font-weight:900;font-size:42px;letter-spacing:-2px;white-space:nowrap}
+#g4 .tg.a{top:52px;background:#DCE3EA;color:#141B23}#g4 .tg.b{top:206px;background:var(--red);color:#fff}
+#g4 .man{position:absolute;left:750px;top:0;width:210px;height:342px}
+#g4 .cn{position:absolute;left:0;right:0;top:494px;height:82px;display:flex;justify-content:center;align-items:center;gap:26px;font-weight:900;font-size:58px;letter-spacing:-3px;color:#fff;white-space:nowrap}#g4 .cn svg{width:44px;height:46px}
+#g4 .ok{position:absolute;left:60px;top:588px;width:960px;height:180px;border-radius:32px;background:var(--acc);color:#1A1400;display:flex;justify-content:center;align-items:center;gap:30px;font-weight:900;font-size:112px;letter-spacing:-6.5px;padding-bottom:8px;white-space:nowrap}#g4 .ok svg{width:128px;height:128px;margin-top:8px}
+/* g5 퍼팅 대조 */
+#g5 .lb{position:absolute;left:60px;width:250px;font-weight:900;font-size:46px;letter-spacing:-2.4px;color:#fff;white-space:nowrap}
+#g5 .tr{position:absolute;left:300px;width:560px;height:84px;border-radius:18px;background:#1C2630;overflow:hidden}
+#g5 .fl{position:absolute;left:0;top:0;bottom:0;border-radius:18px;transform-origin:0 50%}
+#g5 .vl{position:absolute;left:880px;width:160px;font-weight:900;font-size:54px;letter-spacing:-2.6px;white-space:nowrap}
+#g5 .pc{position:absolute;left:60px;top:374px;width:960px;height:258px;border-radius:32px;background:var(--acc);color:#1A1400}
+#g5 .pc .cnt{position:absolute;left:36px;top:32px;font-weight:900;font-size:140px;letter-spacing:-8px;line-height:1.15;white-space:nowrap}
+#g5 .pc .r1{position:absolute;right:38px;top:40px;text-align:right;font-weight:900;font-size:72px;letter-spacing:-4px;line-height:1.1;white-space:nowrap}#g5 .pc .r1 small{display:block;font-size:34px;letter-spacing:-1.4px;font-weight:800;margin-top:12px}
+#g5 .mm{position:absolute;left:44px;top:194px;font-weight:800;font-size:33px;letter-spacing:-1.2px;white-space:nowrap}
+#g5 .dm{position:absolute;left:0;right:0;top:654px;text-align:center;font-weight:700;font-size:32px;line-height:1.38;letter-spacing:-1.2px;color:#DCE3EA;white-space:nowrap}
+/* g6 자신감 흐름 */
+#g6 .no{position:absolute;left:60px;top:46px;width:960px;height:136px;border-radius:28px;background:#1C2630;color:#8E9AA6;font-weight:900;font-size:58px;letter-spacing:-3px;line-height:128px;padding-left:176px;white-space:nowrap}
+#g6 .no svg{position:absolute;left:40px;top:18px;width:100px;height:100px}
+#g6 .xx{left:836px;top:36px;width:156px;height:156px}
+#g6 .bub{left:60px;top:232px;width:960px;height:150px;line-height:138px;font-size:86px;--tx:130px}
+#g6 .st5{position:absolute;top:436px;width:284px;height:220px;border-radius:30px;background:#1C2630;text-align:center;color:#fff;font-weight:900;font-size:62px;letter-spacing:-3.4px;padding-top:44px;white-space:nowrap}
+#g6 .st5 small{display:block;margin-top:14px;font-weight:700;font-size:32px;letter-spacing:-1.2px;color:#C8D0D8}
+#g6 .st5.y{background:#F4F6F8;color:#141B23}#g6 .st5.y small{color:#4A5561}
+#g6 .ar{position:absolute;top:526px;width:38px;height:40px;margin-left:8px}#g6 .ar svg{width:38px;height:40px;display:block}
+#g6 .ln{position:absolute;left:0;right:0;top:676px;text-align:center;color:#AEB8C2;font-weight:700;font-size:32px;letter-spacing:-1.2px;white-space:nowrap}
+/* g7 엔딩 카드 */
+#g7{background:radial-gradient(120% 90% at 50% 42%,#1D2B3A 0%,#121B26 58%,#0B1017 100%)}
+#g7 .chip7{position:absolute;left:50%;top:44px;width:206px;margin-left:-103px;height:54px;line-height:45px;border:3px solid var(--acc);border-radius:999px;color:var(--acc);text-align:center;font-weight:800;font-size:31px;letter-spacing:-1px}
+#g7 .flow{position:absolute;left:0;right:0;top:112px;text-align:center;color:#E6ECF2;font-weight:800;font-size:50px;letter-spacing:-2.4px;line-height:1.3;white-space:nowrap}#g7 .flow b{color:var(--acc);font-weight:900}
+#g7 .hr{position:absolute;left:90px;right:90px;top:200px;height:3px;background:#2F3F50}
+#g7 .q{position:absolute;left:0;right:0;top:222px;text-align:center;color:#fff;font-weight:900;font-size:80px;letter-spacing:-4.2px;line-height:1.24;white-space:nowrap}#g7 .q b{display:block;color:var(--acc);font-size:128px;letter-spacing:-6.8px;line-height:1.2}#g7 .q span{position:relative;display:inline-block}
+#g7 .ul{position:absolute;left:0;right:0;bottom:-6px;height:11px;border-radius:6px;background:var(--acc);transform-origin:0 50%}
+#g7 .act{position:absolute;left:120px;width:840px;top:744px;height:108px;display:flex;gap:20px}#g7 .act div{flex:1;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:900;font-size:50px;letter-spacing:-2px;padding-bottom:4px}#g7 .act .c1{background:#F4F6F8;color:#141B23}#g7 .act .c2{background:#E0002D;color:#fff}#g7 .act svg{width:48px;height:48px}
+#g7 .nx{position:absolute;left:0;right:0;top:872px;text-align:center;font-weight:800;font-size:36px;letter-spacing:-1.5px;color:#C8D0D8}
+</style>
+</head>
+<body>
+<div id="band"></div><div id="chip"></div><div id="t1" class="tl"></div><div id="t2" class="tl"></div>
+<div id="ey" class="deco"><div class="crd">영상: Pexels · 실제 판매 상품과 무관</div></div>
+<div id="ct" class="deco"><div class="k1">액막이 상품 판매</div><div class="v1"><span class="cnt"></span>배</div><div class="b1"><span class="bdg">판매량 기준</span></div><div class="m1">29CM · 2026년 1~10월<br>전년 동기 대비<br><span style="color:var(--acc)">11~12월 미포함</span></div><div class="crd two">11~12월 미포함 · 연말연초 특수 제외<br>출처: 매일경제 (2026-12-18) · 영상: Pexels · 실제 판매 상품과 무관</div></div>
+<div id="gf" class="deco"><div class="dim"></div><div class="bub" style="--tx:560px">연말연초 특수 아니야?</div><div class="qm">?</div><div class="cal"><svg viewBox="0 0 300 340"><rect x="6" y="22" width="288" height="312" rx="30" fill="#fff"/><path d="M6 122V52Q6 22 36 22H264Q294 22 294 52V122Z" fill="#E0002D"/><rect x="70" y="4" width="18" height="44" rx="9" fill="#141B23"/><rect x="212" y="4" width="18" height="44" rx="9" fill="#141B23"/><text x="150" y="104" text-anchor="middle" font-family="P" font-weight="900" font-size="68" letter-spacing="-3" fill="#fff">12월</text><rect x="34" y="150" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="81" y="150" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="128" y="150" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="175" y="150" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="222" y="150" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="34" y="192" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="81" y="192" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="128" y="192" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="175" y="192" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="222" y="192" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="34" y="234" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="81" y="234" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="128" y="234" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="175" y="234" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="222" y="234" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="34" y="276" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="81" y="276" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="128" y="276" width="34" height="28" rx="6" fill="#D5DBE1"/><rect x="175" y="276" width="34" height="28" rx="6" fill="#FF3B30"/><rect x="222" y="276" width="34" height="28" rx="6" fill="#D5DBE1"/></svg></div><div class="crd">예상 반박: 연말연초 시즌 특수 · 사진: Pexels</div></div>
+<div id="dc" class="deco"><div class="lft"></div><div class="tag">11~12월은<br><b>빠진 숫자</b></div><div class="xx"><svg viewBox="0 0 100 100"><path d="M16 18Q50 46 85 84M84 15Q52 50 15 86" fill="none" stroke="#FF3B30" stroke-width="15" stroke-linecap="round"/></svg></div><div class="crd">출처: 매일경제 (2026-12-18) · 영상: Pexels</div></div>
+<div id="pt" class="deco"><div class="lft"></div><div class="h"><small>독일 쾰른대학 퍼팅 실험</small>‘행운의 공’</div><div class="crd">출처: Psychological Science (2010) · 영상: Pexels · 실제 실험과 무관</div></div>
+<div id="tm" class="deco"><div class="lft"></div><div class="h">물건이<br>운을<br>바꾼다?</div><div class="xx"><svg viewBox="0 0 100 100"><path d="M16 18Q50 46 85 84M84 15Q52 50 15 86" fill="none" stroke="#FF3B30" stroke-width="15" stroke-linecap="round"/></svg></div><div class="crd">사진: Pexels · 실제 판매 상품과 무관</div></div>
+<div id="cv" class="deco"><div class="crd">사진: Pexels</div></div>
+<div id="g3" class="panel">
+  <div class="gt">29배는 <b>1~10월</b> 숫자</div><div class="mo" style="left:60.0px;top:150px">1월</div><div class="mo" style="left:222.4px;top:150px">2월</div><div class="mo" style="left:384.8px;top:150px">3월</div><div class="mo" style="left:547.2px;top:150px">4월</div><div class="mo" style="left:709.6px;top:150px">5월</div><div class="mo" style="left:872.0px;top:150px">6월</div><div class="mo" style="left:60.0px;top:258px">7월</div><div class="mo" style="left:222.4px;top:258px">8월</div><div class="mo" style="left:384.8px;top:258px">9월</div><div class="mo" style="left:547.2px;top:258px">10월</div><div class="mo off" style="left:709.6px;top:258px">11월</div><div class="mo off" style="left:872.0px;top:258px">12월</div>
+  <div class="per"><span class="bdg">전년 동기 대비</span>2026년 1~10월 vs 2025년 1~10월</div>
+  <div class="box" style="left:60px"><div class="a">‘행운’ 검색</div><div class="n"><span class="cnt"></span></div><div class="s">‘행운’ 검색량 기준 · 74% 이상</div></div>
+  <div class="box" style="left:552px"><div class="a">액막이 상품 판매</div><div class="n"><span class="cn2"></span>배</div><div class="s">판매량 기준</div></div>
+  <div class="src two">29CM · 2026년 1~10월 · 전년 동기 대비 · 11~12월 미포함(연말연초 특수 제외)<br>출처: 매일경제 (2026-12-18)</div>
+</div>
+<div id="g4" class="panel">
+  <div class="gt">흔들리는 <b>경기·진로</b></div>
+  <div class="bx"><svg viewBox="0 0 960 342"><path class="l1" pathLength="1" d="M176 84L224 60L262 108L306 70L350 126L392 88L440 138L484 96L530 150L578 112L626 164L672 128L716 176" fill="none" stroke="#DCE3EA" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/><path class="l2" pathLength="1" d="M176 238L220 206L268 262L312 212L360 274L404 226L448 284L496 232L544 296L590 246L636 304L680 262L716 308" fill="none" stroke="#FF3B30" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/></svg><div class="tg a">경기</div><div class="tg b">진로</div>
+  <div class="man"><svg viewBox="0 0 210 342" style="width:210px;height:342px"><circle cx="98" cy="172" r="46" fill="#F4F6F8"/><path d="M14 342V310Q14 236 98 236Q182 236 182 310V342Z" fill="#F4F6F8"/><path d="M84 190Q98 178 112 190" fill="none" stroke="#141B23" stroke-width="6" stroke-linecap="round"/><circle cx="82" cy="166" r="5.5" fill="#141B23"/><circle cx="114" cy="166" r="5.5" fill="#141B23"/><text x="156" y="112" text-anchor="middle" font-family="P" font-weight="900" font-size="112" fill="#FFD400">?</text></svg></div></div>
+  <div class="cn"><svg viewBox="0 0 56 54"><path d="M28 4V46M8 28L28 48L48 28" fill="none" stroke="#FFD400" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>불안할수록<svg viewBox="0 0 56 54"><path d="M28 4V46M8 28L28 48L48 28" fill="none" stroke="#FFD400" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ok"><svg viewBox="0 0 100 100"><g fill="#15803D"><path id="lf4" d="M50 48C30 42 22 26 32 17C40 10 48 15 50 22C52 15 60 10 68 17C78 26 70 42 50 48Z"/><use href="#lf4" transform="rotate(90 50 50)"/><use href="#lf4" transform="rotate(180 50 50)"/><use href="#lf4" transform="rotate(270 50 50)"/></g></svg>작은 ‘확신’</div>
+  <div class="src two">배경: 매일경제 (2026-12-18) · 불확실한 미래에 대한 불안<br>그래프는 이해를 돕는 그림 · 실제 통계 수치 아님</div>
+</div>
+<div id="g5" class="panel">
+  <div class="gt">10번 퍼팅, <b>몇 개 넣었나</b></div>
+  <div class="lb" style="top:158px;color:#C8D0D8">일반 공</div><div class="tr" style="top:146px"><div class="fl" style="width:47.5%;background:#6B7C8D"></div></div><div class="vl" style="top:152px;color:#C8D0D8">4.75개</div>
+  <div class="lb" style="top:266px">행운의 공</div><div class="tr" style="top:254px"><div class="fl" style="width:64.2%;background:var(--acc)"></div></div><div class="vl" style="top:260px;color:var(--acc)">6.42개</div>
+  <div class="pc"><div class="cnt"></div><div class="mm">M=6.42 vs 4.75 (+35.2%)</div><div class="r1">→ 약 35%<small>10회 중 +1.67개</small></div></div>
+  <div class="dm">Damisch et al. (2010), Psychological Science<br>대학생 28명, 10회 퍼팅 · 100cm 거리</div>
+  <div class="src">출처: Psychological Science (2010) · 쾰른대학 · 35%는 두 평균의 상대 증가율</div>
+</div>
+<div id="g6" class="panel">
+  <div class="no"><svg viewBox="0 0 100 100"><g fill="#4E6B57"><path id="lf" d="M50 48C30 42 22 26 32 17C40 10 48 15 50 22C52 15 60 10 68 17C78 26 70 42 50 48Z"/><use href="#lf" transform="rotate(90 50 50)"/><use href="#lf" transform="rotate(180 50 50)"/><use href="#lf" transform="rotate(270 50 50)"/></g></svg>운을 바꾸는 물건</div><div class="xx"><svg viewBox="0 0 100 100"><path d="M16 18Q50 46 85 84M84 15Q52 50 15 86" fill="none" stroke="#FF3B30" stroke-width="15" stroke-linecap="round"/></svg></div>
+  <div class="bub">“잘 될 거야”</div>
+  <div class="st5 y" style="left:60px">자신감<small>자기효능감</small></div><div class="ar" style="left:344px"><svg viewBox="0 0 54 56"><path d="M4 28H46M28 8L48 28L28 48" fill="none" stroke="#FFD400" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="st5" style="left:398px">집중력<small>과제 지속성</small></div><div class="ar" style="left:682px"><svg viewBox="0 0 54 56"><path d="M4 28H46M28 8L48 28L28 48" fill="none" stroke="#FFD400" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="st5" style="left:736px">성과<small>과제 수행</small></div>
+  <div class="ln">논문의 설명을 쉽게 풀어 쓴 해석입니다</div>
+  <div class="src two">출처: Psychological Science (2010)<br>자기효능감(perceived self-efficacy)·과제 지속성</div>
+</div>
+<div id="g7" class="panel">
+  <div class="chip7">한 줄 요약</div>
+  <div class="flow">행운템이 바꾸는 건 <b>운이 아니라 자신감</b></div><div class="hr"></div>
+  <div class="q">여러분 가방이나<br>책상에 두고 싶은<b>행운템,</b><span>하나만 댓글로 남겨보세요!<i class="ul"></i></span></div>
+  <div class="act"><div class="c1"><svg viewBox="0 0 50 50"><path d="M8 7H42Q47 7 47 12V32Q47 37 42 37H24L13 46V37H8Q3 37 3 32V12Q3 7 8 7Z" fill="#141B23"/><circle cx="15" cy="22" r="3.4" fill="#FFD400"/><circle cx="25" cy="22" r="3.4" fill="#FFD400"/><circle cx="35" cy="22" r="3.4" fill="#FFD400"/></svg>댓글</div><div class="c2">구독</div></div>
+  <div class="nx">다음 편에서도 또 짚어줄게요</div>
+</div>
+<div id="label">자료화면</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){['t1','t2'].forEach(id=>{const el=$(id),sp=el.firstChild;let fs=100;el.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}})}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;tl.header.lines.forEach((s,i)=>$('t'+(i+1)).innerHTML='<span>'+s+'</span>');
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp(u/0.05).toFixed(3)}}
+const q=(id,s)=>$(id).querySelector(s);
+function stamp(el,u,t,r){const k=(u-t)/.18;el.style.opacity=clamp(k*2).toFixed(3);el.style.transform='rotate('+r+'deg) scale('+(1.9-.9*easeOutCubic(k)).toFixed(3)+')'}
+function growX(el,u,t,d){el.style.transform='scaleX('+easeOutCubic((u-t)/d).toFixed(3)+')'}
+const qa=s=>[...document.querySelectorAll(s)],num=n=>Math.round(n).toLocaleString('en-US');
+const qAll=(id,sel)=>[...$(id).querySelectorAll(sel)];
+const num0=(v,u,t,d,f)=>(v*easeOutCubic((u-t)/d)).toFixed(f);
+function renderNO(){} // 01a·07a는 자막과 출처 줄만
+function renderCT(u){pop(q('ct','.k1'),u,-.05,.18,0,10);q('ct','.cnt').textContent=num0(29,u,-.02,.2,0);pop(q('ct','.b1'),u,.02,.16,0,10);pop(q('ct','.m1'),u,.04,.155,0,10)}
+function renderGF(u){pop(q('gf','.bub'),u,0,.2,0,-24);pop(q('gf','.cal'),u,.04,.2,-30,0);stamp(q('gf','.qm'),u,.11,8)}
+function renderDC(u){pop(q('dc','.tag'),u,.05,.2,-30,0);stamp(q('dc','.xx'),u,.2,0)}
+function renderPT(u){pop(q('pt','.h'),u,.05,.22,-30,0)}
+function renderTM(u){pop(q('tm','.h'),u,0,.2,-30,0);stamp(q('tm','.xx'),u,1.0,0)}
+function renderG3(u){pop(q('g3','.gt'),u,0,.15,0,12);qAll('g3','.mo').forEach((e,i)=>pop(e,u,.03+.02*i,.14,0,8));pop(q('g3','.per'),u,.2,.18,0,10);qAll('g3','.box').forEach((e,i)=>pop(e,u,.26+.08*i,.2,0,20));q('g3','.cnt').textContent='+'+num0(74,u,.26,.28,0)+'%';q('g3','.cn2').textContent=num0(29,u,.32,.28,0)}
+function draw(el,u,t,d){el.style.strokeDashoffset=(1-clamp((u-t)/d)).toFixed(3);el.style.opacity=u>t?1:0}
+function renderG4(u){pop(q('g4','.gt'),u,0,.15,0,12);pop(q('g4','.bx'),u,.02,.18,0,16);qAll('g4','.tg').forEach((e,i)=>pop(e,u,.12+.2*i,.18,-16,0));draw(q('g4','.l1'),u,.2,.6);draw(q('g4','.l2'),u,.4,.6);pop(q('g4','.man'),u,.6,.24,24,0);pop(q('g4','.cn'),u,1.08,.2,0,-18);pop(q('g4','.ok'),u,1.48,.28,0,26)}
+function renderG5(u){pop(q('g5','.gt'),u,0,.15,0,12);qAll('g5','.lb').forEach((e,i)=>pop(e,u,.05+.12*i,.15,-20,0));qAll('g5','.fl').forEach((e,i)=>growX(e,u,.12+.14*i,.3));qAll('g5','.vl').forEach((e,i)=>pop(e,u,.3+.14*i,.16,0,0));pop(q('g5','.dm'),u,.1,.15,0,0);pop(q('g5','.pc'),u,.45,.2,0,20);q('g5','.cnt').textContent='+'+num0(35.2,u,.5,.42,1)+'%';pop(q('g5','.mm'),u,.55,.18,0,0);pop(q('g5','.r1'),u,.72,.23,0,10)}
+function renderG6(u){pop(q('g6','.no'),u,0,.16,0,-14);stamp(q('g6','.xx'),u,.1,0);pop(q('g6','.bub'),u,.28,.2,0,-20);qAll('g6','.st5').forEach((e,i)=>pop(e,u,.45+.175*i,.2,-24,0));qAll('g6','.ar').forEach((e,i)=>pop(e,u,.58+.175*i,.14,-14,0));pop(q('g6','.ln'),u,.8,.18,0,0)}
+function renderG7(u){pop(q('g7','.chip7'),u,0,.2,0,-14);pop(q('g7','.flow'),u,.05,.22,0,14);growX(q('g7','.hr'),u,.1,.3);pop(q('g7','.q'),u,.1,.25,0,30);growX(q('g7','.ul'),u,CUR.askAt,.3);pop(q('g7','.act'),u,.65,.22,0,24);pop(q('g7','.nx'),u,.9,.2,0,12)}
+const DECO={ey:renderNO,ct:renderCT,gf:renderGF,dc:renderDC,pt:renderPT,tm:renderTM,cv:renderNO},PAN={g3:renderG3,g4:renderG4,g5:renderG5,g6:renderG6,g7:renderG7};
+// layer: all(합성용) | graphic(장식·그래픽만) | text(헤더·라벨·자막만) — 4A 레이어 검수용
+function render(t,layer='all'){const seg=segAt(t);CUR=seg;const u=t-seg.start,G=layer!=='text',T=layer!=='graphic';
+  ['band','chip','t1','t2','cap'].forEach(i=>$(i).style.visibility=T?'visible':'hidden');
+  $('label').style.display=seg.label&&T?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.entries(DECO).forEach(([id,fn])=>{const on=G&&seg.deco===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  Object.entries(PAN).forEach(([id,fn])=>{const on=G&&seg.type==='graphic'&&seg.id===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  setCaption(t)}
+</script>
+</body></html>
