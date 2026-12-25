@@ -1,0 +1,72 @@
+{
+ "episode": "048",
+ "slug": "lucky-charm",
+ "style": "live-action",
+ "style_key": "live-action@2",
+ "format": "shorts",
+ "locale": "ko-KR",
+ "language": "ko",
+ "version": "v1",
+ "title": "액막이 판매 29배…연말 특수 아니냐고요? 2030이 '행운템'을 사는 진짜 이유",
+ "description": "29CM에서 액막이 상품 판매량이 1년 전보다 29배, '행운' 관련 검색량은 74% 이상 늘었습니다. 그런데 1월부터 10월까지의 숫자라, 연말연초 특수는 들어 있지도 않거든요. 물건이 운을 바꾼다기보다 '잘 될 거야'라는 자신감이 집중력을 끌어올린다는 이야기를, 독일 쾰른대학의 퍼팅 실험으로 풀어 봤습니다.\n\n여러분이 요즘 가방이나 책상에 두고 싶은 행운템, 하나만 댓글로 남겨보세요!\n\n※ 29배(판매량)와 74% 이상(검색량)은 29CM 자체 집계로, 2026년 1~10월을 전년 같은 기간과 비교한 수치입니다. 11~12월은 포함되지 않습니다.\n※ 35%는 10번 퍼팅 중 평균 성공 수 4.75개 → 6.42개(+1.67개)의 상대 증가율 35.2%를 줄여 말한 것입니다. 성공률로는 47.5% → 64.2%이고, 대학생 28명이 참여한 작은 실험입니다.\n※ '집중력'은 논문의 자기효능감·과제 지속성 설명을 쉽게 풀어 쓴 해석입니다.\n※ 화면 속 소품은 실제 판매 상품과 관련이 없습니다.\n\n#행운템 #액막이 #행운키링\n\n참고 자료 (조회 2026.12.26)\n매일경제 2026.12.18 https://www.mk.co.kr/news/economy/12237693\nDamisch, Stoberock & Mussweiler (2010), Psychological Science 21(7), 1014–1020 https://doi.org/10.1177/0956797610372631\n\n영상·사진: Pexels / 음악·효과음: Mixkit (음악 Music and Life - Michael Ramir C.) / 한국어 AI 내레이션 사용\n그래픽·편집: 요즘왜떠",
+ "hashtags": [
+  "#행운템",
+  "#액막이",
+  "#행운키링"
+ ],
+ "tags": [
+  "행운템",
+  "액막이",
+  "액막이 키링",
+  "행운 키링",
+  "행운 부적",
+  "럭키맥싱",
+  "개운 소비",
+  "2030 소비",
+  "소비 트렌드",
+  "소비 심리",
+  "자기효능감",
+  "29CM",
+  "요즘왜떠"
+ ],
+ "file": "렌더소스/build/048_lucky_charm_final_v1.mp4",
+ "archive_name": "048_lucky_charm_ko-KR_v1.mp4",
+ "archive_tag": "048-lucky-charm-ko-kr-v1",
+ "archive_branch": "claude/048-lucky-charm-v1",
+ "sha256": "acab1ffb1b2050c0956d1972fb3f7139630f5ff90e56ac94b9feedf57d0e1414",
+ "bytes": 8770910,
+ "duration": 27.12,
+ "frames": 814,
+ "cover": "이미지/048_live-action_cover_v1.png",
+ "cover_sha256": "bf5961538df2fa3775549388625632452b6732bd949b003272f658ee5fbe45d4",
+ "narration_sha256": "abdca737cf1c964366ed644a491d9cecb8f8f63dd4dc79c3584c09845ed4f38a",
+ "loudness": {
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -3.0,
+  "lra": 1.7
+ },
+ "privacy": "not_uploaded",
+ "target": "unlisted",
+ "upload_approved": false,
+ "synthetic": false,
+ "syntheticMedia": false,
+ "ai_disclosure": "아니요",
+ "ai_altered_content": false,
+ "madeForKids": false,
+ "status": "4B v1 렌더 완료 · 완성본 확인 대기 · 미업로드",
+ "video_id": null,
+ "comment": "여러분이 요즘 가방이나 책상에 두고 싶은 행운템, 하나만 댓글로 남겨보세요!",
+ "comment_pinned": false,
+ "category": "엔터테인먼트",
+ "paid_promotion": false,
+ "naver_clip": {
+  "description": "액막이 판매 29배…연말 특수 아니냐고요? 2030이 '행운템'을 사는 진짜 이유\n29CM 액막이 상품 판매량이 29배 늘었는데, 연말이 빠진 1~10월 숫자예요. 물건이 운을 바꾼다기보다 '잘 될 거야'라는 자신감이 집중력을 끌어올린다는 이야기입니다. 여러분이 요즘 가방이나 책상에 두고 싶은 행운템, 하나만 댓글로 남겨보세요!\n※ 29배는 29CM 2026년 1~10월, 전년 동기 대비 판매량 기준\n※ 35%는 10번 퍼팅 중 평균 4.75개 → 6.42개(+1.67개)의 상대 증가율, 대학생 28명 실험\n출처: 매일경제 2026.12.18 · Damisch et al. (2010) Psychological Science (조회 2026.12.26)",
+  "hashtags": [
+   "#행운템",
+   "#액막이",
+   "#행운키링",
+   "#부적",
+   "#소비트렌드"
+  ]
+ }
+}
