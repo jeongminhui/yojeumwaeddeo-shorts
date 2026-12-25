@@ -1,0 +1,25 @@
+{
+  "mode": "B",
+  "reviewer": "채널 운영자",
+  "approved": true,
+  "story_sha256": "3ef9dee1519a264c9cf294ce50f6d0d188796830d35a65ca894a8f57dc6c22be",
+  "voice_pcm_sha256": "d06ca4966f0e090e464246cad9a83ac189621b8f3bf6224b2fde70aef1264a99",
+  "stills": {
+    "hook": {
+      "file": "01_hook.png",
+      "sha256": "241f031fabab070019fe66bf20ef24845ad3f3abf001a0b9badc602216d53f1f"
+    },
+    "evidence": {
+      "file": "02_evidence.png",
+      "sha256": "6861fd42570b4466fcb14fbd5c4ff61ed1e64273afff6fd9afbba019d6ed38c0"
+    },
+    "reaction": {
+      "file": "03_reaction.png",
+      "sha256": "7800dfd817193fc994775d009eb337cba71975cda3cfdd894ec0e6b9ea824e89"
+    },
+    "ending": {
+      "file": "04_ending.png",
+      "sha256": "f5c8b5d60d970a4204ffb0491342598efb8f123d0142f2a13022a3e9887ab0d1"
+    }
+  }
+}
