@@ -1,5 +1,5 @@
-// 048과 같은 스크립트. 편 이름과 엔딩 카드 시점(07b의 done)만 049에 맞췄다
-// node sheet_4b.js <최종.mp4> <출력.png> [--samples] — 완성 MP4에서 직접 뽑은 컷마다 3프레임(첫 프레임 / 4A 스틸 시점 / 마지막 프레임) 검수시트. --samples는 컷마다 첫 프레임 / 4A 스틸 시점(엔딩 07b는 카드가 완성된 시점 = 컷 시작 + done) 2프레임만 담는다
+// 048과 같은 스크립트. 편 이름과 엔딩 카드 시점(05b의 done)만 049에 맞췄다
+// node sheet_4b.js <최종.mp4> <출력.png> [--samples] — 완성 MP4에서 직접 뽑은 컷마다 3프레임(첫 프레임 / 4A 스틸 시점 / 마지막 프레임) 검수시트. --samples는 컷마다 첫 프레임 / 4A 스틸 시점(엔딩 05b는 카드가 완성된 시점 = 컷 시작 + done) 2프레임만 담는다
 const { chromium } = require('playwright'); const { execFileSync } = require('child_process'); const fs = require('fs'), path = require('path');
 (async () => {
   const [mp4, out] = process.argv.slice(2).map(p => path.resolve(p)), tl = JSON.parse(fs.readFileSync(path.join(__dirname, 'timeline.json')));
@@ -14,7 +14,7 @@ const { chromium } = require('playwright'); const { execFileSync } = require('ch
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', mp4, '-vf', `select=${pick.map(p => `eq(n\\,${p[2]})`).join('+')}`, '-fps_mode', 'passthrough', path.join(dir, '%02d.png')]);
   const cap = f => { const t = f / tl.fps + 1e-5, c = tl.captions.find(c => c.start <= t && t < c.end); return c ? c.text.replace(/\*\*/g, '').replace(/\n/g, ' ') : '(카드 질문)'; };
   const cell = pick.map(([c, t, f], k) => `<div class=c><img src="file://${dir}/${String(k + 1).padStart(2, '0')}.png"><p><b>${c} · ${(f / tl.fps).toFixed(2)}초</b><br>${t} · ${f}프레임<br><i>${cap(f)}</i></p></div>`).join('');
-  const h = `<meta charset=utf-8><style>@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf)}*{box-sizing:border-box}body{margin:0;background:#20252B;color:#fff;font-family:P;padding:30px}h1{font-size:40px;margin:0 0 22px}.g{display:grid;grid-template-columns:repeat(${samples ? 8 : 9},340px);gap:14px}.c{background:#2B323A;border-radius:10px;overflow:hidden}.c img{width:340px;height:604px;display:block}p{margin:0;padding:10px 14px 14px;font-size:21px;line-height:1.4}b{color:#FFD400}i{font-style:normal;color:#9FB0BF;font-size:19px}</style><h1>049 아마스빈 · 4B ${samples ? '프레임 샘플 시트' : '검수시트'} — 최종 MP4에서 추출 (${tl.media.length}컷 · ${tl.duration}초 · ${F(tl.duration)}프레임)</h1><div class=g>${cell}</div>`;
+  const h = `<meta charset=utf-8><style>@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf)}*{box-sizing:border-box}body{margin:0;background:#20252B;color:#fff;font-family:P;padding:30px}h1{font-size:40px;margin:0 0 22px}.g{display:grid;grid-template-columns:repeat(${samples ? 8 : 9},340px);gap:14px}.c{background:#2B323A;border-radius:10px;overflow:hidden}.c img{width:340px;height:604px;display:block}p{margin:0;padding:10px 14px 14px;font-size:21px;line-height:1.4}b{color:#FFD400}i{font-style:normal;color:#9FB0BF;font-size:19px}</style><h1>049 아마스빈 · 4B v2 ${samples ? '프레임 샘플 시트' : '검수시트'} — 최종 MP4에서 추출 (${tl.media.length}컷 · ${tl.duration}초 · ${F(tl.duration)}프레임)</h1><div class=g>${cell}</div>`;
   const tmp = path.join(__dirname, '.sheet.html'); fs.writeFileSync(tmp, h); const b = await chromium.launch(), p = await b.newPage({ viewport: { width: samples ? 2878 : 3232, height: 1000 } });
   await p.goto('file://' + tmp); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: out, fullPage: true }); await b.close(); fs.unlinkSync(tmp);
 })();

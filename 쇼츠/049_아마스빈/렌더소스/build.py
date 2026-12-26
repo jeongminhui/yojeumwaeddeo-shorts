@@ -98,7 +98,7 @@ def build_media(plates=None):
     fc = ';'.join(chains) + ';' + ''.join(labels) + f'concat=n={len(labels)}:v=1:a=0[out]'
     if plates:
         # 041 추가(4A): MP4를 만들지 않고 같은 그래프에서 컷별 한 프레임만 PNG로 뽑는다
-        fc = fc[:-5] + ',select=' + "'" + '+'.join(f'eq(n,{n})' for n in plates) + "'" + '[out]'
+        fc = fc[:-5] + ',select=' + "'" + '+'.join(f'eq(n,{n})' for n in plates) + "'" + ',format=rgb24,setparams=color_primaries=unknown:color_trc=unknown:colorspace=unknown[out]'  # 049 v2: bt709 표시를 빼야 브라우저가 스틸을 어둡게 바꾸지 않는다
         os.makedirs(os.path.join(BUILD, 'plates'), exist_ok=True)
         run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', fc, '-map', '[out]',
              '-fps_mode', 'passthrough', os.path.join(BUILD, 'plates', '%02d.png')])
@@ -109,7 +109,7 @@ def build_media(plates=None):
 
 
 def held_voice(v):
-    """승인 원음에서 trims 구간만 빼고(048 v3는 문장 경계 쉼 6곳), holds 위치에는 디지털 무음만 끼운다. 그 밖의 샘플은 원음과 똑같다.
+    """승인 원음에서 trims 구간만 빼고(048 v3는 6곳, 049 v2는 문장 경계 쉼 4곳), holds 위치에는 디지털 무음만 끼운다. 그 밖의 샘플은 원음과 똑같다.
     at/dur는 모두 원음 기준 초. 자르는 구간 피크가 -24dBFS를 넘으면 말소리일 수 있어 멈춘다."""
     import array, wave
     with wave.open(os.path.join(WORK, 'src', 'voice', v['file'])) as w:
