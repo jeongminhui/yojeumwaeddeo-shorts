@@ -37,10 +37,10 @@
  "frames": null,
  "cover": null,
  "cover_sha256": null,
- "narration_sha256": null,
- "narration_seconds": null,
- "narration_workflow_run": null,
- "narration_workflow_url": null,
+ "narration_sha256": "a6f4ec5f9cb46519b2e9e213269a56729de50e27aba76cdb4fd48e0a0722736b",
+ "narration_seconds": 21.45,
+ "narration_workflow_run": 51974965188,
+ "narration_workflow_url": "https://github.com/jeongminhui/leda-voice-automation/actions/runs/51974965188",
  "loudness": null,
  "privacy": "draft",
  "target": "unlisted_first_then_scheduled",
@@ -50,7 +50,7 @@
  "ai_disclosure": "아니요",
  "ai_altered_content": false,
  "madeForKids": false,
- "status": "게이트 2 승인(2026-12-27 01:16 KST) · 게이트 3 Leda 음성 제작 단계 초안 — 4A/4B·업로드 미착수. 영상 파일·길이·표지·음량·video_id는 게이트 4B·5에서 채운다",
+ "status": "게이트 2 승인(2026-12-27 01:16 KST) · 게이트 3 Leda 음성 완료(21.45초, run 51974965188) · 청취 확인 대기 · 4A/4B·업로드 미착수 초안. 영상 파일·길이·표지·음량·video_id는 게이트 4B·5에서 채운다",
  "comment": "제일 아끼는 한국 화장품, 하나만 꼽아주세요!",
  "comment_full_draft": "제일 아끼는 한국 화장품, 하나만 꼽아주세요!\nK-뷰티 세계편 첫 편이고, 다음 편은 브라질 얘기예요. ▶ 구독하고 놓치지 마세요.\n※ '유럽 5개국 아마존 뷰티 1위'는 신한투자증권이 2026년 12월 23일 발표한 12월 아마존 뷰티 베스트셀러 순위 재집계 기준입니다. 영국·이탈리아·네덜란드 1위는 메디큐브, 프랑스·독일 1위는 바이오던스 콜라겐 마스크팩이고, 각국 상위 10개 제품 50개 중 28개(56%)가 한국 제품입니다.\n※ '유럽 수출이 중국을 넘었다'는 산업통상부 '2026년 11월 수출입 동향'(12월 1일)의 11월 1~25일 잠정치입니다. 유럽연합(EU) 1억 7,000만 달러(+101.0%), 중국 1억 6,000만 달러(+40.5%)로 차이는 1,000만 달러입니다.\n※ '브랜드보다 성분과 기능, 가성비'는 서울신문이 인용한 코트라 2026년 10월 네덜란드 화장품 시장 분석 보고서(\"합리적인 가격에 고급 화장품 수준의 기능성을 갖춘 제품에 대한 현지 수요가 빠르게 늘고 있다\")에 근거한 해석입니다.\n※ 아마존 베스트셀러 순위는 조회 시점에 따라 달라질 수 있습니다. 출처: 서울신문 2026.12.24 https://www.seoul.co.kr/news/economy/distribution/2026/12/24/20261224030001 · 신한투자증권 2026.12.23 · 산업통상부 2026.12.01",
  "comment_pinned": false,
@@ -70,5 +70,14 @@
   ]
  },
  "script_version": "v1",
- "note": "게이트 2·3 초안이다. 정민희 님 승인 대본(2026-12-27 01:16 KST, 공백 제외 134자·5줄) 원문 그대로와 Leda 원음 기준이며, 게이트 4A·4B·5에서 file·sha256·bytes·duration·frames·cover·loudness·video_id·privacy·status를 갱신한다. 유튜브 AI 표시는 항상 '아니요'(syntheticMedia: false). 제목은 팩트체크.md 제목 후보 1번(게이트 5 확인 예정)."
+ "note": "게이트 2·3 초안이다. 정민희 님 승인 대본(2026-12-27 01:16 KST, 공백 제외 134자·5줄) 원문 그대로와 Leda 원음(21.45초, run 51974965188) 기준이며, 게이트 4A·4B·5에서 file·sha256·bytes·duration·frames·cover·loudness·video_id·privacy·status를 갱신한다. 유튜브 AI 표시는 항상 '아니요'(syntheticMedia: false). 제목은 팩트체크.md 제목 후보 1번(게이트 5 확인 예정).",
+ "narration_bytes": 1037360,
+ "narration_samples": 514800,
+ "narration_voice": "Leda",
+ "narration_loudness": {
+  "lufs_integrated": -14.5,
+  "true_peak_dbtp": -0.8,
+  "lra_lu": 3.0,
+  "sample_peak_dbfs": -1.09
+ }
 }
