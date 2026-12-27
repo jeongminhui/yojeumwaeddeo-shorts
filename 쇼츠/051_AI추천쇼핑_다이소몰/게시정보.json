@@ -38,10 +38,10 @@
  "frames": null,
  "cover": null,
  "cover_sha256": null,
- "narration_sha256": null,
- "narration_seconds": null,
- "narration_workflow_run": null,
- "narration_workflow_url": null,
+ "narration_sha256": "26201d1ec4a8bc4dd1ed02229ec55aec84632b070ac75372115e43e300530c4f",
+ "narration_seconds": 30.67,
+ "narration_workflow_run": 52186713159,
+ "narration_workflow_url": "https://github.com/jeongminhui/leda-voice-automation/actions/runs/52186713159",
  "loudness": null,
  "privacy": "draft",
  "target": "unlisted_first_then_scheduled",
@@ -51,7 +51,7 @@
  "ai_disclosure": "아니요",
  "ai_altered_content": false,
  "madeForKids": false,
- "status": "게이트 2 승인(2026-12-28 08:03 KST) · 게이트 3 Leda 음성 제작 단계 초안 — 4A/4B·업로드 미착수. 영상 파일·길이·표지·음량·video_id는 게이트 4B·5에서 채운다",
+ "status": "게이트 2 승인(2026-12-28 08:03 KST) · 게이트 3 Leda 음성 완료(30.67초, run 52186713159) · 청취 확인 대기 · 4A/4B·업로드 미착수 초안. 최대 30초 상한을 0.67초 넘음(승인 원문 그대로 · 문장 경계 쉼 다듬으면 약 29.65초/29.25초) — 청취 확인 뒤 판단. 영상 파일·길이·표지·음량·video_id는 게이트 4B·5에서 채운다",
  "comment": "여러분은 검색하세요, AI한테 물어보세요?",
  "comment_full_draft": "여러분은 검색하세요, AI한테 물어보세요?\n▶ 구독하고 다음 편도 놓치지 마세요.\n※ '다이소 앱 이용자 47.7%'·'11번가 10.8% 감소'는 아이지에이웍스 모바일인덱스의 2026년 1~11월 월평균 MAU(월간 활성 이용자 수) 전년 동기 대비 수치입니다. 다이소몰 304만→449만 명, 11번가 857만→765만 명(앱 순위 30위→46위)이고 매출·거래액이 아닙니다.\n※ '쇼핑 앱 17곳 신규 설치 4.6% 감소'는 이커머스·배달 앱 17곳 합계(6,152만→5,867만 건)입니다. 같은 기간 17곳 중 14곳은 MAU가 늘었고, 올리브영은 MAU +28.1%·신규 설치 -6.0%, 다이소몰은 MAU +47.7%·신규 설치 +11.0%입니다.\n※ CU는 '포켓CU MCP'로 챗GPT·클로드·카카오툴즈에, GS25는 '우리동네GS'로 챗GPT에 연동했습니다. 올리브영·무신사는 오픈AI의 AI 에이전트 '닷츠(Dots)' 연동이고, 닷츠는 챗GPT 플러스 가입자에게 순차 제공 중입니다.\n※ '5천 원 도시락' 예시는 CU 포켓CU MCP 기준이며, 기사의 '5000원대'를 입말로 옮긴 표현입니다.\n※ '검색 1등 말고 AI 추천 1등 싸움'은 업계 관계자 발언에 근거한 전망입니다. 출처: 대한경제 2026.12.28 https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612271021433700853 · 국민일보 2026.12.28 https://www.kmib.co.kr/article/20261227501214",
  "comment_pinned": false,
@@ -71,5 +71,25 @@
   ]
  },
  "script_version": "v1",
- "note": "게이트 2·3 초안이다. 정민희 님 승인 대본(2026-12-28 08:03 KST, 공백 제외 170자·5줄) 원문 그대로와 Leda 원음 기준이며, 게이트 4A·4B·5에서 file·sha256·bytes·duration·frames·cover·loudness·video_id·privacy·status를 갱신한다. 유튜브 AI 표시는 항상 '아니요'(syntheticMedia: false). 제목은 051 추천 제목(브리프 지정 · 팩트체크 제목 후보 1번, 게이트 5에서 확정)."
+ "note": "게이트 2·3 초안이다. 정민희 님 승인 대본(2026-12-28 08:03 KST, 공백 제외 170자·5줄) 원문 그대로와 Leda 원음(30.67초, run 52186713159) 기준이며, 게이트 4A·4B·5에서 file·sha256·bytes·duration·frames·cover·loudness·video_id·privacy·status를 갱신한다. 유튜브 AI 표시는 항상 '아니요'(syntheticMedia: false). 제목은 051 추천 제목(브리프 지정 · 팩트체크 제목 후보 1번, 게이트 5에서 확정).",
+ "narration_bytes": 1479920,
+ "narration_samples": 736080,
+ "narration_voice": "Leda",
+ "narration_loudness": {
+  "lufs_integrated": -14.0,
+  "true_peak_dbtp": -0.3,
+  "lra_lu": 2.6,
+  "sample_peak_dbfs": -1.03
+ },
+ "narration_mp3": {
+  "path": "downloads/051_leda_voice.mp3",
+  "bytes": 737950,
+  "sample_rate": 44100,
+  "bit_rate": 192487,
+  "duration": 30.67,
+  "sha256": "c82c1c2cb6819ae024ce55cf73a9ce9188971b574fc36e3cceb3d958679dc744",
+  "lufs_integrated": -14.4,
+  "true_peak_dbfs": -0.7,
+  "note": "원음 WAV(24kHz)를 44.1kHz 192kbps MP3로 변환한 청취용 파일. 24kHz MP3는 트루피크가 0.0 dBFS로 넘쳐 44.1kHz로 변환했다. 원본은 narration_sha256의 WAV다."
+ }
 }
