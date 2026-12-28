@@ -1,6 +1,6 @@
 # 052 K뷰티_프랑스역전 · 실사(live-action@2)
 
-- 상태: **대본 v2 최종 확정(2026-12-28 10:19 KST · 119자) · 게이트 3 v2 Leda 음성 완료(21.76초 · run 52201664471 · −14.1 LUFS · −1.5 dBTP) · 게이트 4A 완료(2026-12-28 · 8컷 · 652프레임 21.733초 · 실사 5컷 60.1% · 표지 v1) · 정민희 님 4A 검수 대기 · 4B·업로드 미착수** — 유튜브 AI 표시는 게이트 5에서 `syntheticMedia: false`('아니요'). PR·병합·업로드 없음.
+- 상태: **게이트 4B 렌더·검수 완료(2026-12-28) · 정민희 님 최종 확인 대기 · 미업로드** — 21.733초(652프레임) · 8컷 · 실사 5컷(60.1%) · **−14.0 LUFS · −2.3 dBTP** · 표지 v2 (§게이트 4B). 대본 v2 최종 확정(2026-12-28 10:19 KST · 119자) · 게이트 3 v2 Leda 음성(21.76초 · run 52201664471 · −14.1 LUFS · −1.5 dBTP) · 게이트 4A 작화(8컷 · 652프레임 21.733초) · 4B 본 렌더(오버레이 652프레임 · BGM `m852` · SFX 16개 믹스 · 최종 MP4 · 검수시트 · 표지 v2 교체)까지 마쳤다. **PR 생성/병합·유튜브 업로드는 하지 않았다.** 유튜브 AI 표시는 게이트 5에서 `syntheticMedia: false`('아니요').
 - 형식: 009·010·040·041·043·044·045·046·047·048·049·050의 실사+그래픽 흐름(`live-action@2`) · 보이스 `Leda` 1.0배
 - 브랜치: `feat/052-kbeauty-france-tie` (기준 `origin/main` `f1f19e4` — PR #99 `docs/050-schedule-record` 병합본에서 시작, 051 브랜치 `feat/051-ai-shopping-daiso`와 분리) · 원격 `jeongminhui/yojeumwaeddeo-shorts`에 푸시함
 - 슬러그: `쇼츠/052_K뷰티_프랑스역전` · category `해외` · 시즌 2 매운맛 5줄
@@ -16,8 +16,8 @@
 | 1 주제 발굴 | **승인(2026-12-28 08:20 KST · 게이트 2와 함께)** | `팩트체크.md` — 연합조보 2026-12-27 원문·영어판, 한국경제TV·건행타임즈 2026-12-23, 산업통상부 2026-12-01·쉐어드코스메틱 2026-12-04·연합인포맥스 2026-12-02 교차 대조 |
 | 2 대본 | **대본 v2 최종 확정(2026-12-28 10:19 KST · 정민희 님 직접 확정)** | `대본.txt`·`story_v1.json` — 공백 제외 **119자**(5줄·5문장), `대본검사.py --strict --topic 반전` **exit 1 · 주의 1건**(숫자 6개, 비엄격 exit 0) |
 | 3 음성 | **v2 완료(2026-12-28 10:22 KST) · 청취 확인 대기** | `story_v2.json` — `leda-voice-automation` run **52201664471**, Leda 원음 **21.76초**(정규화본 **21.76초** · −14.1 LUFS · −1.5 dBTP) · Whisper(small) 검증 (§게이트 3 v2) |
-| 4A 작화 | **완료(2026-12-28) · 정민희 님 검수 대기** | [게이트4A_컷구성표.md](게이트4A_컷구성표.md) — 8컷 · 652프레임(21.733초) · 실사 5컷(60.1%) · 전용 그래픽 3컷(39.9%) · [콘택트 시트](이미지/4A_콘택트시트.png)(`/workspace/downloads/052_4A_frames.png`) · [레이어 시트](이미지/4A_레이어시트.png) · [표지 v1](이미지/052_live-action_cover_v1.png)(`/workspace/downloads/052_live-action_cover_v1.png`) · `렌더소스/` · [라이선스_출처.md](라이선스_출처.md) |
-| 4B 본 렌더 | 미착수 | — |
+| 4A 작화 | **완료(2026-12-28) · 이 산출물로 4B 진행** | [게이트4A_컷구성표.md](게이트4A_컷구성표.md) — 8컷 · 652프레임(21.733초) · 실사 5컷(60.1%) · 전용 그래픽 3컷(39.9%) · [콘택트 시트](이미지/4A_콘택트시트.png)(`/workspace/downloads/052_4A_frames.png`) · [레이어 시트](이미지/4A_레이어시트.png) · [표지 v1](이미지/052_live-action_cover_v1.png)(4A 초안 → 4B에서 v2로 교체, §게이트 4B) · `렌더소스/` · [라이선스_출처.md](라이선스_출처.md) |
+| 4B 본 렌더 | **완료 · 최종 확인 대기(2026-12-28)** | 최종 MP4 v1(비공개 보관 · `/workspace/downloads/052_v1_final.mp4`) · [검수시트](이미지/4B_검수시트.png) · [프레임 샘플 시트](이미지/4B_프레임샘플시트.png)(`/workspace/downloads/052_4B_frames.png`) · [표지 v2](이미지/052_live-action_cover_v2.png)(`/workspace/downloads/052_live-action_cover_v2.png`) (§게이트 4B) |
 | 5 업로드 | 미착수 | — |
 
 ## 대본 변경 이력과 최종 확정 v2 (2026-12-28 10:19 KST)
@@ -108,6 +108,56 @@
 
 - v1 A안 `leda-voice-automation` run **52187583530** · Leda 원음 **19.78초** · 정규화본 −14.0 LUFS / −1.5 dBTP · 파일 `/workspace/downloads/052_leda_voice.wav`(949,518 B · SHA-256 `b65f8a1e748c26e19aaeca4bc5cbd4b52bfa8c242223bbcbf0544ff6230a9e4c`) · `052_leda_voice.mp3`(476,516 B · SHA-256 `917e19d8e45fe9b5afdd73b89eb77d1dcf8ffbd15d3b2bb091653ba56e85a40a`) · `052_leda_voice_raw.wav`(957,200 B · SHA-256 `345a8a2bb0078b9f0343d4a76fbf184a61c56b07e89ecde15911c8b104074d99`). Whisper 주의 단어는 `꺾였습니다`(`꼽혔습니다` 0.67로 오인식). 10:19 KST 대본 v2 확정으로 음성·문서를 v2로 교체했으며, v1 실측 기록은 이 항목과 `팩트체크.md` 대본 변경 이력에 남긴다.
 
+## 게이트 4B — 본 렌더 (2026-12-28)
+
+| 파일 | 규격 | SHA-256 |
+|---|---|---|
+| `렌더소스/build/052_kbeauty_france_tie_final_v1.mp4` (커밋 안 함 · 사본 `/workspace/downloads/052_v1_final.mp4`) | 1080×1920 · 30fps · 652프레임 · 21.733초 · H.264 High yuv420p · AAC-LC 48kHz 스테레오 · `+faststart` · 5,407,079 B | `246df34d06e518ddb08ab3716a716ddcdf7514031ea940ffcce3b49dee9ee4da` |
+| `이미지/052_live-action_cover_v2.png` (4B 표지 v2 · 확정 문구) | 1080×1920 · 1,277,644 B | `4dae4a4c6402f66412bd17f72baa5688aa73e2697ddbd2edc9931deebd40d2e9` |
+| `이미지/052_live-action_cover_v1.png` (4A 초안 · 교체됨 · 파일만 보존) | 1080×1920 · 1,280,078 B | `16d6c40312411229d847e33e2ef36130e3c39b0ba2f542d15fa010ae38d3350f` |
+| Leda 정규화 음성 `렌더소스/src/voice/052_v2_leda_voice.wav` (커밋 안 함 · `/workspace/downloads/052_v2_leda_voice.wav`) | 24kHz 모노 16bit · 21.760초 · 522,240샘플 · 1,044,558 B | `d9c0ef9658fc6e7ca4562ebfcfa6a89f6c05a2f3892fc41caa1158e2d655d06c` |
+| `build/voice_held.wav` (커밋 안 함 · trims 없음, 샘플 원음과 동일) | 24kHz 모노 16bit · 522,240샘플 · 21.760초 · 1,044,524 B | `e4f46292d98dcf5a52f1aeaace4906b3ac4c587b8fbbc9ee585203fcc98a3b0e` (헤더 34 B 차이 · PCM 프레임 SHA-256 `ba22378e78f7d7e9637da4d1cbc08d0167e8220683e11c37d25d3a10a54604a7` 원음과 동일) |
+
+- 보관: 비공개 `jeongminhui/yojeumwaeddeo-media` 브랜치 `claude/052-kbeauty-france-tie-v1`(`052-kbeauty-france-tie-ko-kr-v1/` — `052_kbeauty_france_tie_ko-KR_v1.mp4` · `_cover.png`(표지 v2) · `_narration.wav`(Leda 정규화본) · `README.md` · `SHA256SUMS`, 커밋 `148a73940e0ae663c14be237bca565cbba1b229b`). 원격 blob 해시 3개가 로컬 `git hash-object`와 일치한다. 유튜브에는 올리지 않았다.
+- 길이: 음성 21.760초 → 영상 652프레임(21.733초). 컨테이너 21.733초 · 영상 스트림 21.733초(652프레임) · 오디오 스트림 21.682초(1018 AAC 프레임 — 끝 약 0.051초는 1.0초 페이드아웃 꼬리, 마지막 −27 dBFS). 4A 타임라인·`timeline.json`은 바꾸지 않았다(`make_timeline.py` 재실행 결과 diff 없음).
+- 비트레이트: 영상 1,718,879 bps · 음성 262,555 bps · 전체 1,990,335 bps(약 1.99 Mbps). 25MB 한도 안이다.
+- 음량(최종 MP4, AAC 뒤 `ebur128=peak=true`): **−14.0 LUFS · −2.3 dBTP · LRA 1.0 LU**. `loudnorm` 측정값은 input I −14.00 · TP −2.29 · LRA 0.80. 믹스 원본 −6.7 LUFS에 게인 −7.30dB를 걸고 192k 리미터를 통과시켰다. 정본 음향값(`voice +3` · `music −3` · `duck 0.1/2` · `m852 matchDb −2.8`)은 바꾸지 않았다.
+- 목소리−음악 차이: **19.7 LU**(목소리 −6.7 · 덕킹한 음악 −26.4 LUFS, 최종 게인 전. 덕킹 전 BGM −20.6 LUFS). 최소 +6dB 기준을 넘는다.
+- 홀드(`node hold_check.js` exit 0): 01b 2.23 · 02a 2.73 · 03a 2.77 · 03b 2.33 · 04a 2.33 · 04b 2.27 · 05a 1.33초(기준 2.2~2.8초, 엔딩 1.0~1.5초). 4A와 같다.
+- **표지 v2(교체)**: 2026-12-28 정민희 님 확정 문구 — 배지 `프랑스 20년 만의 첫 감소` + 큰 타이포 `K-뷰티가` / `진짜 제쳤나?`(노랑 강조) + 각주 3줄 `르몽드 보도: 2025년 프랑스 전체 화장품 수출 20년 만의 첫 감소` · `ITC 2026년 3분기: 한국·프랑스 33억 달러 동률(확정 역전 아님)` · `산업통상부 2026년 11월 +53% · 출처: 연합조보(2026-12-27) · 사진은 자료화면`. 배경은 4A와 같은 상표 없는 크림 용기 사진(Pexels 7005937, 본편 미사용). 텍스트 폭 실측(Playwright): 배지 534px · `K-뷰티가` 613px · `진짜 제쳤나?` 864px(1080px 안, 좌우 108px 여백) · 각주 3줄 모두 줄바꿈 없이 1,000px 안. v1(`K-뷰티 vs 프랑스 / 6개월 만에 / 33억 달러 / 동률, 11월 53%↑`)은 교체 전 초안이며 파일만 보존한다(게시물에는 v2 사용).
+- 4B에서 `overlay.html`·문구·타이밍은 바꾸지 않았다(4A 렌더소스 그대로). 표지 `cover.html`만 v2 문구로 고쳤고 `sheet_4b.js`를 추가해 최종 MP4에서 검수시트를 뽑았다.
+- 음악 `m852`와 효과음 16개(s1989 1회 · s1993 6회 · s2354 5회 · s2568 4회, −11~−15dB)의 이름·이용 조건·사용 시각은 [라이선스_출처.md](라이선스_출처.md#4b-확정-음악효과음-2026-12-28)에 있다. `AUDIO=1 bash fetch_media.sh`로 받은 음악·효과음 5개 파일의 SHA-256은 049·050·051 4B 기록과 같다.
+
+### 검수
+
+- 652프레임 전체 디코딩 오류 0건(`ffmpeg -v error -xerror -i … -f null -` exit 0 · 출력 0줄). 검은 프레임(`blackdetect`, 화면 전체) 0건.
+- 4A 스틸과 최종 MP4 같은 프레임의 SSIM(GBR 평균): 01a 0.989 · 01b 0.984 · 02a 0.978 · 03a 0.972 · 03b 0.974 · 04a 0.978 · 04b 0.974 · 05a 0.983(PSNR 36.1~39.9dB). 4A와 같은 프레임이고 컷별 차이는 x264 압축 차이 수준이다.
+- [검수시트](이미지/4B_검수시트.png)(8컷 × 3프레임 = 24장, 2902×2325) · [프레임 샘플 시트](이미지/4B_프레임샘플시트.png)(8컷 × 2프레임 = 16장, 2902×1597, `/workspace/downloads/052_4B_frames.png`)를 최종 MP4에서 직접 뽑아 확인했다. 자막 14구간·각주·배지·엔딩 카드 모두 4A와 같다. 자막 누락·겹침·깨짐·잘림, 빈 컷 없음.
+- 무음 구간: 최종 믹스에 −50dB 이하 0.05초 이상 0건 · −45dB 0.15초 이상 0건 · −35dB 0.25초 이상 0건(BGM이 배경을 채운다).
+- 싱크: `voice_held.wav`(24kHz)와 최종 MP4 오디오를 상호상관한 최대 지점은 **+2.0ms**(48샘플, 정규화 상관 0.891).
+- Whisper(small) 재전사 — 5줄 순서·내용 일치. 프롬프트 없음: `올해`→`오래`(0.57) · `20~30달러`→`2, 30달러`(0.47/0.76) — 게이트 3 v2와 같은 오인식. 프롬프트: `올해`(0.51) · `20,`(0.23) `30달러`(0.87) — 내용 일치. 문장 시작 0.00 · 3.42 · 6.78 · 13.20 · 18.90초. → `/workspace/downloads/052_4B_final_whisper.json` · `052_4B_final_whisper_prompt.json`.
+- `tools.story_v1` story_v2 통과 · `--media` 최종 MP4 대조 **exit 0** → `/workspace/downloads/052_4B_기술검수.json`(video 해시 = 최종 MP4 SHA-256). `대본검사.py` 비엄격 exit 0 · 엄격 주의 1건(숫자 6개)은 승인 원문 그대로 유지한다(4A와 같음).
+- 금지 자료(연합조보·르몽드·한국경제TV 기사 사진·화면, 브랜드 로고·제품 사진) 0건. 실사 5컷·표지 사진은 4A에서 확인했고 4B에서 렌더소스를 바꾸지 않았다.
+
+### 알려진 한계
+
+- **사람 확인 필요**: 발음(`올해`·`20~30달러` 등)과 문장 사이 쉼 4곳(0.41~0.70초), BGM·효과음 균형은 직접 들어 봐야 한다. 이 기록은 수치와 화면만 확인했다.
+- 오디오 스트림이 21.682초에서 끝나 영상 마지막 약 0.051초(1.5프레임)는 소리가 없다. 끝 1.0초 페이드아웃의 꼬리(마지막 −27 dBFS)이고, `sidechaincompress`가 출력을 0.059초 짧게 자르는 ffmpeg 동작 때문이다(051도 같은 엔진 · 051은 0.017초). 마지막 샘플이 −33 dBFS라 들리는 클릭은 없다.
+- 01a 0.50초로 짧음 · 04a ‘동률’ 도장이 말보다 약 1.7초, 04b ‘+53%’가 약 0.8초 먼저 뜸 · 각주 글자가 작음(19.5~22px) · 다음 편 예고 소재 없음 — 모두 4A에서 확인한 내용 그대로다.
+- 로컬 playwright로 `render.js`를 돌렸고 실패한 일은 없었다. 재현 명령은 아래와 같다.
+
+~~~sh
+cd 쇼츠/052_K뷰티_프랑스역전/렌더소스 && AUDIO=1 bash fetch_media.sh
+# src/voice/052_v2_leda_voice.wav 는 /workspace/downloads/052_v2_leda_voice.wav (비공개 보관본의 narration.wav)를 이 이름으로 넣는다 (SHA-256 d9c0ef96…)
+python3 make_timeline.py && python3 build.py . voice && python3 build.py . media && node render.js . build/ov all 4
+python3 build.py . audio && python3 build.py . final build/052_kbeauty_france_tie_final_v1.mp4
+node hold_check.js
+node sheet_4b.js build/052_kbeauty_france_tie_final_v1.mp4 ../이미지/4B_검수시트.png
+node sheet_4b.js build/052_kbeauty_france_tie_final_v1.mp4 ../이미지/4B_프레임샘플시트.png --samples
+node cover.js ../이미지/052_live-action_cover_v2.png
+# 이 샌드박스 환경: PATH=/workspace/.tooling/node-v22.11.0-linux-x64/bin:$PATH · PLAYWRIGHT_BROWSERS_PATH=/workspace/.cache/ms-playwright · LD_LIBRARY_PATH=/workspace/.tooling/apt2/root/usr/lib/x86_64-linux-gnu:/workspace/.tooling/sysroot/usr/lib/x86_64-linux-gnu · TMPDIR=/workspace/.cache/pwtmp
+~~~
+
 ## 게이트 4A — 실사 편집본·표지·컷 설계 (2026-12-28 · Opus 5.6)
 
 - 실행: 4A 브리프(2026-12-28 11:24 KST) — `live-action@2` · `Claude Code (Opus 5.6 · 최대)` · 050·051 엔진 재사용(별도 워크트리 `/workspace/wt052`, wt051은 건드리지 않음) · **확정 정규화본 21.76초를 그대로**(쉼 편집 없음 · trims 0개) 써서 30fps 652프레임 21.733초 · 스틸·콘택트 시트·표지 1장까지. **4B·PR·업로드는 하지 않았다.**
@@ -131,6 +181,6 @@
 
 ## 다음 단계
 
-1. 정민희 님이 4A 산출물(`/workspace/downloads/052_4A_frames.png` · `/workspace/downloads/052_live-action_cover_v1.png`)을 확인하고, `/workspace/downloads/052_v2_leda_voice.mp3`로 발음·쉼·톤(특히 1번 줄 `올해`, 3번 줄 `20~30달러`, 문장 사이 쉼 4곳)을 들어 확인한다.
-2. 4A 검수 OK 뒤에만 게이트 4B(본 렌더)로 넘어간다.
+1. 정민희 님이 완성본(`/workspace/downloads/052_v1_final.mp4` · `/workspace/downloads/052_4B_frames.png` · 표지 v2 `/workspace/downloads/052_live-action_cover_v2.png`)의 화면을 확인하고, `/workspace/downloads/052_v2_leda_voice.mp3`로 발음(`올해`·`20~30달러` 등)과 문장 사이 쉼 4곳, BGM·효과음 균형을 들어 확인한다.
+2. 최종 확인과 업로드 승인 뒤에만 게이트 5로 넘어간다. 유튜브 AI 표시는 `syntheticMedia: false`('아니요').
 3. 게이트 5 전까지 PR 생성·병합과 유튜브 업로드(일부공개 포함)는 하지 않는다.
