@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 051 AI추천쇼핑_다이소몰 · 050 live-action@2 엔진(타임라인·자막·레이어 구조) 재사용, 장식·그래픽은 이 편용으로 새로 작성. 9컷. 공통 모티프 = 상승 화살표(초록)·하락 화살표(빨강)·연동 화살표. 브랜드 로고·앱 화면·기사 사진은 그리지 않는다. 이름과 숫자만 직접 만든 카드로 -->
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--chip:#FFD400;--red:#FF3B30;--ok:#22C55E;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 노랑 띠에 붙인 국내 배지 + 흰 굵은 2줄 타이틀 */
+#band{position:absolute;left:0;top:190px;width:1080px;height:16px;background:var(--acc)}
+#chip{position:absolute;top:190px;left:50%;transform:translateX(-50%);background:var(--chip);color:#1A1400;font-weight:800;font-size:36px;letter-spacing:-.5px;padding:8px 30px 11px;border-radius:0 0 14px 14px;line-height:1.15}
+.tl{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;letter-spacing:-4px;line-height:1.1;white-space:nowrap}
+#t1{top:284px;font-size:100px}#t2{top:404px;font-size:100px}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(255,255,255,.97);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#111}
+.src2{margin-top:12px;font-weight:600;font-size:22px;color:#8A8A8A;letter-spacing:-.3px}
+.crd{position:absolute;left:24px;bottom:20px;font-weight:600;font-size:26px;color:#fff;background:rgba(0,0,0,.62);padding:5px 12px 8px;border-radius:7px;letter-spacing:-.5px}
+.crd.two{font-size:22px;line-height:1.27;bottom:7px;padding:1px 10px 4px}
+.pill{position:absolute;border-radius:20px;padding:12px 30px 18px;font-weight:900;font-size:56px;letter-spacing:-2.5px;box-shadow:0 14px 40px rgba(0,0,0,.45);white-space:nowrap;background:#fff;color:#111}
+.pill.y{background:var(--acc);color:#1A1400}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#16202A 0%,#0E141B 60%,#090C10 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:14px;font-weight:600;font-size:25px;line-height:1.32;color:#B4BCC4;letter-spacing:-.8px;white-space:nowrap}.src.two{font-size:23px;line-height:1.2;bottom:8px}
+.gt{position:absolute;left:60px;top:44px;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2.6px;white-space:nowrap}.gt b{color:var(--acc)}
+.bdg{display:inline-block;background:var(--acc);color:#1A1400;font-weight:900;font-size:38px;letter-spacing:-1.6px;border-radius:12px;padding:6px 22px 11px;white-space:nowrap}
+.itp{position:absolute;right:24px;top:22px;border:3px solid var(--acc);border-radius:10px;color:var(--acc);background:rgba(0,0,0,.45);font-weight:900;font-size:34px;letter-spacing:-1.4px;padding:1px 16px 6px}
+.shade{position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(rgba(6,9,13,.78),rgba(6,9,13,.46) 70%,transparent)}
+.dim{position:absolute;inset:0;background:linear-gradient(rgba(5,10,16,.78),rgba(5,10,16,.56) 55%,rgba(5,10,16,.78))}
+.low{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,rgba(6,9,13,.78) 42%,rgba(6,9,13,.9))}
+.h{position:absolute;left:0;right:0;top:40px;text-align:center;font-weight:900;font-size:66px;letter-spacing:-3.4px;color:#fff;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.85);z-index:2}.h b{color:var(--acc)}
+
+/* 01b g1: 다이소몰 ↑ vs 11번가 ↓ */
+#g1 .itp{right:44px;top:54px;font-size:30px}
+#g1 .r{position:absolute;left:40px;width:1000px;height:262px;border-radius:26px;background:#1C2630;box-shadow:0 14px 36px rgba(0,0,0,.42);overflow:hidden}
+#g1 .r.up{top:124px;border-left:14px solid #22C55E}
+#g1 .r.dn{top:404px;border-left:14px solid #FF3B30}
+#g1 .nm{position:absolute;left:34px;top:20px;font-weight:900;font-size:60px;letter-spacing:-2.8px;color:#fff;white-space:nowrap}
+#g1 .mv{position:absolute;left:34px;top:100px;font-weight:800;font-size:46px;letter-spacing:-1.8px;color:#D3DBE2;white-space:nowrap}
+#g1 .mv span{color:#7C8996;margin:0 4px}
+#g1 .s{position:absolute;left:34px;top:180px;font-weight:800;font-size:34px;letter-spacing:-1.2px;color:#9FB0BF;white-space:nowrap}
+#g1 .r.up .s{color:#7FE3A1}
+#g1 .r.dn .s{background:var(--acc);color:#1A1400;border-radius:10px;padding:2px 14px 7px;top:170px;left:34px}
+#g1 .p{position:absolute;right:26px;top:52px;font-weight:900;font-size:112px;letter-spacing:-5px;white-space:nowrap}
+#g1 .r.up .p{color:#22C55E}#g1 .r.dn .p{color:#FF453A}
+
+/* 02a tp: 17곳 신규 설치 막대 */
+#tp .h{top:36px;font-size:64px}
+#tp .d{position:absolute;left:0;right:0;top:122px;text-align:center;z-index:2}
+#tp .d .bdg{font-size:34px;background:#1C2630;color:#FFD400;border:3px solid #FFD400;padding:3px 20px 8px}
+#tp .l{position:absolute;left:60px;font-weight:800;font-size:40px;letter-spacing:-1.6px;color:#C8D0D8;white-space:nowrap;z-index:2;text-shadow:0 3px 12px rgba(0,0,0,.9)}
+#tp .l b{font-weight:900;font-size:52px;color:#fff;margin-left:16px;letter-spacing:-2.4px}
+#tp .bar{position:absolute;left:60px;height:76px;border-radius:14px;transform-origin:0 50%}
+#tp .pp{position:absolute;left:0;right:0;top:512px;text-align:center;font-weight:900;white-space:nowrap;z-index:2}
+#tp .pp small{font-weight:800;font-size:40px;letter-spacing:-1.6px;color:#fff;margin-right:20px;text-shadow:0 3px 12px rgba(0,0,0,.9)}
+#tp .pp b{font-size:122px;letter-spacing:-5px;color:#FF453A;text-shadow:0 0 4px rgba(0,0,0,.9),0 6px 24px rgba(0,0,0,.8)}
+
+/* 02b two: 17곳 중 14곳 + 올리브영·다이소몰 */
+#two .h{top:44px;font-size:64px}
+#two .card{top:156px;width:490px;height:336px;padding:30px 30px 0}
+#two .cl{left:40px}#two .cr{left:550px}
+#two .nm{font-weight:900;font-size:54px;letter-spacing:-2.6px;color:#111;white-space:nowrap}
+#two .v{margin-top:16px;font-weight:900;white-space:nowrap;color:#111;font-size:34px;letter-spacing:-1px}
+#two .v b{font-weight:900;font-size:88px;letter-spacing:-4px;color:#16A34A;margin-left:8px}
+#two .s{position:absolute;left:30px;bottom:26px;font-weight:800;font-size:36px;letter-spacing:-1.4px;color:#4B5563;white-space:nowrap}
+#two .s em{font-style:normal;color:#111}
+#two .crd.two{bottom:7px}
+
+/* 03a ai: 검색창 → AI 대화창, CU·GS25 */
+#ai .topband{top:34px;left:34px;right:34px;text-align:center;background:var(--acc);color:#1A1400;font-size:44px;letter-spacing:-2px;padding:8px 0 14px}
+#ai .topband b{font-weight:900}
+#ai .card{top:134px;width:490px;height:380px;text-align:center;padding-top:24px}
+#ai .cu{left:40px}#ai .gs{left:550px}
+#ai .nm{font-weight:900;font-size:86px;letter-spacing:-4px;color:#111;line-height:1.1}
+#ai .sv{margin-top:2px;font-weight:800;font-size:34px;letter-spacing:-1.4px;color:#6B7280}
+#ai .ar{margin-top:6px;font-weight:900;font-size:46px;line-height:1;color:#D1D5DB}
+#ai .pl{margin-top:4px;font-weight:900;font-size:52px;letter-spacing:-2.6px;color:#111;white-space:nowrap}
+#ai .pl.y{color:#B8860B}
+#ai .pl2{margin-top:2px;font-weight:800;font-size:32px;letter-spacing:-1.2px;color:#6B7280}
+
+/* 03b g3: 쇼핑 앱이 AI 안으로 (4곳 연동 보드) */
+#g3 .itp{right:60px;top:52px;font-size:30px}
+#g3 .r{position:absolute;left:40px;width:1000px;height:112px;border-radius:22px;background:#1C2630;display:flex;align-items:center;white-space:nowrap}
+#g3 .r1{top:122px}#g3 .r2{top:246px}#g3 .r3{top:370px}#g3 .r4{top:494px}
+#g3 .bn{width:232px;margin-left:30px;font-weight:900;font-size:56px;letter-spacing:-3px;color:#fff}
+#g3 .sv{width:236px;font-weight:800;font-size:34px;letter-spacing:-1.6px;color:#9FB0BF}
+#g3 .ar{width:56px;font-weight:900;font-size:42px;color:#FFD400}
+#g3 .pl{flex:1;font-weight:900;font-size:40px;letter-spacing:-2px;color:#FFD400}
+#g3 .hl{position:absolute;inset:0;border:5px solid #FFD400;border-radius:22px;opacity:0;box-shadow:0 0 26px rgba(255,212,0,.45) inset}
+
+/* 04a flow: 5천 원 도시락 4단계 */
+#flow .bub{position:absolute;left:34px;right:34px;top:78px;background:var(--acc);color:#1A1400;border-radius:30px;font-weight:900;font-size:44px;letter-spacing:-2px;text-align:center;padding:20px 10px 24px;white-space:nowrap;box-shadow:0 16px 44px rgba(0,0,0,.45);z-index:2}
+#flow .bub i{font-style:normal;display:inline-block;width:50px;height:50px;line-height:46px;border-radius:50%;background:#1A1400;color:var(--acc);font-size:34px;text-align:center;margin-right:14px;vertical-align:4px}
+#flow .bub b{font-weight:900}
+#flow .st{position:absolute;left:34px;width:1012px;height:96px;border-radius:22px;background:rgba(16,22,29,.9);border:3px solid rgba(255,255,255,.16);display:flex;align-items:center;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:2}
+#flow .s2{top:204px}#flow .s3{top:314px}#flow .s4{top:424px}
+#flow .dim{background:linear-gradient(rgba(5,10,16,.74),rgba(5,10,16,.36) 58%,rgba(5,10,16,.72))}
+#flow .st i{width:56px;height:56px;line-height:52px;text-align:center;border-radius:50%;background:var(--acc);color:#1A1400;font-style:normal;font-weight:900;font-size:38px;margin:0 22px 0 26px;flex:none}
+#flow .st span{font-weight:900;font-size:50px;letter-spacing:-2.4px;color:#fff}
+#flow .st em{font-style:normal;color:var(--acc);margin:0 6px}
+#flow .s4{background:var(--acc);border-color:var(--acc)}
+#flow .s4 span{color:#1A1400}#flow .s4 em{color:#1A1400}#flow .s4 i{background:#1A1400;color:var(--acc)}
+
+/* 05a win: 검색 1등 → AI 추천 1등 */
+#win .itp{right:30px;top:26px}
+#win .lead{position:absolute;left:0;right:0;top:36px;text-align:center;font-weight:800;font-size:50px;letter-spacing:-2px;color:#D3DBE2;text-shadow:0 3px 14px rgba(0,0,0,.9)}
+#win .a{position:absolute;left:0;right:0;top:100px;text-align:center;font-weight:900;font-size:130px;letter-spacing:-6px;line-height:1.12;color:#fff;white-space:nowrap;text-shadow:0 0 6px rgba(0,0,0,.9),0 8px 30px rgba(0,0,0,.85)}
+#win .a span{position:relative;display:inline-block}
+#win .a i{position:absolute;left:-16px;right:-16px;top:52%;height:16px;border-radius:8px;background:#FF3B30;transform-origin:0 50%;box-shadow:0 0 12px rgba(0,0,0,.6)}
+#win .ar{position:absolute;left:50%;top:252px;width:78px;height:76px;margin-left:-39px}
+#win .b{position:absolute;left:0;right:0;top:332px;text-align:center;font-weight:900;font-size:136px;letter-spacing:-8px;line-height:1.14;color:var(--acc);white-space:nowrap;text-shadow:0 8px 30px rgba(0,0,0,.75)}
+
+/* g7 엔딩 카드 */
+#g7{background:radial-gradient(120% 90% at 50% 42%,#1D2B3A 0%,#121B26 58%,#0B1017 100%)}
+#g7 .chip7{position:absolute;left:50%;top:44px;width:206px;margin-left:-103px;height:54px;line-height:45px;border:3px solid var(--acc);border-radius:999px;color:var(--acc);text-align:center;font-weight:800;font-size:31px;letter-spacing:-1px}
+#g7 .flow{position:absolute;left:0;right:0;top:112px;text-align:center;color:#E6ECF2;font-weight:800;font-size:44px;letter-spacing:-2.4px;line-height:1.3;white-space:nowrap}#g7 .flow b{color:var(--acc);font-weight:900}
+#g7 .hr{position:absolute;left:90px;right:90px;top:196px;height:3px;background:#2F3F50}
+#g7 .q{position:absolute;left:0;right:0;top:236px;text-align:center;color:#fff;font-weight:900;font-size:80px;letter-spacing:-4.4px;line-height:1.26;white-space:nowrap}
+#g7 .q .y{display:block;color:var(--acc);font-size:124px;letter-spacing:-7px;line-height:1.2;margin:2px 0 10px}
+#g7 .q .last{position:relative;display:inline-block}
+#g7 .q .last b{color:var(--acc);font-weight:900}
+#g7 .ul{position:absolute;left:0;right:0;bottom:-8px;height:11px;border-radius:6px;background:var(--acc);transform-origin:0 50%}
+#g7 .act{position:absolute;left:120px;width:840px;top:744px;height:108px;display:flex;gap:20px}#g7 .act div{flex:1;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:900;font-size:50px;letter-spacing:-2px;padding-bottom:4px}#g7 .act .c1{background:#F4F6F8;color:#141B23}#g7 .act .c2{background:#E0002D;color:#fff}#g7 .act svg{width:48px;height:48px}
+#g7 .nx{position:absolute;left:0;right:0;top:872px;text-align:center;font-weight:800;font-size:40px;letter-spacing:-1.8px;color:#E6ECF2}
+</style>
+</head>
+<body>
+<div id="band"></div><div id="chip"></div><div id="t1" class="tl"></div><div id="t2" class="tl"></div>
+
+<!-- 02a 실사 위: 17곳 신규 설치 -->
+<div id="tp" class="deco"><div class="shade"></div><div class="low"></div>
+  <div class="h">쇼핑 앱 <b>17곳</b> 신규 설치</div>
+  <div class="d"><span class="bdg">2026년 1~11월 월평균 · 전년 동기 대비</span></div>
+  <div class="l l1" style="top:206px">2025년 1~11월<b>6,152만 건</b></div><div class="bar b1" style="top:276px;width:850px;background:#FFD400"></div>
+  <div class="l l2" style="top:358px">2026년 1~11월<b>5,867만 건</b></div><div class="bar b2" style="top:428px;width:811px;background:#7C8B9A"></div>
+  <div class="pp"><small>신규 설치 합계</small><b>-4.6%</b></div>
+  <div class="crd two">이커머스·배달 앱 17곳 합계 · 8곳은 신규 설치 감소·제자리걸음 · 신규 설치 건수 기준<br>출처: 대한경제 (2026-12-28) · 영상: Pexels (실제 서비스·매장과 무관)</div>
+</div>
+
+<!-- 02b 실사 위: 17곳 중 14곳 + 올리브영·다이소몰 -->
+<div id="two" class="deco"><div class="dim"></div>
+  <div class="h">17곳 중 <b>14곳</b>은 MAU 증가</div>
+  <div class="card cl"><div class="nm">올리브영</div><div class="v">MAU<b>+28.1%</b></div><div class="s"><em>신규 설치 −6.0%</em></div></div>
+  <div class="card cr"><div class="nm">다이소몰</div><div class="v">MAU<b>+47.7%</b></div><div class="s"><em>신규 설치 +11.0%</em></div></div>
+  <div class="crd two">17곳 중 14곳 MAU 증가 · 8곳은 신규 설치 감소·제자리걸음 · ‘단골만’은 대비 표현(해석)<br>2026년 1~11월 월평균 · 전년 동기 대비 · 출처: 대한경제 (2026-12-28) · 영상: Pexels(실제 매장과 무관)</div>
+</div>
+
+<!-- 03a 실사 위: 검색창 → AI 대화창, CU·GS25 -->
+<div id="ai" class="deco"><div class="dim"></div>
+  <div class="pill y topband">쇼핑의 출발점, <b>검색창 → AI 대화창</b></div>
+  <div class="card cu"><div class="nm">CU</div><div class="sv">포켓CU MCP</div><div class="ar">↓</div><div class="pl y">챗GPT · 클로드</div><div class="pl2">카카오툴즈</div></div>
+  <div class="card gs"><div class="nm">GS25</div><div class="sv">우리동네GS</div><div class="ar">↓</div><div class="pl y">챗GPT</div></div>
+  <div class="crd two">2026년 12월 기준 · 클로드 연동은 CU만 · 출처: 국민일보 (2026-12-28)<br>영상: Pexels · 실제 서비스와 무관</div>
+</div>
+
+<!-- 04a 실사 위: 5천 원 도시락 4단계 -->
+<div id="flow" class="deco"><div class="dim"></div>
+  <div class="bub"><i>1</i>점심으로 먹을 <b>5천 원대 도시락</b> 추천해줘</div>
+  <div class="st s2"><i>2</i><span>CU 상품 추천</span></div>
+  <div class="st s3"><i>3</i><span>재고 있는 인근 매장 안내</span></div>
+  <div class="st s4"><i>4</i><span>포켓CU 앱 연결<em>→</em>배달 · 픽업</span></div>
+  <div class="crd two">CU 포켓CU MCP 기준 · 예시: 국민일보 (2026-12-28) · ‘5천 원’은 5,000원대 입말<br>재고 확인·인근 매장 안내·픽업 연결은 CU 기준 · 영상: Pexels (실제 제품·매장과 무관)</div>
+</div>
+
+<!-- 05a 실사 위: 검색 1등 → AI 추천 1등 -->
+<div id="win" class="deco"><div class="dim"></div><div class="itp">전망 · 해석</div>
+  <div class="lead">앞으론</div>
+  <div class="a"><span>검색 1등<i></i></span></div>
+  <svg class="ar" viewBox="0 0 54 56"><g transform="rotate(90 27 28)"><path d="M4 28H46M28 8L48 28L28 48" fill="none" stroke="#FFD400" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+  <div class="b">AI 추천 1등</div>
+  <div class="crd two">업계 관계자 발언에 근거한 전망·해석 · 출처: 국민일보 (2026-12-28)<br>영상: Pexels · 실제 서비스와 무관</div>
+</div>
+
+<!-- 01b 전용 그래픽: 다이소몰 ↑ vs 11번가 ↓ -->
+<div id="g1" class="panel">
+  <div class="gt">쇼핑 앱 <b>MAU</b>, 갈렸다</div><div class="itp">MAU = 월간 활성 이용자</div>
+  <div class="r up"><div class="nm">다이소몰</div><div class="mv">MAU 304만 <span>→</span> 449만</div><div class="s">신규 설치 +11.0%</div><div class="p">▲ 47.7%</div></div>
+  <div class="r dn"><div class="nm">11번가</div><div class="mv">MAU 857만 <span>→</span> 765만</div><div class="s">앱 순위 30위 → 46위</div><div class="p">▼ 10.8%</div></div>
+  <div class="src two">2026년 1~11월 월평균 MAU · 전년 동기 대비 · 매출 아님 · 11번가 신규 설치 −12.8%<br>출처: 아이지에이웍스 모바일인덱스 (2026-12-27 집계) · 대한경제 (2026-12-28)</div>
+</div>
+
+<!-- 03b 전용 그래픽: 쇼핑 앱이 AI 안으로 -->
+<div id="g3" class="panel">
+  <div class="gt">쇼핑 앱이 <b>AI 안으로</b></div><div class="itp">2026년 12월</div>
+  <div class="r r1"><span class="bn">CU</span><span class="sv">포켓CU MCP</span><span class="ar">→</span><span class="pl">챗GPT · 클로드 · 카카오툴즈</span></div>
+  <div class="r r2"><span class="bn">GS25</span><span class="sv">우리동네GS</span><span class="ar">→</span><span class="pl">챗GPT</span></div>
+  <div class="r r3"><span class="bn">올리브영</span><span class="sv">쇼핑 추천</span><span class="ar">→</span><span class="pl">닷츠(Dots)</span><span class="hl"></span></div>
+  <div class="r r4"><span class="bn">무신사</span><span class="sv">챗GPT 전용 앱</span><span class="ar">→</span><span class="pl">닷츠(Dots)</span><span class="hl"></span></div>
+  <div class="src two">2026년 12월 기준 · 클로드 연동은 CU만 · 닷츠(Dots)는 챗GPT 플러스 가입자 순차 제공<br>출처: 국민일보 (2026-12-28) · ZDNet (2026-12-03)</div>
+</div>
+
+<!-- 05b 어두운 톤 전용 엔딩 카드 -->
+<div id="g7" class="panel">
+  <div class="chip7">한 줄 요약</div>
+  <div class="flow">쇼핑의 출발점, 검색창에서 <b>AI 대화창</b>으로</div><div class="hr"></div>
+  <div class="q">여러분은<b class="y">검색하세요,</b><span class="last">AI한테 <b>물어보세요?</b><i class="ul"></i></span></div>
+  <div class="act"><div class="c1"><svg viewBox="0 0 50 50"><path d="M8 7H42Q47 7 47 12V32Q47 37 42 37H24L13 46V37H8Q3 37 3 32V12Q3 7 8 7Z" fill="#141B23"/><circle cx="15" cy="22" r="3.4" fill="#FFD400"/><circle cx="25" cy="22" r="3.4" fill="#FFD400"/><circle cx="35" cy="22" r="3.4" fill="#FFD400"/></svg>댓글</div><div class="c2">구독</div></div>
+  <div class="nx">AI 추천 쇼핑 · 다음 편에서 또 짚어줄게요</div>
+</div>
+
+<div id="label">자료화면</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){['t1','t2'].forEach(id=>{const el=$(id),sp=el.firstChild;let fs=100;el.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}})}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;tl.header.lines.forEach((s,i)=>$('t'+(i+1)).innerHTML='<span>'+s+'</span>');
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp((u+.034)/0.05).toFixed(3)}}
+const q=(id,s)=>$(id).querySelector(s);
+const qAll=(id,sel)=>[...$(id).querySelectorAll(sel)];
+function growX(el,u,t,d){el.style.transform='scaleX('+easeOutCubic((u-t)/d).toFixed(3)+')'}
+function renderG1(u){pop(q('g1','.gt'),u,-.06,.16,0,-10);pop(q('g1','.itp'),u,-.04,.16,0,0);
+  pop(q('g1','.up'),u,.02,.2,0,22);pop(q('g1','.up .p'),u,.18,.2,0,10);pop(q('g1','.up .s'),u,.30,.16,0,8);
+  pop(q('g1','.dn'),u,1.07,.2,0,22);pop(q('g1','.dn .p'),u,1.20,.2,0,10);pop(q('g1','.dn .s'),u,1.33,.18,0,8)}
+function renderTP(u){pop(q('tp','.h'),u,-.06,.16,0,-10);pop(q('tp','.d'),u,-.04,.18,0,8);
+  pop(q('tp','.l1'),u,0,.16,0,8);growX(q('tp','.b1'),u,.04,.26);pop(q('tp','.l2'),u,.16,.16,0,8);growX(q('tp','.b2'),u,.2,.26);pop(q('tp','.pp'),u,.34,.2,0,14)}
+function renderTWO(u){pop(q('two','.h'),u,-.06,.16,0,-10);pop(q('two','.cl'),u,0,.2,0,20);pop(q('two','.cr'),u,.16,.2,0,20);
+  pop(q('two','.cl .v b'),u,.18,.2,0,10);pop(q('two','.cr .v b'),u,.34,.2,0,10)}
+function renderAI(u){pop(q('ai','.topband'),u,-.06,.18,0,-12);pop(q('ai','.cu'),u,.10,.2,0,18);pop(q('ai','.gs'),u,.36,.2,0,18)}
+function renderG3(u){pop(q('g3','.gt'),u,-.06,.16,0,-10);pop(q('g3','.itp'),u,-.04,.16,0,0);
+  qAll('g3','.r').forEach((e,i)=>pop(e,u,i*.06,.2,0,16));
+  pop(q('g3','.r3 .hl'),u,.62,.2,0,0);pop(q('g3','.r4 .hl'),u,.68,.2,0,0)}
+function renderFLOW(u){pop(q('flow','.bub'),u,.05,.22,0,18);pop(q('flow','.s2'),u,.85,.2,0,14);pop(q('flow','.s3'),u,1.60,.2,0,14);pop(q('flow','.s4'),u,2.20,.2,0,14)}
+function renderWIN(u){pop(q('win','.itp'),u,-.05,.16,0,0);pop(q('win','.lead'),u,-.06,.16,0,-8);pop(q('win','.a'),u,.05,.2,0,10);
+  growX(q('win','.a i'),u,.5,.26);pop(q('win','.ar'),u,.95,.16,0,-12);pop(q('win','.b'),u,1.15,.22,0,20)}
+function renderG7(u){pop(q('g7','.chip7'),u,-.08,.2,0,-14);pop(q('g7','.flow'),u,-.06,.22,0,14);growX(q('g7','.hr'),u,.1,.3);pop(q('g7','.q'),u,-.04,.25,0,30);
+  growX(q('g7','.ul'),u,CUR.askAt,.3);pop(q('g7','.act'),u,.5,.22,0,24);pop(q('g7','.nx'),u,.72,.2,0,12)}
+const DECO={tp:renderTP,two:renderTWO,ai:renderAI,flow:renderFLOW,win:renderWIN},PAN={g1:renderG1,g3:renderG3,g7:renderG7};
+// layer: all(합성용) | graphic(장식·그래픽만) | text(헤더·라벨·자막만) — 4A 레이어 검수용
+function render(t,layer='all'){const seg=segAt(t);CUR=seg;const u=t-seg.start,G=layer!=='text',T=layer!=='graphic';
+  ['band','chip','t1','t2','cap'].forEach(i=>$(i).style.visibility=T?'visible':'hidden');
+  $('label').style.display=seg.label&&T?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.entries(DECO).forEach(([id,fn])=>{const on=G&&seg.deco===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  Object.entries(PAN).forEach(([id,fn])=>{const on=G&&seg.type==='graphic'&&seg.id===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  setCaption(t)}
+</script>
+</body></html>
