@@ -176,7 +176,8 @@ def build_audio():
     gain = TARGET_LUFS - lufs
     print(f'raw {lufs} LUFS -> gain {gain:+.2f} dB')
     run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
-         f'volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.77:attack=2:release=60:level=disabled,aresample=48000',
+         # 053 4B: 0.77(052까지)은 AAC 인코딩 뒤 17.3초 트루피크가 −0.5 dBTP로 +2.2dB 올라가 기준(−1.5~−2.5 dBTP) 밖이었다 → 리미터 상한을 0.60(−4.4 dBFS)으로 낮춰 최종 MP4 −2.x dBTP
+         f'volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.60:attack=2:release=60:level=disabled,aresample=48000',
          '-ar', '48000', os.path.join(BUILD, 'mix.wav')])
 
 

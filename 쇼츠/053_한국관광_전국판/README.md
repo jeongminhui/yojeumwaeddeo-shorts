@@ -1,6 +1,6 @@
 # 053 한국관광_전국판 · 실사(live-action@2)
 
-- 상태: **게이트 4A 완료(2026-12-29 KST) · 정민희 님 확인 대기** — 4B 미착수 · 미업로드 · PR 없음. `live-action@2` 8컷·688프레임(22.933초) · 실사 5컷 13.333초(58.1%) · 전용 그래픽 3컷 9.600초(41.9%) 스틸·콘택트 시트·표지 v1(`053_live-action_cover_v1.png`)까지 만들었다(§게이트 4A). 게이트 1·2 승인 · 게이트 3 Leda 음성 완료(2026-12-29 07:48~07:49 KST · 청취 확인 대기). 승인된 대본 5줄(공백 제외 129자) 원문 그대로 `대본.txt`로 확정했고, `leda-voice-automation` run **52402357043**으로 Leda 음성을 뽑아 정규화본 **22.96초 · −14.1 LUFS · −1.5 dBTP**, 청취용 MP3 `/workspace/downloads/053_leda_voice.mp3`(552,376 B)까지 만들었다. 브랜치 `feat/053-korea-tourism-nationwide`를 원격에 푸시했다.
+- 상태: **게이트 4B 본 렌더 완료(2026-12-29 KST) · 정민희 님 확인 대기 · 미업로드 · PR 없음** — 정민희 님이 4A 산출물(`053_4A_frames.png`·`053_live-action_cover_v1.png`)을 보고 **`OK · 바로 4B 본 렌더 시작`** 승인해 본 렌더·음향 믹스·검수를 마쳤다(§게이트 4B). 최종 `053_v1_final.mp4` **688프레임 22.933초** · **6,290,998 B** · **−14.0 LUFS · −2.4 dBTP** · 목소리−음악 19.1 LU · BGM `m852` + SFX 16개 · 검수 시트 `/workspace/downloads/053_4B_frames.png`(16장) · 비공개 미디어 백업 `jeongminhui/yojeumwaeddeo-media` `claude/053-korea-tourism-nationwide-v1`. `live-action@2` 8컷·688프레임(22.933초) · 실사 5컷 13.333초(58.1%) · 전용 그래픽 3컷 9.600초(41.9%) · 표지 v1(`053_live-action_cover_v1.png`). 게이트 1·2 승인 · 게이트 3 Leda 음성 완료(2026-12-29 07:48~07:49 KST · 청취 확인 대기). 승인된 대본 5줄(공백 제외 129자) 원문 그대로 `대본.txt`로 확정했고, `leda-voice-automation` run **52402357043**으로 Leda 음성을 뽑아 정규화본 **22.96초 · −14.1 LUFS · −1.5 dBTP**, 청취용 MP3 `/workspace/downloads/053_leda_voice.mp3`(552,376 B)까지 만들었다. 브랜치 `feat/053-korea-tourism-nationwide`를 원격에 푸시했다.
 - 형식: 009·010·040~052 실사+그래픽 흐름(`live-action@2`) · 보이스 `Leda` 1.0배 · 시즌 2 매운맛 5줄
 - 브랜치: `feat/053-korea-tourism-nationwide` (기준 `origin/main` `1f76e14` — PR #107 `docs/052-cover-v1-record` 병합본에서 시작) · 원격 `jeongminhui/yojeumwaeddeo-shorts`에 푸시함
 - 슬러그: `쇼츠/053_한국관광_전국판` · category `해외` · topic `반전`
@@ -17,7 +17,7 @@
 | 2 대본 | **승인(2026-12-29 · 승인 대본 5줄)** | `대본.txt`·`story_v1.json` — 공백 제외 **129자**(5줄·5문장), `대본검사.py --strict --topic 반전` **exit 1 · 주의 2건**(숫자 4개·첫 훅 26자 — 승인 원문 그대로라 수정하지 않음, 비엄격 exit 0) |
 | 3 음성 | **완료(2026-12-29 07:49 KST) · 청취 확인 대기** | `story_v2.json` — `leda-voice-automation` run **52402357043**, Leda 원음 **22.96초**(정규화본 **22.96초** · −14.1 LUFS · −1.5 dBTP) · Whisper(small) 검증 (§게이트 3) |
 | 4A 작화 | **완료(2026-12-29) · 확인 대기** | `게이트4A_컷구성표.md`·`라이선스_출처.md`·`렌더소스/` — 8컷·688프레임(22.933초) · 실사 5컷 58.1% / 전용 그래픽 3컷 41.9% · Pexels 스톡 5컷+표지 사진 1 · `hold_check.js` exit 0 · 표지 v1 · 스틸 `이미지/4A_스틸/` · 콘택트 시트 `/workspace/downloads/053_4A_frames.png` |
-| 4B 본 렌더 | **미착수** | — |
+| 4B 본 렌더 | **완료(2026-12-29 11:02~11:07 KST) · 확인 대기** | `053_v1_final.mp4` · 688프레임 22.933초 · 6,290,998 B · SHA-256 `61bfe833…` · −14.0 LUFS · −2.4 dBTP · 목소리−음악 19.1 LU · Mixkit `m852`+SFX 16개(SHA-256 5개 일치) · 디코드 0 · blackdetect 0 · 무음 0 · `hold_check.js` exit 0 · `story_v1 --media` exit 0 · 프레임 시트 `/workspace/downloads/053_4B_frames.png`(16장) · 미디어 백업 `claude/053-korea-tourism-nationwide-v1` |
 | 5 업로드 | **미착수** | — |
 
 ## 승인 대본 (2026-12-29 · 원문 그대로) — story_v2.json 실측
@@ -56,7 +56,7 @@
   - **정규화본(이 편 음성 기준)**: `/workspace/downloads/053_leda_voice.wav` — 같은 24kHz 모노 16bit · 551,040샘플 · **22.96초** · 1,102,158 B · SHA-256 `012c9e74ea31d9a00582b65e09c9410082bfca2fd87b3762b94273767fae6dec` · ebur128 **−14.1 LUFS** · LRA 1.8 LU · 트루피크 **−1.5 dBTP** · 샘플피크 −1.59 dBFS · RMS −14.16 dBFS · loudnorm input I −13.96 / TP −1.49 / LRA 2.7
   - **전달용 MP3**: `/workspace/downloads/053_leda_voice.mp3` — 44.1kHz 모노 192kbps CBR · **22.96초** · **552,376 B** · SHA-256 `5c86b633f9077f5c198780ad2c82f74de1c49cc41a77ebe7b841a07c35fa6fa1` · ebur128 **−14.4 LUFS** · LRA 1.8 LU · 트루피크 **−1.5 dBFS** · loudnorm input I −14.24 / TP −1.49 / LRA 2.8
   - 실측 JSON: `/workspace/downloads/053_leda_voice_metrics.json`(정규화본) · `053_leda_voice_raw_metrics.json`(원음) · `053_leda_voice_mp3_metrics.json`(MP3) · Whisper: `053_leda_voice_metrics_whisper.json`(+ `_prompt.json`)
-- **정규화 방법**: TTS 원음은 음량(−14.1 LUFS)은 목표(−14.5~−14.0 LUFS) 안이지만 트루피크가 **+0.9 dBTP**로 기준(−1.5 dBTP 이하) 밖이라, 원음은 그대로 보관하고 `ffmpeg loudnorm` 2-pass dynamic(`I=-14:TP=-1.6:LRA=7`, 1차 측정 measured_I −14.08·measured_TP 0.94·measured_LRA 2.40·measured_thresh −24.42·target_offset 0.57, 2차 `offset=0.44`·`linear=false` → output_i −14.18·output_tp −1.60)으로 정규화했다. `TP=-1.6`을 쓴 이유: `TP=-1.5`로 맞추면 24kHz 리샘플 뒤 ebur128 트루피크가 −1.4 dBFS로 0.1 dB 넘쳐서, 트루피크를 −1.6으로 잡아 측정값 **−1.5 dBTP**로 기준 안에 들였다. 길이·샘플 수 변화 없음(551,040샘플). 4B 믹스에서도 기존 `loudnorm I=-14:TP=-1.5`를 그대로 적용한다.
+- **정규화 방법**: TTS 원음은 음량(−14.1 LUFS)은 목표(−14.5~−14.0 LUFS) 안이지만 트루피크가 **+0.9 dBTP**로 기준(−1.5 dBTP 이하) 밖이라, 원음은 그대로 보관하고 `ffmpeg loudnorm` 2-pass dynamic(`I=-14:TP=-1.6:LRA=7`, 1차 측정 measured_I −14.08·measured_TP 0.94·measured_LRA 2.40·measured_thresh −24.42·target_offset 0.57, 2차 `offset=0.44`·`linear=false` → output_i −14.18·output_tp −1.60)으로 정규화했다. `TP=-1.6`을 쓴 이유: `TP=-1.5`로 맞추면 24kHz 리샘플 뒤 ebur128 트루피크가 −1.4 dBFS로 0.1 dB 넘쳐서, 트루피크를 −1.6으로 잡아 측정값 **−1.5 dBTP**로 기준 안에 들였다. 길이·샘플 수 변화 없음(551,040샘플). 4B 믹스는 `build.py`가 ebur128 실측 게인 + 192k 리미터로 목표 −14.0 LUFS · −1.5 dBTP 이하에 맞춘다(§게이트 4B).
 
 | 항목 | 원음(정규화 전) | 정규화본(WAV) | MP3(청취용) |
 |---|---|---|---|
@@ -108,9 +108,39 @@
 - **자막 14구간**: ① `한국 온 **외국인,**` ② `올해 **처음으로**` ③ `**2,000만 명** 넘었습니다.` ④ `더 무서운 **반전은,**` ⑤ `서울이 **아니라는** 겁니다.` ⑥ `**인천공항** 입국 비중이` ⑦ `**83%**에서 **62%**로` ⑧ `뚝 **떨어졌습니다.**` ⑨ `지방 공항 **입국이**` ⑩ `**37%** 가까이` ⑪ `**급증하고,**` ⑫ `지방 **카드 결제**` ⑬ `**증가율도** 수도권을` ⑭ `**앞질렀죠.**` — 11곳이 Whisper(small, 프롬프트 없음) 단어 경계 **±0.02초 이내**, 4곳(3.633 · 6.867 · 12.433 · 19.267)은 문장 경계 쉼 안에서 바꾼다. 자막 1줄 최대 폭 682px(74px 기준 1000px 안). 화면 글자가 1080px 밖으로 나간 곳은 없다(최대 1062px).
 - **화면 각주 요구 반영**: 01b `출처: 문화체육관광부 「2026년 11월 방한 관광 동향」 (2026-12-24) · 1~11월 2,115만 명(전년 동기 1,742만 명 대비 +21.4%) · 관광 분야 신용카드 결제액 19조 9,000억 원(+44.7%) 역대 최대 · 11월 12일 첫 2,000만 돌파(Herald Business 2026-12-28)` · 02a `‘서울이 아니다’ = 성장 방향이 지방으로 옮겨가는 흐름(해석) · 비수도권 공항 입국 398만 명(전체의 약 18.8%) · 인천공항 비중(2026년 1~9월) 62.4%는 여전히 가장 큼 · 입국 공항이 곧 여행지는 아님 · 영상: Pexels (경복궁 · 서울 자료화면)` · 03a `2022년 83.0% → 2026년 1~9월 62.4% · 문체부 자료 인용 · 막대 길이는 비중에 비례 · ‘비중’ 감소(입국객 수 감소 아님) · 출처: Herald Business (2026-12-28) · 수앤캐롯츠 (2026-12-08, 법무부 통계 정리)` + 배지 `비중 ↓ · 입국객 수 ↓ 아님`·`2026년 연간 수치 아님 (1~9월)` + `법무부 기준 2023년 73.6% → 2024년 67.8% → 2025년 65.9% → 2026년 1~6월 64.0%` · 03b `2026년 1~9월 62.4%(문체부 자료 인용) · 2026년 10월 입국항 비중: 인천 62.4% · 김해 10.3% · 제주 7.3% · 김포 6.0% · KORMOYA 정리 · 출처: Herald Business (2026-12-28) · 영상: Pexels (공항 자료화면 · 실제 인천공항 현장과 무관)` · 04a `비수도권 공항 입국객 398만 명(전년 동기 291만 명, +107만 명 · +36.6%) · 항만 포함 591만 명(+28.5%) · ‘지방 공항’ = 문체부 표현 ‘비수도권 공항’ · 출처: 문화체육관광부 (2026-12-24) · 영상: Pexels (부산 자료화면)` · 04b `2026년 1~11월 외국인 관광 분야 신용카드 결제액 증가율: 비수도권 52.8% vs 수도권 46.4% (증가율, 비중 아님) · 출처: 문화체육관광부 (2026-12-24) · 영상: Pexels (전통 한옥 마을 자료화면 · 실제 결제 현장과 무관)` + 배지 `증가율 비교 (비중 아님)` · 05a `2026년 1~11월 비수도권 공항 입국 398만 명(전체 2,115만 명의 약 18.8%) · 인천공항 입국 비중 62.4%(2026년 1~9월) · ‘서울 말고, 전국이 본진’ = 추세를 요약한 해석 · 비수도권 카드 결제 증가율 52.8% vs 수도권 46.4%(증가율, 비중 아님) · 정부 목표·투자: Herald Business (2026-12-28) · 출처: 문화체육관광부 (2026-12-24) · Herald Business (2026-12-28)`. 핵심 조건은 배지·큰 글씨로 따로 보이게 했다(`증가율 비교 (비중 아님)` · `비중 ↓ · 입국객 수 ↓ 아님` · `‘서울이 아니다’ = 성장 방향 · 해석` · `정책`).
 - **홀드 자체 검수**: `node hold_check.js` exit 0 — 실측 정지 홀드 01b 2.77 · 02a 2.73 · 03a 2.43 · 03b 2.27 · 04a 2.77 · 04b 2.73 · 05a 1.33초(기준 2.2~2.8초, 엔딩 1.0~1.5초). **싱크 자체 검수**: 자막 14구간의 시작·끝을 Whisper 단어 시각과 대조(±0.02초 또는 쉼 안). **사람이 영상·소리를 들어 본 것은 아니다.**
-- **음향(4B 계획)**: `voice.gainDb +3`(원음 그대로) · `music.gainDb −3` · `duck 0.1/2` · `m852`(matchDb −2.8) · SFX 16개(−11~−15dB, s1989 2·s1993 4·s2354 6·s2568 4). 아직 섞지 않았다.
+- **음향(4A 계획 → 4B에서 확정)**: `voice.gainDb +3`(원음 그대로) · `music.gainDb −3` · `duck 0.1/2` · `m852`(matchDb −2.8) · SFX 16개(−11~−15dB, s1989 2·s1993 4·s2354 6·s2568 4). 4B에서 이 값 그대로 섞었다(§게이트 4B).
 - **스톡 출처·라이선스**: 5컷 + 표지 사진 1장 모두 Pexels License(개별 페이지 ‘Free’ 라벨 확인, 2026-12-29) — 파일·URL·권리자·노출 구간·SHA-256은 [라이선스_출처.md](라이선스_출처.md#2-실제로-사용한-외부-사진영상). 신문·통신사·정부 보도자료 사진, 기사 표·그래프, 브랜드 로고는 쓰지 않았다. 후보 중 베트남어 간판이 읽히는 공항 클립(32473991)과 `GS25` 간판이 보이는 시장 클립(36412260)은 빼고, 새벽 공항 터미널(30641139)·경복궁(36603607)·착륙 여객기(35843625)·부산 해상 교량(37419711)·한옥 마을 돌담길(36947447)을 썼다.
 - **확인이 필요한 점**: [게이트4A_컷구성표.md](게이트4A_컷구성표.md#확인이-필요한-점) — 01a 0.50초 · 숫자가 말보다 먼저 뜸 · ‘서울이 아니다’는 해석 · 83%→62%는 비중 · 52.8% vs 46.4%는 증가율 · 스톡 영상의 지역(공항·한옥 마을은 지역 미표기 자료화면) · 표지 문구 · 각주 글자 크기(19.5~26px) · 다음 편 예고 소재 없음.
+
+## 게이트 4B — 본 렌더·음향·검수 (2026-12-29 11:02~11:11 KST)
+
+- 실행: 4B 브리프 — 정민희 님이 `053_4A_frames.png`·`053_live-action_cover_v1.png`를 보고 **`OK · 바로 4B 본 렌더 시작`** 승인. 워크트리 `/workspace/wt053`의 `feat/053-korea-tourism-nationwide`(`64e2ce5`)에서 4A `timeline.json`·`overlay.html`·문구·타이밍을 **바꾸지 않고** `AUDIO=1 bash fetch_media.sh` → `python3 make_timeline.py`(diff 0) → `python3 build.py . voice` → `build.py . media` → `node render.js . build/ov all 4`(688장, 27.9초) → `python3 build.py . audio` → `python3 build.py . final build/053_korea_tourism_final_v1.mp4` → `node hold_check.js` → `node sheet_4b.js` 두 장. **PR 생성·병합과 유튜브 업로드(일부공개 포함)는 하지 않았다.**
+- **음원 내려받기·SHA-256**: `AUDIO=1 bash fetch_media.sh`로 Mixkit `m852.mp3` + 효과음 4종(`s1989`·`s1993`·`s2354`·`s2568`)을 `src/mixkit/audio/`에 받았다(커밋 안 함). 5개 파일 SHA-256이 `fetch_media.sh` 주석·052 4B 기록과 **모두 일치**: m852 `fef223df741e918b1f5e77c131fe8dd277b076e097e675e5bb9f88b8efc728f3`(5,093,245 B · 142.663초) · s1989 `7cd5f58d6a98d8cbd68a765b4b037d86aa63ac4aaff8d476bde651e14eb44eb5`(42,486 B · 1.223초) · s1993 `17c875a7bd16c05cba029fa4967c2eba4b1974c8ef85c75f0169ec427c053d04`(34,658 B · 1.025초) · s2354 `58ecb2df40864551fd8aa7f770c13646187854df7fe4ca74497997b24f7669cd`(13,059 B · 1.059초) · s2568 `1b41ec99c2791eb1d292e0f1b09355a3cf0c184db42458d34cd041e249951e4b`(8,455 B · 0.199초). 2026-12-29 KST 재확인: Mixkit 음악 카드(Music and Life · Folk Pop · Michael Ramir C. · PT2M23S · Mixkit Stock Music Free License)와 효과음 카드 4개(Money bag drop · Clinking coins · Message pop alert · Cool interface click tone)를 분류 페이지에서 다시 읽었고, 라이선스 모달 원문 2개는 SHA-256이 2026-12-28 확인본과 같았다(`723e4b…` musicFree · `c156b9…` sfxFree). 파일 주소 5개·분류 페이지 4개·라이선스 페이지 모두 HTTP 200. 자세한 기록은 [라이선스_출처.md](라이선스_출처.md#4b-확정-음악효과음-2026-12-29-확인).
+- **최종 MP4 — `/workspace/downloads/053_v1_final.mp4`**(같은 파일이 `렌더소스/build/053_korea_tourism_final_v1.mp4`, 커밋은 안 함):
+
+| 항목 | 실측 |
+|---|---|
+| 규격 | 1080×1920 · 30fps · **688프레임 · 22.933초** · H.264 High yuv420p · AAC-LC 48kHz 스테레오 · `+faststart`(ftyp→moov) |
+| 용량·해시 | **6,290,998 B** · SHA-256 `61bfe83358b65f3067ef229ee6cd2c474ec990ba9c5f32dcf1d14a50a5baa81b` |
+| 비트레이트 | 영상 1,919,171 bps · 음성 266,085 bps · 전체 2,194,040 bps(약 2.19 Mbps) |
+| 음량(최종 MP4, `ebur128=peak=true`) | **−14.0 LUFS · −2.4 dBTP · LRA 1.1 LU** (`loudnorm` 입력 I −13.9 · TP −2.4 · LRA 1.7) |
+| 믹스 게인 | `mix_raw.wav` −6.8 LUFS → 게인 **−7.20 dB** → 192k 4배 리미터 **상한 0.60**(−4.4 dBFS) → `mix.wav` −14.0 LUFS · TP −4.4 dBFS |
+| 리미터 상한 조정 | 052까지의 `0.77`(−2.3 dBFS)로 섞으면 **최종 AAC 인코딩 뒤 17.3초 트루피크가 −0.5 dBTP**로 +2.2 dB 올라가 브리프 기준(−1.5~−2.5 dBTP) 밖이었다 → `build.py` 리미터 상한을 **0.60**으로 낮춰 최종 **−2.4 dBTP**. 통합 음량 −14.0 LUFS는 그대로다 |
+| 목소리−음악 | **19.1 LU** (목소리 −6.8 · 덕킹한 음악 −25.9 LUFS, 최종 게인 전. 덕킹 전 BGM −20.6 LUFS · m852 원본 앞 22.93초 −14.7 LUFS) — 기준 18~20 LU 안 |
+| 디코드 오류 | **0건** (`ffmpeg -v error -xerror … -f null -` exit 0, 출력 0줄). `blackdetect` 0건 |
+| 무음 구간 | −50dB 0.05초 이상 **0건**, −45dB 0.15초 0건, −35dB 0.25초 0건(BGM이 배경을 채움) |
+| 오디오 길이 | 오디오 스트림 22.933초(1,076 AAC 프레임)로 영상과 같다. 끝 0.1초 RMS −22.2 dB(1.0초 페이드아웃 꼬리), 마지막 샘플 −0.0089(−41 dBFS) — 클릭 없음 |
+| 싱크 | 처리된 voice 스템 ↔ 최종 오디오 상호상관 최대 **0.991** · 최종 오디오가 **2.0 ms**(48샘플@24k) 늦다. Whisper(small) 재전사 5문장 순서·내용 일치(문장 시작 0.00·3.98·7.44·12.94·15.96·19.72초, 프롬프트 없음 · 게이트 3과 같은 `한국은`·`합질렀죠` 오인식) |
+| 홀드 | `node hold_check.js` **exit 0** — 01b 2.77 · 02a 2.73 · 03a 2.43 · 03b 2.27 · 04a 2.77 · 04b 2.73 · 05a 1.33초(4A와 동일) |
+| 컷 대조 | 4A 스틸 vs 최종 MP4 SSIM 01a 0.985 · 01b 0.981 · 02a 0.976 · 03a 0.979 · 03b 0.975 · 04a 0.975 · 04b 0.977 · 05a 0.981 (PSNR 35.9~43.0dB) |
+| 검사 | `tools.story_v1` story_v2 `--media` 최종 MP4 대조 **exit 0** → `/workspace/downloads/053_4B_기술검수.json` · `대본검사.py` 비엄격 exit 0(엄격 주의 2건은 승인 원문 그대로) |
+
+- 빌드 확인: `voice_held.wav`의 PCM 샘플 해시가 승인 정규화본과 같다(1,102,080 B = 1,102,158 B에서 헤더 34 B 차이 · `trims`·`holds` 없음). `make_timeline.py` 재실행 결과 `timeline.json` diff 0. `render.js`는 688장을 4워커로 27.9초에 렌더했다. `build.py`는 리미터 상한만 바꿨다(같은 줄 주석에 이유 기록).
+- **콘택트 시트**: **`/workspace/downloads/053_4B_frames.png`** — 최종 MP4에서 직접 뽑은 **프레임 샘플 시트 16장(8컷 × 첫 프레임 / 4A 스틸 시점, 05a는 엔딩 카드 완성 시점)** · 2902×1597 · **1,608,650 B** · SHA-256 `45b2ef82a29d2620b487de3840e66f41a069a9f3a11fe1990b94385609b77057` = `이미지/4B_프레임샘플시트.png`. 저장소에 함께 커밋: [검수시트](이미지/4B_검수시트.png) — **8컷 × 3프레임 = 24장**(첫/스틸/마지막) 2902×2325 · 2,247,229 B · SHA-256 `16c28ebcd50fea7a350ae53ddb7d6dbfd127b518efab282597883d5b110aa235`. 두 시트 모두 확인 — 자막 14구간·각주·배지·엔딩 카드 정상, 누락·겹침·잘림·빈 컷 없음.
+- (참고) `/workspace/downloads/053_4B_final_whisper.json` · `053_4B_final_whisper_prompt.json` — 최종 믹스 Whisper 전사. 스크립트 프롬프트 전사에는 052처럼 반복 환각 토큰(`ותר` 등)이 섞여 참고용으로만 본다.
+- **Mixkit 라이선스 기록 — 완료**: [라이선스_출처.md](라이선스_출처.md#4b-확정-음악효과음-2026-12-29-확인) 「4B 확정 음악·효과음 (2026-12-29 확인)」 절 — 음악 `m852` Music and Life — Michael Ramir C.(Mixkit Stock Music Free License · 0.00–22.93초 · offset 0 · `matchDb −2.8` + `gainDb −3` = −5.8dB · 덕킹 0.1/2 · 끝 1.0초 페이드) · 효과음 4종 **16회**(−11~−15dB: s1989 2회 · s1993 4회 · s2354 6회 · s2568 4회) · **Content ID·권리 관리 서비스 등록 금지** 명시(음악 라이선스 원문 `register them on any rights management service` 금지 문장 확인). 설명란 표기: `음악: Mixkit 'Music and Life' — Michael Ramir C. / 효과음: Mixkit`. `fetch_media.sh`에 4B 재현 명령·오디오 SHA-256 주석을 갱신했다.
+- **비공개 미디어 백업**: `jeongminhui/yojeumwaeddeo-media` 브랜치 `claude/053-korea-tourism-nationwide-v1` — `053-korea-tourism-nationwide-ko-kr-v1/`에 `053_korea_tourism_nationwide_ko-KR_v1.mp4`(최종 MP4) · `_cover.png`(표지 v1) · `_narration.wav`(Leda 정규화본) · `README.md` · `SHA256SUMS`.
+- **사람이 영상·소리를 들어 본 것은 아니다.** 발음(`한국 온`·`앞질렀죠` 등), 문장 사이 쉼, BGM·효과음 균형은 정민희 님 청취 확인이 필요하다. 4A 확인 사항(01a 0.50초 · 숫자가 말보다 먼저 뜸 · ‘서울이 아니다’는 해석 · 83%→62%는 비중 · 52.8% vs 46.4%는 증가율 · 각주 글자 크기 · 다음 편 예고 소재)은 그대로다.
 
 ## 게이트 2 — 팩트체크·출처
 
@@ -121,6 +151,6 @@
 
 ## 다음 단계
 
-1. 정민희 님이 4A 산출물(`/workspace/downloads/053_4A_frames.png` · `/workspace/downloads/053_live-action_cover_v1.png` · 스틸 8장 `053_4A_still_*.png`)과 표지 문구를 확인한다(게이트 4A 확인). 게이트 3 청취(`/workspace/downloads/053_leda_voice.mp3` — 발음 `한국 온`·`앞질렀죠` 등, 문장 사이 쉼, 전체 톤)도 함께 확인해 주시면 좋다.
-2. 확인·수정이 끝나면 게이트 4B 본 렌더(오버레이 688프레임 → `build.py media/audio/final` + BGM `m852`·SFX 16개 믹스 → `053_korea_tourism_final_v1.mp4` · 검수 시트)로 넘어간다.
+1. 정민희 님이 4B 완성본(`/workspace/downloads/053_v1_final.mp4` · `/workspace/downloads/053_4B_frames.png`)과 표지 v1(`/workspace/downloads/053_live-action_cover_v1.png`)을 확인한다(게이트 4B 확인). 게이트 3 청취(`/workspace/downloads/053_leda_voice.mp3` — 발음 `한국 온`·`앞질렀죠` 등, 문장 사이 쉼, 전체 톤)도 함께 확인해 주시면 좋다.
+2. 확인·수정이 끝나면 게이트 5(제목·고정댓글 질문 확정 → 일부공개 업로드 → 고정댓글 → 공개·예약)로 넘어간다. PR 생성·병합은 게이트 5 승인 뒤에 한다.
 3. 게이트 5 전까지 PR 생성·병합과 유튜브 업로드(일부공개 포함)는 하지 않는다. 유튜브 AI 표시는 `syntheticMedia: false`('아니요').
