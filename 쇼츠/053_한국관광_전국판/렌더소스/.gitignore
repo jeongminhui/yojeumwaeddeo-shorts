@@ -1,0 +1,7 @@
+build/
+node_modules/
+package-lock.json
+src/mixkit/
+src/img/
+src/voice/*.wav
+src/media/

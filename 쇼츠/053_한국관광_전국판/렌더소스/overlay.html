@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 053 한국관광_전국판 · 052 live-action@2 엔진(타임라인·자막·레이어 구조) 재사용, 장식·그래픽은 이 편용으로 새로 작성. 8컷. 공통 모티프 = 입국 비중 막대·상승 화살표(노랑)·'증가율(비중 아님)' 배지·도장. 신문·정부 보도자료 사진, 기사 표, 브랜드 로고·화면은 그리지 않는다. 이름과 숫자만 직접 만든 카드로 -->
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--chip:#FFD400;--red:#FF3B30;--ok:#22C55E;--blue:#60A5FA;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 노랑 띠에 붙인 해외 배지 + 흰 굵은 2줄 타이틀 */
+#band{position:absolute;left:0;top:190px;width:1080px;height:16px;background:var(--acc)}
+#chip{position:absolute;top:190px;left:50%;transform:translateX(-50%);background:var(--chip);color:#1A1400;font-weight:800;font-size:36px;letter-spacing:-.5px;padding:8px 30px 11px;border-radius:0 0 14px 14px;line-height:1.15}
+.tl{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;letter-spacing:-4px;line-height:1.1;white-space:nowrap}
+#t1{top:284px;font-size:100px}#t2{top:404px;font-size:100px}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(20,28,37,.9);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#fff;border:3px solid rgba(255,255,255,.16)}
+.crd{position:absolute;left:24px;bottom:20px;font-weight:600;font-size:26px;color:#fff;background:rgba(0,0,0,.62);padding:5px 12px 8px;border-radius:7px;letter-spacing:-.5px}
+.crd.two{font-size:21px;line-height:1.27;bottom:7px;padding:1px 10px 4px;white-space:nowrap}
+.pill{position:absolute;border-radius:20px;padding:12px 30px 18px;font-weight:900;font-size:56px;letter-spacing:-2.5px;box-shadow:0 14px 40px rgba(0,0,0,.45);white-space:nowrap;background:#fff;color:#111}
+.pill.y{background:var(--acc);color:#1A1400}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#16202A 0%,#0E141B 60%,#090C10 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:14px;font-weight:600;font-size:25px;line-height:1.32;color:#B4BCC4;letter-spacing:-.8px;white-space:nowrap}.src.two{font-size:21px;line-height:1.24;bottom:8px;white-space:nowrap}
+.gt{position:absolute;left:60px;top:44px;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2.6px;white-space:nowrap}.gt b{color:var(--acc)}
+.bdg{display:inline-block;background:var(--acc);color:#1A1400;font-weight:900;font-size:38px;letter-spacing:-1.6px;border-radius:12px;padding:6px 22px 11px;white-space:nowrap}
+.itp{position:absolute;right:24px;top:22px;border:3px solid var(--acc);border-radius:10px;color:var(--acc);background:rgba(0,0,0,.45);font-weight:900;font-size:34px;letter-spacing:-1.4px;padding:1px 16px 6px;white-space:nowrap}
+.shade{position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(rgba(6,9,13,.78),rgba(6,9,13,.46) 70%,transparent)}
+.dim{position:absolute;inset:0;background:linear-gradient(rgba(5,10,16,.78),rgba(5,10,16,.56) 55%,rgba(5,10,16,.78))}
+.low{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,rgba(6,9,13,.78) 42%,rgba(6,9,13,.9))}
+.h{position:absolute;left:0;right:0;top:40px;text-align:center;font-weight:900;font-size:66px;letter-spacing:-3.4px;color:#fff;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.85);z-index:2}.h b{color:var(--acc)}
+.topband{position:absolute;left:34px;right:34px;top:34px;text-align:center;background:var(--acc);color:#1A1400;font-weight:900;font-size:46px;letter-spacing:-2px;padding:8px 0 14px;border-radius:18px;white-space:nowrap;z-index:2}
+
+/* 01b g1: 외국인 2,000만 명, 처음 넘었다 */
+#g1 .itp{right:36px;top:113px;font-size:28px}
+#g1 .gt{top:34px}
+#g1 .crest{position:absolute;left:60px;top:170px;width:960px;height:284px;background:#F6F3EC;border-radius:26px;box-shadow:0 16px 44px rgba(0,0,0,.55);overflow:hidden;color:#111}
+#g1 .lab{position:absolute;left:34px;top:20px;font-weight:800;font-size:36px;letter-spacing:-1.5px;color:#46505C;white-space:nowrap}
+#g1 .num{position:absolute;left:30px;top:46px;font-weight:900;font-size:150px;letter-spacing:-8px;line-height:1.06;color:#111;white-space:nowrap}
+#g1 .num small{font-size:72px;letter-spacing:-1px;margin-left:16px}
+#g1 .sub{position:absolute;left:36px;bottom:20px;font-weight:800;font-size:36px;letter-spacing:-1.4px;color:#3A4450;white-space:nowrap}
+#g1 .sub b{color:#D62828;font-weight:900}
+#g1 .stampw{position:absolute;right:26px;bottom:20px}
+#g1 .stamp{display:inline-block;transform:rotate(-7deg);border:7px solid #D62828;border-radius:14px;background:rgba(246,243,236,.94);color:#D62828;font-weight:900;font-size:44px;letter-spacing:-1.6px;padding:2px 16px 8px;line-height:1.14;text-align:center;white-space:nowrap}
+#g1 .srow{position:absolute;left:60px;width:960px;height:92px;border-radius:22px;background:#1C2630;display:flex;align-items:center;padding:0 26px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#g1 .s1{top:468px}#g1 .s2{top:564px}
+#g1 .k{width:236px;flex:none;font-weight:900;font-size:34px;letter-spacing:-1.6px;color:#FFD400}
+#g1 .s2 .k{color:#93C5FD}
+#g1 .v{font-weight:800;font-size:36px;letter-spacing:-1.7px;color:#E8EEF4}
+#g1 .v b{color:#fff;font-weight:900}
+#g1 .v em{font-style:normal;font-weight:900;background:#FFD400;color:#1A1400;border-radius:9px;padding:1px 12px 5px;margin-left:8px;font-size:32px}
+
+/* 02a seoul: 더 무서운 반전은 — 서울이 아니다 */
+#seoul .dim{background:linear-gradient(rgba(5,10,16,.62),rgba(5,10,16,.34) 46%,rgba(5,10,16,.84))}
+#seoul .topband{left:34px;right:34px;top:68px;font-size:46px;letter-spacing:-2px}
+#seoul .card{left:44px;right:44px;top:158px;height:298px;padding:22px 34px 0}
+#seoul .nm{font-weight:900;font-size:40px;letter-spacing:-2px;color:#93C5FD}
+#seoul .k1{margin-top:2px;font-weight:900;font-size:92px;letter-spacing:-5px;line-height:1.1;color:#fff;white-space:nowrap}
+#seoul .k2{margin-top:4px;font-weight:800;font-size:44px;letter-spacing:-2px;color:#FFD400;white-space:nowrap}
+#seoul .d{margin-top:10px;font-weight:700;font-size:30px;letter-spacing:-1.2px;color:#C8D0D8;white-space:nowrap}
+#seoul .tagw{position:absolute;left:44px;right:44px;top:468px;text-align:center}
+#seoul .tag{display:inline-block;background:#1C2630;border:3px solid #60A5FA;color:#DCE9FF;font-weight:900;font-size:40px;letter-spacing:-1.8px;border-radius:16px;padding:6px 24px 12px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#seoul .tag b{color:#FFD400}
+
+/* 03a g3: 인천공항 입국 비중 83.0% → 62.4% */
+#g3 .gt{font-size:60px;letter-spacing:-2.8px;top:34px}
+#g3 .itp{right:34px;top:102px;font-size:32px;border-width:3px;padding:1px 16px 6px}
+#g3 .rw{position:absolute;left:60px;right:60px;display:flex;align-items:flex-end;justify-content:space-between;white-space:nowrap}
+#g3 .r1{top:158px}#g3 .r2{top:346px}
+#g3 .yr{font-weight:900;font-size:48px;letter-spacing:-2.2px;color:#C8D0D8;padding-bottom:14px}
+#g3 .r2 .yr{color:#fff}
+#g3 .val{font-weight:900;font-size:118px;letter-spacing:-6px;line-height:1.02;color:#93C5FD}
+#g3 .r2 .val{color:#FFD400}
+#g3 .bar{position:absolute;left:60px;height:66px;border-radius:14px;transform-origin:0 50%}
+#g3 .b1{top:270px;width:747px;background:#60A5FA}
+#g3 .b2{top:458px;width:562px;background:#FFD400}
+#g3 .drop{position:absolute;left:648px;top:468px;font-weight:900;font-size:54px;letter-spacing:-2.4px;color:#FF453A;white-space:nowrap;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+#g3 .note{position:absolute;left:60px;top:552px;white-space:nowrap}
+#g3 .note span{display:inline-block;background:#FFD400;color:#1A1400;font-weight:900;font-size:36px;letter-spacing:-1.6px;border-radius:12px;padding:4px 20px 9px}
+#g3 .law{position:absolute;left:60px;top:622px;font-weight:700;font-size:26px;letter-spacing:-1px;color:#C8D0D8;white-space:nowrap}
+#g3 .law b{color:#fff;font-weight:900}
+
+/* 03b air: 인천공항 입국 비중 62.4% */
+#air .dim{background:linear-gradient(rgba(5,10,16,.60),rgba(5,10,16,.30) 46%,rgba(5,10,16,.84))}
+#air .topband{left:34px;right:34px;top:68px;font-size:46px}
+#air .card{left:44px;right:44px;top:158px;height:298px;padding:20px 34px 0}
+#air .nm{font-weight:900;font-size:36px;letter-spacing:-1.8px;color:#93C5FD;white-space:nowrap}
+#air .k1{margin-top:0;font-weight:900;font-size:116px;letter-spacing:-6px;line-height:1.08;color:#fff;white-space:nowrap}
+#air .k2{margin-top:2px;font-weight:900;font-size:44px;letter-spacing:-2px;color:#FFD400;white-space:nowrap}
+#air .d{margin-top:10px;font-weight:700;font-size:26px;letter-spacing:-1.1px;color:#C8D0D8;white-space:nowrap}
+#air .tagw{position:absolute;left:44px;right:44px;top:468px;text-align:center}
+#air .tag{display:inline-block;background:#1C2630;border:3px solid #60A5FA;color:#DCE9FF;font-weight:900;font-size:40px;letter-spacing:-1.8px;border-radius:16px;padding:6px 24px 12px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#air .tag b{color:#FFD400}
+
+/* 04a local: 지방 공항 입국 +36.6% (291만 → 398만 명) */
+#local .shade{height:960px;background:linear-gradient(rgba(6,10,16,.82),rgba(6,10,16,.68) 55%,rgba(6,10,16,.90))}
+#local .h{top:22px;font-size:58px}
+#local .d{position:absolute;left:0;right:0;top:98px;text-align:center;z-index:2}
+#local .d .bdg{font-size:32px;background:#1C2630;color:#FFD400;border:3px solid #FFD400;padding:2px 18px 7px}
+#local .l{position:absolute;left:60px;font-weight:800;font-size:38px;letter-spacing:-1.5px;color:#C8D0D8;white-space:nowrap;z-index:2;text-shadow:0 3px 12px rgba(0,0,0,.9)}
+#local .l b{font-weight:900;font-size:50px;color:#fff;margin-left:16px;letter-spacing:-2.2px}
+#local .bar{position:absolute;left:60px;height:70px;border-radius:14px;transform-origin:0 50%}
+#local .pp{position:absolute;left:0;right:0;top:492px;text-align:center;font-weight:900;white-space:nowrap;z-index:2;line-height:1.04}
+#local .pp small{font-weight:800;font-size:40px;letter-spacing:-1.8px;color:#fff;margin-right:20px;text-shadow:0 3px 12px rgba(0,0,0,.9)}
+#local .pp b{font-size:116px;letter-spacing:-5px;color:#FFD400;text-shadow:0 0 4px rgba(0,0,0,.9),0 6px 24px rgba(0,0,0,.8)}
+#local .plus{position:absolute;left:0;right:0;top:628px;text-align:center;z-index:2}
+#local .plus span{display:inline-block;background:rgba(0,0,0,.62);border:3px solid #60A5FA;border-radius:16px;color:#DCE9FF;font-weight:900;font-size:36px;letter-spacing:-1.6px;padding:4px 22px 10px;white-space:nowrap}
+#local .plus b{color:#FFD400}
+
+/* 04b card: 카드 결제 증가율 비수도권 52.8% vs 수도권 46.4% */
+#card .dim{background:linear-gradient(rgba(5,10,16,.80),rgba(5,10,16,.62) 52%,rgba(5,10,16,.88))}
+#card .h{top:20px;font-size:56px;letter-spacing:-2.8px}
+#card .d{position:absolute;left:0;right:0;top:96px;text-align:center;z-index:2}
+#card .d .bdg{font-size:30px;background:#1C2630;color:#FFD400;border:3px solid #FFD400;padding:2px 18px 7px;letter-spacing:-1.2px}
+#card .itp{right:34px;top:152px;font-size:32px;padding:1px 16px 6px}
+#card .itin{position:absolute;left:40px;top:156px;font-weight:800;font-size:30px;letter-spacing:-1.2px;color:#C8D0D8;white-space:nowrap;z-index:2}
+#card .l{position:absolute;left:60px;font-weight:800;font-size:38px;letter-spacing:-1.5px;color:#C8D0D8;white-space:nowrap;z-index:2;text-shadow:0 3px 12px rgba(0,0,0,.9)}
+#card .l b{font-weight:900;font-size:54px;color:#fff;margin-left:16px;letter-spacing:-2.4px}
+#card .bar{position:absolute;left:60px;height:66px;border-radius:14px;transform-origin:0 50%}
+#card .note{position:absolute;left:0;right:0;top:512px;text-align:center;z-index:2}
+#card .note span{display:inline-block;background:rgba(0,0,0,.62);border-radius:16px;color:#E6ECF2;font-weight:800;font-size:34px;letter-spacing:-1.5px;padding:4px 22px 10px;white-space:nowrap}
+#card .note b{color:#FFD400;font-weight:900}
+
+/* g7 엔딩 카드 */
+#g7{background:radial-gradient(120% 90% at 50% 42%,#1D2B3A 0%,#121B26 58%,#0B1017 100%)}
+#g7 .chip7{position:absolute;left:50%;top:26px;width:206px;margin-left:-103px;height:50px;line-height:42px;border:3px solid var(--acc);border-radius:999px;color:var(--acc);text-align:center;font-weight:800;font-size:30px;letter-spacing:-1px}
+#g7 .flow{position:absolute;left:0;right:0;top:86px;text-align:center;color:#E6ECF2;font-weight:800;font-size:40px;letter-spacing:-2px;line-height:1.3;white-space:nowrap}#g7 .flow b{color:var(--acc);font-weight:900}
+#g7 .hr{position:absolute;left:90px;right:90px;top:204px;height:3px;background:#2F3F50}
+#g7 .q{position:absolute;left:0;right:0;top:214px;text-align:center;color:#fff;font-weight:900;font-size:74px;letter-spacing:-4px;line-height:1.22;white-space:nowrap}
+#g7 .q b.y{display:block;color:var(--acc);font-size:118px;letter-spacing:-7px;line-height:1.06;margin-top:2px;margin-bottom:2px}
+#g7 .q .last{position:relative;display:inline-block;font-size:92px;letter-spacing:-5px}
+#g7 .ul{position:absolute;left:0;right:0;bottom:-8px;height:11px;border-radius:6px;background:var(--acc);transform-origin:0 50%}
+#g7 .view{position:absolute;left:40px;right:40px;top:572px;text-align:center;white-space:nowrap}
+#g7 .view span{display:inline-block;border:3px solid var(--acc);border-radius:999px;background:rgba(0,0,0,.35);padding:5px 24px 9px;font-weight:800;font-size:30px;letter-spacing:-1.2px;color:#E6ECF2}
+#g7 .view b{color:#1A1400;background:var(--acc);border-radius:999px;padding:1px 14px 4px;margin-right:10px;font-weight:900;letter-spacing:-1px}
+#g7 .act{position:absolute;left:120px;width:840px;top:634px;height:92px;display:flex;gap:20px}#g7 .act div{flex:1;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:900;font-size:46px;letter-spacing:-2px;padding-bottom:4px}#g7 .act .c1{background:#F4F6F8;color:#141B23}#g7 .act .c2{background:#E0002D;color:#fff}#g7 .act svg{width:44px;height:44px}
+#g7 .nx{position:absolute;left:0;right:0;top:738px;text-align:center;font-weight:800;font-size:36px;letter-spacing:-1.7px;color:#E6ECF2}
+#g7 .src{left:24px;right:24px;bottom:8px;font-size:19.5px;line-height:1.26;text-align:left}
+</style>
+</head>
+<body>
+<div id="band"></div><div id="chip"></div><div id="t1" class="tl"></div><div id="t2" class="tl"></div>
+
+<!-- 02a 실사 위: 더 무서운 반전은 — 서울이 아니다 -->
+<div id="seoul" class="deco"><div class="dim"></div>
+  <div class="topband">더 무서운 반전은 <b>서울이 아니다</b></div>
+  <div class="card">
+    <div class="nm">성장의 방향이 바뀌었다</div>
+    <div class="k1">서울이 아닌, 지방</div>
+    <div class="k2">비수도권 공항 입국 +36.6%</div>
+    <div class="d">성장의 중심이 비수도권으로 옮겨가는 흐름</div>
+  </div>
+  <div class="tagw"><span class="tag">‘서울이 아니다’ = 성장 방향 · <b>해석</b></span></div>
+  <div class="crd two">‘서울이 아니다’ = 성장 방향이 지방으로 옮겨가는 흐름(해석) · 비수도권 공항 입국 398만 명(전체의 약 18.8%)<br>인천공항 비중(2026년 1~9월) 62.4%는 여전히 가장 큼 · 입국 공항이 곧 여행지는 아님 · 영상: Pexels (경복궁 · 서울 자료화면)</div>
+</div>
+
+<!-- 01b 전용 그래픽: 외국인 2,000만 명, 처음 넘었다 -->
+<div id="g1" class="panel">
+  <div class="gt">외국인 <b>2,000만 명</b>, 처음 넘었다</div><div class="itp">문화체육관광부 · 2026년 1~11월</div>
+  <div class="crest">
+    <div class="lab">2026년 1~11월 방한 외국인</div>
+    <div class="num">2,115<small>만 명</small></div>
+    <div class="sub">전년 동기 대비 <b>+21.4%</b></div>
+    <div class="stampw"><div class="stamp">11월 12일<br>첫 2,000만 돌파</div></div>
+  </div>
+  <div class="srow s1"><span class="k">관광 카드 결제</span><span class="v"><b>19조 9,000억 원</b><em>+44.7%</em></span></div>
+  <div class="srow s2"><span class="k">11월 한 달</span><span class="v"><b>188만 명</b> · 2월부터 10개월 연속 역대 동월 최고</span></div>
+  <div class="src two">출처: 문화체육관광부 「2026년 11월 방한 관광 동향」 (2026-12-24) · 1~11월 2,115만 명(전년 동기 1,742만 명 대비 +21.4%)<br>관광 분야 신용카드 결제액 19조 9,000억 원(+44.7%) 역대 최대 · 11월 12일 첫 2,000만 돌파(Herald Business 2026-12-28)</div>
+</div>
+
+<!-- 03a 전용 그래픽: 인천공항 입국 비중 83.0% → 62.4% -->
+<div id="g3" class="panel">
+  <div class="gt">인천공항 입국 비중이 <b>뚝</b></div><div class="itp">비중 ↓ · 입국객 수 ↓ 아님</div>
+  <div class="rw r1"><span class="yr">2022년</span><span class="val">83.0%</span></div>
+  <div class="bar b1"></div>
+  <div class="rw r2"><span class="yr">2026년 1~9월</span><span class="val">62.4%</span></div>
+  <div class="bar b2"></div>
+  <div class="drop">▼ 20.6%p</div>
+  <div class="note"><span>2026년 연간 수치 아님 (1~9월)</span></div>
+  <div class="law">법무부 기준 <b>2023년 73.6% → 2024년 67.8% → 2025년 65.9% → 2026년 1~6월 64.0%</b></div>
+  <div class="src two">2022년 83.0% → 2026년 1~9월 62.4% · 문체부 자료 인용 · 막대 길이는 비중에 비례 · ‘비중’ 감소(입국객 수 감소 아님)<br>출처: Herald Business (2026-12-28) · 수앤캐롯츠 (2026-12-08, 법무부 통계 정리)</div>
+</div>
+
+<!-- 03b 실사 위: 인천공항 입국 비중 62.4% -->
+<div id="air" class="deco"><div class="dim"></div>
+  <div class="topband">인천공항은 <b>여전히 가장 크다</b></div>
+  <div class="card">
+    <div class="nm">2026년 1~9월 인천공항 입국 비중</div>
+    <div class="k1">62.4%</div>
+    <div class="k2">여전히 가장 큰 입국 창구</div>
+    <div class="d">2026년 10월 입국항 비중: 인천 62.4% · 김해 10.3% · 제주 7.3% · 김포 6.0%</div>
+  </div>
+  <div class="tagw"><span class="tag">‘뚝 떨어졌다’ = <b>비중 하락 · 입국객 수 감소 아님</b></span></div>
+  <div class="crd two">2026년 1~9월 62.4%(문체부 자료 인용) · 2026년 10월 입국항 비중: 인천 62.4% · 김해 10.3% · 제주 7.3% · 김포 6.0%<br>KORMOYA 정리 · 출처: Herald Business (2026-12-28) · 영상: Pexels (공항 자료화면 · 실제 인천공항 현장과 무관)</div>
+</div>
+
+<!-- 04a 실사 위: 지방 공항 입국 +36.6% -->
+<div id="local" class="deco"><div class="shade"></div>
+  <div class="h">지방 공항 입국, <b>1년 만에</b></div>
+  <div class="d"><span class="bdg">문화체육관광부 · 2026년 1~11월</span></div>
+  <div class="l l1" style="top:196px">2025년 1~11월<b>291만 명</b></div><div class="bar b1" style="top:262px;width:630px;background:#94A3B8"></div>
+  <div class="l l2" style="top:346px">2026년 1~11월<b>398만 명</b></div><div class="bar b2" style="top:412px;width:862px;background:#FFD400"></div>
+  <div class="pp"><small>증가</small><b>+36.6%</b></div>
+  <div class="plus"><span>+107만 명 · 항만 포함 <b>591만 명</b> (+28.5%)</span></div>
+  <div class="crd two">비수도권 공항 입국객 398만 명(전년 동기 291만 명, +107만 명 · +36.6%) · 항만 포함 591만 명(+28.5%)<br>‘지방 공항’ = 문체부 표현 ‘비수도권 공항’ · 출처: 문화체육관광부 (2026-12-24) · 영상: Pexels (부산 자료화면)</div>
+</div>
+
+<!-- 04b 실사 위: 카드 결제 증가율 비수도권 52.8% vs 수도권 46.4% -->
+<div id="card" class="deco"><div class="dim"></div>
+  <div class="h">카드 결제 <b>증가율</b>, 지방이 더 빨랐다</div>
+  <div class="d"><span class="bdg">2026년 1~11월 외국인 관광 카드 결제액</span></div>
+  <div class="itp">증가율 비교 (비중 아님)</div>
+  <div class="itin">작년 같은 기간보다 늘어난 비율</div>
+  <div class="l l1" style="top:216px">비수도권<b>+52.8%</b></div><div class="bar b1" style="top:282px;width:862px;background:#FFD400"></div>
+  <div class="l l2" style="top:366px">수도권<b>+46.4%</b></div><div class="bar b2" style="top:432px;width:758px;background:#60A5FA"></div>
+  <div class="note"><span>비수도권 오프라인 관광 카드 결제액 <b>2.5조 원</b> (1~11월)</span></div>
+  <div class="crd two">2026년 1~11월 외국인 관광 분야 신용카드 결제액 증가율: 비수도권 52.8% vs 수도권 46.4% (증가율, 비중 아님)<br>출처: 문화체육관광부 (2026-12-24) · 영상: Pexels (전통 한옥 마을 자료화면 · 실제 결제 현장과 무관)</div>
+</div>
+
+<!-- 05a 어두운 톤 전용 엔딩 카드 -->
+<div id="g7" class="panel">
+  <div class="chip7">한 줄 요약</div>
+  <div class="flow">외국인 <b>2,000만</b> 첫 돌파<br>인천공항 <b>83%→62%</b> · 지방 공항 <b>+36.6%</b></div><div class="hr"></div>
+  <div class="q">이제 한국 여행은<b class="y">서울 말고,</b><span class="last">전국이 본진입니다.<i class="ul"></i></span></div>
+  <div class="view"><span><b>정책</b> 2028년 방한 3,000만 명 목표 · 지방 공항 5곳 거점 4,200억 원</span></div>
+  <div class="act"><div class="c1"><svg viewBox="0 0 50 50"><path d="M8 7H42Q47 7 47 12V32Q47 37 42 37H24L13 46V37H8Q3 37 3 32V12Q3 7 8 7Z" fill="#141B23"/><circle cx="15" cy="22" r="3.4" fill="#FFD400"/><circle cx="25" cy="22" r="3.4" fill="#FFD400"/><circle cx="35" cy="22" r="3.4" fill="#FFD400"/></svg>댓글</div><div class="c2">구독</div></div>
+  <div class="nx">한국관광 · 다음 편에서 또 짚어줄게요</div>
+  <div class="src two">2026년 1~11월 비수도권 공항 입국 398만 명(전체 2,115만 명의 약 18.8%) · 인천공항 입국 비중 62.4%(2026년 1~9월)<br>‘서울 말고, 전국이 본진’ = 추세를 요약한 해석 · 비수도권 카드 결제 증가율 52.8% vs 수도권 46.4%(증가율, 비중 아님)<br>정부 목표·투자: Herald Business (2026-12-28) · 출처: 문화체육관광부 (2026-12-24) · Herald Business (2026-12-28)</div>
+</div>
+
+<div id="label">자료화면</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){['t1','t2'].forEach(id=>{const el=$(id),sp=el.firstChild;let fs=100;el.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}})}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;tl.header.lines.forEach((s,i)=>$('t'+(i+1)).innerHTML='<span>'+s+'</span>');
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp((u+.034)/0.05).toFixed(3)}}
+const q=(id,s)=>$(id).querySelector(s);
+const qAll=(id,sel)=>[...$(id).querySelectorAll(sel)];
+function growX(el,u,t,d){el.style.transform='scaleX('+easeOutCubic((u-t)/d).toFixed(3)+')'}
+function renderG1(u){pop(q('g1','.gt'),u,-.06,.16,0,-10);pop(q('g1','.itp'),u,-.05,.14,0,0);
+  pop(q('g1','.crest'),u,-.02,.18,0,20);pop(q('g1','.lab'),u,.02,.12,0,6);pop(q('g1','.num'),u,.06,.16,0,16);
+  pop(q('g1','.sub'),u,.12,.12,0,8);pop(q('g1','.stampw'),u,.20,.15,0,10);
+  pop(q('g1','.s1'),u,.20,.15,0,10);pop(q('g1','.s2'),u,.22,.13,0,10)}
+function renderSEOUL(u){pop(q('seoul','.topband'),u,-.06,.18,0,-12);pop(q('seoul','.card'),u,.04,.22,0,18);
+  pop(q('seoul','.nm'),u,.10,.16,0,8);pop(q('seoul','.k1'),u,.14,.18,0,10);pop(q('seoul','.k2'),u,.22,.16,0,8);
+  pop(q('seoul','.d'),u,.30,.14,0,8);pop(q('seoul','.tagw'),u,.36,.14,0,12)}
+function renderG3(u){pop(q('g3','.gt'),u,-.06,.16,0,-10);pop(q('g3','.itp'),u,-.05,.14,0,0);
+  pop(q('g3','.r1'),u,0,.12,0,8);growX(q('g3','.b1'),u,.04,.20);pop(q('g3','.r2'),u,.10,.12,0,8);growX(q('g3','.b2'),u,.14,.21);
+  pop(q('g3','.drop'),u,.22,.13,0,8);pop(q('g3','.note'),u,.24,.11,0,8);pop(q('g3','.law'),u,.26,.09,0,6)}
+function renderAIR(u){pop(q('air','.topband'),u,-.06,.18,0,-12);pop(q('air','.card'),u,.02,.22,0,18);
+  pop(q('air','.nm'),u,.10,.16,0,8);pop(q('air','.k1'),u,.14,.18,0,10);pop(q('air','.k2'),u,.22,.16,0,8);
+  pop(q('air','.d'),u,.30,.12,0,8);pop(q('air','.tagw'),u,.36,.14,0,12)}
+function renderLOCAL(u){pop(q('local','.h'),u,-.06,.16,0,-10);pop(q('local','.d'),u,-.04,.18,0,8);
+  pop(q('local','.l1'),u,0,.14,0,8);growX(q('local','.b1'),u,.04,.26);pop(q('local','.l2'),u,.30,.14,0,8);growX(q('local','.b2'),u,.34,.26);
+  pop(q('local','.pp'),u,.53,.22,0,14);pop(q('local','.plus'),u,.62,.13,0,10)}
+function renderCARD(u){pop(q('card','.h'),u,-.06,.16,0,-10);pop(q('card','.d'),u,-.04,.16,0,8);pop(q('card','.itp'),u,-.05,.14,0,0);pop(q('card','.itin'),u,-.04,.14,0,0);
+  pop(q('card','.l1'),u,.02,.14,0,8);growX(q('card','.b1'),u,.06,.24);pop(q('card','.l2'),u,.26,.14,0,8);growX(q('card','.b2'),u,.30,.24);pop(q('card','.note'),u,.38,.16,0,10)}
+function renderG7(u){pop(q('g7','.chip7'),u,-.08,.20,0,-14);pop(q('g7','.flow'),u,-.06,.22,0,14);growX(q('g7','.hr'),u,.06,.30);
+  pop(q('g7','.q'),u,-.04,.25,0,30);pop(q('g7','.act'),u,.50,.22,0,24);pop(q('g7','.nx'),u,.72,.20,0,12);
+  growX(q('g7','.ul'),u,CUR.askAt,.30);pop(q('g7','.view'),u,2.10,.23,0,12)}
+const DECO={seoul:renderSEOUL,air:renderAIR,local:renderLOCAL,card:renderCARD},PAN={g1:renderG1,g3:renderG3,g7:renderG7};
+// layer: all(합성용) | graphic(장식·그래픽만) | text(헤더·라벨·자막만) — 4A 레이어 검수용
+function render(t,layer='all'){const seg=segAt(t);CUR=seg;const u=t-seg.start,G=layer!=='text',T=layer!=='graphic';
+  ['band','chip','t1','t2','cap'].forEach(i=>$(i).style.visibility=T?'visible':'hidden');
+  $('label').style.display=seg.label&&T?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.entries(DECO).forEach(([id,fn])=>{const on=G&&seg.deco===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  Object.entries(PAN).forEach(([id,fn])=>{const on=G&&seg.type==='graphic'&&seg.id===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  setCaption(t)}
+</script>
+</body></html>
