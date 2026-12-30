@@ -1,0 +1,16 @@
+{
+  "name": "054-kramen-exports-render",
+  "version": "1.0.0",
+  "description": "054 K-라면_수출신기록 4A/4B 렌더",
+  "scripts": {
+    "install-browser": "playwright install chromium"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.63.0",
+    "pretendard": "^1.3.9"
+  },
+  "private": true
+}

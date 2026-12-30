@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 054 K-라면_수출신기록 · 053 live-action@2 엔진(타임라인·자막·레이어 구조) 재사용, 장식·그래픽은 이 편용으로 새로 작성. 10컷. 공통 모티프 = 영업이익 증감률(+노랑 / −빨강)·가동률 막대·수출 숫자 카드·도장. 쿠키뉴스 기사·사진, 라면 3사 보도자료 사진, 브랜드 로고·제품 패키지는 그리지 않는다. 이름과 숫자만 직접 만든 카드로 -->
+<style>
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf);font-weight:800}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(node_modules/pretendard/dist/public/static/Pretendard-SemiBold.otf);font-weight:600}
+:root{--acc:#FFD400;--chip:#FFD400;--red:#FF3B30;--neg:#FF5A4F;--blue:#60A5FA;--muted:#9A9A9A;--mediaTop:560px;--mediaH:960px}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:P,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* header: 노랑 띠에 붙인 해외 배지 + 흰 굵은 2줄 타이틀 */
+#band{position:absolute;left:0;top:190px;width:1080px;height:16px;background:var(--acc)}
+#chip{position:absolute;top:190px;left:50%;transform:translateX(-50%);background:var(--chip);color:#1A1400;font-weight:800;font-size:36px;letter-spacing:-.5px;padding:8px 30px 11px;border-radius:0 0 14px 14px;line-height:1.15}
+.tl{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;letter-spacing:-4px;line-height:1.1;white-space:nowrap}
+#t1{top:284px;font-size:100px}#t2{top:404px;font-size:100px}
+#label{position:absolute;top:calc(var(--mediaTop) + 22px);left:24px;font-weight:600;font-size:24px;color:rgba(255,255,255,.92);background:rgba(0,0,0,.5);padding:4px 11px 6px;border-radius:6px;letter-spacing:-.3px}
+/* captions */
+#cap{position:absolute;left:40px;right:40px;bottom:calc(1920px - 1448px);text-align:center;transform-origin:50% 80%}
+.capwrap{position:relative;display:block}
+.capline{font-weight:900;font-size:74px;line-height:1.2;letter-spacing:-2.8px;white-space:pre-line}
+.stroke{position:absolute;left:0;right:0;top:0;color:#000;-webkit-text-stroke:17px #000;text-shadow:0 6px 22px rgba(0,0,0,.55)}
+.fill{position:relative;color:#fff}
+.fill b{color:var(--acc);font-weight:900}
+/* decos on clips (media-window coordinates) */
+.deco{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);display:none;pointer-events:none}
+.card{position:absolute;background:rgba(20,28,37,.9);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#fff;border:3px solid rgba(255,255,255,.16)}
+.crd{position:absolute;left:24px;bottom:20px;font-weight:600;font-size:26px;color:#fff;background:rgba(0,0,0,.62);padding:5px 12px 8px;border-radius:7px;letter-spacing:-.5px}
+.crd.two{font-size:21px;line-height:1.24;bottom:7px;padding:1px 10px 4px;white-space:nowrap;letter-spacing:-.8px}
+.pill{position:absolute;border-radius:20px;padding:12px 30px 18px;font-weight:900;font-size:56px;letter-spacing:-2.5px;box-shadow:0 14px 40px rgba(0,0,0,.45);white-space:nowrap;background:#fff;color:#111}
+.pill.y{background:var(--acc);color:#1A1400}
+/* panels */
+.panel{position:absolute;left:0;top:var(--mediaTop);width:1080px;height:var(--mediaH);background:radial-gradient(120% 90% at 50% 35%,#16202A 0%,#0E141B 60%,#090C10 100%);overflow:hidden;display:none}
+.src{position:absolute;left:24px;bottom:14px;font-weight:600;font-size:25px;line-height:1.32;color:#B4BCC4;letter-spacing:-.8px;white-space:nowrap}.src.two{font-size:21px;line-height:1.22;bottom:8px;white-space:nowrap}.src.three{font-size:19.5px;line-height:1.22;bottom:8px;white-space:nowrap;color:#AEB8C2}
+.crd.two{white-space:nowrap}
+.gt{position:absolute;left:60px;top:44px;font-weight:900;font-size:62px;color:#fff;letter-spacing:-2.6px;white-space:nowrap}.gt b{color:var(--acc)}
+.bdg{display:inline-block;background:var(--acc);color:#1A1400;font-weight:900;font-size:38px;letter-spacing:-1.6px;border-radius:12px;padding:6px 22px 11px;white-space:nowrap}
+.itp{position:absolute;right:24px;top:22px;border:3px solid var(--acc);border-radius:10px;color:var(--acc);background:rgba(0,0,0,.45);font-weight:900;font-size:34px;letter-spacing:-1.4px;padding:1px 16px 6px;white-space:nowrap}
+.shade{position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(rgba(6,9,13,.78),rgba(6,9,13,.46) 70%,transparent)}
+.dim{position:absolute;inset:0;background:linear-gradient(rgba(5,10,16,.78),rgba(5,10,16,.56) 55%,rgba(5,10,16,.78))}
+.low{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,rgba(6,9,13,.78) 42%,rgba(6,9,13,.9))}
+.h{position:absolute;left:0;right:0;top:40px;text-align:center;font-weight:900;font-size:66px;letter-spacing:-3.4px;color:#fff;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.85);z-index:2}.h b{color:var(--acc)}
+.topband{position:absolute;left:34px;right:34px;top:34px;text-align:center;background:var(--acc);color:#1A1400;font-weight:900;font-size:46px;letter-spacing:-2px;padding:8px 0 14px;border-radius:18px;white-space:nowrap;z-index:2}
+.tagw{position:absolute;left:34px;right:34px;text-align:center}
+.tag{display:inline-block;background:#1C2630;border:3px solid #60A5FA;color:#DCE9FF;font-weight:900;font-size:34px;letter-spacing:-1.6px;border-radius:16px;padding:5px 22px 10px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.tag b{color:#FFD400}
+
+/* 01b g1: 라면 수출 17억 5,152만 달러 · 멕시코만 190% */
+#g1 .gt{top:28px}
+#g1 .itp{right:34px;top:31px;font-size:28px;padding:1px 14px 6px}
+#g1 .crest{position:absolute;left:60px;top:126px;width:960px;height:300px;background:#F6F3EC;border-radius:26px;box-shadow:0 16px 44px rgba(0,0,0,.55);overflow:hidden;color:#111}
+#g1 .lab{position:absolute;left:34px;top:15px;font-weight:800;font-size:32px;letter-spacing:-1.4px;color:#46505C;white-space:nowrap}
+#g1 .num{position:absolute;left:28px;top:44px;font-weight:900;font-size:132px;letter-spacing:-7px;line-height:1.04;color:#111;white-space:nowrap}
+#g1 .num small{font-size:62px;letter-spacing:-1px;margin-left:12px}
+#g1 .sub{position:absolute;left:34px;top:190px;font-weight:800;font-size:34px;letter-spacing:-1.4px;color:#3A4450;white-space:nowrap}
+#g1 .sub b{color:#D62828;font-weight:900}
+#g1 .sub2{position:absolute;left:34px;top:238px;font-weight:700;font-size:27px;letter-spacing:-1px;color:#4A5562;white-space:nowrap}
+#g1 .stampw{position:absolute;right:26px;top:12px}
+#g1 .stamp{display:inline-block;transform:rotate(-6deg);border:6px solid #D62828;border-radius:13px;background:rgba(246,243,236,.94);color:#D62828;font-weight:900;font-size:40px;letter-spacing:-1.4px;padding:1px 14px 7px;line-height:1.14;text-align:center;white-space:nowrap}
+#g1 .srow{position:absolute;left:60px;width:960px;border-radius:22px;background:#1C2630;display:flex;align-items:center;padding:0 26px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#g1 .s1{top:446px;height:112px}
+#g1 .s2{top:572px;height:88px}
+#g1 .k{width:212px;flex:none;font-weight:900;font-size:38px;letter-spacing:-1.8px;color:#FFD400}
+#g1 .s2 .k{color:#93C5FD;font-size:34px}
+#g1 .s1 .v{font-weight:900;font-size:46px;letter-spacing:-2px;color:#fff}
+#g1 .s1 .v em{font-style:normal;font-weight:900;background:#FFD400;color:#1A1400;border-radius:11px;padding:2px 16px 7px;margin-left:14px;font-size:46px}
+#g1 .s2 .v{font-weight:800;font-size:31px;letter-spacing:-1.4px;color:#E8EEF4}
+#g1 .note{position:absolute;left:0;right:0;top:678px;text-align:center}
+#g1 .note span{display:inline-block;background:rgba(0,0,0,.55);border:3px solid #60A5FA;color:#DCE9FF;font-weight:800;font-size:30px;letter-spacing:-1.3px;border-radius:14px;padding:3px 20px 8px;white-space:nowrap}
+#g1 .note b{color:#FFD400;font-weight:900}
+
+/* 01c mex: 멕시코 국기 위 — 올해 멕시코만 190% 뛰었다 */
+#mex .dim{background:linear-gradient(rgba(5,10,16,.68),rgba(5,10,16,.14) 40%,rgba(5,10,16,.10) 68%,rgba(5,10,16,.88))}
+#mex .topband{top:56px;font-size:46px}
+#mex .tagw{top:462px}
+#mex .tag{background:rgba(20,28,37,.92);border-color:#FFD400;color:#fff;font-size:42px;padding:6px 24px 12px}
+#mex .tag b{color:#FFD400}
+
+/* 02a split: 같은 호황인데, 정반대로 갈렸다 */
+#split .dim{background:linear-gradient(rgba(5,10,16,.74),rgba(5,10,16,.34) 44%,rgba(5,10,16,.86))}
+#split .topband{top:56px;font-size:48px}
+#split .card{left:44px;right:44px;top:148px;height:358px;padding:18px 30px 0}
+#split .nm{font-weight:900;font-size:33px;letter-spacing:-1.5px;color:#93C5FD;white-space:nowrap}
+#split .row{position:relative;display:flex;align-items:center;height:102px;margin-top:14px;border-radius:18px;padding:0 24px;white-space:nowrap}
+#split .row.up{background:rgba(255,212,0,.14);border:3px solid #FFD400}
+#split .row.dn{background:rgba(96,165,250,.12);border:3px solid #60A5FA}
+#split .who{font-weight:900;font-size:50px;letter-spacing:-2.2px;color:#fff;width:308px}
+#split .arrow{font-size:44px;font-weight:900;margin-right:10px}
+#split .up .arrow,#split .up .what{color:#FFD400}
+#split .dn .arrow,#split .dn .what{color:#93C5FD}
+#split .what{font-weight:900;font-size:46px;letter-spacing:-2px}
+#split .sub{margin-left:auto;font-weight:800;font-size:28px;color:#C8D0D8;letter-spacing:-1.2px}
+#split .why{margin-top:14px;font-weight:800;font-size:29px;letter-spacing:-1.3px;color:#E6ECF2;white-space:nowrap}
+#split .why b{color:#FFD400;font-weight:900}
+#split .tagw{top:522px}
+#split .tag{font-size:32px}
+
+/* 03a g3: 2026년 3분기 영업이익 증감률 — 삼양 +49.9% vs 농심 −8.6% · 오뚜기 −34.5% */
+#g3 .gt{top:24px;font-size:56px;letter-spacing:-2.4px}
+#g3 .bdgwrap{position:absolute;left:0;right:0;top:96px;text-align:center}
+#g3 .bdg{font-size:33px;padding:4px 20px 9px;letter-spacing:-1.4px}
+#g3 .axis{position:absolute;left:379px;top:162px;width:3px;height:472px;background:#46586B}
+#g3 .rl{position:absolute;left:60px;font-weight:900;font-size:46px;letter-spacing:-2.2px;color:#fff;white-space:nowrap;line-height:1.1}
+#g3 .rl small{font-weight:800;font-size:30px;color:#AEB8C2;margin-left:14px;letter-spacing:-1.2px}
+#g3 .r1{top:166px}#g3 .r2{top:330px}#g3 .r3{top:492px}
+#g3 .bar{position:absolute;height:62px;border-radius:12px;transform-origin:0 50%;transform:scaleX(0)}
+#g3 .b1{left:380px;top:230px;width:260px;background:#FFD400}
+#g3 .b2{left:335px;top:392px;width:45px;background:#FF5A4F;transform-origin:100% 50%}
+#g3 .b3{left:200px;top:554px;width:180px;background:#FF5A4F;transform-origin:100% 50%}
+#g3 .val{position:absolute;right:40px;font-weight:900;font-size:84px;letter-spacing:-4px;line-height:1;white-space:nowrap}
+#g3 .v1{top:214px;color:#FFD400}
+#g3 .v2{top:376px;color:#FF6B60}
+#g3 .v3{top:538px;color:#FF6B60}
+#g3 .nbadge{position:absolute;left:0;right:0;text-align:center}
+#g3 .nbadge span{display:inline-block;border-radius:14px;font-weight:900;font-size:31px;letter-spacing:-1.4px;padding:4px 20px 9px;white-space:nowrap}
+#g3 .nb1{top:648px}#g3 .nb1 span{background:#FFD400;color:#1A1400}
+#g3 .nb2{top:706px}#g3 .nb2 span{background:#1C2630;border:3px solid #60A5FA;color:#E6ECF2}
+
+/* 03b three: 삼양만 늘었고, 농심·오뚜기는 줄었다 — 3칸 */
+#three .dim{background:linear-gradient(rgba(5,10,16,.76),rgba(5,10,16,.40) 46%,rgba(5,10,16,.88))}
+#three .topband{top:56px;font-size:46px}
+#three .card{left:44px;right:44px;top:150px;height:330px;padding:20px 26px 0}
+#three .nm{font-weight:900;font-size:31px;letter-spacing:-1.4px;color:#93C5FD;white-space:nowrap}
+#three .cols{display:flex;gap:16px;margin-top:14px}
+#three .col{flex:1;border-radius:20px;padding:12px 0 12px;text-align:center;border:3px solid}
+#three .c1{background:rgba(255,212,0,.16);border-color:#FFD400}
+#three .c2,#three .c3{background:rgba(255,90,79,.12);border-color:#FF5A4F}
+#three .nm2{font-weight:900;font-size:35px;color:#fff;letter-spacing:-1.6px;line-height:1.2}
+#three .v{font-weight:900;font-size:74px;letter-spacing:-3.4px;line-height:1.16;white-space:nowrap}
+#three .c1 .v{color:#FFD400}#three .c2 .v,#three .c3 .v{color:#FF6B60}
+#three .a{font-weight:800;font-size:30px;color:#C8D0D8;letter-spacing:-1px}
+#three .tagw{top:512px}
+#three .tag{font-size:32px}
+
+/* 04a g4: 삼양식품 해외 매출 비중 83.5% · 면류 공장 가동률 102.2% */
+#g4 .gt{top:22px;font-size:56px;letter-spacing:-2.4px}
+#g4 .itp{left:60px;right:auto;top:94px;font-size:29px;padding:1px 14px 6px;border-width:2.5px}
+#g4 .lbl{position:absolute;left:60px;font-weight:800;font-size:33px;letter-spacing:-1.5px;color:#C8D0D8;white-space:nowrap;z-index:2;text-shadow:0 2px 10px rgba(6,10,16,.9)}
+#g4 .la{top:134px}#g4 .lb{top:400px}
+#g4 .big{position:absolute;left:52px;font-weight:900;letter-spacing:-7px;line-height:1;color:#FFD400;white-space:nowrap}
+#g4 .big small{font-size:.5em;letter-spacing:-2px;margin-left:4px}
+#g4 .ba{top:170px;font-size:148px}
+#g4 .bb{top:430px;font-size:126px}
+#g4 .sa{position:absolute;left:60px;top:348px;font-weight:800;font-size:29px;letter-spacing:-1.2px;color:#E6ECF2;white-space:nowrap}
+#g4 .ring{position:absolute;right:56px;top:146px;width:214px;height:214px}
+#g4 .ring svg{width:214px;height:214px;display:block}
+#g4 .ring span{position:absolute;left:0;right:0;top:76px;text-align:center;font-weight:900;font-size:40px;color:#FFD400;letter-spacing:-1.4px}
+#g4 .delta{position:absolute;left:452px;top:460px;display:flex;align-items:center;gap:14px;white-space:nowrap}
+#g4 .delta b{display:inline-block;background:#FFD400;color:#1A1400;font-weight:900;font-size:40px;letter-spacing:-1.5px;border-radius:12px;padding:2px 15px 7px}
+#g4 .delta span{font-weight:800;font-size:27px;color:#C8D0D8;letter-spacing:-1px}
+#g4 .bt{position:absolute;left:60px;font-weight:800;font-size:27px;letter-spacing:-1.1px;color:#C8D0D8;white-space:nowrap;z-index:2;text-shadow:0 2px 10px rgba(6,10,16,.9)}
+#g4 .t1{top:514px}#g4 .t2{top:600px}
+#g4 .bar{position:absolute;left:60px;height:46px;border-radius:11px;transform-origin:0 50%;transform:scaleX(0);display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font-weight:900;font-size:32px;letter-spacing:-1.3px;white-space:nowrap;overflow:hidden}
+#g4 .b1{top:546px;width:715px;background:#4B5B6B;color:#fff}
+#g4 .b2{top:632px;width:920px;background:#FFD400;color:#1A1400}
+#g4 .lim{position:absolute;left:958px;top:446px;width:3px;height:262px;background:repeating-linear-gradient(#FFD400 0 12px,transparent 12px 22px)}
+#g4 .limt{position:absolute;left:958px;top:414px;width:80px;margin-left:-40px;text-align:center;font-weight:900;font-size:24px;color:#FFD400;letter-spacing:-.5px}
+
+/* 04b cost: 국내 비중이 높은 곳은 원가 부담 — 농심 가동률 74.2% */
+#cost .dim{background:linear-gradient(rgba(5,10,16,.76),rgba(5,10,16,.40) 46%,rgba(5,10,16,.88))}
+#cost .topband{top:56px;font-size:46px}
+#cost .card{left:44px;right:44px;top:148px;height:276px;padding:16px 32px 0}
+#cost .nm{font-weight:900;font-size:29px;letter-spacing:-1.2px;color:#93C5FD;white-space:nowrap}
+#cost .k1{margin-top:2px;font-weight:900;font-size:86px;letter-spacing:-4px;line-height:1.1;color:#fff;white-space:nowrap}
+#cost .k1 b{color:#FFD400}
+#cost .k2{margin-top:0;font-weight:900;font-size:50px;letter-spacing:-2.4px;color:#FF6B60;white-space:nowrap}
+#cost .d{margin-top:8px;font-weight:800;font-size:29px;letter-spacing:-1.2px;color:#C8D0D8;white-space:nowrap}
+#cost .d b{color:#FF8A7A;font-weight:900}
+#cost .tagw{top:446px}
+#cost .tag{font-size:31px}
+
+/* 05a shift: 이제 라면 전쟁은 — 누가 많이 파느냐 → 공장을 어디에 먼저 세우느냐 */
+#shift .dim{background:linear-gradient(rgba(5,10,16,.82),rgba(5,10,16,.58) 50%,rgba(5,10,16,.90))}
+#shift .topband{top:56px;font-size:46px}
+#shift .card{left:44px;right:44px;top:148px;height:244px;padding:18px 34px 0}
+#shift .k1{font-weight:900;font-size:64px;letter-spacing:-3px;color:#fff;white-space:nowrap;line-height:1.16}
+#shift .k1 .strike{position:relative;display:inline-block}
+#shift .k1 .strike i{position:absolute;left:-4px;right:-4px;top:50%;height:9px;margin-top:-4px;border-radius:5px;background:#FF453A;transform-origin:0 50%;transform:scaleX(0)}
+#shift .k1 .no{font-size:44px;color:#C8D0D8;margin-left:12px;letter-spacing:-2px}
+#shift .k2{margin-top:6px;font-weight:900;font-size:62px;letter-spacing:-3.2px;color:#fff;white-space:nowrap;line-height:1.14}
+#shift .k2 b{color:#FFD400}
+#shift .d{margin-top:12px;font-weight:800;font-size:28px;letter-spacing:-1.2px;color:#C8D0D8;white-space:nowrap}
+#shift .tagw{top:408px}
+#shift .tag{font-size:31px}
+
+/* g7 엔딩 카드 */
+#g7{background:radial-gradient(120% 90% at 50% 42%,#1D2B3A 0%,#121B26 58%,#0B1017 100%)}
+#g7 .chip7{position:absolute;left:50%;top:18px;width:206px;margin-left:-103px;height:48px;line-height:40px;border:3px solid var(--acc);border-radius:999px;color:var(--acc);text-align:center;font-weight:800;font-size:30px;letter-spacing:-1px}
+#g7 .flow{position:absolute;left:0;right:0;top:74px;text-align:center;color:#E6ECF2;font-weight:800;font-size:36px;letter-spacing:-1.8px;line-height:1.30;white-space:nowrap}#g7 .flow b{color:var(--acc);font-weight:900}
+#g7 .hr{position:absolute;left:90px;right:90px;top:182px;height:3px;background:#2F3F50;transform-origin:0 50%}
+#g7 .q{position:absolute;left:0;right:0;top:196px;text-align:center;color:#fff;font-weight:900;font-size:60px;letter-spacing:-3.4px;line-height:1.16;white-space:nowrap}
+#g7 .q b.y{display:block;color:var(--acc);font-size:78px;letter-spacing:-6px;line-height:1.12;margin-top:4px}
+#g7 .q .last{position:relative;display:inline-block;font-size:74px;letter-spacing:-4px;line-height:1.12;margin-top:2px}
+#g7 .ul{position:absolute;left:0;right:0;bottom:-8px;height:11px;border-radius:6px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+#g7 .view{position:absolute;left:40px;right:40px;top:532px;text-align:center;white-space:nowrap}
+#g7 .view span{display:inline-block;border:3px solid var(--acc);border-radius:22px;background:rgba(0,0,0,.35);padding:5px 22px 9px;font-weight:800;font-size:27px;letter-spacing:-1.2px;line-height:1.34;color:#E6ECF2}
+#g7 .view b{color:#1A1400;background:var(--acc);border-radius:999px;padding:1px 14px 4px;margin-right:10px;font-weight:900;letter-spacing:-1px}
+#g7 .act{position:absolute;left:140px;width:800px;top:622px;height:84px;display:flex;gap:20px}#g7 .act div{flex:1;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:900;font-size:42px;letter-spacing:-2px;padding-bottom:4px}#g7 .act .c1{background:#F4F6F8;color:#141B23}#g7 .act .c2{background:#E0002D;color:#fff}#g7 .act svg{width:42px;height:42px}
+#g7 .nx{position:absolute;left:0;right:0;top:716px;text-align:center;font-weight:800;font-size:34px;letter-spacing:-1.6px;color:#E6ECF2}
+#g7 .src{left:24px;right:24px;bottom:8px;text-align:left}
+</style>
+</head>
+<body>
+<div id="band"></div><div id="chip"></div><div id="t1" class="tl"></div><div id="t2" class="tl"></div>
+
+<!-- 01c 실사 위: 올해 멕시코만 190% 뛰었다 -->
+<div id="mex" class="deco"><div class="dim"></div>
+  <div class="topband">올해 <b>멕시코만 190%</b> 뛰었다</div>
+  <div class="tagw"><span class="tag">멕시코 5,194만 달러 <b>+190.4%</b></span></div>
+  <div class="crd two">멕시코 라면 수출 5,194만 달러(+190.4%) · 전체의 약 3% · 기사에 인용된 시장 중 증가율이 가장 가파름<br>출처: 관세청 수출입무역통계 · 쿠키뉴스 (2026-12-30) · 영상: Pexels (멕시코시티 소칼로 · 자료화면)</div>
+</div>
+
+<!-- 01b 전용 그래픽: 라면 수출 17억 5,152만 달러 · 멕시코 +190.4% -->
+<div id="g1" class="panel">
+  <div class="gt">라면 수출, <b>역대 최대</b></div><div class="itp">관세청 · 2026년 1~11월</div>
+  <div class="crest">
+    <div class="lab">2026년 1~11월 라면 수출</div>
+    <div class="num">17억 5,152<small>만 달러</small></div>
+    <div class="sub">전년 동기 대비 <b>+26.8%</b></div>
+    <div class="stampw"><div class="stamp">역대 최대</div></div>
+    <div class="sub2">지난해 연간 15억 2,000만 달러를 15% 이상 초과</div>
+  </div>
+  <div class="srow s1"><span class="k">멕시코</span><span class="v">5,194만 달러<em>+190.4%</em></span></div>
+  <div class="srow s2"><span class="k">다른 시장</span><span class="v">중국 +23.9% · 미국 +29.1% · 네덜란드 +41.3%</span></div>
+  <div class="note"><span>멕시코 = 수출액 전체의 약 3% · <b>증가율이 가장 가파른 시장</b></span></div>
+  <div class="src two">2026년 1~11월 라면 수출 17억 5,152만 달러(+26.8%) · 역대 최대 · 지난해 연간 15억 2,000만 달러를 15% 이상 초과<br>중국 +23.9% · 미국 +29.1% · 네덜란드 +41.3% · 멕시코 +190.4% · 출처: 관세청 수출입무역통계 · 쿠키뉴스 (2026-12-30)</div>
+</div>
+
+<!-- 02a 실사 위: 같은 호황인데, 정반대로 갈렸다 -->
+<div id="split" class="deco"><div class="dim"></div>
+  <div class="topband">같은 호황인데, <b>정반대로 갈렸다</b></div>
+  <div class="card">
+    <div class="nm">2026년 3분기 영업이익 · 라면 3사</div>
+    <div class="row up"><span class="who">삼양식품</span><span class="arrow">▲</span><span class="what">늘었다</span><span class="sub">해외 비중 높은 곳</span></div>
+    <div class="row dn"><span class="who">농심 · 오뚜기</span><span class="arrow">▼</span><span class="what">줄었다</span><span class="sub">국내 비중 높은 곳</span></div>
+    <div class="why">호황은 같은데, <b>해외 매출 비중</b>이 희비를 갈랐다</div>
+  </div>
+  <div class="tagw"><span class="tag">영업이익이 갈렸다는 뜻 · <b>매출 감소 아님</b></span></div>
+  <div class="crd two">2026년 3분기 영업이익(전년 동기 대비) · 삼양식품 1,962억 원(+49.9%) · 농심 497억 원(−8.6%)<br>오뚜기 363억 원(−34.5%) · 출처: 금융감독원 전자공시시스템 · 쿠키뉴스 (2026-12-30) · 영상: Pexels</div>
+</div>
+
+<!-- 03a 전용 그래픽: 3분기 영업이익 증감률 삼양 +49.9% vs 농심 −8.6% · 오뚜기 −34.5% -->
+<div id="g3" class="panel">
+  <div class="gt">3분기 영업이익, <b>정반대로</b></div>
+  <div class="bdgwrap"><span class="bdg">2026년 3분기 영업이익 · 전년 동기 대비</span></div>
+  <div class="axis"></div>
+  <div class="rl r1">삼양식품<small>1,962억 원</small></div><div class="bar b1"></div><div class="val v1">+49.9%</div>
+  <div class="rl r2">농심<small>497억 원</small></div><div class="bar b2"></div><div class="val v2">−8.6%</div>
+  <div class="rl r3">오뚜기<small>363억 원</small></div><div class="bar b3"></div><div class="val v3">−34.5%</div>
+  <div class="nbadge nb1"><span>삼양식품 · 분기 기준 역대 최대</span></div>
+  <div class="nbadge nb2"><span>농심·오뚜기 · 원가 부담에 수익성 뒷걸음</span></div>
+  <div class="src two">2026년 3분기 영업이익(전년 동기 대비) · 삼양식품 1,962억 원(+49.9%) · 농심 497억 원(−8.6%) · 오뚜기 363억 원(−34.5%)<br>막대는 증감률에 비례(0 기준) · 출처: 금융감독원 전자공시시스템 · 쿠키뉴스 (2026-12-30)</div>
+</div>
+
+<!-- 03b 실사 위: 삼양만 늘었고, 농심·오뚜기는 줄었다 — 3칸 -->
+<div id="three" class="deco"><div class="dim"></div>
+  <div class="topband">삼양만 <b>늘었고</b>, 농심·오뚜기는 <b>줄었다</b></div>
+  <div class="card">
+    <div class="nm">2026년 3분기 영업이익 · 전년 동기 대비</div>
+    <div class="cols">
+      <div class="col c1"><div class="nm2">삼양식품</div><div class="v">+49.9%</div><div class="a">1,962억 원</div></div>
+      <div class="col c2"><div class="nm2">농심</div><div class="v">−8.6%</div><div class="a">497억 원</div></div>
+      <div class="col c3"><div class="nm2">오뚜기</div><div class="v">−34.5%</div><div class="a">363억 원</div></div>
+    </div>
+  </div>
+  <div class="tagw"><span class="tag">‘오히려 줄었다’ = 영업이익 감소 · <b>매출 감소 아님</b></span></div>
+  <div class="crd two">2026년 3분기 영업이익(전년 동기 대비) · 삼양식품 1,962억 원(+49.9%) · 농심 497억 원(−8.6%) · 오뚜기 363억 원(−34.5%)<br>‘오히려 줄었다’ = 영업이익 감소(매출 감소 아님) · 출처: 금융감독원 전자공시시스템 · 영상: Pexels (라면 자료화면)</div>
+</div>
+
+<!-- 04a 전용 그래픽: 삼양식품 해외 매출 비중 83.5% · 면류 공장 가동률 102.2% -->
+<div id="g4" class="panel">
+  <div class="gt">삼양식품, <b>해외 비중 83.5%</b></div>
+  <div class="itp">2026년 3분기 · 금융감독원 전자공시</div>
+  <div class="lbl la">3분기 해외 매출 비중</div>
+  <div class="big ba">83.5<small>%</small></div>
+  <div class="ring"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="98" stroke="#243342" stroke-width="26" fill="none"/><circle class="rg" cx="120" cy="120" r="98" stroke="#FFD400" stroke-width="26" fill="none" stroke-linecap="round" transform="rotate(-90 120 120)" pathLength="100" stroke-dasharray="0 100"/></svg><span>해외</span></div>
+  <div class="sa">1~3분기 해외 매출 1조 8,170억 원 (+36.6%)</div>
+  <div class="lbl lb">3분기 면류 공장 가동률</div>
+  <div class="big bb">102.2<small>%</small></div>
+  <div class="delta"><b>+22.8%p</b><span>전년 79.4%</span></div>
+  <div class="bt t1">2025년 3분기</div><div class="bar b1">79.4%</div>
+  <div class="bt t2">2026년 3분기</div><div class="bar b2">102.2%</div>
+  <div class="lim"></div><div class="limt">100%</div>
+  <div class="src two">2026년 3분기 · 삼양식품 해외 매출 비중 83.5% · 면류 공장 가동률 102.2%(전년 동기 79.4%, +22.8%p)<br>가동률 100% 초과 = 기준 가동시간보다 더 돌렸다는 뜻 · 막대는 0부터 · 출처: 금융감독원 전자공시시스템 · 쿠키뉴스 (2026-12-30)</div>
+</div>
+
+<!-- 04b 실사 위: 국내 비중이 높은 곳은 원가 부담 — 농심 가동률 74.2% -->
+<div id="cost" class="deco"><div class="dim"></div>
+  <div class="topband">국내 비중이 높은 곳은 <b>원가 부담</b></div>
+  <div class="card">
+    <div class="nm">2026년 3분기 · 농심 (국내 사업 비중이 상대적으로 높은 곳)</div>
+    <div class="k1">가동률 <b>74.2%</b></div>
+    <div class="k2">원가 부담에 수익성 뒷걸음</div>
+    <div class="d">농심 영업이익 497억 원 <b>−8.6%</b> · 오뚜기 363억 원 <b>−34.5%</b></div>
+  </div>
+  <div class="tagw"><span class="tag">농심 3분기 면류 공장 가동률 <b>74.2%</b> · 2023년 3분기 65.6%</span></div>
+  <div class="crd two">농심 3분기 면류 공장 가동률 74.2%(2023년 3분기 65.6%) · 농심 영업이익 497억 원(−8.6%) · 오뚜기 363억 원(−34.5%)<br>‘원가 부담에 수익성 뒷걸음’ = 쿠키뉴스 표현 · 출처: 금융감독원 전자공시시스템 · 영상: Pexels (창고 자료화면)</div>
+</div>
+
+<!-- 05a 실사 위: 누가 많이 파느냐 → 공장을 어디에 먼저 세우느냐 -->
+<div id="shift" class="deco"><div class="dim"></div>
+  <div class="topband">이제 라면 전쟁은</div>
+  <div class="card">
+    <div class="k1"><span class="strike">누가 많이 파느냐<i></i></span><span class="no">가 아니라,</span></div>
+    <div class="k2"><b>공장을 어디에 먼저 세우느냐</b></div>
+    <div class="d">농심 부산 · 삼양 자싱·베트남 · 오뚜기 구미·미국 — 생산기지 경쟁</div>
+  </div>
+  <div class="tagw"><span class="tag">‘공장을 어디에 먼저 세우느냐’ = 기사 흐름에서 읽은 <b>해석</b></span></div>
+  <div class="crd two">농심 부산 녹산 2,043억 원·연 5억 개(10/29 가동) · 삼양 자싱 2,072억 원·연 11.3억 개(내년 초) · 베트남 2,186억 원(2029년)<br>오뚜기 구미 2,000억 원(2029년) · 미국 라미라다(2028년) · ‘해석’ 표시 · 출처: 쿠키뉴스 (2026-12-30) · 영상: Pexels</div>
+</div>
+
+<!-- 05b 어두운 톤 전용 엔딩 카드 -->
+<div id="g7" class="panel">
+  <div class="chip7">한 줄 요약</div>
+  <div class="flow">라면 수출 <b>17.5억 달러</b> 역대 최대<br>삼양 <b>+49.9%</b> · 농심 <b>−8.6%</b> · 오뚜기 <b>−34.5%</b></div><div class="hr"></div>
+  <div class="q">이제 라면 전쟁은<br>누가 많이 파느냐가 아니라,<b class="y">공장을 어디에 먼저 세우느냐</b><span class="last">싸움입니다.<i class="ul"></i></span></div>
+  <div class="view"><span><b>공장</b> 농심 부산 2,043억 · 삼양 자싱 2,072억·베트남 2,186억<br>오뚜기 구미 2,000억 · 미국 라미라다 2028년</span></div>
+  <div class="act"><div class="c1"><svg viewBox="0 0 50 50"><path d="M8 7H42Q47 7 47 12V32Q47 37 42 37H24L13 46V37H8Q3 37 3 32V12Q3 7 8 7Z" fill="#141B23"/><circle cx="15" cy="22" r="3.4" fill="#FFD400"/><circle cx="25" cy="22" r="3.4" fill="#FFD400"/><circle cx="35" cy="22" r="3.4" fill="#FFD400"/></svg>댓글</div><div class="c2">구독</div></div>
+  <div class="nx">K-라면 · 다음 편에서 또 짚어줄게요</div>
+  <div class="src three">2026년 1~11월 라면 수출 17억 5,152만 달러(+26.8%) · 3분기 영업이익: 삼양식품 1,962억 원(+49.9%)<br>농심 497억 원(−8.6%) · 오뚜기 363억 원(−34.5%) · 삼양식품 3분기 해외 매출 비중 83.5%<br>삼양식품 면류 공장 가동률 102.2%(전년 동기 79.4%) · 농심 3분기 가동률 74.2%(2023년 3분기 65.6%)<br>농심 부산 녹산 2,043억 원·연 5억 개(10/29 가동) · 삼양 자싱 2,072억 원·연 11.3억 개(내년 초) · 베트남 2,186억 원(2029년)<br>오뚜기 구미 2,000억 원(2029년까지) · 미국 라미라다(2028년) · ‘공장을 어디에 먼저 세우느냐’ = 해석 · 출처: 쿠키뉴스 (2026-12-30)</div>
+</div>
+
+<div id="label">자료화면</div>
+<div id="cap"></div>
+<script>
+let TL=null,CUR=null;const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOutCubic=x=>1-Math.pow(1-clamp(x),3);
+const easeOutBack=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function md(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let curCap=-1;
+function fitTitle(){['t1','t2'].forEach(id=>{const el=$(id),sp=el.firstChild;let fs=100;el.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>50){fs-=2;el.style.fontSize=fs+'px'}})}
+function init(tl){TL=tl;$('chip').textContent=tl.header.chip;tl.header.lines.forEach((s,i)=>$('t'+(i+1)).innerHTML='<span>'+s+'</span>');
+  window.READY=document.fonts.ready.then(fitTitle)}
+function pop(el,u,t0,dur,dx,dy){const k=(u-t0)/dur;el.style.opacity=clamp(k*1.6).toFixed(3);
+  el.style.transform='translate('+((dx||0)*(1-easeOutCubic(k))).toFixed(2)+'px,'+((dy||0)*(1-easeOutCubic(k))).toFixed(2)+'px) scale('+(0.92+0.08*easeOutBack(k)).toFixed(4)+')'}
+function segAt(t){return TL.media.find(m=>t>=m.start&&t<m.end)||TL.media[TL.media.length-1]}
+function setCaption(t){const i=TL.captions.findIndex(c=>t>=c.start&&t<c.end);const el=$('cap');
+  if(i!==curCap){curCap=i;if(i<0)el.innerHTML='';else{const inner='<div class="capline">'+md(TL.captions[i].text)+'</div>';
+    el.innerHTML='<div class="capwrap"><div class="stroke">'+inner+'</div><div class="fill">'+inner+'</div></div>'}}
+  if(i>=0){const u=t-TL.captions[i].start;el.style.transform='scale('+(0.82+0.18*easeOutBack(u/0.16)).toFixed(4)+')';el.style.opacity=clamp((u+.034)/0.05).toFixed(3)}}
+const q=(id,s)=>$(id).querySelector(s);
+const qAll=(id,sel)=>[...$(id).querySelectorAll(sel)];
+function growX(el,u,t,d){el.style.transform='scaleX('+easeOutCubic((u-t)/d).toFixed(3)+')'}
+function renderG1(u){pop(q('g1','.gt'),u,-.06,.16,0,-10);pop(q('g1','.itp'),u,-.05,.14,0,0);
+  pop(q('g1','.crest'),u,-.02,.18,0,20);pop(q('g1','.lab'),u,.02,.12,0,6);pop(q('g1','.num'),u,.06,.16,0,16);
+  pop(q('g1','.sub'),u,.14,.12,0,8);pop(q('g1','.stampw'),u,.28,.16,0,10);
+  pop(q('g1','.s1'),u,.20,.15,0,10);pop(q('g1','.s2'),u,.24,.13,0,10);pop(q('g1','.note'),u,.28,.13,0,8)}
+function renderMEX(u){pop(q('mex','.topband'),u,-.04,.18,0,-12);pop(q('mex','.tagw'),u,.06,.16,0,12)}
+function renderSPLIT(u){pop(q('split','.topband'),u,-.06,.18,0,-12);pop(q('split','.card'),u,.04,.22,0,18);
+  pop(q('split','.nm'),u,.10,.14,0,6);pop(q('split','.row.up'),u,1.90,.16,0,10);pop(q('split','.row.dn'),u,2.20,.16,0,10);
+  pop(q('split','.tagw'),u,2.30,.14,0,12)}
+function renderG3(u){pop(q('g3','.gt'),u,-.06,.16,0,-10);pop(q('g3','.bdgwrap'),u,-.05,.13,0,0);
+  q('g3','.axis').style.opacity=clamp((u-.02)/.10).toFixed(3);
+  pop(q('g3','.r1'),u,0,.12,0,8);growX(q('g3','.b1'),u,.04,.20);pop(q('g3','.v1'),u,.26,.16,0,10);
+  pop(q('g3','.r2'),u,.16,.12,0,8);growX(q('g3','.b2'),u,.22,.18);pop(q('g3','.v2'),u,.42,.14,0,10);
+  pop(q('g3','.r3'),u,.30,.12,0,8);growX(q('g3','.b3'),u,.36,.20);pop(q('g3','.v3'),u,.57,.15,0,10);
+  pop(q('g3','.nb1'),u,.55,.12,0,8);pop(q('g3','.nb2'),u,.60,.14,0,8)}
+function renderTHREE(u){pop(q('three','.topband'),u,-.06,.18,0,-12);pop(q('three','.card'),u,.02,.22,0,16);
+  pop(q('three','.nm'),u,.08,.12,0,6);qAll('three','.col').forEach((c,i)=>pop(c,u,.10+i*.02,.14,0,10));
+  pop(q('three','.tagw'),u,.20,.14,0,10)}
+function renderG4(u){pop(q('g4','.gt'),u,-.05,.16,0,-10);pop(q('g4','.itp'),u,-.04,.14,0,0);
+  pop(q('g4','.la'),u,0,.12,0,8);pop(q('g4','.ba'),u,.04,.18,0,14);
+  pop(q('g4','.ring'),u,.06,.20,0,10);
+  const rg=q('g4','.rg');rg.setAttribute('stroke-dasharray',(83.5*easeOutCubic((u-.10)/.40)).toFixed(2)+' 100');
+  pop(q('g4','.sa'),u,.22,.12,0,8);
+  pop(q('g4','.lb'),u,.44,.12,0,8);pop(q('g4','.bb'),u,.48,.17,0,14);pop(q('g4','.delta'),u,.62,.14,0,10);
+  pop(q('g4','.t1'),u,.60,.10,0,6);growX(q('g4','.b1'),u,.66,.20);
+  pop(q('g4','.lim'),u,.82,.10,0,0);pop(q('g4','.limt'),u,.82,.10,0,0);
+  pop(q('g4','.t2'),u,.82,.10,0,6);growX(q('g4','.b2'),u,.88,.20)}
+function renderCOST(u){pop(q('cost','.topband'),u,-.06,.18,0,-12);pop(q('cost','.card'),u,.02,.22,0,18);
+  pop(q('cost','.nm'),u,.10,.12,0,6);pop(q('cost','.k1'),u,1.10,.16,0,12);pop(q('cost','.k2'),u,1.30,.15,0,10);
+  pop(q('cost','.d'),u,1.42,.14,0,8);pop(q('cost','.tagw'),u,1.55,.15,0,12)}
+function renderSHIFT(u){pop(q('shift','.topband'),u,-.06,.16,0,-10);pop(q('shift','.card'),u,.00,.18,0,16);
+  pop(q('shift','.k1'),u,.04,.12,0,8);growX(q('shift','.strike i'),u,.14,.14);
+  pop(q('shift','.k2'),u,.16,.14,0,10);pop(q('shift','.d'),u,.22,.12,0,8);pop(q('shift','.tagw'),u,.32,.14,0,10)}
+function renderG7(u){pop(q('g7','.chip7'),u,-.04,.14,0,-10);pop(q('g7','.flow'),u,-.02,.16,0,12);growX(q('g7','.hr'),u,.08,.22);
+  pop(q('g7','.q'),u,0,.20,0,24);pop(q('g7','.act'),u,.36,.16,0,18);pop(q('g7','.nx'),u,.46,.14,0,10);
+  growX(q('g7','.ul'),u,CUR.askAt,.28);pop(q('g7','.view'),u,1.18,.20,0,12)}
+const DECO={mex:renderMEX,split:renderSPLIT,three:renderTHREE,cost:renderCOST,shift:renderSHIFT},PAN={g1:renderG1,g3:renderG3,g4:renderG4,g7:renderG7};
+// layer: all(합성용) | graphic(장식·그래픽만) | text(헤더·라벨·자막만) — 4A 레이어 검수용
+function render(t,layer='all'){const seg=segAt(t);CUR=seg;const u=t-seg.start,G=layer!=='text',T=layer!=='graphic';
+  ['band','chip','t1','t2','cap'].forEach(i=>$(i).style.visibility=T?'visible':'hidden');
+  $('label').style.display=seg.label&&T?'block':'none';if(seg.label)$('label').textContent=seg.label;
+  Object.entries(DECO).forEach(([id,fn])=>{const on=G&&seg.deco===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  Object.entries(PAN).forEach(([id,fn])=>{const on=G&&seg.type==='graphic'&&seg.id===id;$(id).style.display=on?'block':'none';if(on)fn(u)});
+  setCaption(t)}
+</script>
+</body></html>
