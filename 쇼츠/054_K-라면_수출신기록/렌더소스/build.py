@@ -164,8 +164,9 @@ def build_audio():
         else:
             chains.append('[vsc]anullsink')
         labs.append('[vo]')
+    # 054 4B: duration=first는 첫 입력([mus]) EOF 버퍼만큼 꼬리를 먼저 끊어 mix가 29.362초(영상 29.433초보다 0.071초 짧음)가 되고 목소리 끝 '싸움입니다' 감쇠가 잘렸다 → longest로 두고 atrim=0:DUR로 정확히 29.433초
     fc = ';'.join(chains) + ';' + ''.join(labs) + \
-        f"amix=inputs={len(labs)}:normalize=0:duration=first,atrim=0:{DUR}[a]"
+        f"amix=inputs={len(labs)}:normalize=0:duration=longest,atrim=0:{DUR}[a]"
     raw = os.path.join(BUILD, 'mix_raw.wav')
     run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', fc, '-map', '[a]', '-c:a', 'pcm_f32le', raw])  # v2: 32bit float라 +3dB 목소리도 여기서 눌리거나 깨지지 않는다
     # 043: 실측 후 일정한 게인으로 약 -14 LUFS, 4배 오버샘플 리미터로 AAC 뒤에도 -1.5 dBTP 이하.

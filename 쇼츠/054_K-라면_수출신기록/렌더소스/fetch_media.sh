@@ -23,7 +23,7 @@ c6d1aa2506e1b8bd323414548313e8db7492f9857ef0988aaffad02f8ead5b14  src/img/400000
 SUM
 # 글꼴 Pretendard(SIL OFL 1.1). npm이 함께 까는 로컬 Playwright는 지우고 전역 설치본을 쓴다(브라우저 버전 충돌 방지)
 [ -d node_modules/pretendard ] || { npm i pretendard@1.3.9 --no-save --no-package-lock; rm -rf node_modules/playwright node_modules/playwright-core; }
-# 4B 음악·효과음(커밋하지 않음). 4A 스틸에는 필요 없다: AUDIO=1 bash fetch_media.sh  (4A 타임라인 계획: m852.mp3 + s1989·s1993·s2354·s2568 4종 16회)
+# 4B 음악·효과음(커밋하지 않음). 4A 스틸에는 필요 없다: AUDIO=1 bash fetch_media.sh  (4B 확정: m852.mp3 + s1989·s1993·s2354·s2568 4종 16회)
 if [ "${AUDIO:-0}" = 1 ]; then
   get src/mixkit/audio/m852.mp3 https://assets.mixkit.co/music/852/852.mp3
   for s in 1989 1993 2354 2568; do get src/mixkit/audio/s$s.mp3 https://assets.mixkit.co/active_storage/sfx/$s/$s-preview.mp3; done
@@ -31,5 +31,6 @@ fi
 # 음성(Leda 정규화본 29.440초 · 쉼 편집 없음 · trims []): /workspace/downloads/054_kramen_leda.wav → src/voice/054_kramen_leda.wav
 # SHA-256 3252feea39f1640cb08e5080f3692d95421adf161915500df674814d85acd060
 # 4A 재현: python3 make_timeline.py && python3 build.py . plates && node still.js build/plates ../이미지/4A_스틸 build/layers && node cover.js ../이미지/054_live-action_cover_v1.png && node contact.js ../이미지 && node hold_check.js
-# 4B 재현(참고 — 이번 작업에서는 실행하지 않음): AUDIO=1 bash fetch_media.sh && python3 make_timeline.py && python3 build.py . voice && python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final build/054_kramen_exports_final_v1.mp4 && node hold_check.js && node sheet_4b.js build/054_kramen_exports_final_v1.mp4 ../이미지/4B_검수시트.png
+# 4B 재현(2026-12-30 실행: build.py amix duration=longest — duration=first는 mix가 29.362초로 0.071초 짧아 목소리 꼬리가 잘림. 최종 −14.0 LUFS · −4.4 dBTP · 오디오 29.433초): AUDIO=1 bash fetch_media.sh && python3 make_timeline.py && python3 build.py . voice && python3 build.py . media && node render.js . build/ov all 4 && python3 build.py . audio && python3 build.py . final build/054_kramen_exports_final_v1.mp4 && node hold_check.js && node sheet_4b.js build/054_kramen_exports_final_v1.mp4 ../이미지/4B_검수시트.png && node sheet_4b.js build/054_kramen_exports_final_v1.mp4 ../이미지/4B_프레임샘플시트.png --samples
+# 4B 음악·효과음 SHA-256(2026-12-30 다운로드 대조 · 053 4B 기록과 일치): m852 fef223df741e918b1f5e77c131fe8dd277b076e097e675e5bb9f88b8efc728f3 · s1989 7cd5f58d6a98d8cbd68a765b4b037d86aa63ac4aaff8d476bde651e14eb44eb5 · s1993 17c875a7bd16c05cba029fa4967c2eba4b1974c8ef85c75f0169ec427c053d04 · s2354 58ecb2df40864551fd8aa7f770c13646187854df7fe4ca74497997b24f7669cd · s2568 1b41ec99c2791eb1d292e0f1b09355a3cf0c184db42458d34cd041e249951e4b
 # 이 샌드박스에서 Playwright 실행에 필요했던 환경: PATH=/workspace/.tooling/node-v22.11.0-linux-x64/bin:$PATH · PLAYWRIGHT_BROWSERS_PATH=/workspace/.cache/ms-playwright · LD_LIBRARY_PATH=/workspace/.tooling/apt2/root/usr/lib/x86_64-linux-gnu:/workspace/.tooling/sysroot/usr/lib/x86_64-linux-gnu · TMPDIR=/workspace/.cache/pwtmp · NODE_PATH=$PWD/node_modules
