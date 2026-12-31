@@ -1,0 +1,125 @@
+{
+  "file": "035_export_vs_wallet_ko-KR_v1.mp4",
+  "bytes": 25096025,
+  "video": "8208a16f426b3796877100e1549e52438a52cf139073be81b0c95d5e57206b12",
+  "cover": "ad747fe6a7ecb61fe7dfc40803716e63114599317a097aa4e258f377e948ddbf",
+  "take": "2da09b509d8ef5751d05e668a1bcba90c319cf6e985b1623f8fa53a5eac4464f",
+  "reference": "ccacd8a9f8370f6b565c75b9012c558bf49e4b7ed3312f26cefac1e81c4c905b",
+  "title": "수출은 두 배 뛰었는데 내 통장만 조용한 이유",
+  "drawings": 648,
+  "video_stream": {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "avg_frame_rate": "30/1",
+    "nb_frames": "1296",
+    "duration": "43.200000"
+  },
+  "audio_stream": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "43.200000"
+  },
+  "lufs": -14.58,
+  "true_peak_dbtp": -1.4,
+  "master_gain_db": 0.9,
+  "input_seconds": 43.14,
+  "input_speed": 1.0,
+  "source_sha256": "922ce5c00fc913eea9b53f78bc6e4c62ea142a903033f97828319c627b8b9b1f",
+  "story_sha256": "df6a9bec6ab88352b1d2b304827e6215d847dd6b3e571c57ef64a00462906554",
+  "approval_4a": {
+    "mode": "B",
+    "manifest_sha256": "654653fd8e0277505d2dd4e5c1869e5eeb1636b4df623dd3563cf49f40d4987c"
+  },
+  "layers": 222,
+  "layer_type": "코드 레이어 · 컷별 대표 포즈 기준 합계",
+  "cuts": 16,
+  "beats": 16,
+  "captions": 27,
+  "contacts": 17,
+  "reactions": [
+    [
+      68,
+      "딱지",
+      "놀람"
+    ],
+    [
+      198,
+      "덥석",
+      "만족"
+    ]
+  ],
+  "reaction_windows": [
+    {
+      "frame": 68,
+      "who": "딱지",
+      "tone": "놀람",
+      "voice_rms": 0.000812
+    },
+    {
+      "frame": 198,
+      "who": "덥석",
+      "tone": "만족",
+      "voice_rms": 0.000266
+    }
+  ],
+  "pace": {
+    "chars": 235,
+    "full_cps": 5.447,
+    "speech_cps": 6.248,
+    "silence_rule": "ffmpeg -42 dBFS, 0.25초 이상",
+    "pauses": [
+      0.328208,
+      0.389125,
+      0.689875,
+      0.648625,
+      0.637792,
+      0.844417,
+      0.842958,
+      0.895542,
+      0.251917
+    ]
+  },
+  "mix": {
+    "compressor_ratio": 2,
+    "threshold_dbfs": -17,
+    "bgm_relative_db": -19,
+    "voice_duck_db": 7,
+    "pitch": [],
+    "emphasis": [],
+    "breaths": [],
+    "breaks": []
+  },
+  "cast_track_checked": true,
+  "technical_gate": "gate.check passed",
+  "upload_approved": false,
+  "motion": {
+    "file": "035_export_vs_wallet_ko-KR_v1.mp4",
+    "pairs": 431,
+    "median_changed_pixels_pct": 5.42,
+    "median_active_tiles_pct": 31.25,
+    "review_1s": [
+      {
+        "start_s": 8,
+        "median_active_tiles_pct": 57.29
+      },
+      {
+        "start_s": 3,
+        "median_active_tiles_pct": 50.0
+      },
+      {
+        "start_s": 0,
+        "median_active_tiles_pct": 48.96
+      },
+      {
+        "start_s": 13,
+        "median_active_tiles_pct": 46.88
+      },
+      {
+        "start_s": 18,
+        "median_active_tiles_pct": 45.31
+      }
+    ]
+  }
+}
