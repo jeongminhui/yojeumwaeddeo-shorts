@@ -1,0 +1,1232 @@
+{
+  "01_hook": [
+    {
+      "name": "background",
+      "file": "layers/01_hook/background.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1080,
+        1920
+      ],
+      "sha256": "239f1b06c629a108f007152393bde4e03267b1e35534158476ba7a368131224b"
+    },
+    {
+      "name": "desk",
+      "file": "layers/01_hook/desk.png",
+      "xy": [
+        64,
+        1177
+      ],
+      "size": [
+        712,
+        200
+      ],
+      "sha256": "f44b6c9c3d3780556442ea39f249c3a7b65a9742412ebcab249b8b7c34d6904b"
+    },
+    {
+      "name": "ttakji",
+      "file": "layers/01_hook/ttakji.png",
+      "xy": [
+        196,
+        662
+      ],
+      "size": [
+        433,
+        547
+      ],
+      "sha256": "433204438b104acdfe88eff7615b250d41ded0564d676f4175f4a88a30f4b348"
+    },
+    {
+      "name": "coin",
+      "file": "layers/01_hook/coin.png",
+      "xy": [
+        93,
+        930
+      ],
+      "size": [
+        92,
+        95
+      ],
+      "sha256": "5de788a0d2e844b5ba90b528a2aa2422722fadc38a7053c68eced29c4136663b"
+    },
+    {
+      "name": "pencil",
+      "file": "layers/01_hook/pencil.png",
+      "xy": [
+        566,
+        934
+      ],
+      "size": [
+        106,
+        114
+      ],
+      "sha256": "375bd63d09a024604757c21eddd74330add25b8bc4b28b091c1f37056f702707"
+    },
+    {
+      "name": "ttakji_arm_L",
+      "file": "layers/01_hook/ttakji_arm_L.png",
+      "xy": [
+        70,
+        986
+      ],
+      "size": [
+        158,
+        149
+      ],
+      "sha256": "0c2b64ca4a4ee599d12a4bdb668fd16794999e12d3aee1c3125d4ce63bd042cd"
+    },
+    {
+      "name": "tremble",
+      "file": "layers/01_hook/tremble.png",
+      "xy": [
+        57,
+        894
+      ],
+      "size": [
+        158,
+        56
+      ],
+      "sha256": "e66f737a5dd4f4a5892ed7f56027ee0dadcbb79331c7892eabd8388d001c759b"
+    },
+    {
+      "name": "surprise",
+      "file": "layers/01_hook/surprise.png",
+      "xy": [
+        138,
+        631
+      ],
+      "size": [
+        143,
+        111
+      ],
+      "sha256": "beb0fdbc413911497fda2500a210aa4867788c526f5905d63e2e8f016e1d52c5"
+    },
+    {
+      "name": "ttakji_hand_R",
+      "file": "layers/01_hook/ttakji_hand_R.png",
+      "xy": [
+        532,
+        1025
+      ],
+      "size": [
+        97,
+        98
+      ],
+      "sha256": "8e0c9e48ab7060690f6b2a97a4e9fda82553966dbf6b1c432cbf25733830ed84"
+    },
+    {
+      "name": "swipe",
+      "file": "layers/01_hook/swipe.png",
+      "xy": [
+        643,
+        1053
+      ],
+      "size": [
+        173,
+        88
+      ],
+      "sha256": "4e6b2db25a95a63c2e79820b7a02416e8722f0c154f2f8249b86000d257c9309"
+    },
+    {
+      "name": "card",
+      "file": "layers/01_hook/card.png",
+      "xy": [
+        687,
+        855
+      ],
+      "size": [
+        251,
+        207
+      ],
+      "sha256": "99e18b79088a8cebe0c8698b149d3f0a07a22f5807fb205b9252cb16119cbf06"
+    },
+    {
+      "name": "spark_small",
+      "file": "layers/01_hook/spark_small.png",
+      "xy": [
+        679,
+        836
+      ],
+      "size": [
+        58,
+        66
+      ],
+      "sha256": "668340afa1e5fdace25c763d4e884aa755283bceb586f119d1658011b5494286"
+    },
+    {
+      "name": "spark_big",
+      "file": "layers/01_hook/spark_big.png",
+      "xy": [
+        731,
+        775
+      ],
+      "size": [
+        71,
+        85
+      ],
+      "sha256": "88d15ea00409caefe1b5e76680dbf8f366270dcc1bdee618cd2db53767b909fc"
+    },
+    {
+      "name": "sweat_1",
+      "file": "layers/01_hook/sweat_1.png",
+      "xy": [
+        512,
+        815
+      ],
+      "size": [
+        39,
+        67
+      ],
+      "sha256": "394d6181915ba4e83a7e53e9f42458552bf3b11d8c341279f96cf2617ebf0237"
+    },
+    {
+      "name": "sweat_2",
+      "file": "layers/01_hook/sweat_2.png",
+      "xy": [
+        531,
+        883
+      ],
+      "size": [
+        37,
+        61
+      ],
+      "sha256": "023a7746be08a384710fdd358135de5b79b95573a4010f35f3e8132c279fda1f"
+    },
+    {
+      "name": "brows",
+      "file": "layers/01_hook/brows.png",
+      "xy": [
+        313,
+        878
+      ],
+      "size": [
+        180,
+        51
+      ],
+      "sha256": "a3d6f26aa32cf709c9c2e7c5bd44376dd0fd27846a3b86a73ca3af5c6b730689"
+    },
+    {
+      "name": "ttakji_eye_L",
+      "file": "layers/01_hook/ttakji_eye_L.png",
+      "xy": [
+        336,
+        942
+      ],
+      "size": [
+        25,
+        39
+      ],
+      "sha256": "aac9f65fd014df2d6762727dbf22169fdbb39900af665eecda8fcb2e5af55377"
+    },
+    {
+      "name": "ttakji_eye_R",
+      "file": "layers/01_hook/ttakji_eye_R.png",
+      "xy": [
+        441,
+        943
+      ],
+      "size": [
+        25,
+        39
+      ],
+      "sha256": "e670aa4f8523d8461bc15add252fa85a32c0570ff35915624231a92ca31eb870"
+    },
+    {
+      "name": "ttakji_mouth",
+      "file": "layers/01_hook/ttakji_mouth.png",
+      "xy": [
+        347,
+        1008
+      ],
+      "size": [
+        93,
+        28
+      ],
+      "sha256": "2fd5082689d9eb6eca39357c1d8f58a6c982d770e1ea4f848e099781ff9e513c"
+    },
+    {
+      "name": "cheek_L",
+      "file": "layers/01_hook/cheek_L.png",
+      "xy": [
+        249,
+        975
+      ],
+      "size": [
+        72,
+        49
+      ],
+      "sha256": "3489501db93b24265bd1dce3d37add6522774e1d53fd7a404f055a409fcec35e"
+    },
+    {
+      "name": "cheek_R",
+      "file": "layers/01_hook/cheek_R.png",
+      "xy": [
+        470,
+        976
+      ],
+      "size": [
+        72,
+        49
+      ],
+      "sha256": "0b072c60a83eb1e9b2ddc6e7161dba75baa63663e8f2aed2f15f3d6c9227f63f"
+    }
+  ],
+  "02_evidence": [
+    {
+      "name": "background",
+      "file": "layers/02_evidence/background.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1080,
+        1920
+      ],
+      "sha256": "e9a2b0e744ff189b036cada0e2d3ddd77a396b4d8b610f2c5821d40351dfab01"
+    },
+    {
+      "name": "divider",
+      "file": "layers/02_evidence/divider.png",
+      "xy": [
+        469,
+        702
+      ],
+      "size": [
+        12,
+        351
+      ],
+      "sha256": "e208e1ac7b7ccdae16d3a4adfdc33602897e93ac4888571c7abc0d11b119d623"
+    },
+    {
+      "name": "divider_low",
+      "file": "layers/02_evidence/divider_low.png",
+      "xy": [
+        468,
+        1119
+      ],
+      "size": [
+        12,
+        209
+      ],
+      "sha256": "f6f3887e0882006168e80b493480eaef2c08b3ad1f29b235179797bfd1716004"
+    },
+    {
+      "name": "tail",
+      "file": "layers/02_evidence/tail.png",
+      "xy": [
+        464,
+        1047
+      ],
+      "size": [
+        104,
+        162
+      ],
+      "sha256": "d173bebde7885b89ff7abff7048e391470a37a7cc3f11f682bc007e721ea1fb4"
+    },
+    {
+      "name": "waekong",
+      "file": "layers/02_evidence/waekong.png",
+      "xy": [
+        44,
+        675
+      ],
+      "size": [
+        424,
+        653
+      ],
+      "sha256": "b61716b45aaad484b6183b357fc9228dde207275f5f95ef18c0a1c3792f7f6a7"
+    },
+    {
+      "name": "deopseok",
+      "file": "layers/02_evidence/deopseok.png",
+      "xy": [
+        484,
+        737
+      ],
+      "size": [
+        401,
+        584
+      ],
+      "sha256": "fa21f0c3e20c1635de16defcc5120b210cc0de7664b17024bb109c725aff9fff"
+    },
+    {
+      "name": "lunch",
+      "file": "layers/02_evidence/lunch.png",
+      "xy": [
+        129,
+        1088
+      ],
+      "size": [
+        282,
+        182
+      ],
+      "sha256": "768f6921ffc0b8de6cfd6631be20c43de5df04d4b6f01700fbeee2c8c2e4e798"
+    },
+    {
+      "name": "plate",
+      "file": "layers/02_evidence/plate.png",
+      "xy": [
+        538,
+        1094
+      ],
+      "size": [
+        288,
+        141
+      ],
+      "sha256": "82f10c9fc3b9a41a274f87ca87fdf1334658d8d2bdfe8c9abf1dba273457fb6a"
+    },
+    {
+      "name": "perfume",
+      "file": "layers/02_evidence/perfume.png",
+      "xy": [
+        803,
+        936
+      ],
+      "size": [
+        147,
+        203
+      ],
+      "sha256": "b1baa1688626e2bf2cd9c37d848d7ad691282669ba2bf04bb7502c852c93acc3"
+    },
+    {
+      "name": "waekong_exclaim",
+      "file": "layers/02_evidence/waekong_exclaim.png",
+      "xy": [
+        349,
+        699
+      ],
+      "size": [
+        88,
+        77
+      ],
+      "sha256": "f9ebedab538ea9c294775aabb09e44da892c3d478f86dc3a85629b751cfda5f4"
+    },
+    {
+      "name": "deopseok_exclaim",
+      "file": "layers/02_evidence/deopseok_exclaim.png",
+      "xy": [
+        619,
+        669
+      ],
+      "size": [
+        134,
+        82
+      ],
+      "sha256": "408bd8764cf4ff0a8f09406798ca84637a593945eaf4c8eeef112a2a50382fc1"
+    },
+    {
+      "name": "spark_1",
+      "file": "layers/02_evidence/spark_1.png",
+      "xy": [
+        801,
+        696
+      ],
+      "size": [
+        74,
+        93
+      ],
+      "sha256": "5398ee46e74538e20b126bc2934e6b773a482a1e293d97732dc681b9e69ede9b"
+    },
+    {
+      "name": "spark_2",
+      "file": "layers/02_evidence/spark_2.png",
+      "xy": [
+        857,
+        784
+      ],
+      "size": [
+        59,
+        79
+      ],
+      "sha256": "0207435f267a0a47476a972326355716fa9854c74489bb027688e0341977682d"
+    },
+    {
+      "name": "spark_3",
+      "file": "layers/02_evidence/spark_3.png",
+      "xy": [
+        908,
+        875
+      ],
+      "size": [
+        48,
+        61
+      ],
+      "sha256": "234b59f1307c89723d3b9ade8010934d2e9d6c764e9f6d7a634c2d5dcc24c63a"
+    },
+    {
+      "name": "waekong_eye_L",
+      "file": "layers/02_evidence/waekong_eye_L.png",
+      "xy": [
+        216,
+        921
+      ],
+      "size": [
+        23,
+        26
+      ],
+      "sha256": "1914613c5bddb147d9db15fc6aaca3218bb16d6be6c4bad34f621b126cf38c71"
+    },
+    {
+      "name": "waekong_eye_R",
+      "file": "layers/02_evidence/waekong_eye_R.png",
+      "xy": [
+        324,
+        857
+      ],
+      "size": [
+        22,
+        25
+      ],
+      "sha256": "12bf86986e17c8003a5b938d63eaec344442e734681ca4ffac13640b503de397"
+    },
+    {
+      "name": "waekong_mouth",
+      "file": "layers/02_evidence/waekong_mouth.png",
+      "xy": [
+        273,
+        921
+      ],
+      "size": [
+        66,
+        80
+      ],
+      "sha256": "71720dc236dbd9cabad3c7cfc6c709559225623cc5f74e3969794037d5707a69"
+    },
+    {
+      "name": "waekong_brow",
+      "file": "layers/02_evidence/waekong_brow.png",
+      "xy": [
+        264,
+        792
+      ],
+      "size": [
+        47,
+        36
+      ],
+      "sha256": "3273a859b3166183a8f9450ddcff9b842d8fe4a5b18e89163c952a829a9a65c5"
+    },
+    {
+      "name": "waekong_cheek_L",
+      "file": "layers/02_evidence/waekong_cheek_L.png",
+      "xy": [
+        145,
+        973
+      ],
+      "size": [
+        86,
+        66
+      ],
+      "sha256": "de456e6540c4833e8370d7307fc18f2b6867a0a3aa17ed95432785ddaed10069"
+    },
+    {
+      "name": "waekong_cheek_R",
+      "file": "layers/02_evidence/waekong_cheek_R.png",
+      "xy": [
+        364,
+        863
+      ],
+      "size": [
+        70,
+        61
+      ],
+      "sha256": "fa58383ec7d48405b047a2dd18781f3728438ac6bd84c979c7a6afa9d6604026"
+    },
+    {
+      "name": "deopseok_eye_L",
+      "file": "layers/02_evidence/deopseok_eye_L.png",
+      "xy": [
+        594,
+        854
+      ],
+      "size": [
+        95,
+        99
+      ],
+      "sha256": "c18fbb0054583845c83e23d3f2213b4b4ab5a2df25697bf69acec3355d880645"
+    },
+    {
+      "name": "deopseok_eye_R",
+      "file": "layers/02_evidence/deopseok_eye_R.png",
+      "xy": [
+        727,
+        829
+      ],
+      "size": [
+        88,
+        94
+      ],
+      "sha256": "d4f5d4cf44afe83f93a81f94cd3c7b6d522d994ddecfad054ac7a6c4012d1cd8"
+    },
+    {
+      "name": "deopseok_mouth",
+      "file": "layers/02_evidence/deopseok_mouth.png",
+      "xy": [
+        685,
+        917
+      ],
+      "size": [
+        73,
+        107
+      ],
+      "sha256": "065a933493a1f0f8a416dd9ae1f4984d1d16d9128608c5a10ec3623d20fd0279"
+    },
+    {
+      "name": "waekong_arm_L",
+      "file": "layers/02_evidence/waekong_arm_L.png",
+      "xy": [
+        60,
+        1137
+      ],
+      "size": [
+        121,
+        133
+      ],
+      "sha256": "c291d3a7efcc5ba93f36982f03d8f1af59ac7990c114a25830bfc077b243033c"
+    },
+    {
+      "name": "waekong_arm_R",
+      "file": "layers/02_evidence/waekong_arm_R.png",
+      "xy": [
+        379,
+        1116
+      ],
+      "size": [
+        88,
+        141
+      ],
+      "sha256": "b3e1a42cee119fba83518c97d0414f40e649bc8ce5f62e8f9a99972c778c08b5"
+    },
+    {
+      "name": "deopseok_arm_R",
+      "file": "layers/02_evidence/deopseok_arm_R.png",
+      "xy": [
+        821,
+        1099
+      ],
+      "size": [
+        137,
+        119
+      ],
+      "sha256": "b0b338a7a702345bee7d41801ccbed4368e1ee185e8095d61396377d954b13b3"
+    },
+    {
+      "name": "deopseok_hand_L",
+      "file": "layers/02_evidence/deopseok_hand_L.png",
+      "xy": [
+        510,
+        1173
+      ],
+      "size": [
+        100,
+        106
+      ],
+      "sha256": "6954786c2c2bfad6679d484f01808ad5f34eb5abc3fbee2bfff039952b980efa"
+    },
+    {
+      "name": "paper_edge",
+      "file": "layers/02_evidence/paper_edge.png",
+      "xy": [
+        964,
+        865
+      ],
+      "size": [
+        18,
+        329
+      ],
+      "sha256": "931520c4181ea47dad31ff6ef91d9ccaaaf829e7b4e2e77938a8bff647a598d1"
+    }
+  ],
+  "03_reaction": [
+    {
+      "name": "background",
+      "file": "layers/03_reaction/background.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1080,
+        1920
+      ],
+      "sha256": "de463e895d34754486b1c2a41f2b6be335ed0a6cb283cb33ecfab6a2ae9431e5"
+    },
+    {
+      "name": "desk",
+      "file": "layers/03_reaction/desk.png",
+      "xy": [
+        9,
+        1273
+      ],
+      "size": [
+        964,
+        213
+      ],
+      "sha256": "1f8783f815320ceb69a2ba9bb97e43ba715cea41f9b57f135548b29dc1bb07ec"
+    },
+    {
+      "name": "waekong",
+      "file": "layers/03_reaction/waekong.png",
+      "xy": [
+        24,
+        564
+      ],
+      "size": [
+        574,
+        761
+      ],
+      "sha256": "ed667638abf15143647d89baf87ef41657b8163f9b0bd21d3111f52e5fc5c120"
+    },
+    {
+      "name": "gift",
+      "file": "layers/03_reaction/gift.png",
+      "xy": [
+        493,
+        1132
+      ],
+      "size": [
+        460,
+        280
+      ],
+      "sha256": "b4f982390702bdbe009cf8bc35e76aa0f9e61ac9192625029ba28bb7065dede8"
+    },
+    {
+      "name": "receipt",
+      "file": "layers/03_reaction/receipt.png",
+      "xy": [
+        414,
+        901
+      ],
+      "size": [
+        159,
+        239
+      ],
+      "sha256": "84c8de956473b3d85e6d29f982cb48eb1f6a6b70cb7879abf6c495a14d55d674"
+    },
+    {
+      "name": "scissors",
+      "file": "layers/03_reaction/scissors.png",
+      "xy": [
+        278,
+        988
+      ],
+      "size": [
+        218,
+        169
+      ],
+      "sha256": "b4195f0821c8fb86d164192f384605bd7fce2dd7ae84bcbef06ceb1fca90f96a"
+    },
+    {
+      "name": "focus",
+      "file": "layers/03_reaction/focus.png",
+      "xy": [
+        500,
+        614
+      ],
+      "size": [
+        97,
+        84
+      ],
+      "sha256": "37b61fa826dae49c1ffbafb0566d4fc6dbe4aca30a632f69af30ddf04dd4e8a2"
+    },
+    {
+      "name": "waekong_eye_L",
+      "file": "layers/03_reaction/waekong_eye_L.png",
+      "xy": [
+        283,
+        820
+      ],
+      "size": [
+        28,
+        33
+      ],
+      "sha256": "122c13c9265de4046a9f4a829083aefc80ad799e0f2490fbad42b1c6cbe6631b"
+    },
+    {
+      "name": "waekong_eye_R",
+      "file": "layers/03_reaction/waekong_eye_R.png",
+      "xy": [
+        393,
+        779
+      ],
+      "size": [
+        27,
+        31
+      ],
+      "sha256": "d429e1b215c35e32f11877671c591496abd2c3aac9aed904979f808365c83274"
+    },
+    {
+      "name": "waekong_mouth",
+      "file": "layers/03_reaction/waekong_mouth.png",
+      "xy": [
+        364,
+        828
+      ],
+      "size": [
+        42,
+        61
+      ],
+      "sha256": "c8c52c91ae667ba860d3d25490896dbe3c1142ede5fc382f4999738ab5097d49"
+    },
+    {
+      "name": "brow_L",
+      "file": "layers/03_reaction/brow_L.png",
+      "xy": [
+        232,
+        796
+      ],
+      "size": [
+        75,
+        21
+      ],
+      "sha256": "d206c992c87c11380d5d085d47f671a65b8c9e60b6c2a130d1456969d0b03281"
+    },
+    {
+      "name": "brow_R",
+      "file": "layers/03_reaction/brow_R.png",
+      "xy": [
+        373,
+        730
+      ],
+      "size": [
+        54,
+        50
+      ],
+      "sha256": "6e2570f28db3fcb9202cd4c38619babce11fe4607823e009d10cf7aa84bbff73"
+    },
+    {
+      "name": "cheek_L",
+      "file": "layers/03_reaction/cheek_L.png",
+      "xy": [
+        187,
+        870
+      ],
+      "size": [
+        101,
+        77
+      ],
+      "sha256": "c38082d8b22ba9ad9862ffb1daba894f7e1c92e04d2d0d9b0a663a6d7444a156"
+    },
+    {
+      "name": "cheek_R",
+      "file": "layers/03_reaction/cheek_R.png",
+      "xy": [
+        445,
+        775
+      ],
+      "size": [
+        84,
+        70
+      ],
+      "sha256": "c65a91851442b09e0f7e558e6c18c45294788d931a0eb0a27c282287e909f539"
+    },
+    {
+      "name": "waekong_hand_R",
+      "file": "layers/03_reaction/waekong_hand_R.png",
+      "xy": [
+        512,
+        859
+      ],
+      "size": [
+        113,
+        99
+      ],
+      "sha256": "4d7211d2142d3cc280a7cf1d6614a4d5cedf77a71edec781d82feae27a0b2467"
+    },
+    {
+      "name": "waekong_arm_L",
+      "file": "layers/03_reaction/waekong_arm_L.png",
+      "xy": [
+        119,
+        1043
+      ],
+      "size": [
+        228,
+        152
+      ],
+      "sha256": "467524b42b59b6fba2892cf89a90b74930597feede995b96f44ef6da9886a7d6"
+    },
+    {
+      "name": "coin_trail",
+      "file": "layers/03_reaction/coin_trail.png",
+      "xy": [
+        555,
+        970
+      ],
+      "size": [
+        121,
+        103
+      ],
+      "sha256": "15ba729891e0ef9104ca20f7dd9411f3c54a3a0b96ef553a0b1ba867efae394d"
+    },
+    {
+      "name": "coin_1",
+      "file": "layers/03_reaction/coin_1.png",
+      "xy": [
+        578,
+        1006
+      ],
+      "size": [
+        86,
+        68
+      ],
+      "sha256": "efbe9e90c49a49a9b31d19c039b2524e983235e9183f9eb8a3ed9ddde129e0c3"
+    },
+    {
+      "name": "coin_2",
+      "file": "layers/03_reaction/coin_2.png",
+      "xy": [
+        659,
+        1072
+      ],
+      "size": [
+        81,
+        77
+      ],
+      "sha256": "623b4e8c1955cac6997c0690289568d8f29eb0cf782b7d6731faa8f23b5c5d40"
+    },
+    {
+      "name": "coin_3",
+      "file": "layers/03_reaction/coin_3.png",
+      "xy": [
+        708,
+        1123
+      ],
+      "size": [
+        64,
+        77
+      ],
+      "sha256": "7e1cdf2526da85bf0391024fab7cc227a0c54917e0f289b4afdd880da195a53b"
+    },
+    {
+      "name": "spark_1",
+      "file": "layers/03_reaction/spark_1.png",
+      "xy": [
+        687,
+        967
+      ],
+      "size": [
+        57,
+        72
+      ],
+      "sha256": "28937d2bf2b478c86d91a94f801158f4fd7c5f9e12f7e4baa9b0042df3143a63"
+    },
+    {
+      "name": "spark_2",
+      "file": "layers/03_reaction/spark_2.png",
+      "xy": [
+        707,
+        829
+      ],
+      "size": [
+        64,
+        84
+      ],
+      "sha256": "1cf05a807d4db625b66a9bc730f009b546cd2e2fe1e64184a2bd72ce6e9c9833"
+    },
+    {
+      "name": "spark_3",
+      "file": "layers/03_reaction/spark_3.png",
+      "xy": [
+        805,
+        1055
+      ],
+      "size": [
+        60,
+        73
+      ],
+      "sha256": "08d08c2be82cad8b07a7a1e8ef4b3b3708856e0ed58b1d42abd28554c749ff37"
+    },
+    {
+      "name": "rays",
+      "file": "layers/03_reaction/rays.png",
+      "xy": [
+        769,
+        924
+      ],
+      "size": [
+        162,
+        187
+      ],
+      "sha256": "3a45afaa306ef7dbaa92c28690d7f8ba7e59dd6eeaad1388c8a619b45e744008"
+    },
+    {
+      "name": "snip_1",
+      "file": "layers/03_reaction/snip_1.png",
+      "xy": [
+        210,
+        1351
+      ],
+      "size": [
+        106,
+        59
+      ],
+      "sha256": "77e9503ed8afc4d9c143dc44248c333f1293fc1aa66f860dc4c0184b18ee40c4"
+    },
+    {
+      "name": "snip_2",
+      "file": "layers/03_reaction/snip_2.png",
+      "xy": [
+        329,
+        1365
+      ],
+      "size": [
+        82,
+        50
+      ],
+      "sha256": "6c231f65302e7f104fd67b88a4e5a0f1c4488c758dcd912c943a039eac8184c3"
+    },
+    {
+      "name": "snip_3",
+      "file": "layers/03_reaction/snip_3.png",
+      "xy": [
+        407,
+        1335
+      ],
+      "size": [
+        98,
+        51
+      ],
+      "sha256": "cab692acb655de485d1d78e60a53abf9a0b10f991ffc732b9f22cdafb5679887"
+    }
+  ],
+  "04_ending": [
+    {
+      "name": "background",
+      "file": "layers/04_ending/background.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1080,
+        1920
+      ],
+      "sha256": "ef7b85f8e1b906984a595c8d9b430987f4c21873b2ed31d69820acf7baace55b"
+    },
+    {
+      "name": "desk",
+      "file": "layers/04_ending/desk.png",
+      "xy": [
+        36,
+        1158
+      ],
+      "size": [
+        942,
+        236
+      ],
+      "sha256": "bf9fed24cec48324e4543a523f9025b8803d02885c3e9073f02714f1e9433b0f"
+    },
+    {
+      "name": "tail",
+      "file": "layers/04_ending/tail.png",
+      "xy": [
+        850,
+        965
+      ],
+      "size": [
+        123,
+        203
+      ],
+      "sha256": "40171a691b5c488d3091abb7c650dbc05d5b0a93f80c11201b079df1322ee299"
+    },
+    {
+      "name": "waekong",
+      "file": "layers/04_ending/waekong.png",
+      "xy": [
+        61,
+        603
+      ],
+      "size": [
+        446,
+        570
+      ],
+      "sha256": "1c6c98e0bab253f6cd0e236a87d02ffef0cdb347b6257fd6c1cfa647edaacb6c"
+    },
+    {
+      "name": "deopseok",
+      "file": "layers/04_ending/deopseok.png",
+      "xy": [
+        464,
+        654
+      ],
+      "size": [
+        442,
+        514
+      ],
+      "sha256": "4df153937169d496b7a7a1fe6120a073f1ecb44f1735b552e335c4a0eaea066d"
+    },
+    {
+      "name": "lunch",
+      "file": "layers/04_ending/lunch.png",
+      "xy": [
+        169,
+        1143
+      ],
+      "size": [
+        322,
+        196
+      ],
+      "sha256": "f82936d86864df55ffc714b5f543d6056084fe7b101d0c860a1b00d85c6180ba"
+    },
+    {
+      "name": "waekong_eye_L",
+      "file": "layers/04_ending/waekong_eye_L.png",
+      "xy": [
+        216,
+        876
+      ],
+      "size": [
+        79,
+        51
+      ],
+      "sha256": "ff456ddfa38d5b8065e523c7caf1342e819d6f6f9a743bc1c5eec836f5c02c85"
+    },
+    {
+      "name": "waekong_eye_R",
+      "file": "layers/04_ending/waekong_eye_R.png",
+      "xy": [
+        364,
+        817
+      ],
+      "size": [
+        77,
+        48
+      ],
+      "sha256": "3ba2f531263f72885a538209af09c8dcb73535e93c24133b88f4b922f03c835d"
+    },
+    {
+      "name": "waekong_mouth",
+      "file": "layers/04_ending/waekong_mouth.png",
+      "xy": [
+        319,
+        897
+      ],
+      "size": [
+        66,
+        40
+      ],
+      "sha256": "20703162c3ca170fb8095122777b101a114c4fbb527aba1f228b4ac6dd59b22a"
+    },
+    {
+      "name": "waekong_brow",
+      "file": "layers/04_ending/waekong_brow.png",
+      "xy": [
+        304,
+        742
+      ],
+      "size": [
+        48,
+        37
+      ],
+      "sha256": "780ae275cfc01fab697095b123fb0f0d146dd4e4943208614985f5b97b26c761"
+    },
+    {
+      "name": "deopseok_eye_L",
+      "file": "layers/04_ending/deopseok_eye_L.png",
+      "xy": [
+        579,
+        855
+      ],
+      "size": [
+        82,
+        49
+      ],
+      "sha256": "50861f7455c795d04bf515196bc5c68962f408dcb9c6529cb0cb483670abdb6a"
+    },
+    {
+      "name": "deopseok_eye_R",
+      "file": "layers/04_ending/deopseok_eye_R.png",
+      "xy": [
+        730,
+        803
+      ],
+      "size": [
+        81,
+        45
+      ],
+      "sha256": "10d18b706cf72d985ec20c61ead65a0f790a63caa5dcc6e55f872c5c05e48457"
+    },
+    {
+      "name": "deopseok_mouth",
+      "file": "layers/04_ending/deopseok_mouth.png",
+      "xy": [
+        667,
+        871
+      ],
+      "size": [
+        90,
+        48
+      ],
+      "sha256": "b2d42aa188107cdaed7c2af7acf203bf4699b18140ce6f850925575b6338da46"
+    },
+    {
+      "name": "waekong_arm_L",
+      "file": "layers/04_ending/waekong_arm_L.png",
+      "xy": [
+        124,
+        1005
+      ],
+      "size": [
+        173,
+        187
+      ],
+      "sha256": "be4c656ae611e3b630d111d3637e7b96056b3728a0c51170811dfbff31ea91fd"
+    },
+    {
+      "name": "waekong_arm_R",
+      "file": "layers/04_ending/waekong_arm_R.png",
+      "xy": [
+        371,
+        969
+      ],
+      "size": [
+        129,
+        203
+      ],
+      "sha256": "4a135045d81994a3af74071396cbc46d932b49273580fd36ac03479cbaea3c7c"
+    },
+    {
+      "name": "deopseok_paw_L",
+      "file": "layers/04_ending/deopseok_paw_L.png",
+      "xy": [
+        550,
+        1093
+      ],
+      "size": [
+        137,
+        98
+      ],
+      "sha256": "7ec361dbdca67a39f60de31adc19655413edd5e0f36b0a61be0ddc8f622d1817"
+    },
+    {
+      "name": "deopseok_paw_R",
+      "file": "layers/04_ending/deopseok_paw_R.png",
+      "xy": [
+        725,
+        1092
+      ],
+      "size": [
+        140,
+        98
+      ],
+      "sha256": "47e36cf35af9d926ffd700f098b30a12d9348a41278bf2fc7315fcecfd6fe66b"
+    },
+    {
+      "name": "pad",
+      "file": "layers/04_ending/pad.png",
+      "xy": [
+        577,
+        1206
+      ],
+      "size": [
+        200,
+        108
+      ],
+      "sha256": "fdd80ee4de3144e3f160ef0a35ab8f6ce6f80b6d254238b292d3d46dd004b29f"
+    }
+  ]
+}

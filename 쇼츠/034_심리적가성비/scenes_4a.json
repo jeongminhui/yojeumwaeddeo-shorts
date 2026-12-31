@@ -1,0 +1,2545 @@
+{
+  "story": "story_v3.json",
+  "voice": "034_psychological_value_leda_v3.wav",
+  "voice_sha256": "c010bb492cd194b79e8b47b3dbb61930eaaf934a502d2c2d8da62b6579d8a21d",
+  "speed": 1.0,
+  "seconds": 44.1,
+  "size": [
+    1080,
+    1920
+  ],
+  "cuts": [
+    {
+      "cut": 1,
+      "start": 0,
+      "end": 1.03,
+      "title": "왜 이럴까?",
+      "caption": "이상하죠",
+      "action": "딱지가 동전 쪽으로 돋보기를 당긴다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "cafe",
+          "file": "01_cafe.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ttakji_roll",
+          "file": "01_ttakji_roll.png",
+          "xy": [
+            206,
+            418
+          ]
+        },
+        {
+          "id": "ttakji_eyes",
+          "file": "01_ttakji_eyes.png",
+          "xy": [
+            313,
+            601
+          ]
+        },
+        {
+          "id": "ttakji_mouth",
+          "file": "01_ttakji_mouth.png",
+          "xy": [
+            444,
+            775
+          ]
+        },
+        {
+          "id": "ttakji_arm_L",
+          "file": "01_ttakji_arm_L.png",
+          "xy": [
+            144,
+            924
+          ]
+        },
+        {
+          "id": "coin500",
+          "file": "01_coin500.png",
+          "xy": [
+            88,
+            742
+          ]
+        },
+        {
+          "id": "ttakji_grip_L",
+          "file": "01_ttakji_grip_L.png",
+          "xy": [
+            91,
+            877
+          ]
+        },
+        {
+          "id": "ttakji_arm_R",
+          "file": "01_ttakji_arm_R.png",
+          "xy": [
+            726,
+            840
+          ]
+        },
+        {
+          "id": "loupe",
+          "file": "01_loupe.png",
+          "xy": [
+            516,
+            546
+          ]
+        },
+        {
+          "id": "magnified_eye",
+          "file": "01_magnified_eye.png",
+          "xy": [
+            558,
+            622
+          ]
+        },
+        {
+          "id": "ttakji_grip_R",
+          "file": "01_ttakji_grip_R.png",
+          "xy": [
+            722,
+            804
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "lunchbox",
+          "file": "01_lunchbox.png",
+          "xy": [
+            106,
+            1076
+          ]
+        },
+        {
+          "id": "chopsticks",
+          "file": "01_chopsticks.png",
+          "xy": [
+            865,
+            1138
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "01_heading.png",
+          "xy": [
+            265,
+            197
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "01_caption.png",
+          "xy": [
+            351,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 2,
+      "start": 1.03,
+      "end": 3.23,
+      "title": "점심 500원엔",
+      "caption": "손이 *떨리는데*",
+      "action": "쥔 손만 떨리고 이마에 땀이 맺힌다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "cafe",
+          "file": "01_cafe.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ttakji_roll",
+          "file": "01_ttakji_roll.png",
+          "xy": [
+            206,
+            418
+          ]
+        },
+        {
+          "id": "ttakji_eyes",
+          "file": "02_ttakji_eyes.png",
+          "xy": [
+            323,
+            611
+          ]
+        },
+        {
+          "id": "ttakji_mouth",
+          "file": "02_ttakji_mouth.png",
+          "xy": [
+            445,
+            759
+          ]
+        },
+        {
+          "id": "ttakji_arm_L",
+          "file": "01_ttakji_arm_L.png",
+          "xy": [
+            144,
+            924
+          ]
+        },
+        {
+          "id": "coin500",
+          "file": "02_coin500.png",
+          "xy": [
+            89,
+            742
+          ]
+        },
+        {
+          "id": "ttakji_grip_L",
+          "file": "01_ttakji_grip_L.png",
+          "xy": [
+            91,
+            877
+          ]
+        },
+        {
+          "id": "ttakji_arm_R",
+          "file": "01_ttakji_arm_R.png",
+          "xy": [
+            726,
+            840
+          ]
+        },
+        {
+          "id": "loupe",
+          "file": "01_loupe.png",
+          "xy": [
+            516,
+            546
+          ]
+        },
+        {
+          "id": "magnified_eye",
+          "file": "01_magnified_eye.png",
+          "xy": [
+            558,
+            622
+          ]
+        },
+        {
+          "id": "ttakji_grip_R",
+          "file": "01_ttakji_grip_R.png",
+          "xy": [
+            722,
+            804
+          ]
+        },
+        {
+          "id": "sweat",
+          "file": "02_sweat.png",
+          "xy": [
+            212,
+            561
+          ]
+        },
+        {
+          "id": "tremble",
+          "file": "02_tremble.png",
+          "xy": [
+            71,
+            496
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "lunchbox",
+          "file": "01_lunchbox.png",
+          "xy": [
+            106,
+            1076
+          ]
+        },
+        {
+          "id": "chopsticks",
+          "file": "01_chopsticks.png",
+          "xy": [
+            865,
+            1138
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "02_heading.png",
+          "xy": [
+            203,
+            189
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "02_caption.png",
+          "xy": [
+            289,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ],
+      "still": "01_hook.png"
+    },
+    {
+      "cut": 3,
+      "start": 3.23,
+      "end": 4.53,
+      "title": "그런데 왜?",
+      "caption": "내가 좋아하는 *딱 하나엔*",
+      "action": "렌즈를 내리고 카드로 손을 바꾼다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "light",
+          "file": "03_light.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ttakji_roll",
+          "file": "01_ttakji_roll.png",
+          "xy": [
+            206,
+            418
+          ]
+        },
+        {
+          "id": "ttakji_eyes",
+          "file": "01_ttakji_eyes.png",
+          "xy": [
+            313,
+            601
+          ]
+        },
+        {
+          "id": "ttakji_mouth",
+          "file": "01_ttakji_mouth.png",
+          "xy": [
+            444,
+            775
+          ]
+        },
+        {
+          "id": "ttakji_arm_L",
+          "file": "01_ttakji_arm_L.png",
+          "xy": [
+            144,
+            924
+          ]
+        },
+        {
+          "id": "coin500",
+          "file": "01_coin500.png",
+          "xy": [
+            88,
+            742
+          ]
+        },
+        {
+          "id": "ttakji_grip_L",
+          "file": "01_ttakji_grip_L.png",
+          "xy": [
+            91,
+            877
+          ]
+        },
+        {
+          "id": "ttakji_arm_R",
+          "file": "03_ttakji_arm_R.png",
+          "xy": [
+            718,
+            888
+          ]
+        },
+        {
+          "id": "card100k",
+          "file": "03_card100k.png",
+          "xy": [
+            532,
+            679
+          ]
+        },
+        {
+          "id": "ttakji_grip_R",
+          "file": "03_ttakji_grip_R.png",
+          "xy": [
+            772,
+            837
+          ]
+        },
+        {
+          "id": "swipe",
+          "file": "03_swipe.png",
+          "xy": [
+            757,
+            571
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "lunchbox",
+          "file": "01_lunchbox.png",
+          "xy": [
+            106,
+            1076
+          ]
+        },
+        {
+          "id": "chopsticks",
+          "file": "01_chopsticks.png",
+          "xy": [
+            865,
+            1138
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "03_heading.png",
+          "xy": [
+            272,
+            209
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "03_caption.png",
+          "xy": [
+            147,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 4,
+      "start": 4.53,
+      "end": 6.95,
+      "title": "10만 원도",
+      "caption": "*1초* 만에 긁어요",
+      "action": "카드를 긋고 멈칫한다. 6.40초 놀람",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "light",
+          "file": "04_light.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ttakji_roll",
+          "file": "01_ttakji_roll.png",
+          "xy": [
+            206,
+            418
+          ]
+        },
+        {
+          "id": "ttakji_eyes",
+          "file": "01_ttakji_eyes.png",
+          "xy": [
+            313,
+            601
+          ]
+        },
+        {
+          "id": "ttakji_mouth",
+          "file": "04_ttakji_mouth.png",
+          "xy": [
+            443,
+            763
+          ]
+        },
+        {
+          "id": "ttakji_arm_L",
+          "file": "01_ttakji_arm_L.png",
+          "xy": [
+            144,
+            924
+          ]
+        },
+        {
+          "id": "coin500",
+          "file": "01_coin500.png",
+          "xy": [
+            88,
+            742
+          ]
+        },
+        {
+          "id": "ttakji_grip_L",
+          "file": "01_ttakji_grip_L.png",
+          "xy": [
+            91,
+            877
+          ]
+        },
+        {
+          "id": "ttakji_arm_R",
+          "file": "03_ttakji_arm_R.png",
+          "xy": [
+            718,
+            888
+          ]
+        },
+        {
+          "id": "card100k",
+          "file": "04_card100k.png",
+          "xy": [
+            540,
+            845
+          ]
+        },
+        {
+          "id": "ttakji_grip_R",
+          "file": "03_ttakji_grip_R.png",
+          "xy": [
+            772,
+            837
+          ]
+        },
+        {
+          "id": "swipe",
+          "file": "04_swipe.png",
+          "xy": [
+            563,
+            571
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "terminal",
+          "file": "04_terminal.png",
+          "xy": [
+            456,
+            1050
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "04_heading.png",
+          "xy": [
+            295,
+            209
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "04_caption.png",
+          "xy": [
+            259,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 5,
+      "start": 6.95,
+      "end": 8.99,
+      "title": "점심은 도시락",
+      "caption": "도시락 싸 와서 *아끼고*",
+      "action": "덥석이 밥을 한입 넣고 눈을 감는다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "cafe",
+          "file": "01_cafe.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deopseok_tail",
+          "file": "05_deopseok_tail.png",
+          "xy": [
+            689,
+            872
+          ]
+        },
+        {
+          "id": "deopseok_shirt",
+          "file": "05_deopseok_shirt.png",
+          "xy": [
+            237,
+            839
+          ]
+        },
+        {
+          "id": "deopseok_head",
+          "file": "05_deopseok_head.png",
+          "xy": [
+            167,
+            392
+          ]
+        },
+        {
+          "id": "deopseok_eyes",
+          "file": "05_deopseok_eyes.png",
+          "xy": [
+            338,
+            672
+          ]
+        },
+        {
+          "id": "deopseok_mouth",
+          "file": "05_deopseok_mouth.png",
+          "xy": [
+            465,
+            782
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "lunchbox",
+          "file": "05_lunchbox.png",
+          "xy": [
+            93,
+            992
+          ]
+        },
+        {
+          "id": "fork",
+          "file": "05_fork.png",
+          "xy": [
+            97,
+            742
+          ]
+        },
+        {
+          "id": "deopseok_sleeve_-1",
+          "file": "05_deopseok_sleeve_-1.png",
+          "xy": [
+            162,
+            896
+          ]
+        },
+        {
+          "id": "deopseok_paw_-1",
+          "file": "05_deopseok_paw_-1.png",
+          "xy": [
+            95,
+            922
+          ]
+        },
+        {
+          "id": "knife",
+          "file": "05_knife.png",
+          "xy": [
+            806,
+            736
+          ]
+        },
+        {
+          "id": "deopseok_sleeve_1",
+          "file": "05_deopseok_sleeve_1.png",
+          "xy": [
+            663,
+            904
+          ]
+        },
+        {
+          "id": "deopseok_paw_1",
+          "file": "05_deopseok_paw_1.png",
+          "xy": [
+            757,
+            919
+          ]
+        },
+        {
+          "id": "appetite",
+          "file": "05_appetite.png",
+          "xy": [
+            580,
+            547
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "05_heading.png",
+          "xy": [
+            196,
+            197
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "05_caption.png",
+          "xy": [
+            176,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 6,
+      "start": 8.99,
+      "end": 11.93,
+      "title": "저녁은 예약 전쟁",
+      "caption": "*파인다이닝* 가고",
+      "action": "도시락 자리에 접시. 별눈이 늦게 뜬다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "light",
+          "file": "03_light.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deopseok_tail",
+          "file": "05_deopseok_tail.png",
+          "xy": [
+            689,
+            872
+          ]
+        },
+        {
+          "id": "deopseok_shirt",
+          "file": "05_deopseok_shirt.png",
+          "xy": [
+            237,
+            839
+          ]
+        },
+        {
+          "id": "deopseok_head",
+          "file": "06_deopseok_head.png",
+          "xy": [
+            161,
+            392
+          ]
+        },
+        {
+          "id": "deopseok_eyes",
+          "file": "06_deopseok_eyes.png",
+          "xy": [
+            311,
+            632
+          ]
+        },
+        {
+          "id": "deopseok_mouth",
+          "file": "06_deopseok_mouth.png",
+          "xy": [
+            449,
+            762
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "dinner",
+          "file": "06_dinner.png",
+          "xy": [
+            81,
+            982
+          ]
+        },
+        {
+          "id": "fork",
+          "file": "05_fork.png",
+          "xy": [
+            97,
+            742
+          ]
+        },
+        {
+          "id": "deopseok_sleeve_-1",
+          "file": "05_deopseok_sleeve_-1.png",
+          "xy": [
+            162,
+            896
+          ]
+        },
+        {
+          "id": "deopseok_paw_-1",
+          "file": "05_deopseok_paw_-1.png",
+          "xy": [
+            95,
+            922
+          ]
+        },
+        {
+          "id": "knife",
+          "file": "05_knife.png",
+          "xy": [
+            806,
+            736
+          ]
+        },
+        {
+          "id": "deopseok_sleeve_1",
+          "file": "05_deopseok_sleeve_1.png",
+          "xy": [
+            663,
+            904
+          ]
+        },
+        {
+          "id": "deopseok_paw_1",
+          "file": "05_deopseok_paw_1.png",
+          "xy": [
+            757,
+            919
+          ]
+        },
+        {
+          "id": "appetite",
+          "file": "06_appetite.png",
+          "xy": [
+            82,
+            499
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "06_heading.png",
+          "xy": [
+            132,
+            197
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "06_caption.png",
+          "xy": [
+            255,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 7,
+      "start": 11.93,
+      "end": 13.7,
+      "title": "내 커피는?",
+      "caption": "*천 원짜리* 마시면서",
+      "action": "컵으로 가던 발이 강아지를 보고 멈춘다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "cafe",
+          "file": "01_cafe.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deopseok_shirt",
+          "file": "07_deopseok_shirt.png",
+          "xy": [
+            243,
+            818
+          ]
+        },
+        {
+          "id": "deopseok_head",
+          "file": "07_deopseok_head.png",
+          "xy": [
+            177,
+            384
+          ]
+        },
+        {
+          "id": "deopseok_eyes",
+          "file": "07_deopseok_eyes.png",
+          "xy": [
+            370,
+            621
+          ]
+        },
+        {
+          "id": "deopseok_mouth",
+          "file": "07_deopseok_mouth.png",
+          "xy": [
+            488,
+            764
+          ]
+        },
+        {
+          "id": "puppy",
+          "file": "07_puppy.png",
+          "xy": [
+            722,
+            859
+          ]
+        },
+        {
+          "id": "puppy_eyes",
+          "file": "07_puppy_eyes.png",
+          "xy": [
+            817,
+            949
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "coffee",
+          "file": "07_coffee.png",
+          "xy": [
+            50,
+            755
+          ]
+        },
+        {
+          "id": "coffee_price",
+          "file": "07_coffee_price.png",
+          "xy": [
+            54,
+            1171
+          ]
+        },
+        {
+          "id": "deopseok_arm_L",
+          "file": "07_deopseok_arm_L.png",
+          "xy": [
+            276,
+            898
+          ]
+        },
+        {
+          "id": "deopseok_arm_R",
+          "file": "07_deopseok_arm_R.png",
+          "xy": [
+            620,
+            894
+          ]
+        },
+        {
+          "id": "deopseok_paw_L",
+          "file": "07_deopseok_paw_L.png",
+          "xy": [
+            252,
+            1000
+          ]
+        },
+        {
+          "id": "deopseok_paw_R",
+          "file": "07_deopseok_paw_R.png",
+          "xy": [
+            597,
+            1024
+          ]
+        },
+        {
+          "id": "snack_sample",
+          "file": "07_snack_sample.png",
+          "xy": [
+            498,
+            1208
+          ]
+        },
+        {
+          "id": "pup_attention",
+          "file": "07_pup_attention.png",
+          "xy": [
+            882,
+            736
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "07_heading.png",
+          "xy": [
+            269,
+            206
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "07_caption.png",
+          "xy": [
+            218,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 8,
+      "start": 13.7,
+      "end": 18.34,
+      "title": "강아지한텐?",
+      "caption": "*만 원짜리* 수제 간식",
+      "action": "간식을 끌어안고 17.80초에 웃는다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "light",
+          "file": "04_light.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "deopseok_shirt",
+          "file": "07_deopseok_shirt.png",
+          "xy": [
+            243,
+            818
+          ]
+        },
+        {
+          "id": "deopseok_head",
+          "file": "08_deopseok_head.png",
+          "xy": [
+            170,
+            390
+          ]
+        },
+        {
+          "id": "deopseok_eyes",
+          "file": "08_deopseok_eyes.png",
+          "xy": [
+            314,
+            620
+          ]
+        },
+        {
+          "id": "deopseok_mouth",
+          "file": "08_deopseok_mouth.png",
+          "xy": [
+            446,
+            745
+          ]
+        },
+        {
+          "id": "puppy",
+          "file": "07_puppy.png",
+          "xy": [
+            722,
+            859
+          ]
+        },
+        {
+          "id": "puppy_eyes",
+          "file": "07_puppy_eyes.png",
+          "xy": [
+            817,
+            949
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "coffee",
+          "file": "07_coffee.png",
+          "xy": [
+            50,
+            755
+          ]
+        },
+        {
+          "id": "coffee_price",
+          "file": "07_coffee_price.png",
+          "xy": [
+            54,
+            1171
+          ]
+        },
+        {
+          "id": "deopseok_arm_L",
+          "file": "08_deopseok_arm_L.png",
+          "xy": [
+            265,
+            901
+          ]
+        },
+        {
+          "id": "deopseok_arm_R",
+          "file": "08_deopseok_arm_R.png",
+          "xy": [
+            636,
+            886
+          ]
+        },
+        {
+          "id": "snacks",
+          "file": "08_snacks.png",
+          "xy": [
+            349,
+            892
+          ]
+        },
+        {
+          "id": "deopseok_paw_L",
+          "file": "08_deopseok_paw_L.png",
+          "xy": [
+            325,
+            1053
+          ]
+        },
+        {
+          "id": "deopseok_paw_R",
+          "file": "08_deopseok_paw_R.png",
+          "xy": [
+            695,
+            1092
+          ]
+        },
+        {
+          "id": "snack_price",
+          "file": "08_snack_price.png",
+          "xy": [
+            450,
+            1226
+          ]
+        },
+        {
+          "id": "delight",
+          "file": "08_delight.png",
+          "xy": [
+            82,
+            449
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "08_heading.png",
+          "xy": [
+            245,
+            200
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "08_caption.png",
+          "xy": [
+            206,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ],
+      "still": "02_evidence.png"
+    },
+    {
+      "cut": 9,
+      "start": 18.34,
+      "end": 20.82,
+      "title": "충동구매?",
+      "caption": "그냥 *충동구매가* 아니에요",
+      "action": "왜콩이 턱을 괴고 동전을 다시 본다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ruled",
+          "file": "09_ruled.png",
+          "xy": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "waekong_shirt",
+          "file": "09_waekong_shirt.png",
+          "xy": [
+            140,
+            984
+          ]
+        },
+        {
+          "id": "waekong_head",
+          "file": "09_waekong_head.png",
+          "xy": [
+            75,
+            423
+          ]
+        },
+        {
+          "id": "waekong_eyes",
+          "file": "09_waekong_eyes.png",
+          "xy": [
+            309,
+            703
+          ]
+        },
+        {
+          "id": "waekong_mouth",
+          "file": "09_waekong_mouth.png",
+          "xy": [
+            470,
+            911
+          ]
+        },
+        {
+          "id": "question",
+          "file": "09_question.png",
+          "xy": [
+            59,
+            477
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "waekong_arm_R",
+          "file": "09_waekong_arm_R.png",
+          "xy": [
+            578,
+            1022
+          ]
+        },
+        {
+          "id": "waekong_hand_R",
+          "file": "09_waekong_hand_R.png",
+          "xy": [
+            524,
+            976
+          ]
+        },
+        {
+          "id": "waekong_hand_L",
+          "file": "09_waekong_hand_L.png",
+          "xy": [
+            178,
+            1063
+          ]
+        },
+        {
+          "id": "coin500",
+          "file": "09_coin500.png",
+          "xy": [
+            323,
+            1182
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "09_heading.png",
+          "xy": [
+            296,
+            215
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "09_caption.png",
+          "xy": [
+            133,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 10,
+      "start": 20.82,
+      "end": 23.55,
+      "title": "열에 여덟",
+      "caption": "*가성비*를 따지는데",
+      "action": "영수증 위 동전 여덟 개를 채워 멈춘다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ruled",
+          "file": "09_ruled.png",
+          "xy": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "survey_slip",
+          "file": "10_survey_slip.png",
+          "xy": [
+            76,
+            428
+          ]
+        },
+        {
+          "id": "survey_response",
+          "file": "10_survey_response.png",
+          "xy": [
+            195,
+            667
+          ]
+        },
+        {
+          "id": "waekong_grip_-1",
+          "file": "10_waekong_grip_-1.png",
+          "xy": [
+            58,
+            1016
+          ]
+        },
+        {
+          "id": "waekong_grip_1",
+          "file": "10_waekong_grip_1.png",
+          "xy": [
+            826,
+            951
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "10_heading.png",
+          "xy": [
+            301,
+            195
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "10_caption.png",
+          "xy": [
+            230,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 11,
+      "start": 23.55,
+      "end": 27.35,
+      "title": "절반 가까이",
+      "caption": "*경제력*으로 보거든요",
+      "action": "두 번째 문항으로 넘겨 가방을 보여 준다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ruled",
+          "file": "09_ruled.png",
+          "xy": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "survey_slip",
+          "file": "10_survey_slip.png",
+          "xy": [
+            76,
+            428
+          ]
+        },
+        {
+          "id": "survey_response",
+          "file": "11_survey_response.png",
+          "xy": [
+            210,
+            629
+          ]
+        },
+        {
+          "id": "waekong_grip_-1",
+          "file": "10_waekong_grip_-1.png",
+          "xy": [
+            58,
+            1016
+          ]
+        },
+        {
+          "id": "waekong_grip_1",
+          "file": "10_waekong_grip_1.png",
+          "xy": [
+            826,
+            951
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "11_heading.png",
+          "xy": [
+            255,
+            207
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "11_caption.png",
+          "xy": [
+            200,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 12,
+      "start": 27.35,
+      "end": 29.35,
+      "title": "왜 아낄까?",
+      "caption": "돈이 없어서 *아끼는 게 아니라*",
+      "action": "영수증을 펴고 가위를 벌린다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "light",
+          "file": "03_light.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "waekong_shirt",
+          "file": "12_waekong_shirt.png",
+          "xy": [
+            83,
+            807
+          ]
+        },
+        {
+          "id": "waekong_head",
+          "file": "12_waekong_head.png",
+          "xy": [
+            6,
+            420
+          ]
+        },
+        {
+          "id": "waekong_eyes",
+          "file": "12_waekong_eyes.png",
+          "xy": [
+            188,
+            672
+          ]
+        },
+        {
+          "id": "waekong_mouth",
+          "file": "12_waekong_mouth.png",
+          "xy": [
+            270,
+            761
+          ]
+        },
+        {
+          "id": "waekong_arm_R",
+          "file": "12_waekong_arm_R.png",
+          "xy": [
+            387,
+            832
+          ]
+        },
+        {
+          "id": "scissors_back",
+          "file": "12_scissors_back.png",
+          "xy": [
+            266,
+            820
+          ]
+        },
+        {
+          "id": "receipt",
+          "file": "12_receipt.png",
+          "xy": [
+            503,
+            746
+          ]
+        },
+        {
+          "id": "waekong_hand_R",
+          "file": "12_waekong_hand_R.png",
+          "xy": [
+            657,
+            829
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "waekong_arm_L",
+          "file": "12_waekong_arm_L.png",
+          "xy": [
+            95,
+            894
+          ]
+        },
+        {
+          "id": "scissors_front",
+          "file": "12_scissors_front.png",
+          "xy": [
+            204,
+            890
+          ]
+        },
+        {
+          "id": "waekong_hand_L",
+          "file": "12_waekong_hand_L.png",
+          "xy": [
+            221,
+            1018
+          ]
+        },
+        {
+          "id": "snips",
+          "file": "12_snips.png",
+          "xy": [
+            140,
+            1145
+          ]
+        },
+        {
+          "id": "gift",
+          "file": "12_gift.png",
+          "xy": [
+            515,
+            1060
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "12_heading.png",
+          "xy": [
+            265,
+            197
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "12_caption.png",
+          "xy": [
+            84,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 13,
+      "start": 29.35,
+      "end": 34.22,
+      "title": "내 기분을 지키는",
+      "caption": "*딱 하나*에 몰아 쓰려고",
+      "action": "싹둑. 남은 돈이 상자 위로 떨어진다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "light",
+          "file": "03_light.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "waekong_shirt",
+          "file": "12_waekong_shirt.png",
+          "xy": [
+            83,
+            807
+          ]
+        },
+        {
+          "id": "waekong_head",
+          "file": "13_waekong_head.png",
+          "xy": [
+            32,
+            431
+          ]
+        },
+        {
+          "id": "waekong_eyes",
+          "file": "13_waekong_eyes.png",
+          "xy": [
+            160,
+            635
+          ]
+        },
+        {
+          "id": "waekong_mouth",
+          "file": "13_waekong_mouth.png",
+          "xy": [
+            304,
+            756
+          ]
+        },
+        {
+          "id": "waekong_arm_R",
+          "file": "13_waekong_arm_R.png",
+          "xy": [
+            386,
+            731
+          ]
+        },
+        {
+          "id": "scissors_back",
+          "file": "13_scissors_back.png",
+          "xy": [
+            301,
+            835
+          ]
+        },
+        {
+          "id": "receipt",
+          "file": "13_receipt.png",
+          "xy": [
+            494,
+            642
+          ]
+        },
+        {
+          "id": "waekong_hand_R",
+          "file": "12_waekong_hand_R.png",
+          "xy": [
+            699,
+            705
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "waekong_arm_L",
+          "file": "13_waekong_arm_L.png",
+          "xy": [
+            99,
+            887
+          ]
+        },
+        {
+          "id": "scissors_front",
+          "file": "13_scissors_front.png",
+          "xy": [
+            273,
+            898
+          ]
+        },
+        {
+          "id": "waekong_hand_L",
+          "file": "12_waekong_hand_L.png",
+          "xy": [
+            259,
+            940
+          ]
+        },
+        {
+          "id": "snips",
+          "file": "13_snips.png",
+          "xy": [
+            92,
+            392
+          ]
+        },
+        {
+          "id": "gift",
+          "file": "12_gift.png",
+          "xy": [
+            515,
+            1060
+          ]
+        },
+        {
+          "id": "gold_0",
+          "file": "13_gold_0.png",
+          "xy": [
+            570,
+            953
+          ]
+        },
+        {
+          "id": "gold_1",
+          "file": "13_gold_1.png",
+          "xy": [
+            660,
+            984
+          ]
+        },
+        {
+          "id": "gold_2",
+          "file": "13_gold_2.png",
+          "xy": [
+            783,
+            1014
+          ]
+        },
+        {
+          "id": "glints",
+          "file": "13_glints.png",
+          "xy": [
+            503,
+            942
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "13_heading.png",
+          "xy": [
+            133,
+            183
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "13_caption.png",
+          "xy": [
+            177,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ],
+      "still": "03_reaction.png"
+    },
+    {
+      "cut": 14,
+      "start": 34.22,
+      "end": 37.63,
+      "title": "요즘 지갑은",
+      "caption": "*심리적 가성비*로 움직이거든요",
+      "action": "왜콩이 상자를 양손으로 끌어안는다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "light",
+          "file": "04_light.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "waekong_shirt",
+          "file": "14_waekong_shirt.png",
+          "xy": [
+            235,
+            823
+          ]
+        },
+        {
+          "id": "waekong_head",
+          "file": "14_waekong_head.png",
+          "xy": [
+            162,
+            374
+          ]
+        },
+        {
+          "id": "waekong_eyes",
+          "file": "14_waekong_eyes.png",
+          "xy": [
+            329,
+            673
+          ]
+        },
+        {
+          "id": "waekong_mouth",
+          "file": "14_waekong_mouth.png",
+          "xy": [
+            450,
+            769
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "gift",
+          "file": "14_gift.png",
+          "xy": [
+            158,
+            832
+          ]
+        },
+        {
+          "id": "waekong_hand_-1",
+          "file": "14_waekong_hand_-1.png",
+          "xy": [
+            125,
+            1039
+          ]
+        },
+        {
+          "id": "waekong_hand_1",
+          "file": "14_waekong_hand_1.png",
+          "xy": [
+            702,
+            1036
+          ]
+        },
+        {
+          "id": "glints",
+          "file": "14_glints.png",
+          "xy": [
+            110,
+            481
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "14_heading.png",
+          "xy": [
+            254,
+            192
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "14_caption.png",
+          "xy": [
+            83,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 15,
+      "start": 37.63,
+      "end": 40.23,
+      "title": "익숙한 이 모습",
+      "caption": "짠하면서도 *웃기죠*",
+      "action": "같은 식탁. 내려놓은 동전을 바라본다",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "cafe",
+          "file": "01_cafe.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "waekong_shirt",
+          "file": "15_waekong_shirt.png",
+          "xy": [
+            83,
+            808
+          ]
+        },
+        {
+          "id": "waekong_head",
+          "file": "15_waekong_head.png",
+          "xy": [
+            29,
+            455
+          ]
+        },
+        {
+          "id": "waekong_eyes",
+          "file": "15_waekong_eyes.png",
+          "xy": [
+            183,
+            654
+          ]
+        },
+        {
+          "id": "waekong_mouth",
+          "file": "15_waekong_mouth.png",
+          "xy": [
+            276,
+            766
+          ]
+        },
+        {
+          "id": "deopseok_tail",
+          "file": "15_deopseok_tail.png",
+          "xy": [
+            860,
+            814
+          ]
+        },
+        {
+          "id": "deopseok_shirt",
+          "file": "15_deopseok_shirt.png",
+          "xy": [
+            543,
+            790
+          ]
+        },
+        {
+          "id": "deopseok_head",
+          "file": "15_deopseok_head.png",
+          "xy": [
+            490,
+            482
+          ]
+        },
+        {
+          "id": "deopseok_eyes",
+          "file": "15_deopseok_eyes.png",
+          "xy": [
+            634,
+            697
+          ]
+        },
+        {
+          "id": "deopseok_mouth",
+          "file": "15_deopseok_mouth.png",
+          "xy": [
+            710,
+            752
+          ]
+        },
+        {
+          "id": "puppy",
+          "file": "15_puppy.png",
+          "xy": [
+            686,
+            848
+          ]
+        },
+        {
+          "id": "puppy_eyes",
+          "file": "15_puppy_eyes.png",
+          "xy": [
+            792,
+            948
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "waekong_arm_L",
+          "file": "15_waekong_arm_L.png",
+          "xy": [
+            83,
+            906
+          ]
+        },
+        {
+          "id": "waekong_hand_L",
+          "file": "15_waekong_hand_L.png",
+          "xy": [
+            135,
+            1022
+          ]
+        },
+        {
+          "id": "waekong_arm_R",
+          "file": "15_waekong_arm_R.png",
+          "xy": [
+            353,
+            860
+          ]
+        },
+        {
+          "id": "waekong_hand_R",
+          "file": "15_waekong_hand_R.png",
+          "xy": [
+            328,
+            829
+          ]
+        },
+        {
+          "id": "deopseok_arm_L",
+          "file": "15_deopseok_arm_L.png",
+          "xy": [
+            516,
+            867
+          ]
+        },
+        {
+          "id": "biscuit",
+          "file": "15_biscuit.png",
+          "xy": [
+            581,
+            924
+          ]
+        },
+        {
+          "id": "deopseok_paw_L",
+          "file": "15_deopseok_paw_L.png",
+          "xy": [
+            546,
+            904
+          ]
+        },
+        {
+          "id": "lunchbox",
+          "file": "15_lunchbox.png",
+          "xy": [
+            68,
+            1106
+          ]
+        },
+        {
+          "id": "coin500",
+          "file": "15_coin500.png",
+          "xy": [
+            692,
+            1158
+          ]
+        },
+        {
+          "id": "attention",
+          "file": "15_attention.png",
+          "xy": [
+            741,
+            1143
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "15_heading.png",
+          "xy": [
+            181,
+            187
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "15_caption.png",
+          "xy": [
+            225,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "cut": 16,
+      "start": 40.23,
+      "end": 44.1,
+      "title": "오늘 점심 아껴서",
+      "caption": "*딱 하나*, 뭐 있으세요?",
+      "action": "간식을 건네고 웃는다. 말끝에 도장",
+      "layers": [
+        {
+          "id": "paper",
+          "file": "01_paper.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "cafe",
+          "file": "01_cafe.png",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "waekong_shirt",
+          "file": "15_waekong_shirt.png",
+          "xy": [
+            83,
+            808
+          ]
+        },
+        {
+          "id": "waekong_head",
+          "file": "16_waekong_head.png",
+          "xy": [
+            12,
+            450
+          ]
+        },
+        {
+          "id": "waekong_eyes",
+          "file": "16_waekong_eyes.png",
+          "xy": [
+            157,
+            681
+          ]
+        },
+        {
+          "id": "waekong_mouth",
+          "file": "16_waekong_mouth.png",
+          "xy": [
+            251,
+            760
+          ]
+        },
+        {
+          "id": "deopseok_tail",
+          "file": "15_deopseok_tail.png",
+          "xy": [
+            860,
+            814
+          ]
+        },
+        {
+          "id": "deopseok_shirt",
+          "file": "15_deopseok_shirt.png",
+          "xy": [
+            543,
+            790
+          ]
+        },
+        {
+          "id": "deopseok_head",
+          "file": "16_deopseok_head.png",
+          "xy": [
+            498,
+            466
+          ]
+        },
+        {
+          "id": "deopseok_eyes",
+          "file": "16_deopseok_eyes.png",
+          "xy": [
+            615,
+            670
+          ]
+        },
+        {
+          "id": "deopseok_mouth",
+          "file": "16_deopseok_mouth.png",
+          "xy": [
+            707,
+            747
+          ]
+        },
+        {
+          "id": "puppy",
+          "file": "16_puppy.png",
+          "xy": [
+            686,
+            848
+          ]
+        },
+        {
+          "id": "puppy_eyes",
+          "file": "16_puppy_eyes.png",
+          "xy": [
+            790,
+            959
+          ]
+        },
+        {
+          "id": "desk",
+          "file": "01_desk.png",
+          "xy": [
+            0,
+            1103
+          ]
+        },
+        {
+          "id": "waekong_arm_L",
+          "file": "15_waekong_arm_L.png",
+          "xy": [
+            83,
+            906
+          ]
+        },
+        {
+          "id": "waekong_hand_L",
+          "file": "15_waekong_hand_L.png",
+          "xy": [
+            135,
+            1022
+          ]
+        },
+        {
+          "id": "waekong_arm_R",
+          "file": "15_waekong_arm_R.png",
+          "xy": [
+            353,
+            860
+          ]
+        },
+        {
+          "id": "waekong_hand_R",
+          "file": "15_waekong_hand_R.png",
+          "xy": [
+            328,
+            829
+          ]
+        },
+        {
+          "id": "deopseok_arm_L",
+          "file": "16_deopseok_arm_L.png",
+          "xy": [
+            519,
+            867
+          ]
+        },
+        {
+          "id": "biscuit",
+          "file": "16_biscuit.png",
+          "xy": [
+            700,
+            1021
+          ]
+        },
+        {
+          "id": "deopseok_paw_L",
+          "file": "15_deopseok_paw_L.png",
+          "xy": [
+            634,
+            1020
+          ]
+        },
+        {
+          "id": "lunchbox",
+          "file": "15_lunchbox.png",
+          "xy": [
+            68,
+            1106
+          ]
+        },
+        {
+          "id": "coin500",
+          "file": "15_coin500.png",
+          "xy": [
+            692,
+            1158
+          ]
+        },
+        {
+          "id": "love",
+          "file": "16_love.png",
+          "xy": [
+            445,
+            408
+          ]
+        },
+        {
+          "id": "stamp",
+          "file": "16_stamp.png",
+          "xy": [
+            456,
+            1584
+          ]
+        },
+        {
+          "id": "heading",
+          "file": "16_heading.png",
+          "xy": [
+            138,
+            194
+          ]
+        },
+        {
+          "id": "caption",
+          "file": "16_caption.png",
+          "xy": [
+            174,
+            1448
+          ]
+        },
+        {
+          "id": "grain",
+          "file": "01_grain.png",
+          "xy": [
+            0,
+            0
+          ]
+        }
+      ],
+      "still": "04_ending.png"
+    }
+  ]
+}

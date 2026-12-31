@@ -1,0 +1,82 @@
+{
+  "file": "034_psychological_value_ko-KR_v1.mp4",
+  "bytes": 23956355,
+  "video": "fa5e0ad96fae8d10652a2425c65fa6473ab738694dab0e3182200bf9c4f48d25",
+  "cover": "1bbb206c56c25ad9b93e5dbfd8f1f10ba446421b4d2ef27040a9cfdd2ca79768",
+  "take": "9a67f8e91fe8923911a1509fb92fff5e3b2d738b5bf66a80d3049ea1765450fe",
+  "reference": "ccacd8a9f8370f6b565c75b9012c558bf49e4b7ed3312f26cefac1e81c4c905b",
+  "title": "점심 500원은 아끼면서 딱 하나엔 1초 만에 긁는 지갑",
+  "drawings": 662,
+  "video_stream": {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "avg_frame_rate": "30/1",
+    "nb_frames": "1324",
+    "duration": "44.133333"
+  },
+  "audio_stream": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "44.133000"
+  },
+  "lufs": -14.0,
+  "true_peak_dbtp": -4.41,
+  "master_gain_db": -3.04,
+  "input_seconds": 44.1,
+  "input_speed": 1.0,
+  "source_sha256": "c010bb492cd194b79e8b47b3dbb61930eaaf934a502d2c2d8da62b6579d8a21d",
+  "approval_4a": {
+    "mode": "B",
+    "manifest_sha256": "4bace8c57ebe032f97d078f42d7a5bc8dbec4cfdaca782d2dde3447dcfa8c69f"
+  },
+  "layers": 187,
+  "cuts": 16,
+  "beats": 8,
+  "captions": 30,
+  "contacts": 20,
+  "reactions": [
+    [
+      96,
+      "딱지",
+      "놀람"
+    ],
+    [
+      267,
+      "덥석",
+      "만족"
+    ]
+  ],
+  "cast_track_checked": true,
+  "technical_gate": "gate.check passed",
+  "upload_approved": false,
+  "motion": {
+    "file": "034_psychological_value_ko-KR_v1.mp4",
+    "pairs": 440,
+    "median_changed_pixels_pct": 4.61,
+    "median_active_tiles_pct": 32.29,
+    "review_1s": [
+      {
+        "start_s": 21,
+        "median_active_tiles_pct": 54.69
+      },
+      {
+        "start_s": 23,
+        "median_active_tiles_pct": 47.4
+      },
+      {
+        "start_s": 36,
+        "median_active_tiles_pct": 47.4
+      },
+      {
+        "start_s": 35,
+        "median_active_tiles_pct": 46.35
+      },
+      {
+        "start_s": 14,
+        "median_active_tiles_pct": 44.27
+      }
+    ]
+  }
+}
